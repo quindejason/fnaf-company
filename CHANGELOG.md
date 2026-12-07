@@ -1702,3 +1702,8 @@ quindejason asked for a cha-ching on shop purchases, an invite button under PLAY
   - One lot lamp moved 13 studs west (`PreFrightPivot` attribute).
   - Backup `Backup_u3_N3FacadeDoor`.
 - Not tested: phone, multiplayer, how the front reads at real night lighting in a live server.
+
+## 7 Dec 2026 09:05 ET, quindejason's Claude: Night 3 lockers removed (Night 3 version 29, saved in Team Create, not published)
+- Asked by quindejason: remove lockers.
+- The six hide lockers (`Facility.HideSpots.Locker1` to `Locker6`) moved to `ServerStorage.N3_Removed_Lockers`, not deleted. The two closet doors (`BackstageDoor`, `KitchenDoor`) stay. No scripts changed: `HideSpots` sets up whatever is in the folder when the server starts.
+- Tested in Play: no locker in the map, both closet-door prompts work, no new errors. The Night 3 tutorial tape (now off) still has a "locker vs BB" shot if it is ever turned back on.
