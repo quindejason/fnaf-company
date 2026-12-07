@@ -20,3 +20,4 @@
 | 2026-12-06 23:30 | reesesbowls' Claude | Lobby: remove the trash bags (`Lobby.BackAlley`) and the wooden stage under the leaderboard pedestals (`Lobby.HallOfFame`) | in progress |
 | 2026-12-07 04:40 | quindejason's Claude (main session) | Night 3: import Night 1's systems and UI (all ServerScriptService, ReplicatedStorage, StarterPlayer scripts, van, tape, quotas, animatronics, rewards, playtime). Night 1: temporary ServerStorage.N3_Transfer folder only | in progress |
 | 2026-12-06 23:30 | reesesbowls' Claude | Lobby: remove the trash bags (`Lobby.BackAlley`) and the wooden stage under the leaderboard pedestals (`Lobby.HallOfFame`) | done 23:31 |
+| 2026-12-06 23:35 | reesesbowls' Claude | Lobby: `Lobby.HallOfFame` pedestals (straight plaques, even spacing) | in progress |
