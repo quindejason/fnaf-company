@@ -4,10 +4,10 @@ import bpy, bmesh, mathutils, json, os, re, math
 src = open(os.path.join(os.path.dirname(bpy.data.filepath), "export_props.py")).read()
 head = src.split("# ---------- per-object decimation budget ----------")[0]
 texblock = src.split("# ---------- textures: downscale ones we keep; drop texture on flat-colour materials ----------")[1].split("# ---------- export one GLB")[0]
-head = head.replace('OUT = os.path.join(W, "out_props")', 'OUT = os.path.join(W, "out_inst")')
+head = head.replace('OUT = os.path.join(W, "out_props")', 'OUT = os.path.join(W, "out_inst2")')
 exec(head)                                   # keep[], mat_info, to_rbx, S, FLOOR_Z, OUT ...
-INST_BUDGET = int(os.environ.get("N3_IBUDGET", "300000"))
-TPL_MAX = 4000
+INST_BUDGET = int(os.environ.get("N3_IBUDGET", "800000"))
+TPL_MAX = 6000
 dg = bpy.context.evaluated_depsgraph_get()
 sc = bpy.context.scene
 
@@ -45,13 +45,13 @@ def ntri(me): return sum(len(p.vertices) - 2 for p in me.polygons)
 gt = {k: ntri(me) for k, me in gmesh.items()}
 cnt = {k: len(v) for k, v in groups.items()}
 print("unique raw tris", sum(gt.values()), "instance raw tris", sum(gt[k] * cnt[k] for k in gt))
-FLOOR = 300
+FLOOR = 1200
 def target(t, k): return t if t <= FLOOR else min(t, TPL_MAX, FLOOR + k * math.sqrt(t - FLOOR))
 WIRE = re.compile(r"dangle", re.I)
 iswire = {g: bool(WIRE.search(groups[g][0].name)) for g in gt}
 _t = target
 def target(t, k, g=None):
-    if g is not None and iswire[g]: return min(t, 170)
+    if g is not None and iswire[g]: return min(t, 300)
     return _t(t, k)
 lo, hi = 0.0, 5000.0
 for _ in range(60):
@@ -118,12 +118,19 @@ for gi, (key, objs) in enumerate(groups.items()):
         mn = [min(p[i] for p in pts) for i in range(3)]; mx = [max(p[i] for p in pts) for i in range(3)]
         c = [(mn[i] + mx[i]) / 2 for i in range(3)]
         tm.transform(mathutils.Matrix.Scale(S, 4))
+        for p in tm.polygons: p.use_smooth = True
+        try: tm.set_sharp_from_angle(angle=math.radians(35))
+        except Exception as e: print("SHARP_FAIL", e)
         ob = bpy.data.objects.new(nm, tm); sc.collection.objects.link(ob)
         tpl_objs.append(ob)
         templates.append({"name": nm, "mat": mname, "c": c, "group": key, "tris": len(tm.polygons)})
     bpy.data.meshes.remove(me)
 print("templates", len(templates), "template tris", sum(x["tris"] for x in templates))
 
+for mn_, mi_ in mats.items():
+    m_ = bpy.data.materials.get(mn_)
+    if mi_["kind"] == "flat" and m_ and m_.use_nodes:
+        print("FLATMAT", mn_, [(n.type, n.image.name if n.type == 'TEX_IMAGE' and n.image else "") for n in m_.node_tree.nodes][:12])
 # --- materials: same handling as the chunk export
 exec(texblock)
 

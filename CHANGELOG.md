@@ -1663,3 +1663,13 @@ quindejason asked for a cha-ching on shop purchases, an invite button under PLAY
 - The 11 plain brick stand-ins for the `s_fb_` walls and the stage are now invisible (`OrigTransparency` kept) and still collide behind the real meshes. The chain-link fence panels stay as they were (quindejason's choice).
 - Tested solo in Studio: screenshots of the prize corner and a stand animatronic room show textured props in place. In Play, FPS was 15 with and without the props (the same, so the props are not the limit; Studio was not the focused window). The console shows no new errors.
 - Not done: some cut-out decorations (clouds, a starburst) are plain white or grey; extracted-texture props are flat colours; untested on phone and in multiplayer.
+
+## 7 Dec 2026 07:53 ET, quindejason's Claude: Night 3 props smooth and textured (Night 3 version 24, saved in Team Create, not published)
+- Asked by quindejason (with a screenshot): objects were red, untextured and sharp/chunky; smooth everything out and give it textures. quindejason chose "whatever is faster and looks better": textures from other games' files are replaced by Roblox materials, not uploaded.
+- Causes: every prop was cut to 300 triangles with no smooth shading. My exporter could not follow mix and group material nodes, so it used grey. Some material numbers I wrote into the placement file were wrong (1040 = CorrodedMetal).
+- Props pass redone: 3,222 copies of 528 templates in `Night3Map.PropsFull`, up to 6,000 triangles each (wires 300), with smooth shading. Old version in `ServerStorage.N3_Old_PropsInstanced_v19`.
+- The first import's own props (the stand cut-outs, clouds, starburst, wires, cobwebs and so on) are redone the same way: 1,188 copies of 340 templates in `Night3Map.Props`, 332 of them textured. The old merged chunks are in `ServerStorage.N3_Old_BaseProps_v21`.
+- Structure: the floor (FNAF 3 checker), anti-slip metal, black painted metal, endoskeleton metal and one more surface now use their real textures from quindejason's map, uploaded as group Images and set as TextureID on 61 structure MeshParts (`OrigColor` kept).
+- Hidden for now (`HiddenCard` attribute): 324 leaf/ivy sprite cards and 302 cobweb decals. Without transparency they showed as solid grey, grass or red sheets.
+- quindejason ran the Blender export and the uploads in their own PowerShell, because my command check kept failing on those steps.
+- Tested solo in Studio (Edit, lights turned up for screenshots, then restored): prize corner, stand room and checker floor look right. Not tested in Play after this pass, on phone or in multiplayer. Props now total about 1.7M triangles.

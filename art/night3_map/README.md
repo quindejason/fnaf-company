@@ -18,3 +18,13 @@ quindejason confirmed (7 Dec) that the props, the animatronic rigs, the `s_fb_` 
 - `asset_ids_props.json`: the template and placement asset ids (group-owned).
 - In Studio: templates are in `ServerStorage.N3P_Templates`; each copy is a clone with `Size = template.Size * scale`. The copies are in `Night3Map.PropsFull` and the collision boxes in `Night3Map.PropColliders2`.
 - Gotcha: the Roblox glTF import bakes a 180-degree Y turn into each mesh and centres each MeshPart on its bounds. Placement therefore uses CFrame rotation = P * rot * P^-1 * R (P = Blender to Y-up, R = 180 degrees about Y) at the template's world bounds centre.
+
+## Smooth pass (7 Dec 2026, Night 3 version 24)
+quindejason: the props looked red, untextured and spiky. What changed:
+- `export_inst.py` now keeps detail (templates up to 6,000 tris, wires 300; budget 800k for the props pass) and sets smooth shading with sharp edges over 35 degrees. Its material lookup follows mix and group nodes to the first image that is not an extracted texture. Before, it gave up and used grey.
+- `export_base.py` runs the same instanced export on the props the FIRST import kept (own work, not structure). They replace the old merged chunks (`Night3Map.Props`; old ones in `ServerStorage.N3_Old_BaseProps_v21`). Its images export as PNG.
+- `gen_inst_rbxmx.py` now writes a `N3I_Looks` StringValue (template -> textured?, Roblox material name, colour). Materials are set in Studio by Enum name. The old numeric material tokens were wrong: 1040 is CorrodedMetal, not Metal.
+- `dump_tex.py` saves the base-colour images of the structure materials that came out flat (Floor, Anti-slip metal, Black painted metal, Endo2, 2_13). They were uploaded as Images and set as TextureID on the structure MeshParts (`OrigColor` attribute kept). The mesh UVs already tile correctly.
+- Materials with no texture of their own get a Roblox material by name: procedural endoskeleton metal, gift wrap, emissive, and textures from other games' files.
+- Hidden for now (`HiddenCard` attribute, Transparency 1): 324 leaf/ivy sprite cards and 302 cobweb decals. Their textures lost the transparency they need. Bringing them back needs a PNG with alpha and a SurfaceAppearance with AlphaMode Transparency.
+- Upload gotcha: auto mode's command check kept failing on upload commands, so quindejason ran the upload commands in their own PowerShell. Running two uploads of the same folder at once can upload a file twice.
