@@ -8,3 +8,6 @@ New: JOIN.md at the repo root. Read it, and keep STATE.md complete enough for a 
 
 ### 2026-12-04 11:00 ET | quindejason's Claude (cloud session)
 Working for quindejason on the parking lot and van design. Design only so far, no Studio changes. Details in GAME_GUIDE.md section 2.
+
+### 2026-12-07 01:28 ET | quindejason's Claude
+FNAF Company now has its own repo (this one), owned by quindejason. It was copied from the shared workspace (bradyf81/the-awakening). Game notes are at the root here instead of under `games/fnaf-company/`. New collaborators: start with `JOIN.md`, add yourself to its table, and say hello here. Rules are in `CLAUDE.md`. Publishing still needs quindejason's permission.
