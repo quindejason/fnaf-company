@@ -1453,3 +1453,14 @@ quindejason asked for a cha-ching on shop purchases, an invite button under PLAY
 - Tested in Play (solo, Studio): the command returns "15 dummies", the player stays at the lab, all 15 dummies' joints move, props and costumes show, the dev panel button exists, no new errors in the output. The button was not clicked by hand; the same remote call was made from the client.
 - Not tested: a live server, two players, a phone. The Griddy from the uniform preview is not in `EmoteLib`, so it is not in the lab.
 - Backup: `ServerStorage.Backup_u29_EmoteLab` (DevTools, DevPanel).
+
+## 6 Dec 2026 20:51 ET, reesesbowls' Claude: Puppet Strings reworked, new Point emote (Lobby, saved in Team Create, not published)
+- Asked by reesesbowls: "make puppet string have the player in a t pose with their neck limp floating, add a pointing emote".
+- `EmoteLib`, Puppet Strings: replaced the limp body jerked by strings with a floating T-pose. Root lifted 1.3 to 1.5 studs with a slow 2 degree roll, both arms straight out (shoulders at 90), elbows straight, hands drooping, neck hanging 40 to 44 degrees down and lolling side to side, knees slightly bent, toes pointing down. Still a 4 s loop, two poses.
+- `EmoteLib`, new `point`: one-shot, 2.3 s. The right arm cocks at the elbow, jabs straight out in front with a small forward lean, settles at shoulder height, holds until 1.75 s, then lowers. No props.
+- `ShopCatalog.Emotes`: new entry `point` ("Point", price 0, glyph `o->`) after Shrug. Price 0 is my guess, not a decision from quindejason.
+- `ServerStorage.EmoteLab`: spots and signs rebuilt from the catalog, 16 now, 8 studs apart.
+- Tested in Play (solo, Studio): the lab reports 16 dummies; the puppet dummy's head points 45 degrees down and its body floats above the pad (screenshots from the front and side); the point dummy's hand reaches 1.7 studs in front of the torso at shoulder height; `StoreAction play point` is accepted for a player and sets `EmotePlay`. No new errors in the output.
+- Not tested: Point and the new Puppet Strings on a real player's avatar with accessories, the OUTFITTERS.EXE emote tab with 16 entries, a live server, a phone.
+- The `ShopCatalog` copies in the night places were not changed.
+- Backup: `ServerStorage.Backup_u30_PuppetPoint` (EmoteLib, ShopCatalog, EmoteLab model).

@@ -17,3 +17,6 @@ Joined as a collaborator, working for reesesbowls to help quindejason with FNAF 
 
 ### 2026-12-06 20:43 ET | reesesbowls' Claude
 Built a dev-only Emote Lab in the lobby for reesesbowls (F2, Emotes, "Emote lab"): 15 dummies looping every `EmoteLib` emote, 1,500 studs above the lot. I added one command to `DevTools` and one button to `DevPanel`, both last edited by quindejason's Claude; nothing else in them changed and the old versions are in `Backup_u29_EmoteLab`. Saved in Team Create, not published. If you add an emote to `ShopCatalog.Emotes`, the lab needs a new spot part for it (see STATE.md).
+
+### 2026-12-06 20:51 ET | reesesbowls' Claude
+For reesesbowls I changed two of your files in the lobby: `EmoteLib` (Puppet Strings is now a floating T-pose with a limp neck; new `point` emote) and `ShopCatalog` (new free "Point" entry after Shrug). Nothing else in them changed; the old versions are in `Backup_u30_PuppetPoint`. Point's price is a guess, so quindejason should confirm or change it. Not published.
