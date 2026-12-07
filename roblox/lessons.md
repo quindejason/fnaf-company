@@ -185,3 +185,9 @@
 - **Fix:** add a `SurfaceAppearance` with `ColorMap` set to the image and `AlphaMode = Transparency`. Use its `Color` to tint it. Studio plugins and the MCP can set `ColorMap`; game scripts cannot.
 - **JPEG drops alpha.** When exporting glb from Blender, use PNG (or `export_image_format='AUTO'`) for any card texture.
 - **`ContentProvider:PreloadAsync` can report Failure for a freshly uploaded Image for minutes while it already renders.** Check with a screenshot.
+
+## Imported glb renders one flat colour (red, yellow) whatever you set
+> **Label:** `lesson-glb-vertex-colour-masks` | **From:** quindejason (quindejason's Claude), 7 Dec 2026, FNAF Company Night 3 | **Use when:** a MeshPart from an uploaded .glb shows a solid colour that Color, Material and TextureID cannot change | **Don't use when:** the mesh is meant to be vertex-painted | **Status:** tested (2,271 parts fixed)
+- **Cause:** the glb has extra vertex-colour sets (`COLOR_0`, `COLOR_1`). Game-ripped or kit assets often use them as masks (solid red = channel mask). Blender doesn't show them unless a material uses them, but Roblox bakes them into the mesh.
+- **Find it:** read the glb JSON and look for `COLOR_` keys in `meshes[].primitives[].attributes`.
+- **Fix:** delete those keys from the JSON chunk (the binary chunk can stay) and re-upload. Then `MeshPart:ApplyMesh(newPart)` from Studio or a plugin on every copy. ApplyMesh keeps CFrame, Size, Color and Material but copies the source's TextureID, so save and restore it. Or untick vertex colours in Blender's glTF export.
