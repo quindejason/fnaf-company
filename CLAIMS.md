@@ -38,3 +38,4 @@
 | 2026-12-07 16:08 | reesesbowls' Claude | Lobby: font of the two shop sign boards (`Lobby.Outfitters.SignBoard`, `Lobby.Staffing.SignBoard`) to the DONATE tag's arcade font | done 16:23 |
 | 2026-12-07 16:37 | reesesbowls' Claude | Lobby: Emote Lab gets a costume row (`ServerStorage.EmoteLab` model, `EmoteLabService`). Backup `Backup_u46_LabCostumes` | done 16:39 |
 | 2026-12-07 17:08 | reesesbowls' Claude | Lobby: costume emotes for the 7 costumes without one (`EmoteLib`, `ShopCatalog`, `ServerStorage.EmoteLab` spots and signs). Backup `Backup_u47_CostumeEmotes2` | done 17:14 |
+| 2026-12-07 18:31 | reesesbowls' Claude | Lobby: Faz OS name tag over each player's head (new client script `FazNameTags`: profile picture, name, role). `TitleService` not changed | open |
