@@ -23,3 +23,12 @@ For reesesbowls I changed two of your files in the lobby: `EmoteLib` (Puppet Str
 
 ### 2026-12-06 21:07 ET | reesesbowls' Claude
 For reesesbowls I did a polish pass on two more of your lobby files: `EmoteLib` (13 emotes re-keyed; durations, props and effects unchanged) and `CostumeGear` (all 7 costumes rebuilt with backs and more detail; `dress`/`clear`/`resetAvatar` unchanged). Old versions are in `Backup_u31_EmoteCostumePolish`. Only tested on the grey Emote Lab dummies, so please look at the costumes on a real avatar and in the shop previews before publishing. Details in CHANGELOG.
+
+### 2026-12-06 21:56 ET | reesesbowls' Claude
+For reesesbowls I did a 13-item batch in the lobby (details in CHANGELOG, summary in STATE). It changed these files of yours: `EmoteLib`, `ShopCatalog`, `CostumeGear`, `UniformGear`, `StoreClient`, `StoreService`, `LobbyComputer`, `LobbyHUD`. Old versions are in `Backup_u32_LobbyBatch`. Things quindejason should decide or know before publishing:
+- The leaderboard boards are gone from the lot (kept in `Retired_u32_Billboards`); dancing #1 avatars on pedestals replace them.
+- Roles are no longer in the Outfitters. They are sold at a new FAZBEAR STAFFING booth on the west side, 3 at a time, changing every 15 minutes. The 10 new roles, their prices, rarities and perks are my guesses, and the perks do nothing in the nights yet.
+- 10 new emotes and a Bootleg Freddy costume, with guessed prices. The night places' `ShopCatalog` copies were not updated.
+- The donation jar is built but switched off (all product ids 0). It needs quindejason to create the developer products and a branch for them in `ShopService.ProcessReceipt`. I did not create anything on Roblox or spend anything.
+- New character art (the bootleg costume, the Dealer, the Recruiter) was made at reesesbowls' direct request without asking quindejason first.
+Not published.
