@@ -1794,3 +1794,11 @@ quindejason asked for a cha-ching on shop purchases, an invite button under PLAY
 - **Not done:** costume emotes for the six; the night places' `ShopCatalog` / `CostumeGear` copies.
 - **Seen in passing, not changed:** in the Night Vision Kit the glowing lens is placed on the end of each tube that points at the face, so it may be hidden inside the mount. Not checked by screenshot.
 - Backup: `ServerStorage.Backup_u45_NewCostumes` (CostumeGear, ShopCatalog).
+
+## 7 Dec 2026 16:39 ET, reesesbowls' Claude: costume row in the Emote Lab (Lobby version 377, saved in Team Create, not published)
+- Asked by reesesbowls: "add the costumes to the emote lab".
+- `ServerStorage.EmoteLab`: 7 new spots (`Spots.C01_custodian` to `C07_camhead`) with a `Costume` attribute and no `Emote`, and a sign for each (`Signs.Sign_costume_<id>`: name, id, price). They are the costumes that have no costume emote, so they had no dummy: the six new ones and Bootleg Freddy. The row is at z -19 (x 10 to 40), by the front rail to the right of the spawn pad, facing the emote row. 43 spots in total.
+- `EmoteLabService.makeDummy`: a spot with a Costume and no Emote now makes a costume dummy (`Dummy_costume_<id>`): dressed by `CostumeGear`, Roblox idle only, no `LabEmote` attribute and no `EmoteLabDummy` tag, so `EmoteLabClient` does not touch it.
+- Tested in Play (solo, Studio): the lab builds 43 dummies, the 7 costume dummies carry their gear (custodian 47 parts, driver 42, fryboy 48, inspector 48, bootleg 29, blackout 103, camhead 55), and the row with its signs was seen in a screenshot. Not tested: a live server, two players, a phone.
+- When a costume gets a costume emote, give it a normal emote spot and remove its costume-only spot and sign.
+- Backup: `ServerStorage.Backup_u46_LabCostumes` (EmoteLab model, EmoteLabService).
