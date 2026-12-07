@@ -1681,3 +1681,24 @@ quindejason asked for a cha-ching on shop purchases, an invite button under PLAY
 - Each card has a SurfaceAppearance (AlphaMode Transparency, tinted darker), Transparency 0 and CastShadow off, and is marked with an `AlphaCard` attribute; `HiddenCard` is removed. The templates in ServerStorage match.
 - Why they were red before: MeshPart.TextureID shows the part colour through a texture's clear parts, so it is not see-through.
 - Tested in Studio Edit (lights turned up for screenshots, then restored): bushes, ivy and a corner cobweb render see-through on the checker floor. Not tested in Play, on phone or in multiplayer.
+
+## 7 Dec 2026 08:55 ET, quindejason's Claude: Night 3 tape off, new front, way in fixed (Night 3 version 28, saved in Team Create, not published)
+- Asked by quindejason: remove the tapes tutorial for now, change the design of the outside building, and make it possible to go inside.
+- **Tape off:** `ServerScriptService.TutorialTape` and `StarterPlayerScripts.TutorialTape` are Disabled (attribute `OffNote` says how to bring it back). Nothing else waits on it: without the server script `TutSeen` is never false, so `ArrivalCine` shows no tape cover and the night starts after the film. `JourneyService` just never logs its "tape" step.
+- **Way in:** the lot door opened onto a breaker room where quindejason's generator (`PropsFull.U423`) and its collider filled the only gap beside the gas cans and switchboard. Both were moved about 7 studs east into a free corner (`PreDoorPosition` attribute). Tested in Play: a character walks from the lot through the door and on to the vending machine (47-waypoint path).
+- **New front** (`ParkingLot.Facade.FrightFront_u3`), restyled from Night 1's pizzeria into a horror attraction:
+  - The walls are now dark stained concrete, with a rusted corrugated skirt, a dark red band and grime streaks.
+  - The sign is a "FAZBEAR'S FRIGHT / THE HORROR ATTRACTION" board (Creepster and SpecialElite fonts) with chasing marquee bulbs, two dead letters and two flickering ones. It hangs 2 studs off the wall so the map's roof edge and cables don't cross it.
+  - At ground level:
+    - a red ticket booth with bars, a TICKETS sign and a CLOSED card;
+    - six boarded windows with attraction posters;
+    - caution tape across the east windows;
+    - a "GRAND OPENING" banner crossed out, with "OPENING SOON";
+    - a stanchion queue to the door;
+    - string lights;
+    - two ground spotlights on the sign.
+  - The flicker runs in the new client script `FrightFrontFx`, only within 220 studs, visual only.
+  - The old roof sign and pizza box are in `ServerStorage.N3_Retired_PizzeriaFront`.
+  - One lot lamp moved 13 studs west (`PreFrightPivot` attribute).
+  - Backup `Backup_u3_N3FacadeDoor`.
+- Not tested: phone, multiplayer, how the front reads at real night lighting in a live server.
