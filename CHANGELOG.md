@@ -1707,3 +1707,15 @@ quindejason asked for a cha-ching on shop purchases, an invite button under PLAY
 - Asked by quindejason: remove lockers.
 - The six hide lockers (`Facility.HideSpots.Locker1` to `Locker6`) moved to `ServerStorage.N3_Removed_Lockers`, not deleted. The two closet doors (`BackstageDoor`, `KitchenDoor`) stay. No scripts changed: `HideSpots` sets up whatever is in the folder when the server starts.
 - Tested in Play: no locker in the map, both closet-door prompts work, no new errors. The Night 3 tutorial tape (now off) still has a "locker vs BB" shot if it is ever turned back on.
+
+## 7 Dec 2026 09:55 ET, quindejason's Claude: Night 3 red props fixed, floor holes, vent seals out, map 1.15x (Night 3 version 33, saved in Team Create, not published)
+- Asked by quindejason, with screenshots: too much red; the floor texture shows beneath the player; scale everything by 1.15x; get rid of the vent seals; the layout by the entrance doesn't make sense.
+- **Red:** two causes.
+  - 157 templates (2,271 parts) had a hidden red, yellow or blue vertex-colour mask (glTF `COLOR_1`) that Roblox renders. Fixed by stripping the masks (`art/night3_map/strip_vc.py`), re-uploading the 10 affected glbs and swapping the meshes in place with ApplyMesh.
+  - About 20 templates (desk, monitors, bobbleheads, radiator, vent levers, paper-plate dolls, tech cylinders, wall pizzas) had an ORM data map as their colour texture. They now use plain colours (`OrigTextureID` kept).
+  - My own bright reds (gift-wrap streamers, fan, gas cans) are toned down.
+- **Floor:** in 95 spots the map's floor mesh was missing (just inside the lot door) or 1.2 studs below where players walk, so the floor showed beneath them. Covered with checker floor patches at walking height (`Night3Map.FloorPatches_u3`).
+- **Vent seals:** the 81 `wall_vent` grilles and their 27 colliders moved to `ServerStorage.N3_Removed_VentSeals`. The vent ducts themselves are not changed.
+- **1.15x:** Night3Map, scrap spots, hide spots, office doors and the vending machine scaled around the lot door. `N3_PlayerReach` rebuilt (5,853 cells; old copy `N3_PlayerReach_PreScale`). Every scrap spot is reachable. 79 forest trees, undergrowth and logs inside the bigger footprint were moved just outside it (`PreScaleClear` attribute). Backup `Backup_u3_N3PreScale`.
+- Tested in Play: a character walks from the lot through the door to the vending machine, with no new errors. Not tested: phone, multiplayer, the vents as crawlspaces.
+- Open: the layout. The lot door opens into the office/breaker room, and the rooms sit inside a much larger empty checker floor. Waiting for quindejason to say how it should work.
