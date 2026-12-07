@@ -162,3 +162,12 @@
 - Remove CollectionService tags and attributes from the clones first, or the game's own scripts will animate them too.
 
 - **Model:ScaleTo sets an absolute scale, not a multiplier.** A clone of a model that is already scaled (GetScale() ~= 1) shrinks or grows unexpectedly with ScaleTo(1.2). Multiply: `m:ScaleTo(m:GetScale() * k)`, or scale to a target size measured from the bounding box. For: placing copies of existing scenery at varied sizes. Not for: models built at scale 1.
+
+## Big Blender maps into Roblox through Open Cloud
+> **Label:** `lesson-blender-map-import` | **From:** quindejason (quindejason's Claude), 7 Dec 2026, FNAF Company Night 3 | **Use when:** bringing a large Blender scene into a place as uploaded MeshParts with an Open Cloud key | **Don't use when:** importing by hand with Studio's Import 3D (it shows a preview and handles most of this) | **Status:** tested (Night 3, 40 files, 248 MeshParts)
+- **A group game can't load your personal uploads.** New Model uploads are private: `GetObjects` in a group-owned place answers "User is not authorized to access Asset". Granting needs the key to have the asset-permissions scope. Easier: upload with `creator.groupId` (the same user key worked); group-owned assets load at once.
+- **One .glb with many meshes uploads as ONE Model** holding a Model + MeshPart per mesh, textures already as SurfaceAppearance. 40 uploads carried 248 meshes.
+- **The glTF import turns the whole file 180° about Y** (x -> -x, z -> -z). Set the root's `WorldPivot` to the origin and `PivotTo(CFrame.Angles(0, math.pi, 0))`. Don't place pieces by their own centres: the importer also splits some meshes into extra MeshParts (name + digit), so a size/centre match fails.
+- **CollisionFidelity only sticks once the MeshPart is in the DataModel.** Set it after parenting. A merged wall chunk on the Default fidelity gets hulls that fill the rooms between its walls; PreciseConvexDecomposition fixed most of it (pathfinding 33 -> 38 of 46 spots).
+- **Plain Parts and data can go up as a .rbxmx Model** (content type `model/x-rbxm`), handy because the Studio MCP's execute_luau can't reach localhost (HTTP allowlist).
+- **Decimate does nothing on meshes full of duplicate/inner faces** (common in imported props): weld first, and for small props fall back to a convex hull (delete `geom_interior` and `geom_unused`, or it keeps every vertex). Use a fresh `evaluated_depsgraph_get()` after adding the modifier.
