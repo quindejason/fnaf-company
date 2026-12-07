@@ -1599,3 +1599,12 @@ quindejason asked for a cha-ching on shop purchases, an invite button under PLAY
 - See-through boxes: these were the 1,697 placeholder blocks marking the map's props that were not imported (other games' meshes and textures). They are in `ServerStorage.N3_Parked_Placeholders`. The map is bare until those props are replaced.
 - Tested solo in Studio: the van spawn, intake and quota board work ($0 / $180), the walk from the lot into the office works, 24 scrap spawn, the console shows no errors or infinite yields (only the old 203785492 asset warning), and Freddy is absent.
 - Not done: the tape still has Freddy and Bonnie scenes. Players can't reach the far south strip or one east corridor. Office doors are not placed. It is very dark. Untested in multiplayer and on phone.
+
+## 2026-12-07 00:27 ET: reesesbowls' Claude: lobby Christmas lights switched back on
+- Asked by reesesbowls: the Christmas lights round the trees and the building look greyed out; turn them on.
+- Why they were grey: the scary-lobby build (4 Dec, quindejason's request) kept the winter decorations but switched them off and dulled them. Bulbs and ornaments were grey SmoothPlastic with their PointLights disabled.
+- `Lobby.Winter.Lights.StringLights` (224 bulbs) and `Lobby.Winter.XmasTrees` (302 ornaments, 4 stars): colour, `Base` attribute and Neon material set back to the values in `ServerStorage.Backup_u1_ScaryLobby` (red, amber, blue, green, purple; stars gold); the 44 PointLights enabled again. The twinkle in `LobbyClient` works from `Base`, so it dips the lit bulbs as before. No script changed.
+- Left as they were: the dead marquee chasers and marquee lights on the pizzeria, the dulled gifts and ribbons, lamps, fog and lighting.
+- A playtest was running in Studio; it was stopped to make the edit.
+- Tested solo in Studio: screenshot in Play of the west tree and the strings along the pizzeria, all lit.
+- Backup: `ServerStorage.Backup_u40_XmasLights` (the dulled `Lights` and `XmasTrees` folders).

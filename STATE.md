@@ -76,7 +76,7 @@ Multiplayer FNAF-style game with four places: Lobby, Night 1, Night 2, Night 3. 
 - 4 Dec 22:19 update:
   - The PLAY quick-play button is removed (`QuickPlay` disabled); players walk into an elevator.
   - Lighting is now a foggy dawn (ClockTime 6) instead of full night.
-- Foggy, desaturated night with flickering, stuttering and dead sodium lamps, cracked asphalt, 4 abandoned cars and broken signs. The winter decorations were kept but switched off and dulled. New music: low drone, distant creaks, footsteps and static, and a slow music-box tune now and then (`LobbyClient`).
+- Foggy, desaturated night with flickering, stuttering and dead sodium lamps, cracked asphalt, 4 abandoned cars and broken signs. The winter decorations were kept but switched off and dulled. (Since 7 Dec 00:27 ET, at reesesbowls' request, the string lights and the Christmas trees' ornaments and stars are lit again in their old colours; the marquee, gifts and ribbons stay dull.) New music: low drone, distant creaks, footsteps and static, and a slow music-box tune now and then (`LobbyClient`).
 
 - 5 Dec 06:48 update (lobby version 270, not published), an original take on quindejason's 3 screenshots:
   - Two leaderboard menu boards in the lot (`Billboards_u4`, drawn by the client script `LobbyExtras`).
@@ -168,4 +168,5 @@ Multiplayer FNAF-style game with four places: Lobby, Night 1, Night 2, Night 3. 
 - Lobby, also: `Backup_u36_BagsStage` (BackAlley with its trash bags and HallOfFame with its stage).
 - Lobby, also: `Backup_u37_Pedestals` (HallOfFame before the plaques were straightened and the spacing evened).
 - Lobby, also: `Backup_u38_PedestalLegs` (HallOfFame in its even row, before the pedestals moved in front of the sign legs).
-- Lobby, also: `Backup_u39_PedestalLook` (HallOfFame with the old round pedestals). Next free backup number: u40.
+- Lobby, also: `Backup_u39_PedestalLook` (HallOfFame with the old round pedestals).
+- Lobby, also: `Backup_u40_XmasLights` (Winter.Lights and Winter.XmasTrees switched off and dulled, before they were lit again). Next free backup number: u41.

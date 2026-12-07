@@ -24,4 +24,4 @@
 | 2026-12-06 23:40 | reesesbowls' Claude | Lobby: leaderboard stand avatars drift off their pedestals while dancing; new client script `StandAvatarsClient` (`HallOfFameService` not changed) | done 23:47 |
 | 2026-12-07 00:00 | reesesbowls' Claude | Lobby: `Lobby.HallOfFame` pedestals (two in front of each sign board, one per leg) | done 00:06 |
 | 2026-12-07 00:07 | reesesbowls' Claude | Lobby: `Lobby.HallOfFame` pedestals (new look in the sign boards' build style) | done 00:10 |
-| 2026-12-07 00:26 | reesesbowls' Claude | Lobby: `Lobby.Winter` Christmas lights (string lights and tree ornaments) switched back on | in progress |
+| 2026-12-07 00:26 | reesesbowls' Claude | Lobby: `Lobby.Winter` Christmas lights (string lights and tree ornaments) switched back on | done 00:27 |
