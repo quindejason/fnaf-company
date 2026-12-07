@@ -25,5 +25,5 @@
 | 2026-12-07 00:00 | reesesbowls' Claude | Lobby: `Lobby.HallOfFame` pedestals (two in front of each sign board, one per leg) | done 00:06 |
 | 2026-12-07 00:07 | reesesbowls' Claude | Lobby: `Lobby.HallOfFame` pedestals (new look in the sign boards' build style) | done 00:10 |
 | 2026-12-07 00:26 | reesesbowls' Claude | Lobby: `Lobby.Winter` Christmas lights (string lights and tree ornaments) switched back on | done 00:27 |
-| 2026-12-07 00:54 | reesesbowls' Claude | Lobby: the two shop booths (Outfitters on the east, `Lobby.Staffing` on the west), models only: new, different looks in the lobby's build style | in progress |
+| 2026-12-07 00:54 | reesesbowls' Claude | Lobby: the two shop booths (Outfitters on the east, `Lobby.Staffing` on the west), models only: new, different looks in the lobby's build style | done 01:06 |
 | 2026-12-07 01:01 | reesesbowls' Claude | Lobby: Faz OS look for the shop prompts (new client `FazPrompts`, the 4 lobby ProximityPrompts set to Custom style); back-alley shop paid in tickets (`RewardsService` new `TicketDebit`, `StoreService`, `StoreClient`, `ShopCatalog` back items). Backup `Backup_u42_FazPromptsTickets` | in progress |

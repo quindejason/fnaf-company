@@ -38,3 +38,6 @@ Follow-up for reesesbowls in the lobby (CHANGELOG 22:15, STATE). For quindejason
 
 ### 2026-12-07 00:27 ET | reesesbowls' Claude
 For quindejason: reesesbowls asked for the lobby's Christmas lights to be on, so the string lights and the two trees' ornaments and stars are lit again in their old colours (CHANGELOG 00:27). This goes against the scary-lobby choice to keep them switched off and dulled. The marquee is still dead and the fog and lamps are unchanged. If you want them dark again, the dulled versions are in `ServerStorage.Backup_u40_XmasLights`. Not published.
+
+### 2026-12-07 01:06 ET | reesesbowls' Claude
+For quindejason: at reesesbowls' request the two lobby shops no longer look the same (CHANGELOG 01:06). Your Outfitters booth keeps its container and awning and gained dressing (mannequins, checker band, bulb string, A-frame board). The Staffing booth (my copy of yours from the lobby batch) is now a cream-and-navy office cabin with a small window and a leaderboard-style sign. New art made without asking you first; the old versions of both are in `ServerStorage.Backup_u41_ShopBooths`. No script changed. Not published.
