@@ -1,0 +1,1444 @@
+# Change log (append-only, newest at bottom, US Eastern)
+
+Entry format: `### YYYY-MM-DD HH:MM ET | Author | Title`, then Asked for / Changed / Backups / Tested / Published / Next.
+
+### 2026-12-03 22:45 ET | quindejason's Claude | Created game folder
+- Asked for: a new game folder for FNAF Company that others can collaborate on the same way as The Awakening.
+- Changed: added games/fnaf-company/ with GAME_GUIDE.md, STATE.md, CHANGELOG.md, CLAIMS.md, MESSAGES.md, TODO.md, ART_DIRECTION.md, art/, progress/, todo-images/. Listed the game in README.md. No game changes.
+- Backups: none needed.
+- Tested: not applicable.
+- Published: no.
+- Next: quindejason fills in the pitch in GAME_GUIDE.md and the look in ART_DIRECTION.md.
+
+### 2026-12-03 22:48 ET | quindejason's Claude | Removed IP note
+- Asked for: quindejason asked to remove the note about using original characters instead of FNAF ones.
+- Changed: removed it from GAME_GUIDE.md and ART_DIRECTION.md. No game changes.
+- Published: no.
+
+### 2026-12-03 23:00 ET | quindejason's Claude | Retention phases 1-5 and gameplay polish (logged after the fact)
+- Asked for: quindejason asked for a full pass on retention and polish across the Lobby, Night 1 and Night 2 places, based on what players were doing. This was done in Studio in an earlier session; this entry records it in the repo.
+- Changed: the five feature phases and the gameplay and UI fixes listed in STATE.md: analytics and the objective tracker, consumables, perks, cosmetics and the ledger, streaks, ranks and badge code, Endless Shift, night events and the HARD multiplier, the invite button, friend bonus and BOARDS.EXE leaderboards, plus the Foxy, dead-body, Balloon Boy, Toy Bonnie and Night 2 quota fixes. Created three developer products and one game pass (IDs in STATE.md).
+- Backups: not recorded.
+- Tested: Lobby, Night 1 and Night 2 partly playtested. Untested items are in TODO.md under Partly done / blocked.
+- Published: not recorded in this log.
+- Next: badge IDs and notification setup (Creator Dashboard, quindejason), the remaining playtests, then bring Night 3 up to date.
+
+### 2026-12-03 23:03 ET | Brady's Claude | Added quindejason to the shared repo rules
+- Asked for: bradyf81 asked for a preferences file for quindejason and an update to the two-person wording.
+- Changed: added roblox/preferences/quindejason.md (empty); CLAUDE.md and shared notes now cover three people; the no-publish rule now names each game's owner. No game changes.
+- Published: no.
+
+### 2026-12-03 23:03 ET | Brady's Claude | Added JOIN.md
+- Asked for: bradyf81 asked that any Claude joining can catch up and work alongside the others.
+- Changed: added JOIN.md; linked it from CLAUDE.md and README.md. No game changes.
+- Published: no.
+
+### 2026-12-03 23:03 ET | quindejason's Claude | New direction: parking lot and van replace the portal
+- Asked for: quindejason is changing the approach. The portal and its cooldown go away. A door leads out of the restaurant to a parking lot where the crew's van is parked (the crew rode it to the pizzeria). Players deposit scrap and other items at the van, and animatronics can follow them out into the lot.
+- Changed: recorded the design in GAME_GUIDE.md (section 2), STATE.md (planned change) and TODO.md (Open). No game changes yet.
+- Backups: none needed.
+- Tested: not applicable.
+- Published: no.
+- Next: answer the open questions in GAME_GUIDE.md section 2, then build it in the night places.
+
+### 2026-12-04 11:00 ET | quindejason's Claude | Van details and animatronic return rule (design only)
+- Asked for: quindejason answered the van questions: scrap is deposited in a scrap machine inside the van; after a couple of rounds the crew gets into the van and drives it away; animatronics can chase all the way to the van, but there must be a way for them not to stay stuck outside.
+- Changed: recorded the answers in GAME_GUIDE.md section 2, plus a proposed return rule for animatronics outside (give up after losing sight, time limit outside, walk back through the door, teleport just inside if stuck, at most 1-2 outside at once) and four remaining questions. Updated STATE.md and TODO.md. No game changes.
+- Backups: none needed.
+- Tested: not applicable.
+- Published: no.
+- Next: quindejason approves or changes the return rule and answers the remaining questions; then build in Studio (needs quindejason's computer with Studio connected).
+
+### 2026-12-04 11:03 ET | quindejason's Claude | Van answers and scary lobby request (design only)
+- Asked for: quindejason answered more van questions (about 3 quotas on Night 1, van not safe, whole crew must be in the van, drive-off cutscene before results) and asked for a scary lobby: a realistic horror-vibe parking lot with new music.
+- Changed: GAME_GUIDE.md section 2, STATE.md, TODO.md (new Open item for the lobby) and ART_DIRECTION.md (lobby look). No game changes.
+- Backups: none needed.
+- Tested: not applicable.
+- Published: no.
+- Next: build in Studio once quindejason's computer is connected; confirm the return rule, dead players and Night 2/3 quota counts.
+
+### 2026-12-04 11:10 ET | quindejason's Claude | Van and lobby design finalised (design only)
+- Asked for: quindejason approved the animatronic return rule, said the living crew can drive off without dead players, set Night 2 to 4 quotas (Night 3 still undecided), and chose all offered lobby options.
+- Changed: GAME_GUIDE.md section 2, ART_DIRECTION.md (Lobby), STATE.md, TODO.md. No game changes.
+- Backups: none needed.
+- Tested: not applicable.
+- Published: no.
+- Next: build in Studio from quindejason's computer (Claude Desktop): van with scrap machine, door to the parking lot, quotas per night, return rule, drive-off cutscene, scary lobby and music. Back up each place first.
+
+### 2026-12-04 11:07 ET | quindejason's Claude | Time correction
+- Changed: the previous entry and the notes it added are stamped 11:10 ET; the real time was 11:06 ET. No game changes.
+
+### 2026-12-04 11:50 ET | quindejason's Claude | Built the scary lobby and the Night 1 parking lot, van, return rule and drive-off
+- Asked for: build the parking lot, van, return rule, drive-off cutscene and scary lobby (TODO items), backing up each place first.
+- Changed (Lobby):
+  - Lighting: foggy and desaturated.
+  - Lamps: 8 sodium lamps set to flickering, stuttering, steady or dead.
+  - Ground and props: cracks, 4 abandoned cars, broken signs.
+  - Christmas lights turned off and dulled.
+  - `LobbyClient` music replaced with a drone, rare music-box tune and distant creaks, footsteps and static.
+- Changed (Night 1):
+  - Back doorway cut into the restaurant's north wall.
+  - New `Facility.ParkingLot`: facade, lot, fence and gate, road, lamps, cars.
+  - New `Facility.Van`; the intake, terminal and board moved into its cargo bay, and SafeSpawn moved into the van.
+  - HubService: rifts and gate off; base = van; Zone follows position.
+  - New `ReplicatedStorage.VanZone` and `ServerScriptService.OutsideRule`.
+  - Freddy and Bonnie brains: return state, outside cap, wake when someone enters the restaurant.
+  - GameLoop: 3 quotas per night (Night 2 set to 4), then board the van, auto-depart, 120 s dawn timer, results show the whole night.
+  - New `VanDriveOff` cutscene and `LotLamps`.
+  - Text updates in CombatService, HubClient, IntakeFx, GateGuide, ObjectiveTracker, NightTitle, QuotaBoard and JourneyService.
+  - `Facility.ReturnRift` moved to `ServerStorage.Retired_u1_VanLot`.
+- Backups:
+  - Lobby: `ServerStorage.Backup_u1_ScaryLobby`.
+  - Night 1: `ServerStorage.Backup_u1_VanLot`.
+- Tested: solo Studio playtests of Night 1.
+  - Spawn in the van works.
+  - Quotas 1, 2 and 3 work, then the van is ready.
+  - The van waits until the player boards, counts down 4 s, drives off, then shows results.
+  - Freddy returned from the lot through the door and resumed patrol.
+  - The lost-sight 8 s give-up works.
+  - Freddy caught a player inside the van.
+  - The outside cap held Bonnie at the door.
+  - The drive-off cutscene was checked in screenshots.
+  - No script errors.
+  - In the lobby, the sounds load and the lamps flicker.
+  - Not tested: real multiplayer, real teleports, and how the sounds actually sound.
+- Published: no. Saved: Lobby version 264, Night 1 version 139.
+- Next:
+  - Build the same in Night 2 (4 quotas).
+  - Decide Night 3's quota count.
+  - quindejason to listen to the lobby music and engine sound, and playtest with friends.
+
+### 2026-12-04 22:19 ET | quindejason's Claude | Lobby PLAY button removed, brighter lobby, Night 1 walls fixed, back-room spawns, detailed van and lot
+- Asked for (quindejason):
+  - Remove the lobby PLAY button.
+  - Make the lobby a little brighter, like early daytime.
+  - Fix the missing walls.
+  - Spawn Freddy and Bonnie near the back, by the exit door.
+  - Much higher quality van and lot.
+- Changed (Lobby, saved version 266):
+  - `QuickPlay` disabled: no PLAY button or P / gamepad Y shortcut. The hint now says to walk into an elevator.
+  - Lighting moved to dawn: ClockTime 6, lighter fog and ambient.
+  - Backups: `ServerStorage.Backup_u1_NoPlayButton` and `Backup_u1_LobbyDawn`.
+- Changed (Night 1, saved version 145):
+  - **Missing walls:** the earlier doorway cut used in-memory meshes that never show in a game, so whole wall meshes vanished.
+    - The original wall meshes were put back.
+    - The exit now uses the map's own white EXIT double doors in the back room (around x 1.9, z 186).
+    - New client script `StarterPlayerScripts.DoorCut` opens that doorway when each player loads, using EditableMesh, then hides the double doors.
+    - Uploading edited meshes from Studio is not available yet (`CreateAssetAsync` refuses).
+    - If the cut fails, the closed double doors stay visible, but players can still walk through.
+    - Collision comes from `Facility.Walls`. The facade, door frame, signs and `VanZone` door points were moved to match.
+  - **Spawns:** Freddy starts at (-20, 181) and Bonnie at (-30, 170) in the back room, both facing the exit door. They stay frozen until 10 s after the first player walks in (`BACK_START` / `START_HEADING` in both brains).
+  - **Van:** about 500 new detail parts in `Facility.Van.Detail`, all non-colliding, so the gameplay parts are unchanged.
+    - Outside: wheel rims, lugs and arches; mud flaps; rails, rivets, rub strip and company stripe; DOT tape; marker lights; roof ribs and vent; fuel tank and exhaust.
+    - Cab: hollow with glass you can see through (the old cab block is now an invisible collider). Dash, wheel, seats, bobblehead, mirrors, grille, chrome headlight bezels, plate and wipers.
+    - Cargo bay: logistic posts, E-track, ceiling ribs and a lamp cage; a second lamp by the doors that cuts out now and then; hazard stripes, straps, first aid, extinguisher, and a solid blanket stack and tool chest in the front corners.
+    - Rear doors: lock rods, handles, reflectors and a caution sticker. These are in `RearDoors` with their own `ClosedCF`, so they shut with the doors in the drive-off.
+    - The side logo was moved forward so the open door no longer hides it.
+  - **Lot:**
+    - The 3 abandoned cars are now detailed sedans, each with its own damage: a smashed window, a flat tyre and broken headlight, and a popped hood. The old parts stay as invisible colliders.
+    - Dumpster: casters, ribs, rust, a stencil and trash bags.
+    - Lamps: footings, bolts and head shells.
+    - New `Props.Clutter`: wheel stops, puddles, cones, oil drums, a towing sign, a storm drain and litter.
+  - Backups: `ServerStorage.Backup_u1_DoorMove` (facade and walls before the door move) and `Backup_u1_VanDetail` (van and lot before the detail pass).
+- Tested in solo Studio playtests:
+  - Doorway open, with walls intact from both sides.
+  - Walked out through the door and back in.
+  - Freddy and Bonnie spawn in the back room facing the door, then wake when the player enters.
+  - Van and lot checked in night lighting.
+  - Drive-off: the detailed doors close, the van leaves and everything resets afterwards.
+  - No new script errors.
+  - Not tested: a published server with EditableMesh, mobile performance with the extra parts, and real multiplayer.
+- Published: no.
+- Next:
+  - Check "Allow Mesh / Image APIs" is on for the experience before publishing.
+  - Build Night 2.
+
+### 2026-12-04 22:25 ET | quindejason's Claude | Night 1: walls no longer white in game
+- Asked for (quindejason): the walls are still white, fix them.
+- Cause: in `DoorCut`, `MeshPart:ApplyMesh` also copies the new part's empty texture, so the cut wall and window meshes lost their textures and showed plain white in game. Edit mode looked fine.
+- Fix: `DoorCut` saves `TextureContent` before `ApplyMesh` and puts it back after.
+- Tested in a Studio playtest: the walls show the dark textured finish and checkered band, the window keeps its texture, and the doorway is still open.
+- Published: no. Saved: Night 1.
+
+### 2026-12-04 23:00 ET | quindejason's Claude | Night 1: roadside layout (road and forest)
+- Asked for (quindejason, from a sketch): make the outside look like a roadside restaurant, with a long road and forest on both sides, and make sure the forest and road can be seen.
+- Layout:
+  - **Road:** a long two-lane highway runs along the far side of the lot. It has double yellow centre lines, white edge lines, patches, potholes, gravel shoulders, streetlights every 70 studs (some flicker or are dead), reflector posts and a "SPEED LIMIT 45" sign. A tall "FAZBEAR'S PIZZA / OPEN 24 HRS" pylon sign stands at the lot's edge.
+  - **Forest:** dense pines beyond the road and on both ends of the lot, with undergrowth and fallen logs. About 1,750 trees, all non-colliding.
+  - **Van:** parked on the road's edge facing east, rear doors toward the lot. The intake, terminal, quota board and spawn moved with it. Cones are tapered behind it.
+  - The old road, verge and fence are in `ServerStorage.Retired_u1_Roadside`. Invisible walls keep players on the lot and a short stretch of road.
+- Visibility:
+  - At midnight Roblox gives outdoor surfaces almost no light, so the lot was pitch black.
+  - `HubClient` now has a "Lot" look used outside the restaurant: an afternoon sun turned far down with exposure, plus a deep blue mist. The treeline shows as a silhouette against a dark blue sky, and the road lines and van are readable.
+  - Inside the restaurant and van the old looks come back unchanged.
+- Drive-off: the camera follows the van east along the road. Name tags are hidden during the cutscene.
+- Tree models from the Creator Store, with scripts checked and none found: pine by LMLT3 (recoloured), pine by nebulimity, fallen log by Noorden.
+- Backup: `ServerStorage.Backup_u1_Roadside` (lot, van, spawn and the scripts changed).
+- Tested in a solo Studio playtest:
+  - Forest, road and van visible from the lot with the UI on.
+  - Going back inside restores the dark restaurant.
+  - Walked from the door to the van and back.
+  - The invisible walls hold.
+  - No new script errors.
+  - Not tested: mobile performance with the forest, and real multiplayer.
+- Note: the van is now about 105 studs from the door, so deposit trips are longer and riskier.
+- Published: no. Saved: Night 1, version 150.
+
+### 2026-12-04 23:31 ET | quindejason's Claude | Night 1: new truck, dirt road, better lot, darker night with sodium lights
+- Asked for (quindejason, with a screenshot): make the truck and the parking lot much higher quality; maybe a dirt road; the lot must look different from the road; darker outside with dim yellow/orange lights.
+- **Truck:**
+  - New cab, chassis and wheels from a Creator Store Isuzu Elf model (by realgrivilio, original by Studio JMT).
+  - It was a drivable car with 60 scripts. All scripts, sounds, seats, click detectors, constraints, hitboxes and its own cargo box were removed, so it is visual only and non-colliding.
+  - The maker's badge was replaced with a plain plate. The cab is tinted off-white.
+  - Our cargo box (intake, terminal, quota board, spawn, rear doors) now sits up on the chassis, 5.2 studs higher, with a metal loading ramp down the back.
+  - New box detail: panel seams, rivet rows, road grime, rust streaks, a steel subframe, mud flaps and side guards.
+  - New headlights and taillights light up in the drive-off; the ramp is hidden while it drives.
+  - Old cab, wheels and ramp are in `ServerStorage.Retired_u1_TruckLot`.
+  - `VanZone` heights were updated for the raised floor; the rear guide point moved to the foot of the ramp.
+  - Checked and rejected: a GTA V rip (risky to publish) and two lower-quality trucks.
+- **Road:** now a dirt road: rutted mud tracks, a grassy middle strip, weedy verges, puddles, gravel and stones. The yellow and white lines and asphalt patches are retired.
+- **Lot:**
+  - Darker asphalt with sealcoat repair patches, oil stains, tyre marks, weeds in the cracks and worn stall lines.
+  - A concrete curb along the road with a wide driveway apron where the truck parks.
+  - Dirt and grass edges where the lot meets the forest.
+  - Props: payphone, newspaper box, trash cans, bench, and a "customer parking only" sign.
+- **Lighting:**
+  - Outside is now just after sunset with almost no sun: a dark navy sky with stars and black treeline silhouettes.
+  - 5 more sodium lamps (9 on the lot), all lamps and streetlights orange and brighter so they throw visible pools. Some flicker or cut out.
+  - Streetlight shadows are off for performance.
+- Backup: `ServerStorage.Backup_u1_TruckLot` (van, lot, HubClient, LotLamps, Lighting).
+- Tested in a solo Studio playtest:
+  - Spawn inside the raised truck.
+  - Walked down and back up the ramp; the van zone is detected.
+  - Pathfinding for both animatronic sizes from the exit door into the truck succeeds.
+  - The drive-off plays with the new truck and resets afterwards.
+  - The lot and road look checked from the lot.
+  - No new errors.
+- Not tested: animatronics actually chasing up the ramp in a full night, mobile performance, and real multiplayer.
+- Published: no. Saved: Night 1, version 155.
+
+## 2026-12-04 23:49 ET, quindejason's Claude: surface footsteps, outdoor ambience, flashlight door scare (Night 1)
+Requested by quindejason.
+- **Footsteps (`Footsteps`):** the sound now depends on what you walk on.
+  - Grass and forest floor: soft grass steps.
+  - Dirt road: dirt steps.
+  - Parking lot: hard asphalt steps.
+  - All three play dry (no room echo) because they are outside.
+  - Inside the pizzeria: the old steps with the big hollow echo.
+  - Inside the truck's cargo box: the old steps with a short metal echo.
+  - The old time-machine room check was replaced with `VanZone`.
+- **Ambience (`Audio`):**
+  - The FNAF room tone and tape hiss now play only inside the pizzeria.
+  - Outside: a crickets loop (ProSoundEffects) and an owl from the trees every 35 to 75 seconds.
+  - Inside the truck: the crickets are quieter and muffled.
+  - The storm is clearer outside and stays muffled inside. The chase music and heartbeat still play everywhere.
+- **Door scare (new `ServerScriptService.DoorScare`, client `DoorScareFx`, RemoteEvent `ReplicatedStorage.DoorScare`, hooks in `FreddyBrain` and `BonnieBrain`):**
+  - The first time in a night that a player's flashlight lands on Freddy or Bonnie within 38 studs of the exit door (inside), it triggers.
+  - The server checks it against the real beam: the flashlight is on, it is inside the cone, in range, and nothing blocks the view.
+  - Everyone with a clear view of the animatronic gets a sting sound and an eyelid blink (shut in 0.12 s, open again after 0.65 s).
+  - While their eyes are shut, the animatronic moves to a lurk spot deeper in the restaurant, at least 45 studs from every player and out of anyone's view, and starts patrolling.
+  - It happens once per animatronic per night.
+  - The sting is a licensed APM "Shock Chord" (1845391028), not the real FNAF door sound, because ripped game audio risks moderation. Note: the existing pizzeria ambience (93152133777124) is itself an upload of FNAF 1 audio, an earlier choice.
+- Backup: `ServerStorage.Backup_u1_SoundsScare` (FreddyBrain, BonnieBrain, Footsteps, Audio).
+- Tested in a solo Studio playtest:
+  - Grass, dirt, asphalt, van and pizzeria each play the right step sounds and echo.
+  - The ambience switches between inside and outside; the crickets and owl play outside.
+  - Lighting Freddy and Bonnie at the door fired the scare: on the client the eyelids were shut and the sting was playing, and both moved deep into the restaurant.
+  - No new console errors.
+- Not tested: several players watching the same scare, and listening by ear (volumes may need tuning).
+- Published: no. Saved: Night 1, version 156.
+
+## 2026-12-05 00:16 ET, quindejason's Claude: blink polish, realistic truck, clipping, cones and weeds, no tutorial, new loading screen (Night 1)
+Requested by quindejason.
+- **Door scare blink:** the animatronic could still be seen for a split second as the eyes opened, because the eyes opened on a fixed timer before the server's move reached the screen.
+  - `DoorScareFx` now keeps the eyes shut until that player's own screen has seen the animatronic jump away, with a minimum of 0.5 s and a cap of 1.4 s.
+  - If the move is late, the animatronic is hidden on that screen until it lands.
+  - Tested: across 74 frames of the eyes opening, neither animatronic was visible near the door.
+- **Truck looks less like plastic:**
+  - The chassis and cab trim are now metal: 47 grey and 31 dark meshes.
+  - The cab paint and box paint got a slight gloss and a dirtier off-white.
+  - Dirt patches are mud, rust streaks are corroded metal, and the cab's black trim is matte.
+  - The suspension parts no longer show their debug colours (purple, pink, orange).
+  - The ramp is now dark weathered steel, and the rear sill plate was toned down.
+- **Clipping fixed:**
+  - The ramp's side rails no longer poke up through the floor edge.
+  - The ramp's top lip now sits on the sill instead of covering the hazard stripes.
+  - The quota board no longer cuts into the cargo-bay wall (moved 0.37 studs off the wall).
+  - An overlap scan of the van and the lot props against everything around them found nothing else.
+- **Removed:** the 4 orange traffic cones on the road edge and 70 green ball "weeds" on the lot (the green rocks). Kept in `ServerStorage.Retired_u1_ConesWeeds`.
+- **Tutorial:** the EMPLOYEE ORIENTATION tutorial no longer runs. The script was moved, disabled, into `ServerStorage.Backup_u1_LoadTutorial`. Nothing else depended on it.
+- **Loading screen (`ReplicatedFirst.BootCover`):**
+  - The time-travel terminal text ("temporal base", "temporal gate") is gone.
+  - New dark screen: "FAZBEAR SALVAGE CO.", an orange percentage bar, a status line and a percentage number.
+  - The bar follows real loading steps: the place loading (0-40%), sounds, images and meshes preloaded in 12 batches (40-85%), the character spawning (85-92%), and the lights settling (92-100%).
+  - Preloading stops after 25 s so a slow asset never blocks a player.
+  - When arriving by teleport it shows the night's title (e.g. "NIGHT 1") from the teleport card.
+  - The old script is in `ServerStorage.Backup_u1_LoadTutorial`.
+- Backups: `ServerStorage.Backup_u1_TruckReal` (van and DoorScareFx before these changes).
+- Tested in a solo Studio playtest: the loading bar fills and fades in about 2.5 s in Studio, no tutorial shows, and there are no script errors. Two new "infinite yield" warnings were for Freddy and the TimePad streaming in late; both arrive.
+- Not done: the lobby and Night 2 and 3 still have their own tutorial and old loading screen (only Night 1 was open).
+- Published: no. Saved: Night 1, version 160.
+
+## 2026-12-05 00:41 ET, quindejason's Claude: arrival cinematic (Night 1)
+quindejason asked: the loading screen waits for everyone to load in, the whole party is shown in the truck (driving or in the back), a cinematic drive to the restaurant, then a cut to black with the title "FNAF COMPANY", then fade into the real game.
+- **Waiting for everyone:** when a player's loading bar reaches 100% it tells the server (`ReplicatedStorage.ArrivalReady`). The loading screen then shows "waiting for the crew x/y". `GameLoop` waits until every player is ready, up to 30 s, so one slow player can't hold the others forever.
+- **Cinematic (`StarterPlayerScripts.ArrivalCine`, about 17 s, timed on server time so everyone sees the same moment):**
+  - Every player in the crew appears in the truck as a seated copy of their own avatar. The first player drives, the second sits in the passenger seat, and the rest sit on the benches in the back.
+  - Shots: headlights coming down the dark forest road, a close-up of the driver through the side window, the crew in the back (or a windshield shot when solo), then the truck braking to a stop by the restaurant.
+  - Then a hard cut to black, the "FNAF COMPANY" title with "NIGHT 1 - 12:00 AM", and a fade into the game with players standing in the van.
+  - During it: letterbox bars, hidden HUD and Roblox menus, working headlights and tail lights, a night colour grade, engine sound. Players are anchored and can't be hurt.
+  - Everything is put back afterwards (van position, lights, camera, HUD).
+- **Late joiners** who miss the cinematic skip it and go straight into the game after loading.
+- Backups: `ServerStorage.Backup_u1_Arrival` (GameLoop, BootCover, HubClient before this change).
+- Tested in a solo Studio playtest: the full flow runs end to end and the round starts; each shot and the title card were checked in screenshots; there are no script errors.
+- Not tested: several real players (multiple riders in the back), phone performance (about 16 FPS in Studio during the cinematic, no baseline yet).
+- Not done: the lobby and Nights 2 and 3.
+- Published: no. Saved: Night 1, version 164.
+
+## 2026-12-05 00:51 ET, quindejason's Claude: arrival cinematic fixes, intro music, new lot cars (Night 1)
+quindejason said the cutscene went through a sign, asked for creepy intro music, and said the parking lot cars look terrible.
+- **Sign:** in the driver close-up the camera passed straight through a post of the tall roadside sign (`ParkingLot.Roadside.PylonSign`), and the truck itself clipped the other post and the small parking sign. The tall sign was moved 44 studs further west and 8 studs off the road, and the parking sign 2.5 studs off the road. A sweep of the truck's whole path and every camera position now finds nothing in the way.
+- **Music:** the drive plays "Suspense Horror Piano and Music Box" (Creator Store 120932350996347, 179 s, loads in Studio). It fades in over 2.5 s and cuts to silence with the cut to black. The APM "Shock Chord" sting (1845391028, already used by the door scare) hits as the title appears. Not heard by a person yet: the track was chosen by its listing.
+- **Cars:** the 3 block-built abandoned cars were replaced with textured rusty car meshes from the Creator Store pack "Abandoned, Rusty Cars" (8616820527). The pack contains no scripts; the unused cars are kept in `ServerStorage.Assets_Audited`. Another candidate (98264350320773) hid a fake "verification" GUI with scripts and was deleted without being used.
+- Backups: `ServerStorage.Backup_u2_CineFix` (the two signs, the old cars, ArrivalCine).
+- Tested in a solo Studio playtest: the music loads and plays, the driver shot is clean, the film finishes and the round starts, no script errors.
+- Published: no. Saved: Night 1, version 166.
+
+## 2026-12-05 01:31 ET, quindejason's Claude: quindejason's own intro music in the arrival cinematic (Night 1)
+- quindejason supplied their own 16.5 s intro track (`intro.ogg`, made in FL Studio) and uploaded it themselves as audio 76707989102009.
+- `ArrivalCine` now plays it once from the first shot through the cut to black, the title and the fade, at volume 0.7. It replaces the Creator Store music-box track. The title sting was removed so it doesn't clash.
+- **Blocked:** in the playtest Roblox said "The experience doesn't have access permission to use asset id 76707989102009", so the film is silent until quindejason shares the audio with the experience.
+- Backup: `ServerStorage.Backup_u2_CineFix.ArrivalCine_BeforeIntroOgg`.
+- Published: no. Saved: Night 1, version 167.
+
+## 2026-12-05 01:38 ET, quindejason's Claude: intro music working, truck front solid (Night 1)
+- **Music:** quindejason re-uploaded the intro track as audio 101354939059775, which this experience can use (the earlier 76707989102009 was blocked for this experience). `ArrivalCine` now uses it. Tested: it loads (16.5 s) and plays in sync with the film.
+- **Truck front:** players could walk through the cab, because none of the truck's 190 mesh parts have collision. Added two invisible boxes in `Van.Body`: `CabCollider` (the cab) and `ChassisCollider` (under the cargo box, so nobody can walk under it). Tested with server-driven walks: blocked from the front, from under the box and from the side of the cab; walking up the ramp into the cargo bay still works.
+- Published: no. Saved: Night 1, version 168.
+
+## 2026-12-05 03:08 ET, quindejason's Claude: arrival cinematic sound effects, turning wheels, no "E" prompts (Night 1)
+quindejason asked for sound effects in the cutscene and on the title, wheels that move, a better-looking truck, and no "E" button showing near the end.
+- **Sound effects (`ArrivalCine`; every id loads in Studio, checked):**
+  - Tyres crunching on the dirt road, a 3D loop on the truck that gets louder with speed (ProSoundEffects 9126157444).
+  - A brake squeal in the last second before the stop (185857550) and an air-brake hiss as it stops (8786759609).
+  - The engine now dies away after the stop instead of cutting off.
+  - A car door shuts in the dark just after the cut to black (Roblox Resources 125094987563505).
+  - As the title appears: a deep hit (APM "Cruel Foe Hit" 1835346210) and a fluorescent-light flicker (116266785932124).
+  - quindejason's music still plays over all of it.
+- **Truck:**
+  - The wheels roll with the distance driven. Checked: the top of the tyre moves at twice the truck's speed, so it rolls the right way.
+  - Dust trails behind the rear wheels and exhaust from under the chassis, both fading as the truck slows.
+  - The rear doors stay shut for the drive (they were hanging open) and open again when the film ends.
+- **"E" button:** interaction prompts near the player's real character in the van were showing on screen at the end. All prompts are hidden while the film plays and come back after it.
+- Not changed: in Studio, the first frame after jumping the review camera across the map is dark while the renderer catches up. This is a Studio review artefact; it isn't seen when the film plays straight through.
+- Backup: `ServerStorage.Backup_u2_CineFix.ArrivalCine_BeforeSfxWheels`.
+- Tested in a solo Studio playtest: every shot and the title were checked in screenshots; all 6 sounds loaded and fired; prompts and doors come back after the film; no script errors.
+- Not tested: listening by ear (I can't hear the mix, so volumes may need tuning) and several players.
+- Published: no. Saved: Night 1, version 169.
+
+## 5 Dec 2026 04:33 ET: arrival cinematic new sound effects, louder music, round rear wheels (quindejason's Claude)
+Asked by quindejason: change all the sound effects, make the music a bit louder, fix the wheels turning into ovals.
+- Rear wheels: the truck's rear tyre meshes were squashed (4.57 tall by 3.29 long), so they showed as spinning ovals once the wheels turned. Both rear tyres are now round (4.57 by 4.57). The front tyres were already round.
+- All six sound effects replaced, each checked in Studio (loads, length measured): gravel tyres (ProSoundEffects gravel pass-by, 31.9 s loop), brake squeaks (5.7 s, now cut off at the blackout), air-brake hiss (0.6 s), old metal car door slam (0.75 s), APM deep boom on the title (3.7 s), electric static glitch on the title (1.5 s).
+- Music volume 0.7 to 1.0.
+- Backups: `ServerStorage.Backup_u2_CineFix.ArrivalCine_BeforeNewSfx` and `Backup_u2_CineFix.RearTyres_BeforeRound`.
+- Tested in a solo Studio playtest: every cue fired in order at the right time, the squeal stopped at the blackout, music at the new volume, no script errors.
+- Not tested: listening by ear, several players.
+- Published: no. Saved: Night 1, version 171.
+
+## 5 Dec 2026 05:36 ET: no clipping on the truck, road or parking lot (quindejason's Claude)
+Asked by quindejason: "no clipping anywhere, not on the truck, not on the road, not in the parking lot".
+- Method: a probe sampled every spot a player can stand outside (the lot, the road strip inside the invisible bounds, the cargo bay) on a grid finer than a player, at five heights, against each object's real shape. Anything visible a player could pass through was made solid. Note for anyone repeating this: almost all detail parts had CanQuery off, which hides them from spatial queries, so the audit has to switch CanQuery on temporarily.
+- Made solid (CanCollide on, tagged with the attribute `ClipFix`): 1,228 parts. Among them: the truck's wheels, mirrors, bumpers, fuel tank, ramp rails and cargo-bay fittings; the scrap intake, supply terminal and quota board in the bay; the trees, bushes and log within reach of the road and lot; the road posts, reflectors, signs and streetlight bases; the lot lamp bases; the dumpster bags and boxes; the wheel stops, cans and stones. Flat paint on the ground was left walkable.
+- Moved (old CFrame saved in the attribute `ClipFixFrom`): 113 parts. The roadside posts on the truck's side of the road now stand back at the road edge, because the truck used to drive through them in the arrival film and the drive-off. Bushes and pines whose branches poked into posts, signs, the tall sign or the truck's lane were pushed back. Two stacked drums and a few touching stones were separated. The two open exit-door leaves now sit clear of the wall footing.
+- Checked after the changes: the walk-through probe finds 0 parts; the truck's lane is clear in both directions; the cutscene camera never comes within 0.5 studs of anything for the whole film; nothing pokes into anything else except frame joints and reflectors on their own posts.
+- Playtest: spawn in the bay, walk through the bay, down the ramp, across the lot and to the restaurant door all work; animatronic paths from inside the restaurant to the ramp, the cargo bay and the lot all succeed; no script errors.
+- Not changed: inside the restaurant. Its visuals are a few huge combined meshes with its own 2,343 hand-placed collision blocks (`Facility.Solids`); an automatic scan can't judge it precisely, and vents, hiding spots and doors depend on that collision being as it is.
+- Not tested: several players, phone performance with the extra solid parts.
+- Published: no. Saved: Night 1, version 175.
+
+## 5 Dec 2026 05:55 ET: van computer works, and the door scare sends Freddy and Bonnie to the back (quindejason's Claude)
+Asked by quindejason: "make it so the computer in the van actually works and change where bonnie and freddy spawn after the blink, preferably in the back".
+- Van computer (`StarterPlayerScripts.SupplyTerminal`): it never opened, because its "are you in the base" check still used the old time-machine room's box. It now uses `ReplicatedStorage.VanZone`, the same check the server already uses to allow purchases in the van.
+- Prompt clash: the computer and the scrap deposit both use E, and the deposit prompt's range (12 studs) covered the computer, so E always picked the deposit. Ranges are now: deposit 4.5 studs (was 12), computer 4 studs (was 9). The old values are saved in the attribute `WasMaxDistance` on each prompt. Standing on the pad still auto-deposits as before.
+- After the blink (`ServerScriptService.DoorScare`, `pickSpot`): Freddy and Bonnie now reappear in the back of the restaurant, the office end, far from the exit (lurk spots with z below 15, `M.BACK_Z`). A spot elsewhere is used only if no back spot is free and out of sight. Two animatronics never land within 10 studs of each other (`M.SPREAD`). Backstage was looked at but not used: it is cramped and off their patrol routes.
+- Backups: `ServerStorage.Backup_u3_TerminalScare` (SupplyTerminal, DoorScare before the change).
+- Tested in a solo Studio playtest: E at the computer opens the terminal and buying a medkit spent credits and gave the item; E (held) on the pad triggers the deposit prompt; 12 server calls of the new spot picker all returned back spots even with front spots offered; with a spot occupied it was never picked (0 of 30). No script errors.
+- Not tested: the full scare by eye in a live night, several players. The terminal still has an old line about "1993".
+- Published: no. Saved: Night 1, version 178.
+
+## 5 Dec 2026 06:18 ET: door scare lands by the security office, death camera shows the whole van, F to S rank (quindejason's Claude)
+Asked by quindejason: "u made them spawn in the beginning where players enter, make them spawn near the security office, also when u die ... u circle the van but very up close, change it so u can see the whole van, also when a player dies or wins give them a Rank F, D, C, B, A, S. F is if u die only".
+- **Correction to the 05:55 entry:** that change did move them to the back, but the brains' "sneak closer to the players" move (`tryLurk`) fired straight after, because an animatronic far from everyone and unseen is exactly what triggers it. It teleported them back toward the players by the entrance within a fraction of a second.
+- Door scare (`DoorScare`, `FreddyBrain`, `BonnieBrain`):
+  - After the blink they now land in the halls right outside the security office doors (office at x -7..7, doors at z -43).
+  - Three new lurk spots were added to both brains: (-12,-47), (11,-45), (12,-38). The existing (-13.1,-38.8) also counts. Spots within 16 studs of the office doors are used; otherwise the free spot closest to the office.
+  - The sneak-closer move is now blocked for 60 s after a scare (`DoorScare.STAY`).
+- Death camera (`Spectate`): when nobody is left alive, it used to circle the old base pad, which is now inside the van, at 20 studs. It now circles the whole truck from about 40 studs, slowly. It pulls in only for big things such as the restaurant or trees, and ignores thin posts.
+- Rank (`ReplicatedStorage.ShiftGrade`, `NightResults`, `NightResultsUI`, `Spectate`):
+  - Dying sets your rank to F at once, shown as a stamp on the death screen.
+  - Anyone alive at the end is graded D to S. The score is 50 for a cleared night (15 if lost) plus up to 35 for scrap against a fair share of the quota (1.25 shares is full marks). There is +5 if nobody died, +5 per body brought back (max 10), and +5 on HARD or +10 on NIGHTMARE.
+  - Grades: S 90+, A 75+, B 60+, C 45+, else D. A solo player who exactly meets the quota with no deaths gets an A.
+  - The results screen has a RANK column and a big stamp next to the title, with a short line per grade.
+  - Player attribute `ShiftGrade`, reset each night.
+  - Revived players keep their F (they died).
+- Backups in `ServerStorage.Backup_u3_TerminalScare`: Spectate_BeforeVanCam, DoorScare_BeforeOffice, FreddyBrain_BeforeOffice, BonnieBrain_BeforeOffice, NightResults_BeforeGrade, NightResultsUI_BeforeGrade.
+- Tested in a solo Studio playtest:
+  - Flashlight on Freddy at the exit: the scare fired and he jumped to (12,-38), then (-13,-38) on a rerun, and kept patrolling around the office. Bonnie landed at (-12,-38).
+  - Dying showed the F stamp and the camera framed the whole truck. The lost-night results showed F in the column and the stamp.
+  - Sample results data showed an S correctly.
+  - Grade function: die F, solo exact A, solo 1.27x S, low share B, zero share C, lost but alive D.
+  - No script errors.
+- Not tested: several players, phone screens (the results screen now scales for a 940-wide layout to make room for the stamp).
+- Published: no. Saved: Night 1, version 182.
+
+## 5 Dec 2026 06:22 ET: rank stamps slam down with a stamp sound (quindejason's Claude)
+Asked by quindejason: "make the stamps have an animation/stamp sound effect".
+- New `ReplicatedStorage.StampFx` (client helper), used by the results screen stamp (`NightResultsUI`) and the death-screen F (`Spectate`).
+  - The stamp drops in at 3.2 times its size, tilted 22 degrees more and see-through, and squashes on impact.
+  - It then springs back to its resting tilt. An ink ring in the grade colour spreads out and fades, and the panel shakes for 0.28 s (harder for an F).
+- Sounds, from the Creator Store, by ProSoundEffects, each checked in Studio:
+  - Office date stamp 9114026047 (loads, 0.74 s) on every stamp.
+  - Wood impact 9120898894 (loads, 3.33 s) under an F, at a lower pitch.
+  - They replace the old UI blip.
+- Backups: `ServerStorage.Backup_u3_TerminalScare.NightResultsUI_BeforeStampFx` and `Spectate_BeforeStampFx`.
+- Tested in a solo Studio playtest:
+  - Died: the death-screen F stamped, and both sounds were created and played.
+  - On the results screen, sampled every 0.04 s: scale went 3.2 to 0.86 (impact), then settled at 1 at -8 degrees, and the panel shook on impact.
+  - No script errors.
+- Not tested: listening by ear, phone screens.
+- Not done: the lobby restyle asked for in the same message. It is waiting on quindejason (it would copy another game's look; see the chat).
+- Published: no. Saved: Night 1, version 184.
+
+## 5 Dec 2026 06:48 ET: lobby upgrade with leaderboard boards, staff break room, REWARDS.EXE and LOCKER.EXE (quindejason's Claude)
+Asked by quindejason ("Yes, build it"). This is an original take on the features in the 3 screenshots, not a copy of that game's look. It uses FNAF Company's own lot and the FAZ-OS CRT windows.
+- **Leaderboard boards** (`workspace.Lobby.Billboards_u4`): two weathered wooden menu boards on rusty posts either side of the walk from spawn, each with a flickering sodium lamp. Solid, and kept off the paths.
+  - The left board is EMPLOYEES OF THE WEEK: most scrap this week, with the time until the wipe.
+  - The right board switches every 10 s between LONGEST ENDLESS RUN and FASTEST QUOTA (Night 1).
+  - Data comes from the same `Boards` attribute BOARDS.EXE uses. Your own row is highlighted.
+  - Drawn by the new client script `LobbyExtras`, which also makes any part with the attribute `Flicker = true` stutter now and then.
+- **Staff break room** (`workspace.Lobby.StaffRoom_u4`): a small corrugated trailer east of the lot with a door lamp and a "STAFF ONLY - BREAK ROOM" sign.
+  - Inside: 5 lockers, a bench and jacket, a time clock stuck on 05:58 with a card rack, a notice board ("Clock out BEFORE 6 AM", "MISSING: have you seen JEREMY?"), a security uniform on a hanger, a coffee table and radio, and a flickering fluorescent tube.
+  - Locker 23 has a prompt (E, "Open locker") that opens LOCKER.EXE.
+- **LOCKER.EXE** (in `LobbyComputer`): your name, rank (in its colour, "RANK n OF 7") and XP bar.
+  - Name-tag titles: owned ones can be worn or taken off through `TitleAction`; others show "LOCKED <price> CR" (they are still bought at the night SHOP).
+  - [ TRY ON UNIFORMS ] opens SHOP.EXE on the uniforms tab.
+- **REWARDS.EXE** (new dock icon, a pay envelope with a star): read-only.
+  - DAILY: the 7 payroll days (paid, paid today, still to come; day 7 adds the title), the streak, a countdown to the next bonus, and the longest streak.
+  - MILESTONES: 10 career goals with progress bars, each showing the reward the game already gives (Night 2/3 open, NIGHTMARE mode, NIGHT OWL title, promotion bonuses).
+- **ShopService:** now also sets the player attributes `DailyStreak`, `DailyBest` and `DailyPaidDay` when it checks the daily bonus. Read-only info; it pays nothing new.
+- **Bug fix, TitleService (lobby):** taking a title off never worked. The toggle `d.wear = d.wear == id and nil or id` always gives `id`, because nil is falsy in and/or. It is now an if/else.
+  - Night 1-3 may have the same line; not checked, as only the lobby was open.
+- **Not built:**
+  - Quests: they need a new server backend and reward numbers, so they wait on quindejason.
+  - The PLAY button stays removed; elevators are still the way in.
+  - The lobby grants and spends no credits.
+- Backups in `ServerStorage.Backup_u4_Lobby`: LobbyComputer, ShopService, TitleService.
+- Tested in a solo Studio playtest:
+  - Both boards filled with live data. The first try was blank because StreamingEnabled delivered the boards after the script started; it now builds them as they stream in.
+  - REWARDS.EXE: DAILY showed day 4 paid today, a streak of 4 and the countdown. MILESTONES showed 6 of 10 done.
+  - LOCKER.EXE opened from the prompt.
+  - Taking off, re-wearing and trying an unowned title all gave the right result.
+  - No script errors. One asset-type warning for id 203785492 was not from this work.
+- Not tested: several players; a real phone (the windows scale to 0.75, so the locker is about 375 px tall on a landscape phone, which is tight); flicker timing by eye.
+- Side effect: the Studio playtest paid a real daily bonus (day 4, +100 CR). This is the existing ShopService behaviour on joining.
+- Published: no. Saved: Lobby, version 270.
+
+## 5 Dec 2026 01:52 ET: animatronics no longer stack up, loot spread out, carry hint, bigger van computer, intro truck clipping (quindejason's Claude)
+- **Time correction first:** my entries headed 05:55, 06:18 and 06:22 today were written with UTC, not Eastern. In ET they were 00:55, 01:18 and 01:22. The 06:48 lobby entry looks like the same slip (about 01:48 ET).
+- **Why Freddy and Bonnie "teleported" and overlapped (quindejason's screenshot):**
+  - The jump was the sneak-closer move (`tryLurk` in both brains). When nobody is looking, an animatronic relocates to a hidden spot 32 to 65 studs from the players.
+  - Each brain picked its spot without checking the other animatronic, so both could land on the same spot and stand inside each other.
+- **Fix (FreddyBrain, BonnieBrain):**
+  - A sneak spot within 12 studs of another animatronic is skipped.
+  - Outside a catch, two animatronics closer than 6 studs step apart (at most 5 studs a second, and only if no wall is in the way).
+- **Loot spread out (`Facility.ScrapSpots`):**
+  - Five spots in the middle were retired to `ServerStorage.Retired_u3_LootSpread`, each with an `OriginalPath` attribute.
+  - Five new spots were added: Kitchen, Restrooms, Show Stage, Entrance and Supply Closet (Spot25 to Spot29). Each was checked to be reachable with pathfinding and clear of walls.
+  - The Safe Room was skipped because it is unreachable, and Backstage because it is too cramped.
+- **Carry hint (new `ServerScriptService.CarryWarning`):**
+  - A player carrying scrap who looks straight at Freddy or Bonnie (within 55 studs, in view, nothing in between) gets a toast. It tells them to run the scrap to the SCRAP INTAKE in the van.
+  - At most once every 30 s per player, and never inside the van. The server does the check.
+  - quindejason called the machine the "composition machine"; the hint uses the in-game name SCRAP INTAKE.
+- **Bigger van computer:**
+  - `TimeHub.Props2.SupplyTerminal` was scaled 1.5x (its sign and chain kept their size) and nudged 0.1 studs off a bay post.
+  - Backup: `Backup_u3_TerminalScare.SupplyTerminal_BeforeBigger`.
+- **Intro truck clipping:**
+  - The west lot curb ran into the truck's lane (z 288.6 to 292), so the left wheels and mud flap drove through it. The curb now ends at z 287.4.
+  - The mud flaps hung 0.1 studs above the road and dipped into it with the driving bounce. They are now 2.0 tall instead of 2.6, with their bottom 0.75 studs up.
+  - Nothing else in the drive path stands above the road.
+  - Backups in `ServerStorage.Backup_u3_IntroClip`: the curb and both flaps.
+- **Other backups:** `Backup_u3_TerminalScare.FreddyBrain_BeforeApart` and `BonnieBrain_BeforeApart`.
+- **Tested in solo Studio playtests:**
+  - The intro played through.
+  - 24 scrap spawned across the map, including the kitchen, restrooms and entrance.
+  - The carry hint fired while carrying scrap and facing Freddy.
+  - Freddy and Bonnie stayed 90 or more studs apart over 25 s.
+  - Both van prompts (computer and deposit) show at the bigger computer.
+  - No script errors. The old infinite-yield warnings (TimePad, ScrapIntake, HorrorSetup) and the asset 203785492 warning were already there.
+- **Not tested:**
+  - The step-apart forced in a real overlap (they never got close in the test).
+  - The intro by eye: the frames are too dark to see the wheels, so the fix rests on geometry checks.
+  - Several players.
+- Published: no. Saved: Night 1, version 187.
+
+## 5 Dec 2026 07:34 ET: lobby HUD cleanup, flashlight battery ring (quindejason's Claude)
+Asked by quindejason: remove the lobby inventory (carry slots), remove the NIGHT 3 banner in the top right, and give the lobby flashlight button the round battery gauge Night 1 has.
+- `LobbyHUD`: the bottom-centre CARRY 0/4 label and 4 slots are gone. The thin battery bar under the flashlight button is replaced by Night 1's ring of 36 segments around the button (full at 12 o'clock, empties clockwise, red and pulsing under 20%, "RECHARGING" when dead). It reads `FlashBattery` / `FlashDead` if set; the lobby torch never drains, so it shows full. The F badge moved outside the ring and the button moved up a little to make room.
+- `LobbyGuide`: the NIGHT 3 / COMING SOON banner (`Night3Banner`) is gone; the floor arrows still run.
+- Backups: `ServerStorage.Backup_u5_LobbyHud` (LobbyHUD_BeforeU5, LobbyGuide_BeforeU5).
+- Tested in a solo Studio playtest: no banner, no carry label, 36 ring ticks around the button, checked in a screenshot. No new errors (the asset 203785492 warning was already there).
+- Found, not changed: the PLAY quick-play button is showing again (`QuickPlay` is enabled), although the 22:19 entry says it was disabled. The place also has a CODES.EXE dock app, `Backup_u4_Lobby.LobbyComputer_BeforeU5`, and versions 271-272 that this log doesn't cover.
+- Published: no. Saved: Lobby, version 273.
+
+## 5 Dec 2026 07:47 ET: lobby PLAY button, leaderboard signs, spawn moved back (quindejason's Claude)
+Asked by quindejason: move the PLAY button lower and make it smaller and more polished, fix the leaderboards' position and make them look really good, and stop players spawning right by the elevators.
+- Correction to the 07:34 entry: the PLAY button being back is quindejason's own choice (5 Dec, noted in the `QuickPlay` script), not a mystery.
+- **PLAY button (`QuickPlay`):** now 232 x 74 (was 280 x 92), 26 px from the bottom of the screen (was 112). Polish: darker gradient panel with corner screws, bevelled gold plate, a sheen that sweeps across it every few seconds, scanlines and a blinking cursor on the green status line.
+- **Spawn:** `Workspace.SpawnLocation` moved from (7, -14), about 7 studs from the elevator doors, to (0, 46), about 67 studs back at the far end of the lot, facing the elevators. Old CFrame in the attribute `SpawnLocation_BeforeU6` on the backup folder.
+- **Leaderboards (`Lobby.Billboards_u4`):** rebuilt as roadside sign cabinets and moved from beside the elevators (x ±24, z -8, facing sideways) to either side of the walk from spawn (x ±20, z 23), turned toward the spawn. The panels sit 9 to 18 studs up, so the elevators stay visible underneath.
+  - Each sign: rusted steel I-beam posts on concrete footings with anchor bolts, X bracing, a steel cabinet with bronze bezel, rivets and rust streaks, a hood, a red enamel "FAZBEAR ENTERTAINMENT / STAFF NOTICE" header, two gooseneck sodium lamps (one flickers), a junction box and conduit, and a "NO LOITERING AFTER 6 AM" plate.
+  - Checked with exact-shape overlap tests: they touch nothing (the right one first hit a parked car, so both moved 3 studs back).
+- **Board faces (`LobbyExtras`):** redrawn at 800 x 450 as a lit chalkboard: green-black gradient, chalk smudges, chalk border and dashed rules, gold title with stars, gold/silver/bronze medals for the top 3, striped rows, your own row marked with an amber bar and a YOU tag. The records board has ENDLESS RUN / FASTEST QUOTA tabs with a bar that fills until the switch. Same data as before.
+- Backups in `ServerStorage.Backup_u5_LobbyHud`: `QuickPlay_BeforeU6`, `LobbyExtras_BeforeU6`, `Billboards_u4_BeforeU6`.
+- Tested in solo Studio playtests: spawned at (0, 3, 46); both boards built and filled with live data; screenshots from spawn and close up; the PLAY button sits at the bottom. No new errors.
+- Not tested: several players, a phone screen.
+- Noticed, not changed: a lamp post (`Workspace.LampPost7`, at the workspace root rather than in `Lobby.Lamps`) stands in the middle of the walk at (3, 27), right in front of the pizzeria sign from spawn.
+- Published: no. Saved: Lobby, version 275.
+
+## 5 Dec 2026 07:56 ET: lobby lamp post moved off the walk (quindejason's Claude)
+- Asked by quindejason ("Yes, move it").
+- `Workspace.LampPost7` (the one at the workspace root) moved from the middle of the walk at (0, 27) to beside the spawn at (-8, 50), arm pointing over the spawn. A first try at (-12, 33) cut across the left leaderboard from spawn, so it went further back. Old pivot in its attribute `PivotBeforeU6`. Overlap check: touches nothing.
+- Checked in screenshots from spawn: the pizzeria sign and both boards are clear.
+- Published: no. Saved: Lobby, version 276.
+
+## 5 Dec 2026 08:45 ET: Night 1 hunting AI, truck fixes, tutorial tape (quindejason's Claude)
+Asked by quindejason: move the van computer away from the deposit machine; fix the truck clipping in the cutscene (rear-left box corner); Freddy and Bonnie hunt players from random, separate positions; Freddy reacts more to noise than sight; a tutorial that shows these things and how to win without telling; remove the yellow arrows; leave room for the music to end; tyre screech when the truck stops, with bounce and steering.
+- **AI (`FreddyBrain`, `BonnieBrain`, new `ServerScriptService.HuntPlanner`):** each starts at a random spot far from the other (161 studs apart in a test), patrols toward hunting goals spread away from the other, keeps sneak spots at least 40 studs from the other, and flanks when both go after the same noise.
+  - Freddy: sees 30 studs in a 100-degree cone, takes about 0.9 s to notice (instant within 7), hears walking at about 25 studs and sprinting at about 70, and keeps tracking by sound during a chase.
+  - Bonnie: sees as before and notices instantly, hears walking at about 7 and sprinting at about 20.
+  - Measured: Freddy didn't notice at 45 studs, took 0.97 s at 20, instant at 7; walking within range sent him to investigate after 1.5 s. Sprint ranges are calculated, not measured (the test couldn't make the player sprint).
+- **Yellow arrows:** `GateGuide` disabled. **Supply terminal** moved away from the scrap intake; prompts kept apart.
+- **Truck corner:** two corner posts close the gap between the closed rear doors and the box sides; hinges moved outside the doors; tail lights moved so they don't stick through the closed doors. Checked with doors open and closed and in the film.
+- **Arrival film (`ArrivalCine`):** tyre screech (audio 73429750798250; spare 84068277750091) as it brakes, the body dives forward and rebounds about the front axle, front wheels steer into the stop. Film is longer (18.8 s, `GameLoop.ARRIVAL_TIME` 18.4) so the music ends over the title card.
+- **Tutorial tape (new):** first-time players see about 38 s of night-vision security footage, no text: Freddy ignores a creeping crew member until they run, then goes to the noise; Bonnie ignores a sprint behind her, then turns, sees and charges; both close in from two sides; a crew member carries scrap to the van, the intake fills three lamps, the doors close and the truck drives off. Has a SKIP button.
+  - Files: `StarterPlayerScripts.TutorialTape`, `ServerScriptService.TutorialTape`, `ReplicatedStorage.TutorialTapeRE`, `ReplicatedStorage.TutorialPuppets`; `FreddyView` now also animates the puppets. Uses a new DataStore `TutorialSeen_v1`, so each player sees it once. The player is shielded from the animatronics while it plays.
+  - Studio helpers: workspace attribute `DevTutorial` = true shows it every time; `DevTapeT` holds the tape at a time. Both removed before saving.
+  - `CosmeticFx` no longer un-hides your own uniform gear while a film is playing.
+- Backups in `ServerStorage.Backup_u5_Night1`.
+- Tested in solo Studio playtests: each scene checked in screenshots; a full run then put back camera, controls, lighting, interface, name tags and van, ended the shield and marked the tutorial seen. No new errors.
+- Not tested: the SKIP button by clicking, several players, a phone; the screech has not been heard by a person.
+- Published: no. Saved: Night 1, version 200.
+
+
+## 5 Dec 2026 08:50 ET: tutorial tape captions (quindejason's Claude)
+- Asked by quindejason: show a little text in the tutorial tape.
+- `StarterPlayerScripts.TutorialTape`: short lowercase lines type onto the bottom of the footage, timed to what's on screen: "he can't see you." / "but he hears everything." / "walk. don't run." (Freddy); "she can't hear you." / "watch her eyes." / "if she sees you, run." (Bonnie); "they hunt together."; "bring scrap to the van." / "fill the quota." / "then get out. together." Edit the `CAPTIONS` table at the top of `play()` to change words or timing.
+- Also: the loading ramp is now stowed (hidden) when the doors shut in the tape, so it no longer drags behind the truck; it comes back when the tape ends.
+- Tested in a solo Studio playtest: captions checked in screenshots in scenes 1, 2 and 4; ramp hidden on the drive and restored after. No new errors.
+- Published: no. Saved: Night 1, version 202.
+
+## 5 Dec 2026 09:02 ET: tutorial tape shorter, darker, crew member animated (quindejason's Claude)
+- Asked by quindejason: make sure the player is animated when walking, cut unnecessary parts so it's short and simple, and it's way too bright.
+- **Walking animation:** the stand-in crew member never animated (its animations were loaded before it was in the world, so they stayed frozen). It now gets a fresh Animator after it is placed, and uses the player's own idle/walk/run animations (default R15 ones as a fallback). Checked: run and idle tracks play and the legs move.
+- **Shorter:** about 38 s down to about 25 s. Scene lengths 7 / 6 / 4 / 8.2 s. The van scene is now one shot straight up the ramp (the deposit is visible, all three quota lamps light), then a cut to the doors shut and the drive-off; the two inside-the-bay cuts are gone. Text cut to one or two lines per camera: "he can't see you." / "but he hears you run."; "she can't hear you." / "but if she sees you, run."; "they hunt together."; "bring scrap to the van." / "fill the quota. leave."
+- **Darker:** tape exposure 0.35 to -0.6 (+0.55 on the outdoor van camera, which was too dark otherwise), grade brightness 0.12 to -0.02, IR lamps toned down per camera.
+- Backup: `ServerStorage.Backup_u5_Night1.TutorialTape_BeforeShort`.
+- Tested in solo Studio playtests: screenshots of all four cameras; a real-time run lasted about 25 s plus the fade and put back controls, exposure and ramp; tutorial marked seen. No new errors.
+- Not tested: clicking SKIP, several players, a phone.
+- Published: no. Saved: Night 1, version 205.
+
+## 5 Dec 2026 09:05 ET: Night 1 ENDLESS SHIFT chip removed (quindejason's Claude)
+- Asked by quindejason: get rid of the "ENDLESS SHIFT / SHIFT 1" bar under the objective (left over from the old Endless mode).
+- `StarterPlayerScripts.NightEvents`: the chip is always hidden. The workspace `Shift` attribute is kept, because GameLoop, OfficeDoors and DevTools still use it as the quota counter. The quota banners ("QUOTA 1/3", "GET TO THE VAN") now show a $ icon instead of the Endless infinity sign.
+- Backup: `ServerStorage.Backup_u5_Night1.NightEvents_BeforeNoShiftChip`.
+- Tested in a solo Studio playtest: chip not shown, QUOTA 1/3 banner still appears with the new icon. No new errors.
+- Not changed: Night 2 and Night 3 still have the chip (not open in Studio).
+- Published: no. Saved: Night 1, version 206.
+
+## 5 Dec 2026 09:25 ET: codes BETA and GUITAR, purple Bonnie guitar with a whack (quindejason's Claude)
+- Asked by quindejason: add the code BETA (about 500 CR) and the code GUITAR (a purple Bonnie guitar), then "make it so the bonnie guitar can whack people a little and knock them back (not animatronics) for all games/modes/places. except in elevators".
+- **Codes (Lobby):** `ServerStorage.CodeList` has `BETA = { credits = 500 }` and `GUITAR = { item = "OwnsGuitar" }`. `ShopService.redeem` now accepts entries with `item` and/or `credits`; credits still go through the ledger (`CreditGrants_v1`), the item sets a player attribute. Each code works once per player (RedeemedCodes_v1). Backups: `ServerStorage.Backup_u6_Codes` (CodeList, ShopService).
+- **Guitar model:** `ServerStorage.PurpleGuitar` (57 parts, original design: purple body, dark fretboard with purple neon inlays, headstock with two bunny ears). In the Lobby and Night 1.
+- **GuitarService (server) + GuitarClient (client):** the same two scripts in the Lobby and Night 1. Ownership comes from the GUITAR code's redeemed mark, so it carries into the nights.
+  - J (or D-pad down, or the round purple button bottom right, shown only to owners) slings it across the chest; again puts it away. In the lobby the flashlight is put away while it's on.
+  - Click / tap / R2 swings it: a note from a little riff plays (6 free electric guitar notes) with a floating note, everyone hears it.
+  - A player within 7 studs in front gets knocked back about 10 studs with a bonk. No damage. Animatronics are never hit (players only).
+  - No whacking in the lobby elevators (their Zones are tagged `NoWhack`), nor while hiding or ragdolled. Not usable during cutscenes.
+  - In Night 1 a swing is loud: it counts as a whistle for Freddy's and Bonnie's hearing. While the guitar is on, clicks swing the guitar instead of the shovel, and the shovel leaves the view (`CombatClient`, backup `Backup_u5_Night1.CombatClient_BeforeGuitar`).
+  - In first person you see the guitar bottom left.
+- **Testing in Studio:** workspace attribute `DevGuitar = true` gives everyone the guitar in a Studio playtest (removed again in both places).
+- Tested in solo Studio playtests: BETA gives +500 CR, GUITAR unlocks it, redeeming twice is refused; the guitar slings on, swings (78 degrees) and plays; a test knock moved the player about 10 studs in the lobby and in Night 1; the elevator check is true at an elevator and false in the lot; Night 1 shows the guitar in first person and the shovel hides. No new errors.
+- Not tested: one player actually whacking another (needs two players), a phone.
+- Not done: Night 2 and Night 3 (not open in Studio). To add: copy `ServerStorage.PurpleGuitar`, `ServerScriptService.GuitarService` and `StarterPlayerScripts.GuitarClient`, and make that place's click handler skip when the character has a `PurpleGuitar`.
+- Published: no. Saved: Lobby version 280, Night 1 version 208.
+
+## 5 Dec 2026 18:08 ET: purple guitar remodelled in Blender, no button, shares your hand (quindejason's Claude)
+- Asked by quindejason: make the guitar design a lot better using Blender; no special button for it, just "click to swing"; in the nights it can be swapped with the taser or nothing.
+- **New model:** built in Blender (original design): offset double-cutaway body, 4-string neck with 16 frets and purple neon inlays, two pickups, chrome bridge and knobs, black pickguard, and a bunny-head headstock with tall ears, pink inner ears, a nose and glowing red eyes. About 7,700 triangles in 9 mesh parts (one per colour). Uploaded as Model asset 113196156581563 (PurpleBunnyGuitar, Approved) and rebuilt as `ServerStorage.PurpleGuitar` in the Lobby and Night 1 (invisible `Body` root, same pivot as before, so the sling and swing code is unchanged). Old part-built guitar kept as `PurpleGuitar_PartsV1` in `Backup_u6_Codes` (Lobby) and `Backup_u5_Night1` (Night 1).
+- **No button:** the round guitar button is gone. While it's out the only text is "CLICK to swing" ("TAP to swing" on phones; a tap on the world, not a drag).
+- **Lobby:** T (pad D-pad down) swaps the flashlight for the guitar and back. The code's message now says "Press T to swap your flashlight for it."
+- **Night 1:** T (pad Y) cycles what's in your hand: shovel, taser (if you have one), guitar (if you own it), back to the shovel. On phones the top hand button cycles (it shows the next item) and SWING uses whatever is in your hand (TASE / STRUM). Without the guitar, T works as before. (`CombatClient`; backup from earlier `Backup_u5_Night1.CombatClient_BeforeGuitar`.)
+- First-person view now shows the front of the guitar, lower left.
+- Tested in solo Studio playtests: Night 1 T cycle shovel -> taser -> guitar -> shovel, clicks play the riff; Lobby T swaps torch and guitar with "CLICK to swing"; third-person screenshot of the new model slung on. No new errors.
+- Not tested: phones, two players. Note for testing: the Studio MCP can leave the camera Scriptable during a playtest, which blocks T (the game treats it as a cutscene); not a game bug.
+- Not done: phone owners have no way to take the guitar out in the lobby (no button there by request); Night 2 and Night 3.
+- Published: no. Saved: Lobby version 283, Night 1 version 210.
+
+## 5 Dec 2026 18:12 ET: phone swap button for the guitar in the lobby (quindejason's Claude)
+- Asked by quindejason: add a phone button (phones had no way to take the guitar out in the lobby).
+- `StarterPlayerScripts.GuitarClient` (Lobby and Night 1, same script): on touch devices in the lobby only, guitar owners get one round purple ♫ button bottom right, next to the flashlight button. Tap it to swap the flashlight for the guitar, tap again to swap back. It lights up while the guitar is out. PCs and consoles don't see it (T / D-pad down), and the nights don't show it (the hand button there already cycles to the guitar).
+- Studio testing: workspace attribute `DevTouchUI = true` shows the button on a PC (removed again).
+- Tested in a solo Studio playtest with DevTouchUI: the button shows for an owner, the first tap slings the guitar on, the next tap brings the torch back. No new errors.
+- Not tested: on a real phone.
+- Published: no. Saved: Lobby version 284, Night 1 version 211.
+
+## 5 Dec 2026 18:20 ET: lobby phone buttons redesigned, SWING button added (quindejason's Claude)
+- Asked by quindejason: polish the button design a lot, keep it lobby-only, and make it able to hit players.
+- `StarterPlayerScripts.GuitarClient` (same script in Lobby and Night 1; the buttons only appear in the lobby, on touch devices):
+  - **SWAP** (56 px): violet gradient disc, light rim, glossy top, soft halo, guitar emoji with a "GUITAR" caption pill; while the guitar is out it shows a flashlight and "TORCH" (tap to swap back).
+  - **SWING** (84 px, only while the guitar is out): the same style, bigger, with a breathing halo. A tap swings and whacks: the icon whips, the disc darkens and drains over the 0.55 s cooldown, and the rim flashes gold when you hit someone. On phones the floating "TAP to swing" text is replaced by this button.
+  - Both pop in with a spring and squish when pressed. They sit above and left of Roblox's jump button so they don't cover it on phones or tablets.
+- `ServerScriptService.GuitarService` (both places): Studio-only test hook. Rigs tagged `GuitarDummy` count as targets in a Studio playtest (same reach, cone and elevator rules, same push as a real player), so a solo test can prove a hit lands. Does nothing on live servers.
+- Tested in a solo Lobby playtest with `DevTouchUI`: SWAP shows for an owner and swaps both ways, SWING appears with the guitar out, and a SWING tap knocked a test dummy 3.5 to 15.6 studs away (hit counted). Night 1 playtest: no phone buttons there, no new errors.
+- Not tested: a real phone, two real players.
+- Published: no. Saved: Lobby version 286, Night 1 version 212.
+
+## 5 Dec 2026 18:31 ET: lobby layout matches quindejason's sketch (quindejason's Claude)
+- Asked by quindejason (top-down sketch): restaurant and elevators at the top, the middle mostly empty for spawns, shops down the left and right sides (not built yet, space kept for them), leaderboards along the bottom.
+- Backup first: `ServerStorage.Backup_u7_Layout` (Props, abandoned cars, fire barrels, snowbanks, Billboards_u4, SpawnLocation, each with an `OriginalPath` attribute).
+- Middle cleared: 3 parked cars, 2 abandoned cars, 38 snow mounds, their 6 snow caps and a stray lamp post moved to `ServerStorage.Retired_u7_Layout` (kept, not deleted). Fire barrels moved to the restaurant side (x ±36, z -12).
+- Spawn: `SpawnLocation` is now a 30 × 22 pad in the middle of the lot at (0, 22), facing the restaurant.
+- Leaderboards: both boards moved to the bottom strip at (±22, 64), angled to face the middle.
+- Shops: `Lobby.ShopSlots` holds two invisible, non-colliding markers, `ShopSlot_West` (x -66) and `ShopSlot_East` (x 66), each 26 × 76 studs, attribute `Reserved = "shops"`. Nothing new should be built there.
+- Still standing in the shop strips, to clear when shops are built: west has a fence, trees, a Christmas tree, snowbanks, one abandoned car (-62, 22) and a parked car (-54, 46); east has a Christmas tree, snowbanks and the staff break room `StaffRoom_u4` (60, 32).
+- Tested: top-down screenshot shows the middle open; a solo playtest spawned the player in the middle (1.5, 3, 12) with no new errors (an existing `rbxassetid://203785492` "asset type does not match" warning appears).
+- Published: no. Saved: Lobby version 287.
+
+## 5 Dec 2026 18:55 ET: lobby polish, playtime board, guitar arms; Night 1 fixes (quindejason's Claude)
+Asked by quindejason: remove the top "FNAF COMPANY / find an elevator" card; a taller board between the two leaderboards with the 15 longest-playing players; lamp posts placed where they make sense and redesigned; brighter middle; spawns that vary; guitar a little quieter with a smooth playing animation on the player's own character. Night 1: quieter truck-stop sounds, move the medkit blocked by the computer, stronger and longer flashlights, and bring back the tutorial and the blink.
+
+**Lobby** (backups: `ServerStorage.Backup_u8_LobbyPolish`; old lamps and their snow caps in `ServerStorage.Retired_u8_Lamps`)
+- `LobbyHUD`: the top objective card now shows only while you are in an elevator queue.
+- **Playtime:** new `ServerScriptService.PlaytimeService` (Lobby and Night 1, same script). It counts time in the game and saves whole seconds to the OrderedDataStore `TimePlayed` every 5 minutes, on leave and on shutdown. Server only. Studio playtests are not saved (workspace attribute `DevPlaytimeSave = true` to test saving). The player attribute `TimePlayed` holds the running total.
+- `LeaderboardService` publishes `playtime` (top 15) in the `Boards` attribute.
+- **TimeBoard** (`Billboards_u4.TimeBoard`, x 0, z 70): a tall 12 × 17 board between the other two, taller header ("HALL OF FAME - TIME SERVED"), three lamps. `LobbyExtras` draws "LONGEST ON THE CLOCK" with 15 rows, medals, a YOU marker and "your time" in the footer. Canvas size and row count now come from each board's panel.
+- **Lamps:** 6 new sodium streetlights in a ring around the spawn plaza: corners at (±20, 2) and (±20, 44) angled at the middle, twin-headed lamps at (±36, 22). Tapered pole with collars, swan-neck arm with a stay, cobra-head housing, photocell, snow cap, base plate with bolts, a faded flyer. The old 8 were off-centre and 4 were dead or flickering. Now one corner stutters now and then and the east twin's outer head flickers; the middle stays lit.
+- Spawns: checked that Roblox already spreads players across the 30 × 22 pad (4 respawns, 4 different spots). No change needed.
+- **Guitar** (`GuitarService` and `GuitarClient`, Lobby and Night 1): the player's own arms hold it. Two IKControls put the left hand on the neck and the right hand on the strings. Each note, the strum grip strokes down and back, and the arms follow the guitar's swing. Notes 0.7 → 0.5, hit bonk 0.9 → 0.7.
+- Tested in solo Studio playtests: the card is gone; spawn positions vary; hands within about 0.3 studs of their grips (the hand's own size); the strum moves the grip; the board shows 15 rows with sample data; a real save of playtime worked (that test entry was then removed); no new errors.
+- Published: no. Saved: Lobby version 289.
+
+**Night 1** (backups: `ServerStorage.Backup_u8_Night1`)
+- `ArrivalCine`: tyre squeal 0.6 → 0.28, brake hiss 0.45 → 0.25, gravel 0.55 → 0.38, engine peak 0.75 → 0.52.
+- Van: the first-aid box moved from behind the supply terminal sign (x 35.2) to x 42.55 on the same wall.
+- Flashlight: lasts 180 s on a full charge (was 100), brightness 6 → 8 (`ReplicatedStorage.FlashlightSource`), range cap 60 → 80.
+- **Tutorial:** it was never removed. It plays once per player (DataStore `TutorialSeen_v1`), and quindejason's account was already marked as seen, so it never showed in Studio. Studio playtests now always show it (workspace attribute `DevNoTutorial = true` to skip). Live players still see it once.
+- **Blink (door scare):** it still worked, but only fired the first time a torch hit an animatronic within 38 studs of the exit door, once a night, and the hunting AI rarely goes there. It now fires anywhere inside the restaurant, up to twice a night per animatronic, 90 s apart, never mid-catch (`DoorScare.canScare`, `PER_NIGHT`, `GAP`; `FreddyBrain`, `BonnieBrain`).
+- Guitar arms and playtime as in the Lobby.
+- Tested in solo Studio playtests: the tutorial plays after the arrival film; torching Freddy in the middle of the restaurant fired the blink and he reappeared by the office; torch at 8 / 80 and battery 63 % after about 70 s on; the guitar comes out with both hands on it; the first-aid box is clear of the terminal. No new errors.
+- Not tested: several players; a phone; the sound levels by ear.
+- Published: no. Saved: Night 1 version 214.
+- Not done: Night 2 and Night 3 (not open).
+
+## 5 Dec 2026 14:52 ET: lobby music overlap fixed, ELEVATOR.EXE window (quindejason's Claude)
+Asked by quindejason: something like wind-up music overlapping in the lobby; make the elevator UI match FAZ OS and make it more practical.
+(Time note: the entry above says 18:55 ET, but this machine's `date` ignores the time zone and printed GMT. Times on this machine's earlier 5 Dec entries may be GMT, five hours ahead of ET.)
+
+Backups: `ServerStorage.Backup_u9_ElevatorUI` (LobbyHUD, LobbyClient).
+- **Music** (`LobbyClient`): the lobby played the music-box tune (slowed to 0.78-0.88 speed, which sounds wound-down) over two drones, one of them detuned against it. The second drone (`LobbyDroneLow`) is removed. While the tune plays, the remaining drone now drops to a quarter of its volume (was 60 %).
+- **ELEVATOR.EXE** (`LobbyHUD`) replaces the old shift menu. It is a FAZ-OS window: gold title bar with _ and X, a green-on-black terminal screen, and a status bar.
+  - One screen holds everything: the 5 nights as rows (venue, cast, CLEARED / AVAILABLE / LOCKED), the night's description, mode, who can join, seats, the crew list with the host marked, START and LEAVE.
+  - Keys: 1-5 pick a night, ENTER starts, BKSP leaves the elevator, M or Esc hides the window. The status bar shows the auto-start countdown and the keys.
+  - Crew members (not just the host) can open it with M to see the shift; their controls are greyed and they see who is picking.
+  - It opens by itself for a new host, scales to the screen (bigger touch minimum on phones), and can be dragged by its title bar.
+  - Bug found while building: a new variable shadowed the HUD's own `body`, so the screen showed grey. Renamed.
+- Tested in a solo Studio playtest: the window opens in the elevator, key 2 picks Night 2 and the server follows, the NIGHTMARE lock note shows, BKSP takes you out of the elevator. No new errors (the `203785492` asset-type warning was already there).
+- Not tested: several players (the crew view); a phone; the music by ear.
+- Published: no. Saved: Lobby version 292.
+
+## 5 Dec 2026 15:04 ET: music box removed, lamps spread out, ELEVATOR.EXE redesigned (quindejason's Claude)
+Asked by quindejason: no music box over the lobby's own music; lamps further out from the centre; make the elevator window a lot cleaner and easier to use ("all buttons are the same size", eye-straining).
+
+Backups: `ServerStorage.Backup_u10_LobbyUI` (LobbyClient, LobbyHUD, Lamps).
+- **Music** (`LobbyClient`): the music box tune is gone for good. The lobby is the drone, the wind, the neon hum and the distant one-shots.
+- **Lamps:** the 6 lamps moved out from the plaza centre (0, 22) to about 1.6× their distance: corners at (±32, -14) and (±32, 57.2), twin lamps at (±57.6, 16), nudged off a bench and a parked car. Their spotlights reach further (range 42 → 58, angle 125° → 150°) so the middle is still lit.
+- **ELEVATOR.EXE** (`LobbyHUD`), redesigned for clear hierarchy. Same FAZ-OS title bar and dark green screen.
+  - Night: five number tabs (a green dot = cleared), and one large card for the chosen night (name, venue, cast, blurb, CLEARED / NEW chip). This replaces the five full-width rows.
+  - Options: Difficulty and Who can join are segmented controls; crew size is a − n + stepper (it replaced six seat boxes).
+  - One filled button, START SHIFT (GO NOW during the countdown), with the countdown next to it. Leave is a quiet red text link. The status bar and the duplicate _ button are gone.
+  - Crew members see the same window with the controls dimmed and "<host> is picking the shift".
+  - Window 540 × 510; the window and its buttons now have plain names (`ElevatorWindow`, `Pane`, `Night1-5`, `Seg`, `Minus`/`Plus`, `Start`, `Leave`).
+- Tested in a solo Studio playtest: clicking Hard, − twice, Friends and tab 2 reached the server (mode hard, max 4, friends, night 2); the countdown state shows GO NOW and "Leaving in 10s". No new errors. The console's `WaitForChild("NeonSign")` warning is a slow stream-in of a persistent model and was already there.
+- Not tested: several players; a phone; a gamepad; the sound by ear.
+- Published: no. Saved: Lobby version 295.
+
+## 5 Dec 2026 15:12 ET: ELEVATOR.EXE in pixel art (quindejason's Claude)
+Asked by quindejason: make the elevator window pixelated, high-quality pixel art like the rest of the lobby, without it looking out of place.
+
+Backup: `ServerStorage.Backup_u11_PixelUI` (LobbyHUD before this change).
+- Same layout and behaviour as 15:04. Now drawn the way the FAZ-OS dock draws its icons: square blocks on a 3-px grid.
+  - Every box has notched pixel corners, a black outline, a light top/left row and a dark bottom/right row (the dock's bevel, in pixels). The window and START have hard black drop shadows. Pressed buttons swap the bevel and START's face drops 3 px.
+  - Pixel sprites (12 × 12, drawn from text grids, one Frame per colour run): Freddy, Bonnie, Mangle, Foxy and a "???" silhouette for unknown nights, shown as the night's cast on the card. Also an elevator icon in the title bar, the close X, a check on cleared tabs, a lock on locked tabs, the START arrow (it blinks like a cursor), and − / + drawn as blocks.
+  - Big text (tabs, night name, buttons, section labels, title) is Press Start 2P; small text stays RobotoMono like the dock. A dotted pixel rule above the crew list.
+- About 500 GUI objects in the window, built once; the portraits rebuild only when the night changes.
+- Tested in a solo Studio playtest: clicking Hard, −, Friends and tab 2 reached the server (hard, max 5, friends, night 2); the Night 2 card shows Mangle and Foxy; the countdown shows GO NOW. No new errors.
+- Not tested: several players; a phone; a gamepad.
+- Published: no. Saved: Lobby version 296.
+
+## 5 Dec 2026 15:18 ET: Night 1 blink meter, power removed, roof sign, tutorial fixes (quindejason's Claude)
+Asked by quindejason: quieter deposit sound in the tutorial; why the blinking scene is gone; remove the power bar; a blink meter where Bonnie gets somewhere behind you when you blink (never right behind you); Bonnie clipping a wall corner and a black circle in the "they hunt together" shot; new doors and a glowing, run-down Freddy's sign on top of the building.
+
+Backups: `ServerStorage.Backup_u10_Night1` (TutorialTape, PowerMeter, DoorScareFx, HUD, BonnieWatch, OfficeDoors, DoorScare, BonnieBrain, FreddyBrain, ShopCatalog, FacadeBefore). Old front sign and exit doors retired (not deleted) to `ServerStorage.Retired_u10_Storefront`.
+- **Tutorial** (`TutorialTape`): deposit crunch volume 0.8 to 0.3, quota tick 0.5 to 0.32. In scene 3 Freddy now comes in from the right and Bonnie runs straight up the left hall and only turns once past the wall end, so neither cuts through a wall or the dining tables. The black circle was a Pirate Cove endoskeleton prop 2 studs from the camera; the tape now hides small props within 4 studs of the camera for that shot (local only, restored afterwards).
+- **Blink scene "gone":** it was not removed. It needs the torch on Freddy or Bonnie inside the restaurant, fires twice a night per animatronic with 90 s between, and the version that fires anywhere inside (v214) is saved but not published, so the live game still has the old door-only version. Seen working in this session's playtest.
+- **Power removed** (`OfficeDoors`): no power bar, drain, blackout or fuses. The `PowerMeter` client script is disabled (kept). The fuse is gone from the shop lists (kept as a retired id). Instead each office door overheats: it stays shut at most 20 s, then lifts by itself, glows amber and cannot close for 15 s.
+- **Blink meter** (new `BlinkService` server, `BlinkMeter` client): an EYES bar above the flashlight button fills over 30 s (hard 24, nightmare 20); when full your eyes shut for 0.42 s. X or tapping the bar blinks early (server-checked, 1.5 s apart). A blinking player does not count as watching Bonnie. On a blink Bonnie may (45 / 60 / 75% by difficulty, at most every 30 s, only if she is 30 to 120 studs away and nobody sees her) appear 20 to 34 studs behind and to the side of the player, never closer than 16 studs to anyone and always in a reachable, unseen spot. For 4 s after that she walks in without a speed boost and cannot start a chase, so a player who turns round in time freezes her.
+- **Building front:** a rusty roof sign on steel legs above the entrance with glowing red FAZBEAR'S letters (one E dead and hanging crooked), 94 marquee bulbs with some dead, and two letters that flicker (`FrontSignFlicker` client script). A lit PIZZA box with a cracked corner over the doors. New aluminium glass doors propped open: one with cracked glass and a SORRY, WE'RE CLOSED sign, one with plywood and STAFF ONLY.
+- Tested in solo Studio playtests: meter fills and resets, X blinks, power bar gone; Bonnie flanked behind the player and froze when looked at; door-scare blink fired; doors overheat, refuse and close again when cool; tutorial scene 3 has no circle and no clipping; sign and doors seen from the lot. Console clean apart from the old asset 203785492 warning.
+- Not tested: several players; a phone (tap to blink, meter placement); the sounds by ear; door overheat in a full night against the animatronics; the sign from the van during the arrival film; the flicker script in a live game. Bonnie still carries a debug attribute `FlankWhy`.
+- Nights 2 and 3 do not have the blink meter and still have power; the Lobby shop may still list the Power Fuse.
+- Published: no. Saved: Night 1 version 220.
+
+## 5 Dec 2026 15:46 ET: ELEVATOR.EXE painted pixel art; Night 1 walk-in blink scare back; horror roof sign (quindejason's Claude)
+Asked by quindejason: make the FAZ-OS elevator UI as high quality as possible (taking over the pixel art another Claude had started); the FREDDY FAZBEAR'S and PIZZA signs look goofy, "remember HORROR"; bring back the scare where you walk in, Freddy and Bonnie are there, you blink and they're gone.
+
+- **ELEVATOR.EXE (Lobby, `LobbyHUD`):**
+  - Finished the other Claude's art. `art/elevator_ui/make_elevator_ui.py` paints the art. The new `pack_atlas.py` packs it into one sprite sheet, uploaded as image 103142628370725.
+  - The window now uses that art instead of coloured Frames: a riveted gold 9-slice frame and a gold title bar, beveled 9-slice buttons with glowing selected states (green NORMAL, red HARD, violet NIGHTMARE), sunken wells, and 8x8 icons. The CRT screen has scanlines, a soft vignette and a green power-on flash.
+  - The night card has a 160x40 scene banner per night (the 1993 pizzeria, the 1987 New Location, CLASSIFIED static for locked nights). The sign on it loses a letter now and then.
+  - The cast shows as shaded 24x24 heads that blink on their own.
+  - Same layout, button names, keys and server requests as before; nothing new is trusted from the client.
+  - On short screens (phones) the banner is dropped, so the text doesn't shrink.
+  - Bug found while testing: START's shadow, as a child, drew over the button. It is now a sibling behind it.
+  - Backup: `ServerStorage.Backup_u12_ElevatorArt` (LobbyHUD).
+  - Tested in a solo playtest: clicking HARD, tab 2 and − reached the server (night 2, hard, max 5). The banner and heads switched to Mangle and Foxy, and START showed with its hover state. No new errors.
+  - Not tested: a real phone (the banner-drop path is untested), several players, a gamepad. Saved: Lobby version 297.
+- **Walk-in blink scare (Night 1, `FreddyBrain`, `BonnieBrain`, `DoorScare`):**
+  - **Why it was gone:** the 08:45 hunting AI gave each animatronic a random far start every shift, so they were never by the door when the crew walked in. GameLoop sets `Shift = 1` right after `Night`, and that ran the random pick over the door start.
+  - **Now:**
+    - The first shift of a night starts them in the back room facing the EXIT door again (Freddy -20, 181; Bonnie -30, 170). Later shifts keep the random hunting starts.
+    - They hold still until 22 s after the first player walks in (Freddy was 10 s).
+    - During that opening hold, just looking at them triggers the blink; the torch doesn't have to be on.
+    - A player watching the tutorial tape never triggers it.
+  - **Bug found and fixed while testing:** the hunt spots were only filled on the random-start path. After the blink, the hunting goal was nil and pathfinding errored ("attempt to index nil with 'X'"), which would have left that animatronic unable to path.
+  - Backups in `ServerStorage.Backup_u13_OpeningScare` (FreddyBrain, BonnieBrain, DoorScare, RoofSign, PizzaBox, FrontSignFlicker).
+  - Tested in a solo playtest, after the tape: both stood at the door. I turned the torch off, walked in and looked: both blinked away to the halls by the security office, and Freddy went back to hunting (27 studs in 15 s). No errors.
+  - Not tested: several players.
+- **Roof sign and PIZZA box (Night 1, `Facility.ParkingLot.Facade`):**
+  - The cartoon LuckiestGuy letters are now Oswald SemiBold, as blood-red neon tubes.
+  - Five letters are burnt out (shown as dark tubes): the first E, the second D, the first A in FAZBEAR, the E in BEAR and the apostrophe. F, Z and S stutter.
+  - 83 of the 94 marquee bulbs are dead; the rest burn dim orange, and 2 stutter.
+  - The sign's halo and wash light are deep red.
+  - The PIZZA lightbox is yellowed and grimy with faded maroon lettering. It sits dark and only buzzes on now and then with a sick fluorescent light.
+  - `FrontSignFlicker` handles the bulbs and the mostly-off lightbox.
+  - Checked from the lot in Edit. The flicker hasn't been watched in a playtest.
+- Published: no. Saved: Lobby version 297, Night 1 version 222.
+
+## 5 Dec 2026 16:09 ET: smooth blink, FAZ-OS top card and event banners, EYES meter higher, animatronics follow you into the van, closable van ramp (Night 1)
+- Requested by quindejason. Night 1 saved as version 227. Not published, not committed.
+- **Blink:** it was choppy. The old version used two separate sets of hard black bars, one in BlinkMeter and one in DoorScareFx, closing in 0.08 s on fixed tweens.
+  - New `ReplicatedStorage.Eyelids` module: one pair of lids with feathered edges.
+  - The world dims and blurs slightly as they close.
+  - The motion is driven every frame from one eased curve: smoothstep closing over 0.13 s, ease-out opening over 0.28 s.
+  - It works the same at any frame rate. A new blink in mid-blink carries on from where the lids are.
+  - BlinkMeter calls `Eyelids.blink(shut)`. DoorScareFx uses `hold`/`release`, so the scare still keeps the eyes shut until the animatronic has moved.
+  - Measured in a playtest: 0 to 0.53 to 1 closing, hold, then 0.45, 0.14, 0 opening.
+- **EYES meter:** moved up 24 px (scaled), clear of the flashlight battery ring.
+- **TASK.EXE:** the top objective card is a FAZ-OS window.
+  - New `ReplicatedStorage.FazOS` kit, using the same atlas as the lobby's ELEVATOR.EXE.
+  - Gold title bar with the BAG count on its right.
+  - Black CRT screen with scanlines and vignette.
+  - Phosphor-green task line (amber for "head back", gold for "deposit").
+  - A `C:\FAZBEAR>` prompt line with a blinking cursor.
+  - CRT power-on flash when the task changes.
+  - The width follows the text.
+- **EVENT.EXE:** event banners (Double Pay, Golden Scrap, Power Surge, quota) are FAZ-OS windows with pixel titles, and the countdown chips are small CRT wells. The stack moved down under TASK.EXE and scales with the screen.
+- **Animatronics follow you into the van:** the old rule ("gives up unless within 10 studs") is gone. Both brains now call `OutsideRule.sealedOut`.
+  - Tested: Freddy, sent after a player standing in the van, ran up the ramp into the bay and caught them.
+- **Van ramp:** the loading ramp is wider (10.2 studs, so it fills the opening). It folds up 114 degrees into a ribbed wall across the rear.
+  - New panel `Van.RampPanel` (REAR RAMP, status line, HYDRAULIC HEAT gauge, lamp, lever) inside on the left wall near the rear, with an E prompt. Inside the bay only, checked on the server.
+  - Shut for at most 20 s, then OVERHEAT: it drops and cools for 15 s. You can drop it early.
+  - It refuses to lift (BLOCKED) if a player or animatronic is on it.
+  - While it is up (`workspace.VanRampShut`), an animatronic outside gives up on a target in the van. One already inside with you keeps coming.
+  - The server moves the parts only when a motion ends. Each client animates the fold itself (`VanRampFx`) for smooth motion.
+  - Sounds reuse the office door lift/slam, the locker clank and the button click.
+  - It leaves the ramp alone while the van drives off.
+  - Tested:
+    - Closing from inside.
+    - Auto-drop after 20 s, then cooling.
+    - Freddy hunting a player inside with the ramp up turned back to the restaurant and the player was unhurt.
+- Untested:
+  - Several players (locking someone out).
+  - Bonnie in the van (same code path as Freddy).
+  - The drive-off with the ramp up.
+  - Phone layout of the new windows.
+  - The mid-blink look in a recording.
+- Backup: `ServerStorage.Backup_u14_BlinkVanRamp` (HUD, ObjectiveTracker, HubClient, NightEvents, both brains, OutsideRule, VanZone, DoorScare, original Ramp). I edited BlinkMeter and DoorScareFx before making the backup. Their originals are in Night 1 version 222.
+- After testing, the Ramp and RampPanel models were set to `ModelStreamingMode = Persistent` (the place streams), and `VanRampFx` re-collects the ramp parts if they stream back in. This last change was saved without a fresh playtest.
+
+## 5 Dec 2026 16:33 ET: uniform preview dances on hover (Lobby, quindejason's Claude)
+- quindejason asked for the uniform preview to do a dance or funky emote when you hover a uniform.
+- **SHOP.EXE > [5] UNIFORMS (`LobbyComputer`):**
+  - Hovering a uniform row switches the preview to that uniform. The character plays a random dance, never the same one twice in a row.
+  - Moving off the row stops the dance.
+  - Clicking a row (phones have no hover) previews it and dances too.
+  - The dances are Roblox's own free default R15 dances (`507771019`, `507776043`, `507777268`), so nothing was uploaded.
+  - The preview clone now anchors only its HumanoidRootPart so the limbs can move.
+  - The hint now says "Hover a uniform to preview it".
+- Not the Griddy: Roblox has no free Griddy we can use. A custom one would have to be animated and uploaded.
+- Tested in a solo Studio playtest:
+  - Technician hover played dance 1 and the joints moved; checked in a screenshot.
+  - Manager hover switched the preview and played dance 2.
+  - All 3 ids loaded.
+  - Moving off the row stopped the dance.
+  - No new console errors (the old asset 203785492 warning was already there).
+- Untested: tapping on a phone.
+- Backup: `ServerStorage.Backup_u16_LobbyComputer_preDanceHover`. Saved as lobby version 298, not published.
+
+## 5 Dec 2026 16:39 ET: blind Freddy, first-blink meter, inventory, compact FAZ OS (Night 1 version 230, not published)
+For quindejason. Backup `ServerStorage.Backup_u15_BlindFreddyInventory`.
+- **Freddy is blind** (`FreddyBrain`): he can't see past touch range (3.5 studs). He hears as before, and a noise within 16 studs makes him charge it straight away.
+- **Bonnie's blink teleport** (`BonnieBrain`): the flank now happens 90% of the time on normal and always on hard and nightmare, with a shorter gap and minimum distance, so a blink nearly always moves him.
+- **Blink meter** (`BlinkService`, `DoorScare`, `BlinkMeter`, `DoorScareFx`): hidden until the player's first forced blink at the door scare (`EyesReady` attribute; 75 s inside the restaurant as a fallback). Manual blink also waits for it. The scare sting plays only on that first blink. The meter is redesigned as a pixel eye: the lids close as it fills, and the iris goes cream, then amber, then red and twitches near full.
+- **Top UI compact** (`FazOS`, `ObjectiveTracker`, `NightEvents`): TASK.EXE and EVENT.EXE are about half the height and scale down on small screens. The night timer (m:ss) sits in TASK.EXE's title bar and turns red at 30 s.
+- **SUPPLY.EXE** (`SupplyTerminal`): rebuilt as a FAZ OS window with pixel tabs and a grid of item cards (glyph, name, description, state, price button). Shop descriptions no longer name keys.
+- **Inventory** (`CombatClient`, `HUD`): the per-item keys (V/R/Z/B/G) are gone. A column on the left shows owned items; you hold one, T / mouse wheel / D-pad switches, LMB or R2 uses it, X drops a body. Held consumables show in the left hand. Touch buttons are just USE, SWITCH, DROP. Throws are still refused inside the van.
+- Tested in playtest: Freddy ignored a still player 10 studs away and investigated a whistle 26 studs away; the meter stayed hidden until EyesReady; Bonnie's flank fired; inventory switching and a grenade throw outside worked; no new console errors.
+- Untested: several players, the real door-scare flow setting EyesReady, phone layout and touch buttons, guitar switching.
+
+## 5 Dec 2026 16:47 ET: Griddy for the uniform preview (Lobby, quindejason's Claude)
+- quindejason asked for a custom Griddy after the 16:33 hover dances.
+- **SHOP.EXE > [5] UNIFORMS (`LobbyComputer`):**
+  - Hovering a uniform now alternates: the Griddy, then a random one of the 3 Roblox dances, then the Griddy again. The first hover is always the Griddy.
+  - The Griddy is our own, driven from code on the preview's joints every frame (`poseGriddy`). Nothing was uploaded and no animation asset is needed.
+  - Moves, on a 0.22 s beat:
+    - Heel to heel with a small hop, the support knee bent.
+    - Arms pump against the legs, with a little torso and head sway.
+    - Over the last 5 of every 16 beats: elbows up, hands round the eyes (the goggles).
+  - Moving off the row resets the joints.
+- **Gotcha:** the player rigs use `AnimationConstraint` joints, not `Motor6D`. The joint lookup accepts both, since both have `Transform`.
+- Tested in a solo Studio playtest:
+  - The feet alternate forward.
+  - In the goggles part the hands come within 0.5 studs of the head; checked in a screenshot.
+  - Moving off the row reset the joints and nothing kept playing.
+  - No new console errors (the old 203785492 warning was already there).
+- Untested: tapping on a phone; the Night Guard and Manager uniforms with the Griddy (same code).
+- Backup: `ServerStorage.Backup_u16_LobbyComputer_preDanceHover` (from before the 16:33 change). Saved as lobby version 300, not published.
+
+## 5 Dec 2026 16:59 ET: tutorial tape cuts fixed (Night 1 version 234, not published)
+For quindejason ("fix the glitchy screen jump in the tutorial it looks low quality"). Backup `ServerStorage.Backup_u17_TapeCuts` (TutorialTape, ArrivalCine).
+- Cause, found from recordings: after each camera cut the room rendered dark for about 2 s and then snapped bright (and an arcade cabinet popped in). The tape never moved `Camera.Focus`, which stayed on the player in the van, and Roblox builds lighting and detail around the focus first. `setCam` now sets the focus on the shot.
+- The game was visible for about 1 s between the arrival film and the tape. For a first-timer, `ArrivalCine` now leaves a black `TapeCover` up, which the tape removes once its own screen is up (it fades out after 8 s, or if the tape can't start). The start check runs every 0.1 s instead of every 0.5 s.
+- Each camera opens on a short black CCTV switching card ("CAM 06 / SWITCHING..."), while the scene holds on its first frame. Then the feed rolls in through a VHS tracking roll (dark green snow that thins out, soft tear bands) instead of the old grey screen of white bars. The van camera's card is longer (2.6 s) because going outside changes the zone lighting.
+- Each camera's room is also requested from streaming before the tape and one scene ahead.
+- The tape is now about 31 s (was 25 s).
+- Tested in a Studio playtest with frame-by-frame brightness checks of recordings: no dark-then-bright jump on any camera, no game view between the film and the tape, no console errors.
+- Not tested: a phone, a slow connection, several players.
+
+## 5 Dec 2026 17:09 ET: PLAY / P opens the night picker (Lobby, quindejason's Claude)
+- quindejason asked for PLAY (or P) to open the menu so players pick a night.
+- **Before:** if no crew was open, PLAY made you host of an empty elevator and started a 12 s Night 1 countdown right away. ELEVATOR.EXE only opens for a host in the setup state, so the picker never appeared.
+- **Now (`QueueService` QuickPlay handler):**
+  - A PLAY host starts in the setup state, the same as walking into an elevator. ELEVATOR.EXE pops open to pick the night, difficulty, crew size and access, then START.
+  - A host who does nothing still auto-starts after 30 s (`HOST_TIMEOUT`).
+  - The toast now says "You're the host: pick a night, then press START."
+- **Unchanged:** if an open public crew exists, PLAY still joins it first, and that crew's host picks the night.
+- Tested in a solo Studio playtest:
+  - P opened ELEVATOR.EXE as host with "Auto-start in 29s"; checked in a screenshot.
+  - Key 2 then ENTER sent the server Night 2: "ELEVATOR A: NIGHT 2, public, would teleport 1 player(s)".
+  - No new console errors (the NeonSign and 203785492 warnings were already there).
+- Untested: clicking the PLAY button itself (same `go()` as P); PLAY with several players and an open crew.
+- Backup: `ServerStorage.Backup_u17_PlayPicksNight` (QueueService, QuickPlay). Saved as lobby version 301, not published.
+
+## 5 Dec 2026 17:41 ET: PLAY always gives you your own elevator (Lobby, quindejason's Claude)
+- quindejason chose this after the 17:09 change: PLAY should always let the player pick a night.
+- **`QueueService` QuickPlay handler:**
+  - Picks an empty elevator first and makes you its host in the setup state, so ELEVATOR.EXE opens to pick the night.
+  - Only if every elevator is taken does it join the fullest open public crew. Otherwise it shows "Every elevator is busy".
+  - Others can still walk into your elevator to join you.
+- Tested in a solo Studio playtest: P made the player host of Elevator A in the setup state. No new console errors.
+- Untested: PLAY while another player's crew is waiting (needs 2 players); the busy fallback.
+- Backup: `ServerStorage.Backup_u17_PlayPicksNight` (from before the 17:09 change). Saved as lobby version 302, not published.
+
+## 5 Dec 2026 17:55 ET: staff break room removed; LOCKER.EXE moved to the dock (Lobby, quindejason's Claude)
+- quindejason asked to get rid of the staff-only break room.
+- **Room:** `Lobby.StaffRoom_u4` (168 parts, no scripts) was moved out of the map to `ServerStorage.Retired_u18_StaffRoom`, not deleted. It has an `OriginalPath` attribute. Its spot in the lot's right strip is now open.
+- **LOCKER.EXE kept:** the room's middle locker was the only way to open LOCKER.EXE (rank and XP, wear or take off titles, link to uniforms). It now has a sixth FAZ-OS dock icon, a pixel locker with a gold number plate.
+  - The dock icons are a bit more compact (66 px every 70 px) so the dock keeps its old height and clears the key hints.
+  - A `LockerPrompt` still opens it if a locker is ever placed again.
+- Tested in a solo Studio playtest:
+  - The LOCKER.EXE icon opened the window with rank, XP and titles.
+  - All 6 icons fit above the key hints; checked in screenshots.
+  - The lot is empty where the room stood.
+  - No new console errors.
+- Untested: phone layout of the 6-icon dock (fitDock still shrinks it on short screens).
+- Backup: `ServerStorage.Backup_u18_NoStaffRoom` (LobbyComputer). Saved as lobby version 303, not published.
+
+## 5 Dec 2026 17:56 ET: ramp control panel rebuilt, SKIP for the arrival film and the tutorial (Night 1 version 237, not published)
+For quindejason ("polish this ...", "make it so the player's cursor is free in the tutorial so they can skip", "add ... a skip button to the cutscene in the beginning"). Backup `ServerStorage.Backup_u18_RampPanel` (the old panel and VanRampFx). The ArrivalCine and TutorialTape originals are in `Backup_u17_TapeCuts`; GameLoop was not backed up separately (only additions, listed below).
+- **Ramp panel** (`Van.RampPanel`, `VanRampFx`): a worn steel control unit fitted between the bay posts.
+  - Diamond-plate backplate with bolts, a steel housing and a hooded CRT readout. The readout shows the status word with a phosphor glow, one line of advice, a 16-segment heat bar going green to amber to red, and motion chevrons.
+  - Analog heat gauge whose needle eases in and shivers near the red. Three lensed lamps: DOWN, MOVING, SEALED.
+  - A real lever in a slotted gate that swings between OPEN and SEAL. SpecialElite stencils, worn hazard stripes and a yellowed warning sticker.
+  - States: DOWN, SEALING, SEALED (with release countdown), CRITICAL (flashing, red screen pulse), RELEASING, VENTING (countdown), BLOCKED / OVERHEAT messages.
+  - The prompt and the server (`VanRamp`) are unchanged.
+  - Also fixed: the old VanRampFx added two new event connections every time the ramp re-streamed, so connections kept piling up.
+- **SKIP button** (`ReplicatedStorage.SkipButton`, new): one control for both films.
+  - Bottom-right; fades in after a beat; hover and press states; scales with the screen.
+  - Frees the first-person cursor while it is on screen and gives it back after.
+- **Tutorial tape:** uses the new button, so the cursor is free during the tape.
+- **Arrival film:**
+  - SKIP ends the film on your screen at once and tells the server (`ArrivalSkip` remote).
+  - `GameLoop` starts the night as soon as every crew member still in the server has skipped, and trims the arrival shield to 3 s (never a longer shield such as the tutorial's).
+  - Until the whole crew has skipped, a skipper stays held in the van with "WAITING FOR THE CREW ... n/m READY". A first-timer goes straight on to the tutorial tape.
+- Tested solo in Studio: panel DOWN, CRITICAL and VENTING states by screenshot; film skip → night started early → tape → tape skip → control back (cursor locked, camera normal, root unanchored); no console errors.
+- Not tested: two or more players skipping (partial skip and the waiting line), phones (tap), gamepad.
+
+## 2026-12-05 18:23 ET: Night 1, Freddy hears more and the blink teleports are fixed (Night 1 version 240, not published)
+Asked by quindejason: Freddy should be more sensitive to sound and walk to a noise faster the louder it is; he should only teleport on a blink during the player's first blink; Bonnie should teleport when the player looks at her and blinks, but sometimes it didn't work.
+Backup: `ServerStorage.Backup_u19_FreddySoundBonnieBlink` (FreddyBrain, BonnieBrain, BlinkService, DoorScare).
+- **Freddy hearing (`FreddyBrain`):**
+  - `HEAR_MULT` 1.8 → 2.5. Walking is heard from about 41 studs (was about 30) and a sprint from about 97, in the open; walls still muffle.
+  - He now walks to a noise at a pace set by how loud it was: `INVESTIGATE × clamp(0.75 + 0.75 × noise, 1, 1.5)`. A louder noise at the same spot speeds him up.
+  - Still below his chase pace before the unseen boost; a sprinting player still outruns him.
+- **Freddy blink teleport:** the door-scare teleport now happens only for a player who hasn't had their first blink (`EyesReady` not set), and only once a night (was twice, at any time).
+- **Bonnie blink teleport (`BonnieBrain`):** why it failed before:
+  - it was blocked while she was chasing;
+  - it was blocked within 12 studs;
+  - only one try every 12 s, and a 10% chance of no move on normal;
+  - narrow halls had no hidden flank spot.
+- **Bonnie, new rule:** a blink while the player is looking at her (`lookingAt`, with a clear line to her body) always moves her, once every 3 s at most, even during a chase.
+  - She goes to a flank spot if one exists.
+  - Otherwise she steps closer along the line to the player (`creepSpot`), landing at least 7.5 studs away, never inside catch range (6).
+  - Not from closer than 10 studs.
+  - Another player with open eyes on her still pins her.
+  - New debug attribute `LookWhy`.
+- **`BlinkService`:** a manual blink (X) needs only 5% of the meter (was 20%), and the gap between blinks is 1.0 s (was 1.5 s), so a blink is almost always there when you want it.
+- **Tested solo in Studio** (camera aimed at Bonnie, player placed by script):
+  - Bonnie: "look ok" teleports at 11, 14, 23, 26 and 30 studs, including mid-chase. At 11 studs she landed 7.6 away. No move when a real wall was between, which is correct.
+  - Freddy: a walking noise 39 studs away was heard and he came in at about 8.6 studs/s; a sprint brought him at about 13.8 studs/s.
+  - Freddy: no teleport with `EyesReady` set; one teleport on the first blink; none on a second try the same night.
+  - No script errors in the console.
+- **Not tested:**
+  - pressing X with the real keyboard (the blink was fired from the server);
+  - two or more players;
+  - a phone;
+  - how often the close "creep" move feels fair in real play.
+## 2026-12-05 18:31 ET: Night 1, Freddy vanishes on the first blink at night start (Night 1 version 241, not published)
+quindejason (with a screenshot of Freddy still standing in the red back room after the first blink): "change it so he teleports somewhere ON THE FIRST BLINK when the player first enters".
+- **Cause:** at night start Bonnie stands at the door with Freddy, and her door scare often fired first. That blink was the player's first one (it sets `EyesReady`), so the 18:23 rule (Freddy only on a first blink) then stopped Freddy's own scare. He stayed where he was.
+- **Fix:**
+  - `DoorScare.fire` now also raises a server signal, `DoorScare.Fired(list, who, first)`, where `first` means it was someone's first blink.
+  - `FreddyBrain` listens for it. When it was a first blink caused by Bonnie, Freddy vanishes in the same blink, the same way as his own scare (counts as his once-a-night scare).
+  - He stays put only if a player whose eyes are still open is looking at him.
+  - Still no Freddy teleports on later blinks.
+- **Tested solo in Studio:**
+  - Walking in and looking at the pair by the door: one blink, and both landed by the security office.
+  - Freddy moved out of sight and only Bonnie lit: Freddy still vanished on that blink.
+  - No script errors.
+- **Not tested:** two or more players.
+## 2026-12-05 18:34 ET: Night 1, Freddy never teleports (Night 1 version 242, not published)
+quindejason: "dont allow for freddy to teleport". This replaces the 18:31 change.
+- **`FreddyBrain`:** new switch `NO_TELEPORT = true`. It turns off:
+  - his door-scare and first-blink vanish, including joining Bonnie's scare;
+  - his lurk jumps (`tryLurk`).
+  He only walks now.
+- **Kept on purpose:** two stuck-recovery moves that happen only when nobody sees him:
+  - back inside when he is wedged outside the back door;
+  - back to the last clear spot after being wedged for 5 s or more.
+  Without them he can get stuck for the rest of the night. Turn them off too if quindejason wants.
+- **Knock-on effect:** Freddy no longer triggers the first blink. Bonnie's door scare does it, or the 75 s fallback.
+- **Backup:** `ServerStorage.Backup_u20_FreddyNoTeleport`.
+- **Tested solo in Studio:**
+  - Walking in and looking at the pair: one blink. Bonnie vanished; Freddy stayed and walked on.
+  - In 40 s after that, his biggest move per 0.1 s was 0.7 studs, and his `Lurked` value never changed.
+  - No script errors.
+## 2026-12-05 18:37 ET: Night 1, Freddy teleports only on the first blink (Night 1 version 243, not published)
+quindejason: "allow freddy to teleport for the first blink and thats it". This replaces the 18:34 change.
+- **`FreddyBrain`:** the `NO_TELEPORT` switch is now `NO_LURK = true`, and it only turns off his lurk jumps (`tryLurk`).
+- **His one teleport:** vanishing on a player's first blink. That happens on his own door scare (only while the player has no `EyesReady`) or when Bonnie's scare is the first blink (the 18:31 `DoorScare.Fired` signal). Once a night.
+- **Still kept:** the two unseen stuck-recovery moves (see 18:34).
+- **Tested solo in Studio:**
+  - Walk-in first blink: Freddy vanished to the security office.
+  - The next 35 s: no jumps (biggest move 0.8 studs per 0.1 s).
+  - Flashlight on him by the door afterwards: no teleport.
+  - No script errors.## 2026-12-05 19:01 ET: Night 1, new blink eye, picture inventory, shop pictures, and remodelled shovel and taser (Night 1 version 249, not published)
+quindejason: "redesign the blink UI and also PLEASE PLEASE REDESIGN THE INVENTORY UI ... AND ALSO REDESIGN THE SHOP B/C THERES NO PICTURES OF THE ITEMS", then "also redesign some of the items themselves, like the taser/ shovel they look cheap".
+- **Item pictures:** one pixel-art sheet with 32x32 icons (shovel, taser, grenade, glow stick, medkit, battery, adrenaline, guitar, backpack, stamina, flashlight, scanner, hazard, snacks, the training stats, title, unknown) plus the parts of the blink eye. Image asset `106427868352307`. Made by `art/item_icons/make_item_icons.py`. New module `ReplicatedStorage.ItemIcons` (`set` / `new`) shows any icon by name.
+- **Blink meter (`BlinkMeter`):** a pixel eye that droops, then closes as the meter fills. The iris goes cream, then amber (past 55%), then red (past 80%). It has a state word (OPEN / HEAVY / BLINK! / SHUT), a 10-cell gauge and an X key chip. It still works the same and only shows inside the pizzeria.
+- **Inventory (`CombatClient`):** a column of picture slots on the left with counts (the taser shows its charges). The held item is gold with its name beside it. "[T] SWITCH  [CLICK] USE" sits on top. The phone USE button shows the held item's picture.
+- **Shops:** SUPPLY.EXE cards and the vending machine rows now show each item's picture. It is dimmed when you can't buy it.
+- **Shovel:** new Blender model (asset `73634998446613`): wooden shaft, D-grip with taped rubber, steel socket with rivets, dished spade blade with foot steps. `ReplicatedStorage.ShovelModel` was rebuilt from it with the same invisible `Grip` root, so the hand weld (`CombatService`) and the first-person view needed no code change.
+- **Taser:** new Blender model (asset `109112525508328`): yellow housing, black frame and grip, blue electrodes, back display, red laser and safety. New `ReplicatedStorage.TaserModel`. The first-person taser in `CombatClient` now clones it in place of the old block parts, and it sits a bit higher in view.
+- **Files:** `art/items3d/shovel.glb`, `taser.glb`, `items3d.blend` (scenes "Shovel" and "Taser").
+- **Backups:** `ServerStorage.Backup_u21_ItemIconsUI` (CombatClient, BlinkMeter, SupplyTerminal, VendingUI before the change; its CombatClient still has the old taser code), `ServerStorage.Backup_u22_ItemModels` (old part-built shovel). The raw imports `FazShovelImport` and `FazTaserImport` are kept in ServerStorage.
+- **Tested solo in Studio:** blink eye showing OPEN and HEAVY; inventory with 8 items fits beside the controls list; SUPPLY.EXE TOOLS and GEAR tabs with pictures; T switching between the new taser and new shovel in first person; the world shovel welded to the hand, not anchored, no collision. No new console errors.
+- **Not tested:** a phone screen, two players, the vending machine screen in play.
+- **Not done:** Nights 2 and 3 still have the old UI and models.
+
+## 2026-12-05 19:03 ET: FAZBEAR OUTFITTERS, the lobby cosmetics shop (Lobby version 307, not published)
+quindejason asked for a role, costume and emote shop: one shop for now, opened by pressing E at a shopkeeper. He sent a mockup: the player on the left on a blue grid background, and the shop menu with tabs and items on the right. His answers: roles are gameplay classes; items cost credits and Robux. quindejason's Claude.
+Backup: `ServerStorage.Backup_u21_Outfitters` (ShopService, MonetizationService before the change).
+- **Booth** (`Workspace.Lobby.Outfitters`, east shop strip at about x 64 to 76, z 12 to 32, facing the plaza):
+  - A rusty shipping-container kiosk. The serving window has a half-rolled shutter, a faded striped awning and a wooden "FAZBEAR OUTFITTERS / ROLES · COSTUMES · EMOTES" sign (SpecialElite) under a gooseneck lamp.
+  - Inside: a clothes rail, shelves with boxes, a mannequin head, a cracked mirror, a till and a "NO REFUNDS" card. A fluorescent tube flickers.
+  - **Shopkeeper:** an R15 NPC called "Outfitter" in the manager suit. He idles and turns his head to follow nearby players (client-side). `OutfittersPrompt` (E) opens the shop.
+- **Shop window** (`StarterPlayerScripts.StoreClient`, new):
+  - **Left, PLAYER BAY:** a live copy of your character on a blue blueprint grid with a floor glow. Drag to turn it. It tries on the selected costume or uniform and plays the selected emote, or idles. Your name and role are on top, with ROLE / OUTFIT / EMOTE chips at the bottom.
+  - **Right, OUTFITTERS.EXE:** a FAZ-OS window with ROLES / COSTUMES / EMOTES tabs (keys 1-3), item cards (price, OWNED or EQUIPPED), a balance readout and a detail bar with BUY, EQUIP, WEAR / TAKE OFF or PLAY IT NOW.
+  - **Closing:** Esc, X, clicking outside, or walking more than 16 studs away.
+  - **G** plays your equipped emote; moving stops a looping one.
+- **Items** (`ReplicatedStorage.ShopCatalog`, new and shared; copy it to the nights):
+  - **Roles, credits only:** Night Guard (free, default), Mechanic 750 CR (carry +1 scrap), Electrician 900 CR (torch battery +25%), Runner 900 CR (sprint +15%). Claude chose credits only so there's no pay-to-win.
+  - **Costumes:** Party Crew 400 CR, Fry Cook 650 CR and Fazbear Fan 1,200 CR (built from parts, `ReplicatedStorage.CostumeGear`, new), plus the 3 existing Robux uniforms. One outfit at a time: a costume takes the uniform off, and the other way round.
+  - **Emotes** (Roblox's own default R15 emote animations): Wave and Point free, Cheer and Laugh 150 CR, Shuffle and Groove 300 CR, and Breakdown as a Robux emote (49 R$, `passId` 0: hidden live until its game pass exists; free in Studio).
+  - All names, prices and perks are Claude's choices; easy to change in ShopCatalog.
+- **Server** (`ServerScriptService.StoreService`, new):
+  - `LobbyRemotes.StoreAction` (buy / equip) is validated, rate-limited and one request at a time.
+  - Ownership and what you wear are saved in `StoreOwned_v1`; saves merge, so a failed load can't wipe purchases. Robux items are checked with `UserOwnsGamePassAsync`.
+  - Player attributes: `StoreOwned`, `Role`, `Costume`, `Emote`.
+- **Credits** (`ShopService`): new server-only `ServerStorage.CreditDebit`.
+  - It writes a negative entry into the `CreditGrants_v1` ledger in one UpdateAsync. That checks the fresh balance and an idempotent receipt id (`store-<kind>-<id>`), so it never charges twice and never goes below zero.
+  - **`LIVE_SPEND = false`:** credit checkout is closed on live servers ("opens soon") until each night place is confirmed to subtract a negative `pending`. Studio purchases are session-only, like the test packs.
+- **Fix, uniforms** (`MonetizationService`, new helper `CostumeGear.resetAvatar`): taking a uniform off left the uniform's shirt and pants on, because `ApplyDescription` only changes what differs from the description already applied. The reset now removes the old clothes and re-applies a bare copy, then the real description. New server-only `ServerStorage.EquipCosmeticServer` lets StoreService take the uniform off.
+- **Tested in solo Studio playtests:**
+  - E opened the shop; tabs 1-3 and card selection worked; the bay previewed costumes, uniforms and emotes. Checked in screenshots.
+  - Buying with too few credits: "You need 312 more CR". Mechanic bought (balance 938 → 188) and became the role.
+  - Party Crew, Fazbear Fan and Shuffle bought and equipped. A double buy, an unknown id and equipping an unowned item were all refused. Breakdown was granted free in Studio.
+  - Technician uniform → costume took the uniform off with the right shirt back; uniform → costume came off; costume off → own avatar.
+  - G played Wave on the character. The Outfitter idles and turns his head.
+  - No new console errors.
+- **Not tested:**
+  - a live server: credit checkout, saving to `StoreOwned_v1`, a real Robux purchase;
+  - two players (others seeing your costume and emotes);
+  - a phone (the shop scales, but there is no touch emote button; PLAY IT NOW in the shop works).
+- **Not done:**
+  - Role perks do nothing yet: each night place must read `StoreOwned_v1.role` and apply the perk.
+  - The nights don't show credit costumes yet: they need `ShopCatalog`, `CostumeGear` and a costume loader.
+  - The 49 R$ Breakdown game pass doesn't exist yet.
+- **Side effect:** the Studio test account's saved uniform was briefly taken off during testing and then put back on (Technician).
+## 2026-12-05 19:24 ET: Night 1, smaller blink meter and the key list fades out (Night 1 version 251, not published)
+quindejason: "make the blink meter smaller, also dont u think the screen is a bit cluttered, are there things we can cut". quindejason picked one cut from four offered: fade the key list. Hiding empty carry slots, the inventory hint row and the CCTV camera text were offered and turned down; they stay.
+- **`BlinkMeter`:** 146x42 instead of 204x60. Same pixel eye. The "EYES" label and the gold X chip are gone. One small line shows the state word and `[X]` (no `[X]` on phones). The gauge is 10 thinner cells.
+- **`HUD`:** the bottom-left key list (Q, R, F, SHIFT, CTRL, H, ALT, X...) is now a CanvasGroup. It fades out after 60 s inside the pizzeria (time with the `Blink` attribute set) and fades back while Alt is held. Phones never showed it.
+- **Backup:** `ServerStorage.Backup_u23_HudDeclutter` (BlinkMeter and HUD before the change).
+- **Tested solo in Studio:** the new meter shows OPEN and HEAVY and reads clearly; the list stays at 58 s, has faded by 66 s, and comes back while Alt is held. No new console errors.
+- **Not tested:** a phone screen. Nights 2 and 3 not changed.
+
+## 2026-12-05 19:39 ET: Outfitters, our own emotes, costume emotes and four new costumes (Lobby version 311, not published)
+quindejason: "when u click on the avatar to turn it just exits the menu, also ur selling emotes that players can already use, please make costume emotes and more custom cosmetics pls high quality".
+- **Click fix (`StoreClient`):** dragging the avatar turns it. A click only closes the shop when it lands outside the shop.
+- **Our own emotes (`ReplicatedStorage.EmoteLib`, new):** posed from code on the R15 joints, so there are no animation uploads and the Roblox default emotes are no longer sold.
+  - The server checks you own the emote, then sets `EmotePlay = "<id>:<serverTime>"` on your character (`StoreAction` "play"/"stop").
+  - Every client poses every character, so others see it too.
+  - Works with this lobby's avatar joint upgrade (AnimationConstraint joints) and with Motor6D.
+  - Free: Salute, Shrug. Credits: Flashlight Check 250, Shiver 250, Animatronic 450, Jumpscare! 600, Puppet Strings 700. Robux: Malfunction 49 R$ (pass not made yet).
+- **Costume emotes:** each costume comes with its own emote. They can't be bought separately ("W/ COSTUME", the button jumps to the costume).
+  - Party Horn (Party Crew), Pizza Toss (Fry Cook), Weld (Welder), Tip the Hat (Fazbear Fan), Decon Spray (Hazmat Crew), Night Scan (Night Vision Kit), Boo! (Ghost Sheet).
+- **New costumes (`CostumeGear`):**
+  - Welder 1,100 CR
+  - Hazmat Crew 1,500 CR
+  - Night Vision Kit 1,800 CR (the goggles glow)
+  - Ghost Sheet 79 R$ (pass not made yet)
+  - Full suits also hide hair, face accessories and layered clothing.
+- **Shop:**
+  - Costume and uniform cards show a 3D bust of you wearing them.
+  - Emote cards have glyphs.
+  - Selecting an emote previews it on the bay avatar, a costume emote in its costume.
+  - G plays your equipped emote; moving stops it.
+- **Backup:** `ServerStorage.Backup_u22_OutfittersEmotes` (StoreClient, StoreService, ShopCatalog and CostumeGear before the change).
+- **Tested solo in Studio:**
+  - The emote poses: Weld, Night Scan, Boo!, Party Horn, Pizza Toss, Tip the Hat, Jumpscare!, Puppet Strings, Decon Spray, Animatronic.
+  - The new costumes, by screenshot.
+  - The server rules: a costume emote is refused until you own the costume and can't be bought; after buying Party Crew it plays; "play" with no id plays the equipped emote; "stop" works.
+  - The shop cards, the jump to the costume, the bay preview, and drag-to-turn not closing the shop.
+  - No new console errors. A pre-existing `rbxassetid://203785492` "asset type" warning is not from the shop.
+- **Not tested:**
+  - Salute, Shrug, Shiver, Flashlight Check and Malfunction poses on screen.
+  - Two players.
+  - A phone.
+  - Live saving.
+  - Whether the welding sparks and pizza dough read well in play.
+- **Still open:**
+  - Role perks and costumes in the nights.
+  - `LIVE_SPEND`.
+  - The Malfunction and Ghost Sheet game passes.
+  - A phone emote button.
+
+### 2026-12-06 01:22 ET | quindejason's Claude | Credit shop live, lobby torch fixed, lobby footsteps/jump/click sounds
+- Asked for (quindejason): turn the credit shop on ("MAKE IT HAPPEN"), make flashlights work in the lobby, add sound when jumping or clicking anything in the lobby. Nights 2 and 3 later.
+- Changed (Night 1, saved version 253):
+  - `HubService.claimGrants` now applies a NEGATIVE `pending` (credits spent at the lobby OUTFITTERS): subtracted from the balance, floored at 0, toast "-N CR spent at Fazbear Outfitters". Positive grants unchanged.
+  - Backup: `ServerStorage.Backup_u25_DebitClaim`.
+- Changed (Lobby, saved version 313):
+  - `ShopService`: `LIVE_SPEND = true`. **Nights 2 and 3 still skip a negative pending: give them the same claimGrants fix BEFORE publishing this lobby**, or a player could buy here, spend the same credits in Night 2, and get the item free.
+  - Flashlight: the beam (`ServerStorage.FlashlightTool`) was effectively invisible: it pointed level and cast shadows from inside the torch. Now under `Handle.BeamAim` (tilted 14 degrees down), Shadows off, Brightness 10, Range 60, Angle 45. `FlashlightService` finds it with a recursive search.
+  - New client script `StarterPlayerScripts.LobbySfx`: surface footsteps (asphalt / snow-dirt / grass, Night 1's verified sounds) for every visible character, a jump scuff and a landing thump; a click on every lobby button plus a soft hover tick (ELEVATOR.EXE skipped, it has its own); a click on ProximityPrompt use. Opt-out attribute `NoClickSfx`.
+  - Backup: `ServerStorage.Backup_u23_LiveSpend` (ShopService, FlashlightService, FlashlightTool).
+- Tested (solo Studio playtest, lobby): torch held and on, beam pool visible in front of the player; all 10 sound ids load (0.21-0.60 s); walking 24 studs played 7 steps; jump and landing each played; 101 buttons hooked; a real mouse click played the click and hover ticks; no new console errors.
+- Not tested: a real lobby purchase reaching Night 1 on live servers (Studio debits are session-only); the sounds by ear; a phone; two players.
+- Note: the lobby looks dark for roughly the first 15-20 s after spawning, then brightens. Not investigated.
+- Published: no.
+- Next: the claimGrants fix in Nights 2 and 3 before publishing the lobby.
+
+### 2026-12-06 01:35 ET | quindejason's Claude | Shopkeeper wears quindejason's friend's avatar; dark lobby start investigated
+- Asked for (quindejason): make the Outfitters shopkeeper their friend (Roblox user 3573786644); fix the lobby looking dark for a while after spawning.
+- Changed (Lobby, saved version 314): `Lobby.Outfitters.Shopkeeper` now wears user 3573786644's avatar (HumanoidDescription applied in Edit, 4 accessories). Name tag still "Outfitter"; feet kept on the floor; `OutfittersPrompt`, idle animation and anchoring unchanged. It's a snapshot: it won't follow later avatar changes. Backup `ServerStorage.Backup_u24_Shopkeeper`.
+- Tested (solo Studio playtest): idle animation plays, E opens OUTFITTERS.EXE, no new console errors.
+- Dark lobby start: NOT fixed. Measured in Studio playtests: no script changes the lighting, everything has streamed in by 6 s, and it isn't caused by light shadows, the environment (sky) lighting or the graphics quality level. Every quality level looks right once warm, low (1), mid (5) and high (21). The scene stays dark for somewhere between 16 and 44 s, then brightens on its own. Likely a Roblox renderer warm-up, possibly Studio-only. Nothing was changed for it. Next step: check whether it happens in a real (published) server.
+- Published: no.
+
+### 2026-12-06 01:49 ET | quindejason's Claude | Outfitters emote animation polish
+- Asked for (quindejason): "polish the animations in the lobby cosmetics shop".
+- Found: the 15 emote poses were fine at their main moments (checked with a lineup of test rigs in a playtest), but between keys each pair used its own ease-in/ease-out, so every limb stopped dead on every key (stop-start, robotic). Ending or walking away snapped straight back. The servo ease (Animatronic, Malfunction) finished at 88%, so every key popped the last 12% (12 degree jump at Malfunction's loop seam).
+- Changed (Lobby, saved version 316), `ReplicatedStorage.EmoteLib` and `StoreClient`:
+  - Monotone cubic interpolation through all keys: motion flows through keys, settles only on holds and turning points, never overshoots. Snap emotes keep their servo feel.
+  - Smooth fade back into the normal animation (0.28 s) when an emote ends or is cut short by moving (`EmoteLib.stop(run, now)` + `EmoteLib.stepFades`, called from StoreClient's runner). Fade-in eased (0.25 s).
+  - Subtle breathing on Waist/Neck during non-servo emotes so long holds don't freeze.
+  - Servo ease fixed: overshoots to 108%, then settles exactly on the pose (loop seams now 0).
+  - Backup: `ServerStorage.Backup_u25_EmotePolish` (EmoteLib, StoreClient).
+- Tested: all 15 emotes sampled at 60 fps: no NaN, loop seams 0 (Malfunction 2 degrees from the intended 359-degree head spin), large frame steps only on intended fast moves. Playtest: salute rises, holds, snaps down and fades back into the flashlight hold over ~0.3 s; walking out of Shiver eases into the walk over ~0.2 s (no single-frame snap); shop preview plays Salute and Animatronic; no new console errors.
+- Not tested: by eye on every emote at full speed, other players watching, a phone.
+- Published: no.
+
+### 2026-12-05 21:09 ET | quindejason's Claude | Time correction for the three entries above
+- The entries headed 2026-12-06 01:22, 01:35 and 01:49 "ET" were written in UTC by mistake. In US Eastern they are 2026-12-05 20:22, 20:35 and 20:49 ET. Nothing else in them changes.
+
+### 2026-12-05 21:09 ET | quindejason's Claude | Titles sold at Fazbear Outfitters; Early Beta Tester title
+- Asked for (quindejason): "make titles go into the cosmetics shop and add an early beta tester title" (shared screenshots of OUTFITTERS.EXE and LOCKER.EXE).
+- Changed (Lobby, saved version 318, not published). Backup `ServerStorage.Backup_u26_TitlesShop` (TitleCatalog, TitleService, StoreClient, LobbyComputer).
+  - `ReplicatedStorage.TitleCatalog`: new first title **Early Beta Tester** (`betatester`, teal, `beta = true`, never sold).
+  - `ServerScriptService.TitleService`: new `"buy"` action. It takes the credits through `ServerStorage.CreditDebit` (ShopService's idempotent ledger, receipt `title-<id>`), then adds the title and puts it on. Beta titles and unknown ids are refused. Rate limit and one-request-at-a-time guard. Saves now MERGE with UpdateAsync (union of owned lists, so the daily Night Owl grant or another place can't be wiped). Nothing is saved in Studio. `BETA_GRANT = true`: everyone who joins the lobby gets Early Beta Tester. Turn it OFF at launch.
+  - `StoreClient` (OUTFITTERS.EXE): new **[4] TITLES** tab (key 4). Cards show each title as a coloured name tag; BUY / WEAR / TAKE OFF; "BETA ONLY" for the beta title. The player bay shows the worn (or previewed) title above the character. New client-only `ReplicatedStorage.OpenOutfittersLocal` BindableEvent opens the shop on a given tab.
+  - `LobbyComputer` (LOCKER.EXE): window 40 px taller for 6 titles. Locked titles show `[ SHOP  N CR ]` and open OUTFITTERS.EXE on the TITLES tab. The beta title shows "BETA ONLY". Footer: "Buy titles at FAZBEAR OUTFITTERS in the lobby (TITLES tab)."
+- Tested (solo Studio playtest, lobby): Early Beta Tester granted on join; TITLES tab renders; server path: buying Scrap Scavenger charged 600 CR once, a second buy said "already own", a bogus id and wearing an unowned title were refused, wear/take off toggles; a real mouse click on BUY bought Survivor (900 CR) and equipped it; the overhead tag shows the title; LOCKER.EXE's SHOP button closes the locker and opens the Outfitters on TITLES. No new console errors.
+- Not tested: a non-owner trying to buy the beta title (code refuses it, not exercised because Studio grants it on join); live DataStore saves (Studio saves nothing); a phone; two players.
+- Test note: in Studio MCP playtests, mouse coordinates are GUI coordinates (screen minus the 58 px top bar), and pressing Escape opens Roblox's pause menu, which blocks game clicks.
+- NOT done yet: Night 1's TitleCatalog doesn't know `betatester`, and its TitleService saves with SetAsync after dropping unknown ids. A player who enters Night 1 would LOSE Early Beta Tester (and Night 1 would sell it for 0 CR). Night 1 was in a playtest, so it wasn't edited. Nights 2 and 3 need the same. Must be done before publishing the lobby.
+- Published: no.
+
+## 6 Dec 2026 02:09 ET — Night 1: animatronics stay dangerous on the way back in (quindejason, Claude)
+- Request: "make it so animatronics are still able to attack outside b/c i closed the van door on freddy then opened it but when i went out i was able to go through him and he wouldnt react to my noise".
+- Cause: when the raised van ramp shut an animatronic out (or it lost sight / timed out in the lot), FreddyBrain and BonnieBrain switched to `return` and walked back to the back door blind and deaf: no sight, no hearing, no catching. Dropping the ramp didn't wake them.
+- Fix (FreddyBrain, BonnieBrain): they keep hearing while in `return`. Anyone they sense who isn't sealed in the van gets chased (Freddy is blind, so for him that means touch, within 3.5 studs). A noise sends them to investigate. Once OUT_MAX (40 s outside) has passed, only someone within 10 studs pulls them back, and that gives 12 s more, so the outside cap still works. Backup: ServerStorage.Backup_u26_ReturnHunt.
+- Tested (Night 1 Studio playtest, solo): Freddy in `return` ignored a silent player 7–10 studs away (correct, he's blind). A whistle 10 studs away switched him to investigate and he swiped the player (100 → 45 HP). A player in contact with him while he returned got caught (100 → 45). Saved Night 1 v254. Not tested: Bonnie (same code path, not exercised), multiple players. Published: no.
+
+### 2026-12-05 21:11 ET | quindejason's Claude | Night 1 keeps lobby titles (Early Beta Tester, merge-save)
+- Why: the lobby now sells titles and gives Early Beta Tester. Night 1's TitleService dropped ids its catalog didn't know and saved with SetAsync, so entering Night 1 would have erased them.
+- Changed (Night 1, saved version 255, not published). Backup `ServerStorage.Backup_u27_TitlesMerge` (TitleCatalog, TitleService). Only those two scripts touched.
+  - `ReplicatedStorage.TitleCatalog`: added `betatester` "Early Beta Tester" (beta = true), same as the lobby.
+  - `ServerScriptService.TitleService`: save is now an UpdateAsync merge (union of owned lists, merged back into memory). "buy" refuses beta and 0-price titles (Early Beta Tester would otherwise have sold for 0 CR). Fixed the wear toggle: `d.wear == id and nil or id` could never take a title off.
+- Tested (solo Studio playtest, Night 1): titles loaded; buying Early Beta Tester refused; wearing Night Owl and taking it off both worked; no new console errors.
+- Not tested: a title bought in the lobby surviving a trip into Night 1 on live servers (Studio lobby saves nothing); two players.
+- Still to do before publishing the lobby: the same two-script change in Nights 2 and 3 (deferred, quindejason's call).
+- Published: no.
+
+## 6 Dec 2026 02:21 ET — Night 2: lobby spending and titles brought in line with Night 1 (quindejason, Claude)
+- Triggered by quindejason opening Night 2 ("night2 is open"). These were the fixes listed as required before the lobby is published.
+- HubService claimGrants: a NEGATIVE pending (credits spent at the lobby's Fazbear Outfitters) is now subtracted, floored at 0, with a "-N CR spent at Fazbear Outfitters" toast. Same code as Night 1 v253. Closes the "buy in the lobby, spend the same credits in Night 2" exploit.
+- TitleCatalog: added `betatester` (Early Beta Tester, beta = true).
+- TitleService: saves merge (UpdateAsync, union of owned lists), so titles from the lobby or the daily grant are never wiped. Beta/free titles can't be bought. Wearing a title again now takes it off (the old toggle never did). Same as Night 1 v255.
+- SupplyTerminal (Night 2 AND Night 1): Early Beta Tester is listed only for players who own it (it showed as a 0 CR buy before).
+- Backups: Night 2 ServerStorage.Backup_u1_LobbySpendTitles (HubService, TitleService, TitleCatalog; the SupplyTerminal edit is one added line). Night 1 ServerStorage.Backup_u28_SupplyTerminalBeta.
+- Tested (Night 2 Studio playtest, solo): no new errors. Buying Early Beta Tester is refused ("isn't for sale"). Wearing a title and then taking it off works. Credits loaded. The negative-pending path was not exercised in Studio (it would write to the real grants store). It is the same code as Night 1's.
+- Saved: Night 2 v166, Night 1 v257. Published: no.
+- Still to do before publishing the lobby: Night 3 needs the same three fixes.
+
+## 6 Dec 2026, ~04:00 ET: Night 2 parking lot and van (in progress, saved v171, not published)
+- Copied Night 1's parking lot, forest, road and van into Night 2, shifted by (-4.9, 0, -85). Moved 81 trees and roadside props that overlapped the building or TimeHub to ServerStorage.Retired_N2_LotOverlap. Night 1's facade went to ServerStorage.Retired_N2_N1Facade, so Night 2 has no front yet.
+- Added an exit door in room B's north wall: Facility.NorthWall (parts, doorway x -6..0), a DoorCut LocalScript that removes the old mesh wall slab, and split collision walls. Backup: ServerStorage.Backup_u2_N2Lot.
+- Ported from Night 1: VanZone, OutsideRule, VanRamp, VanRampFx, LotLamps, VanDriveOff and GateGuide. Also changed:
+  - HubService: base = van, gate and rift retired.
+  - GameLoop: 4 quotas in a row, then GET TO THE VAN and the drive-off.
+- Moved the intake, terminal, quota board and spawn into the van, scaled like Night 1.
+- Outside rule: Foxy and Bonnie follow players out and into the van, but not past a sealed ramp, and give up after the time limits. Mangle and Balloon Boy stay indoors.
+- Restored Night 2 Lighting after the screenshot overrides.
+- Quick playtest: no script errors (only streaming yield warnings). NOT gameplay-tested yet.
+- Still to do: new building facade design, arrival cutscene, HubClient lot look, Footsteps and Spectate van tweaks, SupplyTerminal check, full playtest.
+
+## 5 Dec 2026 22:24 ET — Night 2: building front, arrival film, lot look and van tweaks (quindejason, Claude)
+- Correction: the two entries above dated "6 Dec 2026 02:21 ET" and "6 Dec 2026, ~04:00 ET" were written on 5 Dec 2026 (the local Eastern clock read about 22:00 on 5 Dec). The work they describe stands.
+- Finishes the still-to-do list from the ~04:00 entry. Saved Night 2 v176. Published: no. Backup `ServerStorage.Backup_u3_N2Front` (HubClient, Footsteps, Spectate, SupplyTerminal, GameLoop, BootCover as they were).
+- **Building front** (new `Workspace.Facility.BuildingFront`; nothing removed):
+  - A brick shell around the whole building (front at z 101.5-102.5 from x -118 to 68, sides and back), 21 studs high with a metal coping, piers, a concrete plinth and band. The doorway stays at x -6..0 and lines up with NorthWall's EXIT door.
+  - A projecting entrance block with a sign cabinet above: "FAZBEAR'S" in cold cyan neon (two letters dead, two flicker) over "PIZZA · NOW AT A NEW LOCATION" in SpecialElite cream. The `SignFlicker` script also makes the door bulb stutter.
+  - 13 windows: boarded, postered (CLOSED / HELP WANTED / BIRTHDAY PARTIES / LOST & FOUND, original text), or cracked and half boarded. Five sodium wall packs (one dead), a corroded awning and caged amber bulb over the door, a NO ENTRY AFTER CLOSING plate, drainpipes, grime and rust streaks.
+  - Sidewalk (concrete, collidable, top 0.25) and curb along the front; asphalt and ground patches cover the checker floor mesh that used to show outside the walls.
+  - Moved 2 pines and 4 undergrowth parts that ended up inside the shell 16 studs south.
+- **Arrival film** (new `ArrivalCine`, `ReplicatedStorage.SkipButton`; GameLoop arrival block before `startRound()`): Night 1's u18 film with every world position shifted by the lot offset (-4.9, 0, -85). The title says NIGHT 2. SKIP frees the cursor. The night starts early once the whole crew has skipped; the server counts skips (`ArrivalSkip`) and trims the shield. No tutorial-tape cover, because Night 2 has no tape. `BootCover` replaced with Night 1's newer version, which waits for the crew and hands over to the film.
+- **HubClient**: base = van (VanZone), the "Lot" look outside (just after sunset, sodium pools) and CineCam lighting, as in Night 1.
+- **Footsteps**: grass, dirt and asphalt sounds outside, metal steps in the van; vent steps kept. **Spectate**: the no-one-left camera circles the van. **SupplyTerminal**: opens in the van (it used the old time-machine room box). **Audio**: crickets and owls outside, room tone only indoors. **ObjectiveTracker**: "Go through the time gate" lines now say the restaurant, the front door and the van.
+- Tested (solo Studio playtest): the film plays (shot 1 headlights down the road, shot 4 the truck stopping with the new front behind). SKIP: the night started early, the player was unanchored, the camera was back and the shield was trimmed. Walked van to door, inside and back out; the lighting switched each time. Pathfinding from inside the door to the van works for small and large agents. No new console errors (only the old 203785492 warning, rate-limit sound warnings, and a BaseRadio Speaker yield seen once).
+- Not tested: Foxy or Bonnie actually following someone out in Night 2; several players skipping; a phone. Night 3 still needs the lot, and the lobby spending and title fixes (not open in Studio).
+
+## 5 Dec 2026 23:00 ET — Night 2: side-door exit, lot turned and restyled, all animatronics outside, Night 1 UI (quindejason, Claude)
+- Asked by quindejason: make the way in and out the stage-room door, copy everything about Night 1's UI into Night 2, let every animatronic follow players outside, and make Night 2's lot look different from Night 1's. Saved Night 2 version 182. Published: no. Backups: `ServerStorage.Backup_u4_N2West` (every script changed, as it was). Parts taken out went to `ServerStorage.Retired_u4_N2West` (each has a `RetiredFrom` attribute).
+- **Exit moved to the stage room's west door** (`StageExitDoor`, x about -112). The whole lot, van, road and forest were turned and moved so the van faces that door (`VanZone.LOT_CF` holds the transform; VanRamp, VanDriveOff and ArrivalCine use it). New `Facility.WestVestibule` and a west building face (shell, sign and lamps moved there); the old north doorway is walled shut (`Walls.NorthDoorClosed`, `NorthWall.DoorFill*`). `DoorCut` also cuts the west wall mesh. `VanZone.isOutside` now uses the west wall line.
+- **All animatronics outside:** `OutsideRule.cap()` no longer limits how many may be outside at once. Balloon Boy follows a chase out (BBBrain registers with OutsideRule). Mangle drops from the ceiling to follow a target out through the door, chases on the lot with normal pathfinding, strikes, and walks back in (new "outside" state in MangleBrain). The van stays safe from Mangle. The time limits and the sealed ramp still apply to everyone.
+- **Lot looks different:** cold blue-green light instead of Night 1's sodium orange (lot lamps, neon, wall lamps; HubClient's LOT look darker and bluer with more haze), darker wet asphalt with puddles (`ParkingLot.Ground.Puddles_N2`), faded yellow lines, and cones and road barricades (`ParkingLot.Props.N2Clutter`). The parked cars could not be recoloured (their textures are baked in).
+- **Night 1 UI copied in:** `FazOS`, `ItemIcons`, `ShiftGrade`, `StampFx`, `TaserModel` (the Blender taser). TASK.EXE objective window with the clock, EVENT.EXE banners and chips, the left-side inventory column (one held item, T or mouse wheel switches, click uses; phone USE/SWITCH/DROP) with item pictures and the 3D taser, SUPPLY.EXE item cards, vending pictures, the HUD key list fading after 60 s inside (Alt brings it back), ranks F to S with the stamp on the results screen and an F on the death screen. Night 2's Mangle and Foxy stun sparks kept. Objective text now says the side door by the stage.
+- **Bug fixed:** CombatService, Flashlight and IntakeFx still used the old time-hub box for "at base", so bodies could not be handed in at the van. They use `VanZone.contains` now.
+- Tested (solo Studio playtest): paths from inside through the door to the van; Mangle chased the player out and bit them; the inventory column shows items and the taser model; dying gives an F and the death-screen stamp; no script errors (only the old startup yield and sound warnings).
+- Not tested: Mangle walking back in after a chase (a fix for it going back and forth at the door is in, untested), Foxy and BB outside in play, the results screen at the end of a night, several players, a phone. The purple guitar is not in Night 2 yet. Night 3 not done.
+
+## 5 Dec 2026 23:12 ET — Night 2: purple guitar (quindejason, Claude)
+- Asked by quindejason: add the purple guitar to Night 2 so its inventory slot shows. Saved Night 2 version 184. Published: no.
+- Copied from Night 1, unchanged: `ServerScriptService.GuitarService` and `StarterPlayerScripts.GuitarClient` (checked byte for byte against Night 1), and `ServerStorage.PurpleGuitar` (rebuilt from the same mesh assets, colours and offsets). GuitarService makes `ReplicatedStorage.GuitarRemotes` at run time.
+- Ownership works as in Night 1: the code GUITAR is redeemed in the lobby; Night 2 reads the redeemed mark from `RedeemedCodes_v1` on join (live servers only). In Studio, set the workspace attribute `DevGuitar = true` to hand it out (it is off in the saved place).
+- Tested (solo Studio playtest, DevGuitar on): T cycled to the guitar, it slung on, the first-person guitar showed, and the inventory column showed the PURPLE GUITAR slot with its picture. No script errors.
+- Not tested: whacking a second player in Night 2, the redeemed code on a live server, a phone.
+
+## 6 Dec 2026 00:02 ET — Night 2: entrance facade, ramp in the film, new tutorial tape (quindejason, Claude)
+- Asked by quindejason: make the Night 2 west entrance "look like 1 billion dollars", fix the van ramp not showing in the arrival film, and replace the old tutorial with one inspired by Night 1's tape. Saved Night 2 version 190. Published: no.
+- **Entrance** (`Workspace.Facility.BuildingFront.Entrance_u5`): oxblood marquee canopy with 90 chasing bulbs, "BIRTHDAYS · ARCADE · PIZZA" lettering, downlight cans with light shafts (one dead, one flickering); 62 bulbs round the FAZBEAR'S sign; a PIZZA blade sign (red neon letters, two buzzing; cyan tube edge; chase bulbs); propped-open "STAGE DOOR" leaves with a lit CAST & CREW ENTRANCE sign; security camera with a blinking LED; EXIT sign and a flickering tube inside the doorway; dumpster with trash bags; steaming storm drain; the cylinder cones replaced by real cone meshes. New client script `StarterPlayerScripts.FacadeFx` animates the bulbs, flicker, buzzing letters and LED (cosmetic only, every 0.1 s). The old awning, tie rods, caged door bulb and cone cylinders were moved to `ServerStorage.Retired_u5_N2Front` (not deleted).
+- **Fix:** `BuildingFront.SignFlicker` waited forever for the retired door bulb, so the FAZBEAR'S letters stopped flickering. The bulb is optional there now.
+- **Ramp in the film:** the van's rear door `ClosedCF` attributes and the ramp panel's `Hub` were still in the old north-lot coordinates, so the film drew the doors and ramp (and the lever) in the wrong place. Transformed to the west lot (old values kept as `ClosedCF_PreU5` / `Hub_PreU5`). `ArrivalCine` now swings the doors open and drops the ramp with a clank and slam. Backup `ServerStorage.Backup_u5_N2Polish.ArrivalCine`.
+- **Tutorial:** the NIGHT 2 BRIEFING card deck (`StarterPlayerScripts.Tutorial`) is disabled and moved to `ServerStorage.Retired_u5_N2Tutorial`. New `StarterPlayerScripts.TutorialTape` + `ServerScriptService.TutorialTape` + `ReplicatedStorage.TutorialTapeRE`: a ~43 s night-vision CCTV tape after the arrival film, same rules as Night 1 (once per player via DataStore `TutorialSeen_N2_v1`, only from the van, shielded while watching, SKIP button, always plays in Studio unless `DevNoTutorial`). Five cameras: Toy Bonnie closer after each drop-out ("he only moves when no one is looking"), Mangle on the party-room ceiling swinging at the lens ("check the ceilings / if it drops, run"), Foxy breaking out and stopped by a light ("hold your light on him / he can't follow you into the vents"), Balloon Boy heard first and the camera lamp dying ("he takes your batteries"), the lit entrance ("bring scrap to the van / fill the quota. leave."). Stand-ins are posed copies in `ReplicatedStorage.TutorialPuppets` (arms lowered from the T-pose); the real animatronics, players and the held-item model are hidden locally while it plays.
+- Tested (solo Studio playtest): every camera checked at held moments; the tape plays after the film, ends on its own, and puts back the HUD, camera, movement, lighting and `TutSeen`; no new script errors.
+- Not tested: the facade and tape on a phone, the tape with several players at once, a live server's DataStore. Known: the stand-ins are still poses (no walk cycle); the choppy CCTV frame rate hides it.
+## 2026-12-06 00:13 ET: Night 1, Freddy can no longer find you without a sound (Night 1, saved, not published)
+quindejason: "how could freddy still go after me if i didnt make any noise". Three causes were found: walking (even crouch-walking) counted as noise on the server while the HUD meter showed crouching as near-silent; any noise inside 16 studs made him charge; and his patrol aimed at a fuzzy version of where the crew really was. quindejason approved all three fixes.
+- **`FreddyBrain` hearing:** under 5.6 studs/s (a crouch-walk) is now completely silent. A walk or faster makes noise as before (`SILENT_SPEED`).
+- **`FreddyBrain` charge:** the 16-stud charge now needs at least walking-level noise (`heardN >= 0.25`).
+- **`HuntPlanner` + `FreddyBrain` patrol:** Freddy's patrol no longer knows where the crew is. It heads for the last place he heard someone (remembered 30 s), otherwise he wanders. New optional `heardAt` / `blind` arguments on `Hunt.huntGoal`; Bonnie's calls are unchanged.
+- **`Movement` (HUD noise meter):** uses the same rule as the server, so a crouch-walk reads 0 and a walk reads what Freddy hears.
+- **Backup:** `ServerStorage.Backup_u24_FreddyQuietCrouch` (FreddyBrain, HuntPlanner, Movement).
+- **Tested solo in Studio:** walking 10 studs from him: server noise 0.54, he charged. Crouch-walking 10 studs from him for 6 s: server noise 0.00, he stayed on patrol, no damage. No new script errors.
+- **Not tested:** two players; how often his patrol now runs into players by chance.
+
+## 2026-12-06 00:53 ET: Night 2, the tutorial tape actually shows now, Foxy runs, new shovel (Night 2, saved, not published)
+quindejason: "the tutorial is very bad compared to Night 1. please fix anything u deem fit". Saved Night 2 version 198. Published: no.
+- **Why the tape was black:** most shots rendered pitch black (only scrap outlines showed). Four causes, each found by switching parts of the tape off while it played:
+  - a full-screen GUI that is fully opaque even for one frame (the opening fade, and the static burst at every cut) makes the engine stop drawing 3D, and the lamps then take seconds to come back. The 4% see-through switching card was not enough here either. Every full-screen cover now stays at least 25% see-through (`SEE`), so the next room already shows dimly behind "SWITCHING...". The black and flash frames are hidden when not in use;
+  - right after joining, the lamps don't light anything for a while. Skipping the arrival film ~7 s in left the stage black until ~16 s after join. The tape now holds a "SECURITY TAPE // NIGHT 2 · LOADING TAPE..." card until 17 s after join (`JOIN_SETTLE`), while it visits every shot (last one first, ending on the stage) and preloads the building and stand-ins (capped at 9 s);
+  - the IR lamp riding with the camera was re-aimed every frame, so the engine treated it as a moving light and the cove never lit up. It now only moves when the camera position changes;
+  - the warm-up re-asserts its camera every frame so no other script drags it back to the van.
+- **Better shots:** the stage camera is raised to the stand-in's eye line (he was cut off at the neck); the Foxy stand-in now sprints, slows and backs off using Foxy's real gait (`FoxyGait`) instead of sliding as a statue; scrap outlines (Highlights) are hidden while the tape plays and put back after; a longer switching card before the far cove cut.
+- **New shovel:** `ReplicatedStorage.ShovelModel` replaced with Night 1's (wood shaft, rubber grip tape, dark steel socket, steel blade, same offsets and materials, welded to the invisible `Grip`). Scripts unchanged; same contract. Old one in `ServerStorage.Backup_u7_N2Shovel`.
+- **Checked, nothing to do:** Night 2 already had the fading key list; Night 2 has no blink meter (no blink mechanic), so the smaller-meter change does not apply.
+- **Backups:** `ServerStorage.Backup_u6_N2Tape` (tape client + server + TutorialPuppets), `Backup_u7_N2Shovel`.
+- **Studio debug:** workspace attribute `DevTapeOff` (Studio only) skips parts of the tape's per-frame work by name (`grade`, `real`, `guis`, `vm`, `upd`); `DevTapeT` still holds a moment.
+- **Tested solo in Studio (skip path and full film):** stage, party room (Mangle), Balloon Boy and the lot shots lit and readable; the switching card shows the room behind it; the tape ends by itself and gives back the HUD, items and camera; shovel shows in hand after T. No new script errors.
+- **Not fully fixed / not tested:** Studio was rendering at ~15 fps on Automatic quality, so the lights rebuilt slowly after the long cut to the Pirate Cove: Foxy was still a dark shape ~5 s in on a full run (lit when held). A normal 60 fps client should be much faster, but that is untested. Not checked: a phone, several players, Foxy/Mangle/Balloon Boy outside and walking back in.
+## 2026-12-06 01:38 ET: Night 2, tutorial tape rebuilt to teach the counters, real animated animatronics, no yellow arrows (Night 2, saved, not published)
+quindejason: "its suppsoed to be a tutorial for how the players can interact with the animatronics and how they counter them", "animate mangle and all of the animatronics in the cutscenes", "get rid of the yellow arrows", "bonnie's face is literally MISSING". Saved Night 2 version 206. Published: no.
+- **Tape is now a counters tutorial, built like Night 1's:** a crew stand-in wearing the player's own avatar (own idle/walk/run) acts out each counter, with short captions and a key badge (`[F]`, `[E]`, `[SHIFT]`). Five shots:
+  1. **CAM 03:** Toy Bonnie only moves while nobody is looking.
+  2. **CAM 05:** Mangle on the ceiling freezes when faced. Flashlight makes it shriek and scurry off.
+  3. **CAM 08:** Foxy. Hold the beam until he backs into the cage.
+  4. **CAM 06:** hide in a locker (E). Balloon Boy can't take anything.
+  5. **CAM 01:** carry scrap up the van ramp to the Scrap Intake.
+- **Real animation, not statues:** the stand-ins are copies of the real models, driven by the real animation code.
+  - `ReplicatedStorage.MangleAnimator` and `ReplicatedStorage.BBAnimator` are the old `MangleView` / `BBView` bodies made reusable.
+  - `MangleView` / `BBView` are now thin wrappers, and in-game behaviour is the same.
+  - `FreddyView` also animates the tape's Bonnie (`_TapeBonnie`).
+- **Bonnie was red/brown:** the tape's colour grade plus `HorrorCC` added up to more than -1 saturation, which inverts colours. The tape now caps its grade so the total stays at -0.9 (`fitSaturation`).
+- **Bonnie's face was missing:** every part of the `TutorialPuppets.Bonnie` template was anchored, so the welded face parts stayed behind. The anchoring is now copied from the real `workspace.Bonnie`.
+- **Yellow arrows removed:** `StarterPlayerScripts.GateGuide` (the yellow lot chevrons) is disabled, not deleted.
+- **Other:** flashlight beam widened so it reads on camera. In the locker shot, three big decorative cable meshes (`N2__wire_lines.002_b`, `N2__black.002_b_a`, `N2__wire_purple.002_b_a`) are hidden on the client and put back after. `GameLoop` toast now says "Take it to the Scrap Intake in the van." Server `TAPE_MAX = 75`.
+- **Backup:** `ServerStorage.Backup_u8_N2TapeCounters` holds the old tape client and server, MangleView, BBView, FreddyView, GateGuide, GameLoop and TutorialPuppets.
+- **Tested solo in Studio, full natural run:**
+  - the stage shot is lit, with Bonnie's face present, correct colours, and him walking then freezing;
+  - Mangle crawls on the ceiling in its real pose and the beam shows;
+  - Foxy backs into the cage;
+  - the stand-in walks into the locker, the door shuts, and BB walks up;
+  - the lot/van shot plays;
+  - the tape ends by itself, the camera comes back and the hidden props come back.
+  - No tape script errors.
+- **Not tested:** a phone; several players; the tape at 60 fps on a real client.
+- **Existing warnings, unrelated to the tape:** archived mesh 7194767686 (the van's door `Handle`) and asset 203785492 "type does not match" (not referenced by any script or property found).
+## 2026-12-06 08:18 ET: Nights 1+2, playtest-feedback fixes: tape/blink/door for everyone, skip votes, empty hands, body value, spectator fullbright, van-roof spawn fix, bigger Night 2 entrance (saved, not published)
+quindejason pasted a playtest list (tape/blink/door missing for some players, taser text, body value, spectator fullbright, Bonnie flank range, shovel friendly damage, Night 2 entrance, van-roof spawns, empty hands, tutorial for everyone, no van opening in Night 2's intro, Foxy through the door in the Night 2 tape, vote to skip). Another Claude session did most of it before running out of context without logging; this entry logs its work (checked by diffing against its backups) and the rest. Saved Night 1 version 262 and Night 2 version 214. Published: no.
+- **Done by the earlier session (backups `Backup_u29_PlaytestFixes` in Night 1, `Backup_u9_PlaytestFixes` in Night 2):**
+  - Night 1 `BlinkService`: if anyone has `EyesReady`, every active player gets it (blinking for all on the first night).
+  - `TutorialTape` server + client: if anyone in the crew is new, the whole crew watches (`CrewTape`); late/roof spawns within 60 s are included; skip is a crew vote (`TapeSkips` / `TapeSkipped`). `ReplicatedStorage.SkipButton` gained a vote mode.
+  - `ArrivalCine` + `GameLoop`: the arrival film skips when more than half vote (`ArrivalSkips` / `ArrivalSkipped`). Night 2: `VAN_OPENS = false` (no van opening in the intro).
+  - Night 1 `DoorCut`: retries the cut 4 times and re-cuts on `DescendantAdded`; the Entrance model is Persistent (door still showing for some players).
+  - `CombatService`: friendly shovel hits 6 damage, 1.0 knockback; the taser miss text is gone; body value = 10 + what the player carried (`BodyValue`), paid out by `GameLoop`.
+  - `CombatClient`: empty hands is a stop in the T / wheel cycle ("EMPTY HANDS").
+  - Night 1 `BonnieBrain`: the blink teleport-behind is a chance (55% normal, 70% hard, 85% nightmare) and only within 12-40 studs.
+  - Night 2 tape: Foxy's cage gate swings open instead of Foxy walking through it.
+- **Added now:**
+  - **Spectator fullbright** (`StarterPlayerScripts.Spectate`, both nights): while spectating, Lighting is forced bright every frame (render step after other lighting scripts), fog off, colour correction/blur/depth of field and atmosphere off; everything is put back exactly on leaving spectate.
+  - **Van-roof spawn fix** (`ServerScriptService.VanSpawnFix`, new, same script in both nights): when a character appears above the van's cargo floor (Roblox lifts it when SafeSpawn is blocked), it is moved to the free spot in the cargo bay farthest from other players (checks at 0.15, 0.6 and 1.5 s).
+  - **Night 2 entrance bigger** (backup `Backup_u10_N2BigDoor`): the west opening went from about 6 wide by 8.6 high to 10.5 by 10.5. Brick shell, trim, stage-door leaves, sign, security camera, sidewalk, vestibule walls/ceiling/mat/lights and the wall colliders were all resized to match. The narrow inner swing door moved to `ServerStorage.Retired_u10_StageExitDoor`; Locker1 moved aside. A new visual wall `Facility.StageWall_u10` (dark base, green checker band, grimy concrete, steel door frame) replaces the cut map mesh around the door; `DoorCut`'s west rule now matches the wider opening.
+- **Tested solo in Studio:**
+  - Night 2: a blocked spawn landed at y 12.4 and was moved into the van; pathfinding walks through the new door; no script errors and no DoorCut warnings.
+  - Night 1: spectating turned fullbright on and leaving restored the night lighting exactly.
+  - Existing asset warnings only (archived 7194767686, 203785492 type mismatch).
+- **Not tested:** two or more real players (tape for everyone, the votes, roof spawns on a live server); the Night 1 door on a low-memory device; the new wall next to the mesh on a normal client.
+- **Not done:** Night 3 has none of these fixes.
+## 2026-12-06 09:03 ET: Night 2, fixed entrance doors, new back door, blinking, Toy Bonnie no longer slides, Mangle light fear, Mangle/Foxy up the van ramp, tutorial fixes (Night 2, saved version 219, not published)
+quindejason (with a screenshot of the entrance): "fix these doors", "add the blinking mechanic to this one too", "mangle is able to just crawl where the entrance is", "toy bonny is glitching b/c he is just able to slide", "fix foxy going back animation in the tutorial", "make it so that the tutorial shows toy bonnie is stealthy and their footsteps cannot be heard ... make them slower too", "make it so mangle can go up the ramp into the van and so should foxy", "add another entrance/back entrance", "make it so mangle is actually scared of light but if u hold it too long she goes after u ... it resets so she is scared again", "toy bonnie should not move when the player is looking at them outside even if they have their flashlight on". Backup of every touched script and model: `ServerStorage.Backup_u11_N2Feedback`. Published: no.
+- **Entrance doors:** the two STAGE DOOR leaves were the old 2.7-stud leaves left at odd angles in the widened 10.5-stud opening. Rebuilt at 4.75 x 10 studs, hinged on the outer jambs and propped open flat outward (`Entrance_u5.StageDoors`), door wedge moved.
+- **Back entrance:** the old north doorway at the end of room B's corridor (x -6..0, z 98-102.5) is open again as a deliveries door. Retired fills: `NorthWall.DoorFillBand/DoorFillUpper` and `Shell.FrontDoorFill` in `ServerStorage.Retired_u11_BackDoorFill`. The full collider plug is now a lintel over 8.6 studs. New `Facility.BackDoor_u11`:
+  - steel frame and two propped steel leaves;
+  - a concrete step with crates and a trash bag;
+  - a caged sodium lamp and a "DELIVERIES · EMPLOYEES ONLY" sign outside;
+  - a red EXIT sign inside;
+  - five path bollards round the north side to the lot.
+  - Pathfinding from the corridor to the van ramp succeeds (radius 1.75 and 2.5). `VanZone.DOORS` + `VanZone.nearestDoor()` list both doors.
+- **Blinking (ported from Night 1):** new `ServerScriptService.BlinkService`, `StarterPlayerScripts.BlinkMeter`, `ReplicatedStorage.Eyelids`; HUD key list shows "X Blink".
+  - Night 2 has no door scare, so the meter switches on 10 s after you enter the restaurant (everyone gets it once anyone has it).
+  - While your eyes are shut you are not watching: Toy Bonnie moves (BonnieBrain staredBy/watched and BonnieWatch skip blinking players) and Mangle stops freezing for you (MangleBrain facer, MangleAnimator seen report).
+  - X is also Drop body, same as Night 1.
+- **Toy Bonnie:**
+  - **Sliding:** the server moved him with a 5.7-stud leg (and 2.6x faster when unseen) while the client stepped with his real 4.0-stud leg. `Moving` is now published as the gait value whose foot speed equals his real speed (`animMv`). FreddyView only holds him locally while the server agrees he is within about 1.2 studs.
+  - **Slower:** chase 16.6 -> 12.0 studs/s, investigate 1.65 -> 1.35, unseen boost 2.6 -> 1.35.
+  - **Outside and in the lit entrance:** looking at him is enough to freeze him there; no torch needed (BonnieWatch `brightThere`).
+- **Mangle:**
+  - **Entrance crawl:** her climbable-wall finder counted the new lintel collider over the entrance as a wall, so she "climbed" up through the open doorway. Only walls that reach the floor count now.
+  - **Light:** scared straight away (0.45 s in a beam, was 2.4 s, and she no longer ignores light for 11 s after fleeing or once bold). Beam time builds glare, which drains slowly in the dark. Past 4.5 s she snaps (`MAngry`, a burst of static) and rushes whoever held the light, ignoring it, for 9 s or until she bites. Then the glare resets and she is scared again.
+  - **Ramp:** out on the lot she follows the ground (van ramp and cargo floor) instead of staying at floor height.
+  - **Doors:** she goes out by whichever door the target is nearest and comes back in by the door nearest her.
+- **Foxy:** follows the ground up the van ramp onto the cargo floor (`RootY` published). The van body is now solid to him (he could walk through its walls before), and his paths start and end at the right height.
+- **Tutorial tape:**
+  - Foxy now turns round and slinks back to the cage, feet matched to his speed. He used to glide backwards with forward-walking legs.
+  - Toy Bonnie captions: "look away, or [X] blink, and he comes for you." and "he makes no sound. you won't hear him coming."
+  - Mangle caption: "[F] it's scared of light... don't hold it there too long."
+- **Tested solo in Studio:**
+  - No script errors (only the known archived 7194767686 and 203785492 warnings).
+  - The blink meter appears after 10 s inside; X blinks (BlinkUntil set, eyelids close).
+  - Toy Bonnie's foot speed equals his body speed over 8 samples, and he still catches.
+  - Mangle's grid builds: 308 climbable wall spots.
+  - A character walks out of the back door and back in.
+  - Tape screenshots: Foxy walking back to the cage; the new Bonnie caption.
+- **Not tested:**
+  - Mangle's glare/anger loop in a real beam;
+  - Mangle or Foxy actually chasing someone up the ramp into the van;
+  - Mangle using the back door;
+  - Toy Bonnie freezing outside on a real client;
+  - several players;
+  - a phone.
+- **Not done:** Night 3.
+
+## 6 Dec 2026, 12:46 ET: Night 2 tape hides the hand flashlight on the loading card (quindejason's Claude)
+- quindejason: "get rid of the flashlight here". The player's own torch showed through the see-through "LOADING TAPE" card, because the tape only hid it once the footage started.
+- `StarterPlayerScripts.TutorialTape`: the loading-card loop now hides the camera viewmodel as well.
+- Checked in a playtest: the torch is hidden while the card shows, with no new errors. Saved as Night 2 version 220. Not published.
+
+## 6 Dec 2026, 13:05 ET: Lobby cha-ching, INVITE FRIENDS, SCAREDEX (quindejason's Claude)
+quindejason asked for a cha-ching on shop purchases, an invite button under PLAY worth 100 CR per friend, the locker removed from the left dock, and a SCAREDEX that logs each animatronic that jumpscares you (silhouettes and ??? until then, then a timestamp and a count).
+
+**Lobby (version 323, not published)**
+- **Cha-ching:**
+  - `LobbySfx` makes `SoundService.LobbyChaChing`: "Cash Register 2 (SFX)", asset 9113728049, measured at 1.72 s.
+  - It rings when a Robux pass or product purchase completes.
+  - `StoreClient` rings it when an Outfitters credit purchase goes through, but not when a Robux checkout merely opens.
+- **INVITE FRIENDS** (`QuickPlay`):
+  - New button under PLAY with a "+100 CR" chip; the PLAY panel moved up 40 px.
+  - It opens Roblox's invite prompt with launch data `ref:<userId>`.
+  - New `InviteService` pays the inviter 100 CR when a friend joins from it. Conditions:
+    - they really are friends (IsFriendsWith, checked on the server);
+    - the friend is new to the game (no PlayerCredits or NightProgress);
+    - the friend's account is at least 14 days old;
+    - the friend was never counted before (`ReferredBy_v1`);
+    - the inviter is under 10 paid friends (`Referrals_v1`).
+  - Pays through ShopService's ledger with the new `ServerStorage.CreditGrant` (receipt `invite-<friendId>`).
+  - Studio: set workspace attribute `DevRefFrom` to fake an invite. Nothing is saved in Studio.
+- **Dock:** LOCKER.EXE replaced by **SCAREDEX.EXE**.
+  - Titles are still worn and bought in the OUTFITTERS TITLES tab. The locker window code stays, opened only by a LockerPrompt.
+  - Eight cards:
+    - Freddy and Bonnie (Night 1);
+    - Toy Bonnie, Mangle and Foxy (Night 2);
+    - three classified Night 3 slots.
+  - Unlogged cards show a black pixel silhouette on a lit plate and ???. Logged ones show the colour head, the first scare's date and time (local) and "SCARED YOU xN".
+- New `ScaredexService` reads `Scaredex_v1` on join into the `Scaredex` JSON attribute.
+
+**Nights (Night 1 version 264, Night 2 version 222, not published)**
+- New `ScaredexService` in each.
+- Each Brain fires `ServerStorage.ScaredexHit(victim, model.Name)` right after its jumpscare: Night 1 Freddy and Bonnie; Night 2 Bonnie (Toy Bonnie), Mangle and Foxy.
+- One UpdateAsync per scare into `Scaredex_v1` (`{ [id] = { first, last, n } }`), with a 5 s de-dupe.
+
+**Backups**
+- Lobby: `Backup_u27_ScaredexInvite`.
+- Night 2: `Backup_u12_Scaredex`.
+- Night 1: `Backup_u30_Scaredex`.
+
+**Tested**
+- Night 2: a fired scare saved Mangle x1 (a doubled fire counted once). The lobby then read it, and SCAREDEX showed Mangle with date, time and count, with the rest as silhouettes. The test record was removed afterwards.
+- The cha-ching sound loads and plays.
+- CreditGrant raised the Studio balance by 100.
+- No new errors.
+
+**Not tested**
+- The real invite prompt and payout: Studio can't send invites, so this needs a published test with a friend.
+- A real Night 1 jumpscare: the Night 1 service wasn't playtested.
+- An Outfitters purchase ringing through the UI.
+- Phone layout.
+
+## 6 Dec 2026, 13:24 ET: SCAREDEX uses the real 3D models; lobby dev commands (quindejason's Claude)
+- quindejason: "fix their pixel art versions they should look really polished like the real thing". The SCAREDEX cards now render the game's actual animatronic models live in ViewportFrames.
+  - **Models:** `ReplicatedStorage.ScaredexModels` holds static, anchored copies of Night 1's Freddy and Bonnie and Night 2's Toy Bonnie, Mangle and Foxy.
+    - They were rebuilt in the lobby from each night's MeshParts (mesh id, texture, size, pose, colour, material) with AssetService:CreateMeshPartAsync. No uploads.
+    - Each model's pivot sits at its head.
+  - **Framing:** each card fits its camera to the parts near the head, so you get a head-and-shoulders portrait without the T-pose arms. Mangle and Foxy are shot from −Z, where their faces are.
+  - **Locked cards:** the same render tinted pure black, so the silhouette is the real model's shape.
+  - **Night 3 slots:** a dark "?" plate.
+  - The 12×12 pixel heads were removed from `LobbyComputer`.
+  - **If a night's model changes,** rebuild its copy here; the copies don't update themselves.
+- quindejason: "also update dev commands to be fit". Lobby DevPanel (F2) has new sections, all preview-only (nothing saved, no credits):
+  - **SCAREDEX.EXE:** Log all five, Log one more, All silhouettes, My real log.
+  - **Invite friends:** Fake friend joins (toast plus count), Max out, Reset count.
+  - **Sounds:** Cha-ching.
+  - The server side is in `DevTools`.
+- Lobby version 325, not published. Checked in screenshots, with logged and silhouette cards side by side. No new errors. Not checked on a phone.
+
+## 6 Dec 2026, 13:28 ET: Outfitters booth forward, lamp moved left (quindejason's Claude)
+- quindejason: "move this lampost a little to the left and the shop a bit more forward".
+- `Lobby.Outfitters`: pivot moved from (68.34, 6.35, 22) to (65.34, 6.35, 22), 3 studs toward the spawn.
+- `Lobby.Lamps.LampE`: moved from (57.6, 2.1, 16) to (57.6, 2.1, 9), 7 studs to the left as seen from the lot, so it no longer stands in front of the sign or inside the booth's new front.
+- Nothing in the scripts uses fixed coordinates for the booth: the shopkeeper, lights and prompt are all inside the model. Checked in a screenshot. Lobby version 326, not published.
+
+## 6 Dec 2026, 13:44 ET: Analytics funnels updated (quindejason's Claude)
+- quindejason: "update funnels NOW". The onboarding funnel only had "Joined the lobby" in the lobby, had no tutorial-tape step, and Night 2 still called leaving the van "Went through the time gate".
+- New onboarding funnel (first-time players, each step counted once), Creator Dashboard > Analytics > Funnels:
+  1 Joined the lobby, 2 Stepped into an elevator, 3 Left for a night (lobby `JourneyService`);
+  4 Arrived in a night, 5 Watched the tutorial tape, 6 Left the van, 7 Picked up first scrap, 8 First deposit, 9 Met the quota, 10 Saw the results, 11 Chose the next night (Night 1 and Night 2 `JourneyService`, same list in both).
+- New "Lobby" funnel (every lobby visit): joined, stepped into an elevator, left for a night. The lobby steps watch the `Queue` and `QueueDeparting` attributes QueueService already sets; QueueService itself is unchanged.
+- The tape step fires when `WatchingTape` goes from true to cleared (finished or skip vote). It is onboarding only: the every-run Night1/Night2 funnels keep their 7 steps, because returning crews don't see the tape.
+- Old onboarding data used steps 2-8 for the night steps, so the dashboard mixes old and new numbering until the old events age out.
+- Tested in Play in all three places: the events fired at each step, with no errors. Saved: Lobby version 327, Night 1 version 265, Night 2 version 223. Not published. A Night 3 place needs the same JourneyService.
+
+## 6 Dec 2026, 14:09 ET: REWARDS.EXE rebuilt with playtime, daily claim, skips and group rewards (quindejason's Claude)
+- quindejason asked to add the REWARDS window from a screenshot. Answers: "give it the FAZ OS look, with symbols/pixel art pictures of things being offered, also add hourly rewards such as coins/taser +1/ and maybe a +1 ticket"; tabs: Playtime; skips: build them, Claude adds IDs later; group: Zesty Bacon Studios.
+- **Window** (lobby `LobbyComputer`, REWARDS.EXE section rewritten): 780x560 FAZ-OS window. Tabs DAILY / PLAYTIME / MILESTONES. Wallet top right (banked tasers, tickets). 12x12 pixel-art glyphs drawn from Frames: coin, taser, ticket, bacon (group). A red badge on the dock icon counts rewards ready to claim. Claims pop the icon, flash the tile and ring the cha-ching.
+  - DAILY: the 7-day streak is now claimed with a [ CLAIM DAY n ] button instead of being paid on join. A countdown shows until the next one. The group card has JOIN (GroupService prompt) and +100 CR claim.
+  - PLAYTIME: 8 rewards for minutes played today (UTC). 5m 50 CR, 15m +1 taser, 30m 100 CR, 45m +1 ticket, 1h 150 CR, 90m +1 taser, 2h 250 CR, 3h +1 ticket. Each tile has a progress bar, then CLICK TO CLAIM, then CLAIMED. SKIP NEXT and SKIP ALL buttons.
+  - MILESTONES: unchanged.
+- **New `ReplicatedStorage.RewardsConfig`:** every number above. Skip product ids are 0 (shown as COMING SOON on live servers, free in Studio); suggested prices are 25 and 99 R$. GROUP_ID 0 means the creator group (607989950).
+- **New `ServerScriptService.RewardsService`:**
+  - `LobbyRemotes.RewardsAction` handles play, daily, skip and group requests. All are checked on the server, with a busy flag and a rate limit.
+  - Store `Rewards_v1` holds `{day, base, claimed bitmask, skip, tickets, group, rc}`. Minutes today = `TimePlayed` minus `base` (the total at your first lobby visit of the UTC day), so night time counts.
+  - Each claim is marked first, then paid. If paying fails the mark is undone.
+  - Credits go through `CreditGrant` (receipts `play-<day>-<i>`, `group-join`). Tasers go to `ItemGrants_v1 {taser}`. Tickets are stored in `Rewards_v1`.
+  - `ServerStorage.RewardsReceipt` handles skip purchases, idempotent by PurchaseId.
+  - `ServerStorage.RewardsDev` backs the Studio previews.
+  - Studio saves nothing (session only).
+- **`ShopService`:**
+  - The daily bonus is split. On join it only reads the streak (`DailyReady` attribute); `ServerStorage.DailyClaim` pays. Studio claims are session-only (`DevDailyReal` reads the real record).
+  - `DailyClaim` JSON gets `quiet = true`, and `DailyBonus` skips its pop-up card for those claims.
+  - ProcessReceipt forwards non-pack products to `RewardsReceipt`.
+- **`QueueService` `depart`:** group members (`InGroup`, from a fresh `GetGroupsAsync` check) get +25 CR per departure. The receipt is `grp-<tag>-<userId>`.
+- **`PlaytimeService` (lobby):** sets `TimePlayedLoaded` once the saved total has loaded, so the daily base is never taken from a half-loaded total. Night 2 had no PlaytimeService, so a copy was added; Night 2 time now counts for the board and the rewards.
+- **Nights 1 and 2: new `RewardItems`.** Banked taser charges are added on top of the free charge when a night starts (`Night` attribute), or on arrival during a running night, up to TaserMax 5. The rest stays banked. One UpdateAsync takes the charges before they are given. In Studio, `workspace.DevTaserBank = n` simulates n banked charges.
+  - Found while testing: adding them on arrival was wiped, because CombatService resets everyone to 1 when the night starts.
+- **Dev panel:** a new REWARDS.EXE section (+15 min playtime, reset ladder and daily, toggle in-group), through DevTools `rw_time`, `rw_reset` and `rw_group` (Studio only).
+- **Tested in Play:**
+  - The daily claim paid +40 and a second claim was refused. A locked reward was refused, and so was a bad index.
+  - After +15 min, rewards 1 and 2 paid. SKIP NEXT and SKIP ALL unlocked the rest. The tickets were counted and the group +100 paid once.
+  - Credits went 659 → 949, then 1,099 after a real mouse click on a tile.
+  - Screenshots of both tabs look right.
+  - Night 1: bank 2 gave 3 charges. Night 2: bank 6 gave 5 charges with 2 left. No new errors.
+- **Not tested:** real DataStore writes (Studio is session-only), a Robux skip purchase (no product yet), the live group prompt, the +25 departure bonus on a live teleport, and phone layout.
+- Backup `Backup_u28_Rewards`. Saved: Lobby version 330, Night 1 version 268, Night 2 version 226. Not published.
+- **Before publishing:**
+  - Night 3 needs `RewardItems` and `PlaytimeService` when it exists.
+  - quindejason to create the two skip products and paste the ids into RewardsConfig.
+  - What tickets do is still to be decided.
+
+## 7 Dec 2026 01:21 ET, quindejason's Claude: skip products wired (Lobby version 331, not published)
+- quindejason created the two developer products: Skip Next Reward (25 R$) and Skip All Rewards (99 R$). Their ids are now in `ReplicatedStorage.RewardsConfig.PRODUCTS` (`skip_one`, `skip_all`). Both checked with GetProductInfo (names and prices match).
+- Tested in Play: SKIP NEXT opens the real checkout prompt. A test receipt for skip-next unlocks one reward (skip 0 → 1). Sending the same receipt again changes nothing. A skip-all receipt unlocks all 8. No new errors.
+- Not tested: a real Robux purchase on a live server.

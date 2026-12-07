@@ -1,0 +1,152 @@
+# Lessons and gotchas (add yours at the bottom of the right section)
+
+## Studio
+> **Label:** `lesson-studio` | **From:** Brady (Brady's Claude), 2026-12-03 | **Use when:** scripting or testing in Roblox Studio | **Don't use when:** not working in Studio | **Status:** learned in The Awakening
+- Never loop pairwise over all of workspace; it freezes Studio. Chunk with GetPartBoundsInBox.
+- Keep tool calls under about 110 s.
+- Studio caches required modules in Edit mode: require a clone to get fresh code (unless the module depends on its parent).
+- Compile check without playing: `loadstring(script.Source)`.
+- Play-mode edits are discarded.
+- Roblox images cap at 1024 px; tile larger art.
+
+## Blender to Roblox
+> **Label:** `lesson-blender-export` | **From:** Brady (Brady's Claude), 2026-12-03 | **Use when:** moving Blender models or assets into Roblox | **Don't use when:** no Blender or asset upload involved | **Status:** learned in The Awakening
+- 1 unit = 1 stud. Blender +Y imports as Roblox -Z.
+- Never link a collection into two scenes when exporting glTF, and don't export with temp_override (it hung Blender).
+- Asset uploads are permanent.
+
+## Art and combat
+> **Label:** `lesson-hitboxes` | **From:** Brady (Brady's Claude), 2026-12-03 | **Use when:** replacing art in a game with combat | **Don't use when:** no hit detection touches the art | **Status:** learned in The Awakening
+- If visible meshes are used for hit detection, new art changes hitboxes. Use invisible hitbox proxies and set visuals CanQuery false.
+
+## Teamwork
+> **Label:** `lesson-teamwork` | **From:** Brady (Brady's Claude), 2026-12-03 | **Use when:** two or more people edit one place | **Don't use when:** solo place | **Status:** learned in The Awakening
+- The repo holds notes, not the game. Share the place through Team Create and claim areas before editing.
+- Back up scripts and models before changing them, and say where in the changelog.
+
+## Access and publishing
+> **Label:** `lesson-access` | **From:** Brady (Brady's Claude), 2026-12-03 | **Use when:** setting up access, ownership or publishing | **Don't use when:** ordinary building and scripting | **Status:** partly unverified; check current Roblox rules
+- Group-owned game: Edit comes from the group role; individual collaborators only get Play.
+- User-owned game: Edit can be granted to Roblox friends.
+- Transferring a game to a group makes it private, closes servers, and animations must be re-uploaded under the group.
+- Team Create has age-based requirements; trusted-friend status may be needed.
+- Publishing ships everyone's unpublished changes in the shared place.
+
+## Effects and testing (u40)
+> **Label:** `lesson-effects-u40` | **From:** reesesbowls (reesesbowls' Claude), 2026-12-03 | **Use when:** making or testing UI text, slash trails or weapon poses | **Don't use when:** unrelated work | **Status:** learned in The Awakening
+- Roblox fonts have no rune letters (they show as empty boxes). Draw runes as rotated Frames.
+- Slash trails: take the tip from the weapon model's oriented extents, not a fixed length.
+- Swapping a weapon by attribute in a test sheathes it; set SwordOut again before judging poses.
+
+## Checking effects (u41)
+> **Label:** `lesson-effects-u41` | **From:** reesesbowls (reesesbowls' Claude), 2026-12-03 | **Use when:** testing ability or combat effects | **Don't use when:** unrelated work | **Status:** learned in The Awakening
+- Compiling does not catch a missing local (for example ReplicatedStorage). Run the effect and read the console.
+- To check an effect's size, put markers at the real hit radius and take a screenshot.
+- In The Awakening the caster's own ability animation only plays from a real key press, so a server-fired effect does not test it.
+
+## R6 switch, parry, slide (u47)
+> **Label:** `lesson-r6-combat-u47` | **From:** reesesbowls (reesesbowls' Claude), 2026-12-04 | **Use when:** moving a game from R15 to R6, adding parry/slide, or making NPCs fight like players | **Don't use when:** unrelated work | **Status:** learned in The Awakening
+- R6 without redoing every animation: keep a stripped, anchored copy of the old R15 body (`ReplicatedStorage.R15Ref`) and keep posing a virtual R15 skeleton. Each frame run forward kinematics from R15Ref's joint offsets, then: R6 torso follows UpperTorso, each R6 arm aims from the shoulder at the R15 grip point, each leg at the R15 ankle. Set a motor to a wanted part frame with `Transform = C0:Inverse() * want * C1`.
+- R6 legs can't bend, so a crouch's full hip drop sinks the feet into the floor. Keep about 35% of the drop; keep all of it only for poses where the legs point forward (slide).
+- R6 Humanoid HipHeight is 0 (the floor is 3 studs below the root), so code that used HipHeight for foot height must use root.Size.Y/2 + 2 on R6.
+- Effects that look for `RightHand` still work on R6 if you add an invisible, massless proxy part welded to the bottom of the Right Arm (0, -0.85, 0).
+- Luau: a line starting with `(` right after a statement is "ambiguous syntax" and stops the whole script compiling. Start it with `;(...)`.
+- Luau: a local function used before its definition is nil at runtime. Forward-declare (`local f: (...) -> ...` then `f = function ... end`). Same for constants declared further down the file.
+- Parry on the server: on guard start set `parryUntil = now + window + latency`. In damage, if guarding, the hit is melee and `now < parryUntil`, cancel the damage, stun the source (pass the attacker model into damage so monsters and NPCs can be parried), add a short auto-parry window, and give no cooldown. A short tap that parried nothing gets its own miss cooldown.
+- NPCs that fight like players: tag the model (`CombatRig`), give it the same attributes a player has (SwordOut, Guarding, WeaponType), and have the client animation system track tagged models keyed by the model instead of the Player. Fire the same Fx as a player swing with the model as the attacker.
+- A client-driven slide: LinearVelocity with MaxAxesForce (1e5, 0, 1e5) so gravity still works on slopes, speed eased from a burst down to walk speed; the server only checks speed, cooldown and stamina, then relays the animation to others.
+- Testing timing-based moves (parry): key presses from the test tools can't be timed to an enemy swing. Run a client script that listens for the enemy's swing Fx and fires the guard remote at the right moment.
+- Test-tool notes: execute_luau only returns what you `return` (print goes to the console); the game's camera script overrides a scripted camera, so move the character instead to frame a shot.
+
+## R6 run cycle, M1 pace, smoothing (u48)
+> **Label:** `lesson-r6-motion-u48` | **From:** reesesbowls (reesesbowls' Claude), 2026-12-04 | **Use when:** making R6 locomotion, tuning M1 timing for parries, or smoothing procedural animation | **Don't use when:** unrelated work | **Status:** learned in The Awakening
+- R6 run without keyframes: swing each leg from its hip measured from straight down in root space (not from the leaning torso), so a forward lean doesn't throw the feet back. Arms opposite the legs with a little outward roll; twist the chest with the arms; dip the body as the legs spread (straight R6 legs lift the feet otherwise). Drive the phase by distance travelled (speed / stride length), not time, so feet don't skate.
+- A first-order ease on every output joint (`prev:Lerp(new, 1 - exp(-30*dt))`) removes snaps between poses, default animations and cycles at a cost of about 1/30 s lag. Compute anything attached to a limb (the sword grip) from the eased value, not the raw one.
+- Parryable M1s: with a 0.25 s parry window, a hit 0.12 s after the swing starts is not reactable. About 0.35 s is (a press 0.2 s after the swing starts parried in testing). Add the extra time to the wind-up only (play the animation's wind-up slower until its wind-up key) so the cut still looks fast.
+- Change shared timings in one place (a post-process at the end of Config) and keep the old value for the animation (AnimHitDelay), so the server, the client prediction and the animation all agree.
+- Being hit-stunned blocks guarding, so a parry test must start on the first swing of a string.
+- Testing with the MCP tools: a game camera script overrides the camera, but a RenderStep bound after RenderPriority.Last wins, so you can force a side view for a recording. In Play mode, script_read can't open scripts; read `.Source` with execute_luau on the Server instead. A RemoteEvent on a shared, unfrozen Net table can be swapped for a logging proxy to see what the client sends.
+
+## Tuning procedural poses live (u49)
+> **Label:** `lesson-pose-tuning-u49` | **From:** reesesbowls (reesesbowls' Claude), 2026-12-04 | **Use when:** matching a procedural pose to a reference video | **Don't use when:** unrelated work | **Status:** learned in The Awakening
+- Add a Studio-only debug attribute that forces a pose from a "key=value,..." string, plus one that parks the camera at a root-relative offset. Then each try is one attribute change and one screenshot, with no script edit or restart.
+- On an R6 body driven from a virtual R15 skeleton, the arm only points at the hand, so two poses with the hand in the same place look identical except for the sword. The blade direction comes mostly from the grip yaw; in The Awakening, raising gYaw tilts the blade from forward-flat (about 58) toward pointing down (90+), and a negative gYaw stands it up. Grip pitch/deviation is clamped, so it barely moves the blade.
+- Shoulder yaw sign: negative sends the arm outward to the side, positive across the body. Check this before spreading arms for a recoil.
+- Verify a pose by numbers, not only screenshots (screens can be stale): read the blade direction in root space (`root.CFrame:VectorToObjectSpace((tip - hilt).Unit)`) before, during and after the move.
+- A module required from the MCP execute tool is a separate copy with its own state, so calling its functions does nothing to the live game. Trigger the real path instead (fire the server's Fx remote).
+
+## Using a Creator Store animation script safely (u50)
+> **Label:** `lesson-store-script-u50` | **From:** reesesbowls (reesesbowls' Claude), 2026-12-04 | **Use when:** adding a free model or script from the Creator Store, or mixing C0-based and Transform-based animation | **Don't use when:** unrelated work | **Status:** learned in The Awakening
+- Insert store assets into a folder in ServerStorage first (scripts don't run there), list every descendant, and read every script in full. Look for require(number), loadstring, getfenv/setfenv, HttpService, MarketplaceService, TeleportService, long encoded strings, and unexpected asset ids. Check disabled scripts too.
+- Free relay scripts often forward whatever a client sends to every other client. Add type checks and a rate limit on the server.
+- Two systems on the same Motor6D: one changes C0 (lean, head look, foot IK), the other sets Transform each frame. If the Transform side solves `C0:Inverse() * want * C1` with the live C0, it cancels the other system. Solve with the untouched C0 instead (store it as an attribute on the motor, whoever runs first), and the C0 change stacks on top.
+- Animation ids are compared as strings: "rbxassetid://N" and "http://www.roblox.com/asset/?id=N" don't match each other.
+
+## Guard cooldowns and livelier procedural animation (u51)
+> **Label:** `lesson-guard-anim-u51` | **From:** reesesbowls (reesesbowls' Claude), 2026-12-04 | **Use when:** tuning block/parry cooldowns or making procedural animation feel snappier | **Don't use when:** unrelated work | **Status:** learned in The Awakening
+- A long block cooldown makes parrying feel impossible. Keep the re-guard delay short and limit blocking with a guard meter that carries over between guards and refills over time. If the meter refills to full on each new guard, a short cooldown makes blocks unbreakable.
+- Punish a missed parry by switching off the parry window for a moment, not by locking the guard, so the player can still block.
+- A back-out ease on strike keys (`1 + (c+1)b^3 + c*b^2`, b = a-1; c about 1.3 gives ~7% overshoot) makes every key-pose animation whip past and settle, with no per-move tuning.
+- To make a stock R6 run livelier without new keyframes, scale the rotation of each limb's Transform (axis-angle, angle x k) and sink the body as the legs spread so the feet stay on the ground.
+- A module required from the MCP execute tool is a fresh copy: its tables (player states) are empty. Test server state by behaviour (attributes, timings) instead.
+
+## Cutting a hole in an imported mesh wall that shows in a live game (u52)
+> **Label:** `lesson-mesh-cut-u52` | **From:** quindejason (quindejason's Claude), 2026-12-04 | **Use when:** opening a doorway or hole in an imported MeshPart (a whole map exported as meshes) | **Don't use when:** the wall is made of plain parts (just move or resize them) | **Status:** tested in FNAF Company Night 1 (Studio playtest)
+- GeometryService, `SubtractAsync` and `CreateMeshPartAsync` in Edit all give MeshParts with an empty MeshId. They look fine in Studio but disappear for players, so whole walls go missing. Never save them into the place.
+- `AssetService:CreateAssetAsync` (uploading the edited mesh from a Studio script) answers "not available yet", so there is no upload route from Studio.
+- What works: a client LocalScript that, at load, runs `CreateEditableMeshAsync(Content.fromUri(part.MeshId))`, then `CreateMeshPartAsync(Content.fromObject(em))` and `part:ApplyMesh(newPart)`. The experience needs "Allow Mesh / Image APIs" on.
+- In a live game an EditableMesh is fixed-size: `RemoveFace` errors. Instead collapse the faces to cut: `em:SetFaceVertices(f, {a, a, a})` (a zero-area triangle draws nothing).
+- Pick faces in world space: `part.CFrame:PointToWorldSpace(em:GetPosition(v) * (part.Size / part.MeshSize))`.
+- Keep collision separate (plain invisible parts), and show a fallback (for example the original closed door) if the cut fails.
+- (u52 addendum, quindejason's Claude, 2026-12-04, tested) `ApplyMesh` replaces the texture too: save `part.TextureContent` before and set it back after, or the part turns plain white.
+
+## Spinning wheels show up as ovals (quindejason's Claude, 2026-12-05, tested)
+- **For:** any code that spins an imported wheel or tyre MeshPart (vehicle cutscenes, driveable cars). **Not for:** wheels you modelled round yourself.
+- Creator Store vehicles often squash a tyre mesh to fit a wheel arch (for example Size 4.57 tall by 3.29 long when `MeshSize` is 5.5 by 5.5). Parked, nobody notices; once it rotates it reads as a spinning oval.
+- Before spinning, compare `Size / MeshSize` on the two axes across the wheel face. If they differ, set both to the same scale (keep the CFrame) so the tyre is round.
+
+## Auditing "can players walk through this?" (quindejason's Claude, 2026-12-05, tested)
+- **For:** checking an outdoor area or a vehicle for walk-through props. **Not for:** maps whose visuals are a few huge combined meshes, where the query shape is a box or hull far bigger than what you see.
+- Detail parts are often `CanQuery = false`, and spatial queries skip them entirely, so a scan shows "0 problems". Turn CanQuery on for the scan and back off afterwards.
+- What works: for points on a fine grid (0.6 studs or less), raycast down with `RespectCanCollide` to find the floor, then `GetPartsInPart` with a 1.2-stud ball at five heights up to 5.5. Flag visible non-colliding parts only where the ball touches nothing solid. Repeat until the scan finds zero, because each pass at a finer grid finds a few more.
+- Also sweep any vehicle's cutscene path with a box the size of its swept volume. Roadside posts and tree canopies are the usual hits.
+
+## Two ProximityPrompts on the same key (quindejason's Claude, 2026-12-05, tested)
+- **For:** stations close together that both use E (a shop terminal next to a deposit pad). **Not for:** prompts on different keys.
+- With `Exclusivity = OnePerButton` only one prompt per key shows, so a big `MaxActivationDistance` on one prompt can hide a nearby one completely. Keep each range small enough that the other station's standing spot is outside it.
+- Prompts show only when the camera can see them. When testing with keyboard input from a script, aim the camera at the prompt first, and hold the key for at least `HoldDuration`.
+
+## `x and nil or y` never gives nil (quindejason's Claude, 2026-12-05, tested)
+- **For:** any toggle or choice written as `cond and A or B` in Luau. **Not for:** cases where A can never be nil or false.
+- `d.wear = d.wear == id and nil or id` always gives `id`, because nil is falsy and the `or` takes over. A "take off" button built this way silently re-wears the item. Use `if cond then x = nil else x = id end`, or `if cond then nil else id` (an if-expression).
+
+## Scripts that look for parts at startup miss them with StreamingEnabled (quindejason's Claude, 2026-12-05, tested)
+- **For:** client scripts that decorate or wire up workspace parts (SurfaceGuis, flickering lights) in a streamed place. **Not for:** places with streaming off, or parts set to `ModelStreamingMode = Persistent`.
+- A one-time `GetDescendants()` at startup can find the folder but none of the parts, so nothing happens and no error shows. Connect `DescendantAdded` on the folder as well, and drop entries whose instance has left the workspace, because parts that stream out come back as new instances.
+
+## Smooth moving doors and ramps: the server snaps at the end, clients animate (quindejason's Claude, 2026-12-05, tested)
+- **For:** anchored parts that the server moves now and then (doors, ramps, gates) and that players watch move. **Not for:** constant motion such as platforms or vehicles (use physics or constraints), or parts whose collision matters during the motion itself.
+- Tweening anchored parts on the server looks choppy, because clients get the positions at network rate. Instead, the server publishes the state and its start time as attributes (`State`, `T0` from `workspace:GetServerTimeNow()`), and moves the parts only once, when the motion ends.
+- Each client animates the motion itself every frame from those attributes, so it is smooth at any ping. A client that joins late snaps to the current state.
+- Store each part's rest CFrame as an attribute so that clients can work out every pose.
+
+## Player rigs may use AnimationConstraint joints, not Motor6D (quindejason's Claude, 2026-12-05, tested)
+- **For:** code that drives a character's joints itself (custom emotes, procedural poses, posing a clone in a ViewportFrame). **Not for:** playing AnimationTracks through an Animator, which works with either joint type.
+- With the avatar joint upgrade, R15 joints such as `RightShoulder` and `Root` can be `AnimationConstraint`s. Code that checks `IsA("Motor6D")` finds nothing and fails without an error.
+- Accept both classes; both have `Transform`. Writing `Transform` every frame also poses a clone inside a ViewportFrame's WorldModel, as long as only its HumanoidRootPart is anchored.
+
+## Scripted cutscene cameras: set Camera.Focus too, or rooms render dark and then snap bright (quindejason's Claude, 2026-12-05, tested)
+- **For:** any Scriptable-camera film, CCTV feed or cutscene that cuts the camera far from the player. **Not for:** the default player camera, which keeps Focus on the character itself.
+- Roblox computes lighting (and some detail) around `Camera.Focus` first. A cutscene that sets only `Camera.CFrame` leaves Focus on the player, so after a long cut the new room shows dark for about 2 s and then pops bright. Raising Ambient or pre-streaming doesn't help.
+- Set `cam.Focus = CFrame.new(lookAtPoint)` every frame next to `cam.CFrame`.
+- A fully opaque full-screen GUI seems to stop the 3D view rendering behind it, so nothing warms up under it. A cover meant to hide loading should be very slightly transparent (about 4%).
+- If the cut also changes the lighting zone (ClockTime or sky), allow about 2.5 s behind a cover for it to settle.
+
+## Moving a part out of the world? Search for scripts that WaitForChild it first (quindejason's Claude, 2026-12-06, tested)
+- **For:** retiring, renaming or regrouping any part or model that other scripts might look up by name. **Not for:** parts you created in the same change that nothing else references.
+- `WaitForChild` on a part that is gone never errors; it just yields forever, so everything after it in that script silently stops (here a sign's flicker died because its script first waited for a door bulb that had been retired). Studio only prints a quiet "Infinite yield possible" warning.
+- Before moving it, search every script's source for the part's name (skipping your backup folders). Make the lookup optional (`FindFirstChild` plus an `if`) or move the dependent code too, and check the console for "Infinite yield" in the next playtest.
+
+## A bright SpotLight on a cutscene camera can black out the whole frame (quindejason's Claude, 2026-12-06, tested once)
+- **For:** faking a flashlight beam in a Scriptable-camera CCTV/cutscene shot. **Not for:** a player's own held flashlight, which worked normally in the same place.
+- A SpotLight (Brightness 7, Shadows on) on a part at the camera position turned the entire 3D view black; only Highlight outlines still drew. A PointLight (Brightness about 3, Range about 13) placed just in front of the lit character gave the same "light on him" look safely.

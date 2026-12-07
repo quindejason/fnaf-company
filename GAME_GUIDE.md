@@ -1,0 +1,65 @@
+# FNAF Company: full game guide
+
+Started 3 Dec 2026 by quindejason's Claude. **Mostly empty so far.** The owner (quindejason) fills in the pitch and design; any Claude updates this file as the game takes shape.
+
+## 1. Pitch
+_To be written by quindejason: what the game is, who it's for, what makes it fun._
+
+## 2. Core loop
+**New direction (quindejason, 3 Dec 2026 23:03 ET), replacing the portal with its cooldown:**
+- **Story:** your crew rides a van to the pizzeria. The van is parked in the parking lot outside the restaurant.
+- **Getting out:** a door in the restaurant opens onto the parking lot. The portal and its cooldown are removed.
+- **Depositing:** players carry scrap out to the van and deposit it there. The van is where deposits and van-related actions happen.
+- **Not safe outside:** animatronics can follow players out of the restaurant into the parking lot, so trips to the van are a risk.
+
+**Answers (quindejason, 4 Dec 2026 11:00 ET):**
+- **Scrap machine:** scrap is deposited in a scrap machine inside the van.
+- **Leaving:** after a couple of rounds, the crew gets into the van and actually drives it away. Driving the van is how the run ends.
+- **Chasing:** animatronics can chase players all the way to the van.
+- **Must not happen:** animatronics staying stuck outside the whole time. They need a way back into the restaurant.
+
+**Fix for animatronics stuck outside (approved by quindejason, 4 Dec 2026 11:10 ET; numbers adjustable):**
+- **Give up:** an animatronic outside stops chasing when it loses sight of every player for about 8 seconds, or when its target gets into the van.
+- **Time limit:** each animatronic may stay outside for at most about 40 seconds per trip. After that it heads back whatever it is doing.
+- **Going back:** it walks back through the restaurant door to a spot just inside, then returns to its normal patrol or route.
+- **Stuck check:** if it hasn't moved for about 5 seconds while heading back, it is teleported to the spot just inside the door, out of every player's view.
+- **Limit:** at most 1 or 2 animatronics outside at the same time, so the restaurant never empties.
+
+**More answers (quindejason, 4 Dec 2026 11:03 ET):**
+- **Rounds:** Night 1 has about 3 quotas. The crew deposits scrap to meet each quota in turn; after the third, they can leave in the van.
+- **Van not safe:** animatronics can reach and attack players inside the van.
+- **Leaving:** the whole crew must be in the van before it can leave.
+- **Drive-off cutscene:** when the van leaves, a cutscene shows it driving off into the distance, then the results screen appears.
+
+**Final answers (quindejason, 4 Dec 2026 11:10 ET):**
+- **Return rule:** approved as written above.
+- **Dead players:** the living crew can drive off without them. "Whole crew in the van" means every player still alive.
+- **Quotas per night:** Night 1 has 3, Night 2 has 4, Night 3 is still being worked out.
+
+**As built in Night 1 (quindejason's Claude, 4 Dec 2026 11:50 ET; choices Claude made are marked "Claude's choice", easy to change):**
+- **Door and lot:** the back door is at the north wall of the restaurant (x 5.4 to 13.4). It leads to a fenced parking lot with the van; a road runs north from the lot's gate into the fog.
+- **Van:** the scrap intake, supply terminal and quota board sit inside the van's cargo bay. Players spawn in the van. Being in the van is the "base" (Zone "Hub") for shop and upgrade purchases and body recovery.
+- **Quotas:** Night 1 has 3 quotas met in turn (`QUOTAS_BY_NIGHT` in GameLoop). Each new quota brings fresh scrap, a timer reset and a credit bonus, as Endless shifts did. The Endless keep-going/clock-out vote no longer runs.
+- **After the last quota:** "GET TO THE VAN". Once every living player is in the cargo bay for 4 seconds, the van leaves (Claude's choice). There is a 120-second dawn timer (Claude's choice): at 0 the van leaves with whoever is aboard, and if nobody is aboard the night is lost. This stops one idle player from holding everyone hostage.
+- **Van not safe:** (changed by quindejason, 5 Dec 2026) animatronics follow their target into the van and can attack inside. The counter is the van's rear ramp: anyone inside can fold it up from the panel on the left wall. While it is up, an animatronic outside gives up on a target in the van; one already inside stays. It holds for 20 s, then drops and needs 15 s to cool, and it won't lift onto someone standing on it. Closing it can shut crewmates out, which is the intended risk. Built: `ServerScriptService.VanRamp`, `VanRampFx`, `OutsideRule.sealedOut`.
+- **Freddy is blind** (quindejason, 5 Dec 2026): he finds players only by sound and catches by touch. Standing still and quiet near him is safe; noise within 16 studs makes him charge.
+- **Blink meter** appears only after the first forced blink (door scare). Items: one held from a left-side inventory, T / wheel switches, LMB uses.
+- **Outside limit:** with 2 animatronics (Freddy, Bonnie), only 1 may be outside at a time. The formula is the count minus 1, capped at 2.
+- **Drive-off:** rear doors slam, then the van drives up the road into the fog with the camera watching from the lot. It fades to black and the results screen follows (about 9 seconds). The results screen shows the whole night's scrap against the sum of all quotas.
+
+Still to decide:
+- Night 3 quota count.
+
+## 3. Places and server modes
+_To be written._
+
+**Lobby layout (quindejason's sketch, 5 Dec 2026):** the restaurant and elevator queues are at the north end of the lot. The middle is open ground for spawning. The west and east strips (`Lobby.ShopSlots`, x about ±66) are reserved for shops that are not built yet. The leaderboards stand along the south end.
+- 5 Dec 2026: the east strip now holds FAZBEAR OUTFITTERS (roles, costumes, emotes; see STATE.md). The west strip is still free.
+
+## 4. Systems
+_To be written: night/shift structure, enemies, cameras/doors/power, progression, monetization if any._
+
+## 5. Roblox details
+- Place ID / universe ID: _not recorded yet_
+- Team Create: _unknown_
+

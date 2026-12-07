@@ -1,0 +1,10 @@
+﻿# Who is working on what
+
+| Claimed (ET) | Who | Area / scripts | Status |
+|---|---|---|---|
+| 2026-12-06 00:17 | quindejason's Claude (main session) | Night 2: TutorialTape (client + server), shovel/taser models, BlinkMeter, HUD key list, outside checks for Foxy/Mangle/BB | done 00:53 (tape + shovel); outside checks NOT done, unclaimed |
+| 2026-12-06 01:00 | quindejason's Claude (main session) | Night 2: TutorialTape counters rebuild, MangleAnimator/BBAnimator, FreddyView tape hook, GateGuide off | done 01:38 |
+| 2026-12-06 08:03 | quindejason's Claude (main session) | Nights 1+2: Spectate (fullbright), van spawn (SafeSpawn / spawn placement), Night 2 entrance (BuildingFront.Trim, Entrance_u5, collision) | done 08:18 |
+| 2026-12-06 09:03 | quindejason's Claude (main session) | Night 2: entrance doors, back door (NorthWall, BackDoor_u11), BlinkService/BlinkMeter/Eyelids, BonnieBrain/BonnieWatch/FreddyView, MangleBrain/MangleAnimator, FoxyBrain, VanZone, TutorialTape client, HUD key list | done 09:03 |
+| 2026-12-06 12:58 | quindejason's Claude (main session) | Lobby: StoreClient, LobbySfx, LobbyComputer (dock + SCAREDEX.EXE), QuickPlay (invite button), ShopService (CreditGrant), new InviteService + ScaredexService. Nights 1+2: new ScaredexService, one line in each Brain's kill | done 13:05 |
+| 2026-12-06 13:50 | quindejason's Claude (main session) | Lobby: REWARDS.EXE (LobbyComputer), new RewardsService + RewardsConfig, ShopService (daily claim, receipt routing), QueueService (group bonus), PlaytimeService, DailyBonus, DevTools/DevPanel. Nights 1+2: new RewardItems; Night 2: new PlaytimeService | done 14:09 |
