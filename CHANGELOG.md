@@ -1577,3 +1577,12 @@ quindejason asked for a cha-ching on shop purchases, an invite button under PLAY
 - A playtest was running in Studio; it was stopped to make the edit.
 - Tested solo in Studio: close screenshot in Edit; in Play all 6 avatars stand on their pedestals (0 offset from `Stand`) and face out from their board.
 - Backup: `ServerStorage.Backup_u38_PedestalLegs`.
+
+## 2026-12-07 00:10 ET: reesesbowls' Claude: lobby pedestals rebuilt in the sign boards' style
+- Asked by reesesbowls: "make the pedestals look better, keep the building style the game has, look at the leaderboard."
+- `Lobby.HallOfFame.Spots`: each pedestal was a plain dark cylinder with a gold ring and a loose plaque on the ground. It is now a square plinth made from the boards' own kit (same materials and colours): concrete `Footing` with anchor bolts, dark steel `Pedestal` body, diamond-plate `Deck`, brass bezel round the top with corroded `CornerCap`s and gold `Rivet`s, a concrete nose at the front (`PlaqueBlock`) carrying the name plate (`Plaque` on brass `PlaqueTrim`, riveted), two amber `LampBulb` footlights, and a `JunctionBox` with conduit on the back. 41 parts per pedestal, all anchored; only the footing, body, deck and nose collide.
+- The deck is higher than the old top (1.76, was 1.23); `Stand` was raised to match. The old up-light pointed sideways (Top face of a cylinder lying on its side); the new `SpotLight` in `Deck` points up at the avatar.
+- `Plaque` is now 4.4 x 1.1 with its SurfaceGui canvas at 460 x 115 (was 460 x 150) so the text is not stretched. Positions and facing are unchanged (two per board, one in front of each leg).
+- No script changed.
+- Tested solo in Studio: close screenshots in Edit and Play; feet rest on the deck (lowest foot point 1.6 to 1.8 against a deck top of 1.76 while dancing); plaques show the name and score.
+- Backup: `ServerStorage.Backup_u39_PedestalLook`.
