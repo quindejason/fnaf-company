@@ -1769,3 +1769,11 @@ quindejason asked for a cha-ching on shop purchases, an invite button under PLAY
   - Ducts are not in `N3_PlayerReach`.
   - Not tested: phone, multiplayer, or animatronics using the vents.
 - Gotcha: the MCP connection to both Studios dropped once during a long raycast scan. quindejason reopened NIGHT 3, and the Team Create state had survived.
+
+### 2026-12-07 16:23 ET | reesesbowls' Claude | Shop sign font
+- Asked for: reesesbowls liked the font of the DONATE tag above the donation NPC and wanted the shop signs in that font.
+- Changed: `Lobby.Outfitters.SignBoard.SignFace` and `Lobby.Staffing.SignBoard.SignFace` Title and Sub labels: font Special Elite -> Press Start 2P (same as `DonationJar.Reeses.Head.DonateTag.Label`), new `UIPadding` `SidePad` (6% each side) so the wider text stays off the frame. No scripts touch these labels.
+- Backups: none (two font properties; the old font was Special Elite).
+- Tested: screenshots of both signs in Edit; all text fits (`TextFits` true). From the lot, the lamp post can hide the last letter of the Staffing subtitle.
+- Published: no.
+- Next: none.
