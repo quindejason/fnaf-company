@@ -8,3 +8,13 @@ Source: quindejason's "FnaF3 Map by Noctryn" .blend (kept on quindejason's PC, n
 - `gen_rbxmx.py`: builds `N3_Extras.rbxmx` (placeholders, rebuilt walls, prop colliders, lights, layout data).
 - `upload_all.py`: uploads every .glb as a group-owned Model. `asset_ids.json` holds the 40 ids; the extras model is 139761898680665.
 - In Studio, `ServerStorage.N3_ImportTool` (edit-time only) places a file: turns it 180° back, parents structure/props, sets precise collision.
+
+## Props pass (7 Dec 2026, Night 3 version 19)
+quindejason confirmed (7 Dec) that the props, the animatronic rigs, the `s_fb_` walls and the sleazy-club stage are their own work. Still left out: names from Arkham (`gotham_`, `city_`, `cityassetset_`, `arg_`, `det_`, `abnd_`, `afr_`, `lv_`), `SM_MERGED_` and `SK_`. Textures from extracted files (`lv_`, `abnd_`, `afr_`, `MI_`, `T_`, `tx_`) become one flat colour.
+- `export_props.py`: the selection rules for the props pass (`hard()` = what is still left out). Its own chunked export was tried and rejected: merging 2,600 props under one budget shredded small ones.
+- `export_inst.py`: what is used. Groups identical props by shape (2,631 objects -> 371 shapes -> 527 single-material templates), decimates each template once (wires 170 tris, the rest up to 300), exports templates in 9 GLBs and writes `inst.json` (one CFrame + per-axis scale per copy).
+- `gen_inst_rbxmx.py`: turns `inst.json` into `N3I_Instances.rbxmx` (a Part per copy: Name = template, CFrame, Size = scale, Color, Reflectance 1 = keep texture). Uploaded as a Model with content type `model/x-rbxm`.
+- `gen_props_rbxmx.py`: prop collision boxes (409; plants, wires, posters, lights skipped).
+- `asset_ids_props.json`: the template and placement asset ids (group-owned).
+- In Studio: templates are in `ServerStorage.N3P_Templates`; each copy is a clone with `Size = template.Size * scale`. The copies are in `Night3Map.PropsFull` and the collision boxes in `Night3Map.PropColliders2`.
+- Gotcha: the Roblox glTF import bakes a 180-degree Y turn into each mesh and centres each MeshPart on its bounds. Placement therefore uses CFrame rotation = P * rot * P^-1 * R (P = Blender to Y-up, R = 180 degrees about Y) at the template's world bounds centre.

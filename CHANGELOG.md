@@ -1653,3 +1653,13 @@ quindejason asked for a cha-ching on shop purchases, an invite button under PLAY
 - Tested: a search of the whole lobby place found no other use of 15391328821.
 - Published: no.
 - Next: nothing.
+
+## 7 Dec 2026 07:11 ET, quindejason's Claude: Night 3 props back in (Night 3 version 19, saved in Team Create, not published)
+- Asked by quindejason: the see-through boxes stood in for props in their Blender map. They want the map to look right with all its parts. quindejason confirmed that the props (gift boxes, pizzeria dressing, office pieces, clutter, pipes and vents, plants, wires), the animatronic rigs, the `s_fb_` walls and the sleazy-club stage are their own work.
+- Still left out: Arkham-named pieces (`gotham_`, `city_`, `cityassetset_`, `arg_`, `det_`, `abnd_`, `afr_`, `lv_`), `SM_MERGED_` and `SK_` pieces. Textures from extracted files become a single flat colour.
+- First try (merged chunks, one triangle budget for 2,600 objects) shredded the small props. It was rejected and parked in `ServerStorage.N3_Rejected_PropsChunked`; its 38 uploaded chunk assets are unused.
+- What shipped: props grouped by shape into 527 single-material templates (`ServerStorage.N3P_Templates`), placed as 3,221 copies in `Night3Map.PropsFull`. Hanging wires get 170 triangles each and other props up to 300. Placement data comes from `N3I_Instances` (asset 120842417923301). Templates are group-owned uploads (ids in `art/night3_map/asset_ids_props.json`). 328 of the 527 templates keep their real texture.
+- Collision: 409 invisible boxes for solid props in `Night3Map.PropColliders2`. 12 of them (market tables, a fallen ceiling vent, prize-counter pieces) are walk-through because they closed off parts of the floor, including the vending machine. A grid check from the back door now reaches all free floor. 8 scrap spots that sat inside furniture were moved to the nearest open floor (old position in `PrePropsPosition`).
+- The 11 plain brick stand-ins for the `s_fb_` walls and the stage are now invisible (`OrigTransparency` kept) and still collide behind the real meshes. The chain-link fence panels stay as they were (quindejason's choice).
+- Tested solo in Studio: screenshots of the prize corner and a stand animatronic room show textured props in place. In Play, FPS was 15 with and without the props (the same, so the props are not the limit; Studio was not the focused window). The console shows no new errors.
+- Not done: some cut-out decorations (clouds, a starburst) are plain white or grey; extracted-texture props are flat colours; untested on phone and in multiplayer.
