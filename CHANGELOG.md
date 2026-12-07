@@ -1830,3 +1830,13 @@ quindejason asked for a cha-ching on shop purchases, an invite button under PLAY
 - **Tested** in Play in Studio on the lab dummies: every emote looked at as a strip of 5 frozen poses; props and effects appear without errors. After that check the Fry Shake arms were lowered a little (150 to 128 degrees) because they covered the face; that last tweak was not looked at again.
 - **Not tested:** a real avatar, playing them from the emote list, other players seeing them, the back shop window, phones. The night places' copies were not updated.
 - Backup `ServerStorage.Backup_u47_CostumeEmotes2` (EmoteLib, ShopCatalog, EmoteLab model).
+
+## 7 Dec 2026 18:34 ET, reesesbowls' Claude: Faz OS name tag over every player's head (lobby version 381, saved in Team Create, not published)
+- Asked by reesesbowls, with a reference picture of a staff card: "I want this to be on the players head: their name and their role and their profile picture in Faz OS."
+- **New client script `StarterPlayerScripts.FazNameTags`.** Every player gets a small FAZ-OS window above the head: gold title bar, then a CRT screen with the profile picture (headshot, gold frame), the display name, and the equipped role in capitals in the role's colour (`Role` player attribute, name and colour from `ShopCatalog.Roles`).
+- **Title bar text:** the worn title (`Title` attribute), else the employee rank, else FAZBEAR STAFF. Because of that, `TitleService`'s text tag (`Head.TitleTag`) and Roblox's default name are hidden **on the client only** (`Enabled = false`, `DisplayDistanceType = None`). `TitleService` is not changed; deleting `FazNameTags` brings the old tags back. The title's own colour is not shown in the bar (dark text on gold).
+- The window is sized in studs (5 wide), so it shrinks with distance; it hides past 90 studs. It sits just above the tallest hat, hair or costume part (measured in the head's space, re-measured when accessories or `CostumeGear` change), so big heads and tall costumes don't poke through it.
+- It updates when the role, title, rank or display name changes. The billboards live in `PlayerGui.FazNameTags` (a Folder), adorned to each head. Players see their own tag too.
+- **Tested** in Play in Studio, one player: tag shows picture, name, rank and role; moved up for a large-headed avatar with ears and for the Fry Boy costume; role text changed live when the `Role` attribute changed; old tag and default name hidden.
+- **Not tested:** a second player (other people's tags), a worn title, respawn, phones, very long display names. The night places don't have this script.
+- No existing script was edited, so no backup was needed.
