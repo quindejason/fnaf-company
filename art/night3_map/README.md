@@ -28,3 +28,10 @@ quindejason: the props looked red, untextured and spiky. What changed:
 - Materials with no texture of their own get a Roblox material by name: procedural endoskeleton metal, gift wrap, emissive, and textures from other games' files.
 - Hidden for now (`HiddenCard` attribute, Transparency 1): 324 leaf/ivy sprite cards and 302 cobweb decals. Their textures lost the transparency they need. Bringing them back needs a PNG with alpha and a SurfaceAppearance with AlphaMode Transparency.
 - Upload gotcha: auto mode's command check kept failing on upload commands, so quindejason ran the upload commands in their own PowerShell. Running two uploads of the same folder at once can upload a file twice.
+
+## See-through leaves and cobwebs (7 Dec 2026, Night 3 version 26)
+quindejason asked for the hidden leaf/ivy cards and cobwebs back.
+- `make_alpha.py` makes two PNGs with alpha (in `alpha/`). The cobweb is quindejason's own image with its alpha strengthened. The leaves are an original texture drawn by the script, because the map's leaf images came from other games' files.
+- In Studio each card (302 cobwebs `B9`, 324 leaf/ivy cards) gets a SurfaceAppearance with ColorMap set to the image and AlphaMode Transparency. SurfaceAppearance.Color tints it (leaves 115,118,98; webs 175,172,165). The cards are marked with an `AlphaCard` attribute. Templates were updated too.
+- Gotcha (tested): `MeshPart.TextureID` does NOT make a texture's alpha see-through. The clear parts show the part's colour, which is where the red triangles came from. Use SurfaceAppearance with AlphaMode Transparency.
+- Gotcha (tested): `ContentProvider:PreloadAsync` reported Failure for the new images for several minutes after upload, even though they rendered fine. Check with a screenshot, not with PreloadAsync.

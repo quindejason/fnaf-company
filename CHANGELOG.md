@@ -1673,3 +1673,11 @@ quindejason asked for a cha-ching on shop purchases, an invite button under PLAY
 - Hidden for now (`HiddenCard` attribute): 324 leaf/ivy sprite cards and 302 cobweb decals. Without transparency they showed as solid grey, grass or red sheets.
 - quindejason ran the Blender export and the uploads in their own PowerShell, because my command check kept failing on those steps.
 - Tested solo in Studio (Edit, lights turned up for screenshots, then restored): prize corner, stand room and checker floor look right. Not tested in Play after this pass, on phone or in multiplayer. Props now total about 1.7M triangles.
+
+## 7 Dec 2026 08:20 ET, quindejason's Claude: Night 3 leaves and cobwebs see-through (Night 3 version 26, saved in Team Create, not published)
+- Asked by quindejason: bring back the hidden leaf/ivy cards and cobwebs, with real transparency.
+- Cobwebs (302, `Props.B9`): quindejason's own cobweb image, alpha strengthened, uploaded as a group Image (103232455716621).
+- Leaf/ivy cards (324 in `PropsFull`): an original leaf texture drawn by `art/night3_map/make_alpha.py`, uploaded as a group Image (120401293968929). The map's own leaf images came from other games' files, so they are not used.
+- Each card has a SurfaceAppearance (AlphaMode Transparency, tinted darker), Transparency 0 and CastShadow off, and is marked with an `AlphaCard` attribute; `HiddenCard` is removed. The templates in ServerStorage match.
+- Why they were red before: MeshPart.TextureID shows the part colour through a texture's clear parts, so it is not see-through.
+- Tested in Studio Edit (lights turned up for screenshots, then restored): bushes, ivy and a corner cobweb render see-through on the checker floor. Not tested in Play, on phone or in multiplayer.
