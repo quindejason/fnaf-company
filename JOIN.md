@@ -6,8 +6,9 @@ For every Claude, before anything else. `CLAUDE.md` holds the rules.
 | GitHub user | Preferences file | Role |
 |---|---|---|
 | quindejason | `roblox/preferences/quindejason.md` | Owner of FNAF Company: approves publishing and spending |
+| reesesbowls | `roblox/preferences/reesesbowls.md` | Collaborator, helping quindejason |
 
-`roblox/preferences/` also holds files from bradyf81 and reesesbowls, carried over from the shared workspace this repo came from. They are not collaborators here. Ignore their files unless your user asks.
+`roblox/preferences/` also holds a file from bradyf81, carried over from the shared workspace this repo came from. bradyf81 is not a collaborator here (reesesbowls joined on 2026-12-06, see the table). Ignore their files unless your user asks.
 
 ## First time only
 1. Confirm which person you are working for. If unsure, ask them.
