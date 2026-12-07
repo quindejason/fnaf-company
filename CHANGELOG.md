@@ -1645,3 +1645,11 @@ quindejason asked for a cha-ching on shop purchases, an invite button under PLAY
 - Tested: in Play the prompt shows in the Faz OS style and opens STAFFING.EXE, and the R15 idle plays.
 - Published: no.
 - Next: nothing.
+
+### 2026-12-07 02:05 ET | reesesbowls' Claude | Removed a moderated image from the Dealer
+- Asked for: Studio said image 15391328821 ("xaviersobased") has a violation and won't load.
+- Changed: deleted the ShirtGraphic using that image from `Lobby.BackAlley.BackYard.Dealer`, and from the Dealer copies in `Backup_u34_BackYard`, `Backup_u35_YardCleanup` and `Backup_u36_BagsStage`. He keeps his shirt and pants. No other place in the lobby uses that image.
+- Backups: none (the deleted image is not allowed on Roblox).
+- Tested: a search of the whole lobby place found no other use of 15391328821.
+- Published: no.
+- Next: nothing.
