@@ -17,3 +17,4 @@
 | 2026-12-06 22:39 | reesesbowls' Claude | Lobby: yard behind the pizzeria (`Lobby.BackAlley`): second path on the west side, fence all round, trash cans, trees; `Lobby.Fence` bound on the west | done 22:41 |
 | 2026-12-06 22:43 | reesesbowls' Claude | Lobby: clean-up of the yard behind the pizzeria (`Lobby.BackAlley`): flat ground, no ramps, fence gaps, forest outside only | done 22:56 |
 | 2026-12-06 23:21 | reesesbowls' Claude | Lobby: `Lobby.BackAlley.YardTrees` (make the back trees the size of the front ones) | done 23:21 |
+| 2026-12-06 23:30 | reesesbowls' Claude | Lobby: remove the trash bags (`Lobby.BackAlley`) and the wooden stage under the leaderboard pedestals (`Lobby.HallOfFame`) | in progress |
