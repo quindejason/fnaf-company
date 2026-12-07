@@ -12,3 +12,4 @@
 | 2026-12-06 20:48 | reesesbowls' Claude | Lobby: `EmoteLib` (Puppet Strings reworked, new Point emote), `ShopCatalog` (Point entry), `ServerStorage.EmoteLab` (16th spot) | done 20:51 |
 | 2026-12-06 20:52 | reesesbowls' Claude | Lobby: `EmoteLib` (polish pass on every emote), `CostumeGear` (polish pass on every costume) | done 21:07 |
 | 2026-12-06 21:13 | reesesbowls' Claude | Lobby batch for reesesbowls: `EmoteLib`, `ShopCatalog`, `CostumeGear`, `UniformGear`, `StoreClient`, `StoreService`, `LobbyComputer` (SHOP.EXE, REWARDS.EXE, BOARDS.EXE), `LobbyHUD` (emote hint), `LeaderboardService`; new role shop (west strip), top-player statues, back alley shop, donation jar | in progress |
+| 2026-12-07 02:15 | quindejason's Claude (main session) | Night 3: import quindejason's own FNAF 3 map from Blender (reduced triangles) into Workspace | in progress |
