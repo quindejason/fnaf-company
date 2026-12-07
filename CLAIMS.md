@@ -33,3 +33,4 @@
 | 2026-12-07 08:35 | quindejason's Claude (main session) | Night 3: TutorialTape off (server + client), `ParkingLot.Facade` redesign, doorway props/colliders behind the front door (`Night3Map.BackDoor_u2` area) | done 08:55 |
 | 2026-12-07 14:15 | quindejason's Claude (main session) | Night 3: new entrance hallway from the lot door, basement stairs, retexture of grey parts (`Night3Map`, `ParkingLot.Facade`, Baseplate, `HideSpots.BackstageDoor`, `VanZone`) | done 15:10 |
 | 2026-12-07 15:15 | quindejason's Claude (main session) | Night 3: vent ducts (`Night3Map` vent meshes/colliders) | done 16:20 |
+| 2026-12-07 16:30 | quindejason's Claude (main session) | Night 3: playtest fixes (floor, stairs, doors, materials, clutter, posters, crouch for vents: `Night3Map`, `Facility.HideSpots`, new crouch scripts) | open |
