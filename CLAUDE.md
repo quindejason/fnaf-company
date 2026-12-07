@@ -16,6 +16,13 @@ This repo is the home of **FNAF Company**, a Roblox game owned by **quindejason*
 3. **Before art, model, effect or animation work:** read `ART_DIRECTION.md` and follow it.
 4. **End:** update `STATE.md` and add a detailed `CHANGELOG.md` entry, then release your claim. Commit, pull, push, and check that the push succeeded.
 
+## Automatic sync (hooks in `.claude/`)
+Claude Code runs `.claude/hooks/sync.sh` by itself:
+- **When a session starts:** it pulls from GitHub.
+- **After every reply:** if a note file changed (STATE, CHANGELOG, CLAIMS, MESSAGES, TODO, GAME_GUIDE, JOIN, ART_DIRECTION), it commits just those files as "Notes sync", then pulls and pushes.
+
+So a claim reaches the other person within one reply. Everything else (art, scripts, new files) is still committed on purpose. CHANGELOG, MESSAGES and CLAIMS merge by keeping both sides (`.gitattributes`). If a sync reports a conflict (usually STATE or TODO), resolve it keeping both people's lines, then push. Each person needs `git config user.name` and `user.email` set; a GitHub no-reply address is fine.
+
 ## Rules
 - **Publishing:** never publish any FNAF Company place without quindejason's permission. Saving in Studio (Team Create) is fine.
 - **Spending and deleting:** spending Robux or money needs quindejason's permission. Never delete backups or originals. Before a risky change in Studio, copy what you change to ServerStorage as `Backup_u<n>_<what>`.
