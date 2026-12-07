@@ -1508,3 +1508,13 @@ quindejason asked for a cha-ching on shop purchases, an invite button under PLAY
 - Not tested: playing a dance emote on a real player through the shop or G (none is owned by the tester), so how it looks to a second player and whether it stops on moving are unchecked; the OUTFITTERS.EXE preview of a dance emote; the last small changes after the final playtest (records board footer text); two players; a live server; a phone.
 - Open questions for quindejason: the 10 dances are other creators' marketplace emotes sold here for credits; the Bootleg Freddy costume is still sold by the Dealer but nobody wears it in the world now.
 - Backup: `ServerStorage.Backup_u33_LobbyFollowUp`.
+
+## 6 Dec 2026 22:41 ET, reesesbowls' Claude: back yard behind the pizzeria finished (Lobby, saved in Team Create, not published)
+- Asked by reesesbowls: reach the mysterious dealer from both sides, a fence all around, more trash cans in the back, more trees so the area is not empty, and no way to leave the fenced area.
+- `Lobby.BackAlley`: new `WestPath` (mirrored asphalt, invisible floor over the hole in the ground, ramps, puddle, a chain-link panel with STAFF ONLY at the mouth leaving a gap at x -64 to -60, a wall lamp, bags). The west `Lobby.Fence.Bound` at z -31.5 was narrowed (now x -81.5 to -64) to open that gap.
+- Dealer, lamp and duffel moved from x 40 to x 0, so the walk is the same from either side.
+- New `YardFence`: chain-link along x 75 and x -75 from z -31.5 to -87, along z -87, and short joins at the lot corners. The old yard fence at x 15 and the three old bounds were removed; new invisible bounds at x ±76.2 and z -88.2, 60 studs tall.
+- New `BackTrash`: 12 standing trash cans, 2 tipped over, 3 dumpster copies, 12 bags. New `YardTrees`: 38 copies of `Lobby.Trees.SnowPine` (two rows south of the fence, four down each side, 8 small ones inside the yard).
+- Tested in Play (solo, Studio): walked from the lot through the west gap, down the west path and along the back to the Dealer without being sent to spawn; walking into the south, east and west fences and into the west mouth panel from inside stops at the fence.
+- Not tested: the east route again after the changes (its parts were not touched, only its bound and fence replaced); jumping at the fences; two players; a live server; a phone.
+- Backup: `ServerStorage.Backup_u34_BackYard`.
