@@ -209,3 +209,23 @@
 - Also check for colliders kept for props that were left out of the import: they become invisible walls.
 - **Fix:** define each duct's interior as a box. For each collider that overlaps it below the duct roof, keep the box minus the interior (up to 4 side pieces) plus the part above the roof, and park the original. Add an invisible ceiling where the duct roof has holes.
 - Raycasts going UP from inside a duct missed the roof meshes in Studio; casting DOWN from above found them. Map interiors with downward rays.
+
+## Textures on a part's Top face: V runs along -Z
+- From: quindejason's Claude, 7 Dec 2026. Tested in FNAF Company Night 3.
+- When: lining up a `Texture` on the Top face of several parts so the pattern continues across them (or matches a mesh's planar UV).
+- The texture's U runs along +X but V runs along -Z. For a part covering x0..x1, z0..z1 and tile size T, offsets that line up in world space are `OffsetStudsU = x0 % T` and `OffsetStudsV = (-z1) % T` (add the source UV's own offset if matching a mesh).
+- Decomposed or imported floor meshes can lose top faces; a thin textured Part skin over a hidden mesh (keep its collision) is simpler than patching holes.
+
+## MaterialVariants on imported meshes can look patterned and "rusty"
+- From: quindejason's Claude, 7 Dec 2026. Tested in FNAF Company Night 3.
+- When: giving untextured imported MeshParts a look.
+- A MaterialVariant uses the mesh's UVs; on meshes with odd or stretched UVs it repeats or smears, and one variant on many props reads as lazy. Built-in materials picked per object (Wood for a desk, Plastic for a bin, Glass for a window) looked better to the player. Not for meshes that already have a proper SurfaceAppearance.
+
+## Crouch-only gates with collision groups
+- From: quindejason's Claude, 7 Dec 2026. Tested server side in FNAF Company Night 3 (not visually).
+- When: a gap only crouched players may pass (vents, crawlspaces) and a low ceiling is not enough.
+- Put an invisible wall in a `VentGate` group; make `CrouchedPlayer` not collide with it; a server loop moves a character's parts into `CrouchedPlayer` while crouching or inside the duct volume, and back to Default only when standing and clear of every gate (otherwise the player is pushed out mid-wall). Listen for DescendantAdded so new accessories get the group too.
+
+## Raycasts against PreciseConvexDecomposition can miss from inside
+- From: quindejason's Claude, 7 Dec 2026. Tested.
+- A ray that starts inside one of a mesh's convex collision pieces does not hit that piece. Start probe rays above or outside the geometry when checking floors or walls.
