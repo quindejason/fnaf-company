@@ -1586,3 +1586,16 @@ quindejason asked for a cha-ching on shop purchases, an invite button under PLAY
 - No script changed.
 - Tested solo in Studio: close screenshots in Edit and Play; feet rest on the deck (lowest foot point 1.6 to 1.8 against a deck top of 1.76 while dancing); plaques show the name and score.
 - Backup: `ServerStorage.Backup_u39_PedestalLook`.
+## 7 Dec 2026 05:07 ET, quindejason's Claude: Night 1 systems into Night 3; Freddy and Bonnie removed (Night 3 version 15, saved in Team Create, not published)
+- Asked by quindejason: bring all of Night 1's UI and systems into Night 3 (van, tape, quotas, animatronics, rewards, playtime). Later: "dont add freddy and bonnie", and the see-through boxes should go.
+- Copying between places: no tool can do it. Everything was cloned into a temporary `ServerStorage.N3_Transfer` in Night 1, quindejason pasted it into Night 3, and it was sorted from there. The folder was then destroyed in Night 1, which was not saved with it.
+- `PlaceConfig.NIGHT_PLACES[3]` is set in Night 3's copy only. The lobby's copy is unchanged, so Night 3 stays locked in the lobby.
+- The map was moved so a new office back door meets Night 1's lot doorway. `Night3Map` now sits in `Facility.Walls`; the door parts are in `Night3Map.BackDoor_u2`.
+- Collision: the walls' precise mesh collision filled doorways. It was replaced by 742 wall boxes and 351 raised-floor boxes extracted from the Blender map (`Night3Map.N3Colliders`). The Structure meshes no longer collide (`OrigCanCollide` attribute kept). An invisible baseplate was added as in Night 1.
+- New `ServerStorage.MapReachable` (522 cells) for the Night 3 map. Night 1's copy is kept as `Backup_u2_MapReachable_Night1`.
+- 24 scrap spots, lockers 1-6, the backstage and kitchen doors and the vending machine were placed in the new map (originals in `Backup_u2_N3Placements`).
+- The tutorial tape scenes and camera shots were restaged in Night 3 rooms. ArrivalCine shows "NIGHT 3". DoorCut is disabled (it pointed at Night 1's map). Night 1's lighting effects were copied (old ones in `Backup_u2_N3Lighting`).
+- Freddy and Bonnie: both models parked in `ServerStorage.N3_Parked_Animatronics`. FreddyBrain, BonnieBrain, BonnieWatch and OfficeDoors are disabled, each with a `Night3Note` attribute. Audio no longer waits forever for Freddy (it uses a far-away stand-in), and FreddyView's wait for Freddy now times out. Originals are in `Backup_u2_N3NoAnimatronics` (Audio, FreddyView) and `Backup_u2_N3Brains`.
+- See-through boxes: these were the 1,697 placeholder blocks marking the map's props that were not imported (other games' meshes and textures). They are in `ServerStorage.N3_Parked_Placeholders`. The map is bare until those props are replaced.
+- Tested solo in Studio: the van spawn, intake and quota board work ($0 / $180), the walk from the lot into the office works, 24 scrap spawn, the console shows no errors or infinite yields (only the old 203785492 asset warning), and Freddy is absent.
+- Not done: the tape still has Freddy and Bonnie scenes. Players can't reach the far south strip or one east corridor. Office doors are not placed. It is very dark. Untested in multiplayer and on phone.
