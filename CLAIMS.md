@@ -18,7 +18,7 @@
 | 2026-12-06 22:43 | reesesbowls' Claude | Lobby: clean-up of the yard behind the pizzeria (`Lobby.BackAlley`): flat ground, no ramps, fence gaps, forest outside only | done 22:56 |
 | 2026-12-06 23:21 | reesesbowls' Claude | Lobby: `Lobby.BackAlley.YardTrees` (make the back trees the size of the front ones) | done 23:21 |
 | 2026-12-06 23:30 | reesesbowls' Claude | Lobby: remove the trash bags (`Lobby.BackAlley`) and the wooden stage under the leaderboard pedestals (`Lobby.HallOfFame`) | in progress |
-| 2026-12-07 04:40 | quindejason's Claude (main session) | Night 3: import Night 1's systems and UI (all ServerScriptService, ReplicatedStorage, StarterPlayer scripts, van, tape, quotas, animatronics, rewards, playtime). Night 1: temporary ServerStorage.N3_Transfer folder only | in progress |
+| 2026-12-07 04:40 | quindejason's Claude (main session) | Night 3: import Night 1's systems and UI (all ServerScriptService, ReplicatedStorage, StarterPlayer scripts, van, tape, quotas, animatronics, rewards, playtime). Night 1: temporary ServerStorage.N3_Transfer folder only | done 05:07 |
 | 2026-12-06 23:30 | reesesbowls' Claude | Lobby: remove the trash bags (`Lobby.BackAlley`) and the wooden stage under the leaderboard pedestals (`Lobby.HallOfFame`) | done 23:31 |
 | 2026-12-06 23:35 | reesesbowls' Claude | Lobby: `Lobby.HallOfFame` pedestals (straight plaques, even spacing) | done 23:36 |
 | 2026-12-06 23:40 | reesesbowls' Claude | Lobby: leaderboard stand avatars drift off their pedestals while dancing; new client script `StandAvatarsClient` (`HallOfFameService` not changed) | done 23:47 |
