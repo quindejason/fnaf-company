@@ -34,3 +34,4 @@
 | 2026-12-07 14:15 | quindejason's Claude (main session) | Night 3: new entrance hallway from the lot door, basement stairs, retexture of grey parts (`Night3Map`, `ParkingLot.Facade`, Baseplate, `HideSpots.BackstageDoor`, `VanZone`) | done 15:10 |
 | 2026-12-07 15:15 | quindejason's Claude (main session) | Night 3: vent ducts (`Night3Map` vent meshes/colliders) | done 16:20 |
 | 2026-12-07 16:30 | quindejason's Claude (main session) | Night 3: playtest fixes (floor, stairs, doors, materials, clutter, posters, crouch for vents: `Night3Map`, `Facility.HideSpots`, new crouch scripts) | open |
+| 2026-12-07 16:02 | reesesbowls' Claude | Lobby: `CostumeGear` (6 new costumes: janitor, health inspector, fry boy, delivery driver, power outage, security monitor), `ShopCatalog` (their entries; the last two in the back shop). Backup `Backup_u45_NewCostumes` | open |
