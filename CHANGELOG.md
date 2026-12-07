@@ -1543,3 +1543,11 @@ quindejason asked for a cha-ching on shop purchases, an invite button under PLAY
 - **Fixed on the way:** the glTF import turns each file 180° about Y (turned back as a block). CollisionFidelity only applies after parenting; Default hulls had filled rooms.
 - **Tested in Play (solo):** spawn stands on the floor. Walking stops at real furniture. Pathfinding from spawn reaches 38 of 46 sampled indoor spots (the other 8 look like gaps between double walls; not confirmed one by one). A long scripted walk stalled near the arcades. No errors (only the existing unrelated 203785492 warning).
 - **Not done:** no game systems in Night 3 yet (see STATE). It is very dark without a flashlight. Not checked on a phone or with several players. Pipeline scripts are in `art/night3_map/`, renders in `progress/night3_map/`.
+
+## 6 Dec 2026 23:31 ET, reesesbowls' Claude: trash bags and the pedestal stage removed (Lobby, saved in Team Create, not published)
+- Asked by reesesbowls: "what are these random black balls?" (the trash bags: plain black spheres), then "get rid of them. also get rid of the wood platform. i only want the pedestals."
+- `Lobby.BackAlley`: all 20 `TrashBag` parts deleted (side paths and back wall). Cans, dumpsters and crates stay.
+- `Lobby.HallOfFame`: `Stage` and `StageSkirt` deleted; each spot's parts lowered so the pedestal sits on the lot, plaques kept just above the ground in front.
+- A playtest of reesesbowls' was running in Studio; it was stopped to make the edit.
+- Tested in Play (solo, Studio): the 6 avatars stand on their pedestals (feet within 0.11 studs of the pedestal top) and dance; screenshot of the pedestals and boards.
+- Backup: `ServerStorage.Backup_u36_BagsStage`.
