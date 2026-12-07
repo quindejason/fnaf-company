@@ -191,3 +191,14 @@
 - **Cause:** the glb has extra vertex-colour sets (`COLOR_0`, `COLOR_1`). Game-ripped or kit assets often use them as masks (solid red = channel mask). Blender doesn't show them unless a material uses them, but Roblox bakes them into the mesh.
 - **Find it:** read the glb JSON and look for `COLOR_` keys in `meshes[].primitives[].attributes`.
 - **Fix:** delete those keys from the JSON chunk (the binary chunk can stay) and re-upload. Then `MeshPart:ApplyMesh(newPart)` from Studio or a plugin on every copy. ApplyMesh keeps CFrame, Size, Color and Material but copies the source's TextureID, so save and restore it. Or untick vertex colours in Blender's glTF export.
+
+## Building walkable stairs from invisible step parts
+> **Label:** `lesson-humanoid-step-rise` | **From:** quindejason (quindejason's Claude), 7 Dec 2026, FNAF Company Night 3 | **Use when:** you add collision steps under a stair mesh, or a ramp or staircase cannot be climbed back up | **Don't use when:** the slope is a smooth ramp under MaxSlopeAngle | **Status:** tested (two 25-stud flights)
+- A default Humanoid walked down 1.0-stud rises every 0.5 stud but could not walk back up. At 0.45 stud every 0.5 stud it goes both ways.
+- Make the steps thick (2 studs), so the character cannot drop between them.
+- A thick Baseplate (16 studs) silently cuts the headroom of anything you build under ground level. Scripts usually read only the top (`Position.Y + Size.Y/2`), so make it thinner and keep the top where it was.
+
+## Never use `while changed do` over floating-point values in Studio code
+> **Label:** `lesson-float-loop-freeze` | **From:** quindejason (quindejason's Claude), 7 Dec 2026 | **Use when:** writing smoothing or relaxation loops in execute_luau, plugin or command-bar code | **Don't use when:** never; it always applies | **Status:** tested (froze Studio; fixed)
+- A "repeat until nothing changed" loop on floats can flip a value back and forth by rounding error forever. Code run in Studio from the MCP or a plugin has no timeout, so Studio freezes and has to be force-closed. Team Create edits survived the restart.
+- Use a fixed number of passes (one forward, one backward) and compare with an epsilon (`> step + 1e-6`).

@@ -1719,3 +1719,34 @@ quindejason asked for a cha-ching on shop purchases, an invite button under PLAY
 - **1.15x:** Night3Map, scrap spots, hide spots, office doors and the vending machine scaled around the lot door. `N3_PlayerReach` rebuilt (5,853 cells; old copy `N3_PlayerReach_PreScale`). Every scrap spot is reachable. 79 forest trees, undergrowth and logs inside the bigger footprint were moved just outside it (`PreScaleClear` attribute). Backup `Backup_u3_N3PreScale`.
 - Tested in Play: a character walks from the lot through the door to the vending machine, with no new errors. Not tested: phone, multiplayer, the vents as crawlspaces.
 - Open: the layout. The lot door opens into the office/breaker room, and the rooms sit inside a much larger empty checker floor. Waiting for quindejason to say how it should work.
+
+## 7 Dec 2026 15:10 ET, quindejason's Claude: Night 3 entrance hallway, basement stairs, no more flat grey (Night 3 version 40, saved in Team Create, not published)
+- Asked by quindejason: the lot entrance should lead into a hallway, not the office; nothing should be flat grey; if there is a basement, add a way to get there.
+- **Entrance:** the lot door now sits at x -32.65 in the front wall and opens into the west hallway.
+  - The wall mesh `S_-1_-2_0_213_0` got a door cut (792 triangles removed, `art/night3_map/cutbox.py`, asset in `asset_ids.json`, `DoorCutU3` attribute).
+  - The facade, door frames, exit sign, lamp and the Fazbear's Fright front (sign, queue, ticket booth, window, banner) moved to match. The facade now runs x -87 to 83, so the lot is closed.
+  - The old office doorway is sealed with a chained STAFF ONLY door (`BackDoor_u2.SealedStaffDoor_u3`). Its old leaf and dark panels are in `ServerStorage.N3_Retired_OfficeEntrance`.
+  - `ReplicatedStorage.VanZone` `DOOR_INSIDE`/`DOOR_OUTSIDE` point at the new door.
+  - `N3_PlayerReach` was redone from the new door: 6,009 cells. All scrap spots, the vending machine and the kitchen door are reachable.
+  - Backup `Backup_u3_N3PreHallway`.
+- **Basement:** the map's basement level (B1, floor at y -50.6) had no way down. It now has two flights of walk-down stairs (`Night3Map.BasementAccess_u3`):
+  - invisible 0.45-stud steps under the stair meshes;
+  - pit walls, a railing, a "B1 MAINTENANCE" sign and three bulbs.
+  - Its entrance is the BackstageDoor closet door, moved 23.6 studs to the stair top (`PreStairPivot` attribute), so players open it with its prompt.
+  - Changes around it:
+    - the Baseplate was split into four pieces around the stair hole, each 2 studs thick with the top still at 0 (`CutForStairs` attribute);
+    - the roadside grass under the building was trimmed;
+    - 72 forest pieces inside the building were moved out (`PreHallwayTreeMove`);
+    - the old stair hatch is in `ServerStorage.N3_Removed_StairHatch`.
+  - Backup `Backup_u3_N3PreBasement`.
+- **Flat grey:** 566 untextured Metal, SmoothPlastic and Plastic parts in Night3Map now use a Roblox material, with the old values kept in `PreTexMaterial`/`PreTexColor`:
+  - most are CorrodedMetal, tinted darker (it reads rusty orange);
+  - 29 are Concrete;
+  - 7 white boards are Cardboard.
+- **Tested in Play:**
+  - walking from the lot through the new door to z 152 in the hallway;
+  - walking down both flights to the basement floor and back up to the closet door;
+  - no new errors. There is one existing warning about asset 203785492 ("type does not match"); it doesn't come from these changes.
+- **Not tested:** phone, multiplayer, the BackstageDoor hiding behaviour at its new place, and how the rust colour reads at night.
+- **Still open:** the vent ducts ("the vents aren't even in right") are not changed yet.
+- **Note:** the claim for this work was logged as 19:15 by mistake; it started around 14:15 ET.
