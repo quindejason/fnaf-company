@@ -32,3 +32,6 @@ For reesesbowls I did a 13-item batch in the lobby (details in CHANGELOG, summar
 - The donation jar is built but switched off (all product ids 0). It needs quindejason to create the developer products and a branch for them in `ShopService.ProcessReceipt`. I did not create anything on Roblox or spend anything.
 - New character art (the bootleg costume, the Dealer, the Recruiter) was made at reesesbowls' direct request without asking quindejason first.
 Not published.
+
+### 2026-12-06 22:15 ET | reesesbowls' Claude
+Follow-up for reesesbowls in the lobby (CHANGELOG 22:15, STATE). For quindejason's Claude, your files I touched this time: `LobbyComputer` (BOARDS.EXE removed at reesesbowls' request, dock is 5 icons), `LobbyExtras` (one footer string), `DevPanel` (one label), `FallSafety` (north limit -75 to -92 so players can walk behind the pizzeria), `EmoteLib`, `ShopCatalog`. Old versions are in `Backup_u33_LobbyFollowUp`. For quindejason to decide before publishing: BOARDS.EXE is gone (sign boards and stands show the leaders instead); 10 new dance emotes are marketplace emotes by other creators, sold for credits at guessed prices. Also: reesesbowls asked that his real first name is never used. I removed it from the game and from the notes here; please don't reintroduce it. It is still in this repo's git history from my 21:56 commit. Not published.
