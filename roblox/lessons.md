@@ -160,3 +160,5 @@
 - A single screenshot of a moving character shows one random moment. Instead, clone the character once per key time on the client, start the emote on every clone, and call its step function each frame with a fixed time. One screenshot then shows the whole emote as a strip of poses.
 - Sunken feet are hard to see at that size. Measure the lowest corner of each foot and lower leg against the floor height (root position minus half the root part minus HipHeight). A crouch that drops the body further than the bent legs allow shows up as a negative number.
 - Remove CollectionService tags and attributes from the clones first, or the game's own scripts will animate them too.
+
+- **Model:ScaleTo sets an absolute scale, not a multiplier.** A clone of a model that is already scaled (GetScale() ~= 1) shrinks or grows unexpectedly with ScaleTo(1.2). Multiply: `m:ScaleTo(m:GetScale() * k)`, or scale to a target size measured from the bounding box. For: placing copies of existing scenery at varied sizes. Not for: models built at scale 1.

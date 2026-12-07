@@ -1526,3 +1526,10 @@ quindejason asked for a cha-ching on shop purchases, an invite button under PLAY
 - Tested in Play (solo, Studio): walked both routes from the lot to the Dealer; height stayed within 0.12 studs the whole way (no steps or ramps) and nothing sent the player to spawn; walking into the south, east and west fences and into a mouth panel from inside stops at the fence. Looked at the yard from above and from the back corner.
 - Not tested: jumping at the fences; two players; a live server; a phone.
 - Backup: `ServerStorage.Backup_u35_YardCleanup`.
+
+## 6 Dec 2026 23:21 ET, reesesbowls' Claude: back trees made the size of the front trees (Lobby, saved in Team Create, not published)
+- Asked by reesesbowls: make the trees in the back the same size as the trees in the front.
+- Cause: the 71 `BackAlley.YardTrees` were 14 to 20 studs tall, the lot's `Lobby.Trees` are 23 to 34. `Model:ScaleTo(1.2)` sets the absolute scale, and the template `SnowPine` already had a larger scale, so it shrank the copies.
+- Fix: each back tree rescaled to a height drawn from the front trees' own heights (now 23.2 to 34.0, median 27.2), kept on the snow, and 14 trunks pulled in to z -118 so none stands past the edge of the ground. Checked by measuring that no tree's bounding box reaches inside the fence line, and by a screenshot from the yard.
+- Not tested in Play (trees only, no scripts or collisions inside the fence changed).
+- No new backup: `Backup_u35_YardCleanup` holds the earlier state of `BackAlley`.
