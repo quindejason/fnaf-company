@@ -22,4 +22,4 @@
 | 2026-12-06 23:30 | reesesbowls' Claude | Lobby: remove the trash bags (`Lobby.BackAlley`) and the wooden stage under the leaderboard pedestals (`Lobby.HallOfFame`) | done 23:31 |
 | 2026-12-06 23:35 | reesesbowls' Claude | Lobby: `Lobby.HallOfFame` pedestals (straight plaques, even spacing) | done 23:36 |
 | 2026-12-06 23:40 | reesesbowls' Claude | Lobby: leaderboard stand avatars drift off their pedestals while dancing; new client script `StandAvatarsClient` (`HallOfFameService` not changed) | done 23:47 |
-| 2026-12-07 00:00 | reesesbowls' Claude | Lobby: `Lobby.HallOfFame` pedestals (two in front of each sign board, one per leg) | in progress |
+| 2026-12-07 00:00 | reesesbowls' Claude | Lobby: `Lobby.HallOfFame` pedestals (two in front of each sign board, one per leg) | done 00:06 |

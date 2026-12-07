@@ -1568,3 +1568,12 @@ quindejason asked for a cha-ching on shop purchases, an invite button under PLAY
 - A playtest was running in Studio; it was stopped to make the edit.
 - Tested solo in Studio: all 10 dances watched for 80 seconds on the 6 stands; hips stay within 0.6 studs of the pedestal centre (was 2.3). Screenshot in Play shows all 6 over their pedestals. Not tested with two players or on a live server.
 - Backup: none needed (one new script, nothing else changed).
+
+## 2026-12-07 00:06 ET: reesesbowls' Claude: lobby pedestals two per sign board, one in front of each leg
+- Asked by reesesbowls: "have the pedestals be like two in front of each sign, one in front of each leg."
+- `Lobby.HallOfFame.Spots`: each pedestal (with its ring, plaque, trim and stand) now sits 5 studs in front of one leg of a sign board and is turned to face the same way as that board. ScrapBoard (payroll, x -22): weekly at (-25.6, 58.7), endless1 at (-15.5, 63.5). TimeBoard (x 0): fastest1 at (-4.8, 66.8), playtime at (4.8, 66.8). RecordsBoard (x 22): fastest2 at (15.5, 63.5), endless2 at (25.6, 58.7).
+- Which pedestal goes with which board is my choice (kept the old left-to-right order); the payroll board has only one category, so Endless Night 1 stands under it too. Each plaque still names its own board.
+- No script changed: `HallOfFameService` places avatars from each `Stand`.
+- A playtest was running in Studio; it was stopped to make the edit.
+- Tested solo in Studio: close screenshot in Edit; in Play all 6 avatars stand on their pedestals (0 offset from `Stand`) and face out from their board.
+- Backup: `ServerStorage.Backup_u38_PedestalLegs`.
