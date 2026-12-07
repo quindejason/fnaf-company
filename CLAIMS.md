@@ -37,3 +37,4 @@
 | 2026-12-07 16:02 | reesesbowls' Claude | Lobby: `CostumeGear` (6 new costumes: janitor, health inspector, fry boy, delivery driver, power outage, security monitor), `ShopCatalog` (their entries; the last two in the back shop). Backup `Backup_u45_NewCostumes` | done 16:24 |
 | 2026-12-07 16:08 | reesesbowls' Claude | Lobby: font of the two shop sign boards (`Lobby.Outfitters.SignBoard`, `Lobby.Staffing.SignBoard`) to the DONATE tag's arcade font | done 16:23 |
 | 2026-12-07 16:37 | reesesbowls' Claude | Lobby: Emote Lab gets a costume row (`ServerStorage.EmoteLab` model, `EmoteLabService`). Backup `Backup_u46_LabCostumes` | done 16:39 |
+| 2026-12-07 17:08 | reesesbowls' Claude | Lobby: costume emotes for the 7 costumes without one (`EmoteLib`, `ShopCatalog`, `ServerStorage.EmoteLab` spots and signs). Backup `Backup_u47_CostumeEmotes2` | open |
