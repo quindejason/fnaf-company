@@ -32,4 +32,4 @@
 | 2026-12-07 02:05 | reesesbowls' Claude | Lobby: `Lobby.BackAlley.BackYard.Dealer` (removed moderated T-shirt image), same in backups u34 to u36 | done 2026-12-07 02:05 |
 | 2026-12-07 08:35 | quindejason's Claude (main session) | Night 3: TutorialTape off (server + client), `ParkingLot.Facade` redesign, doorway props/colliders behind the front door (`Night3Map.BackDoor_u2` area) | done 08:55 |
 | 2026-12-07 14:15 | quindejason's Claude (main session) | Night 3: new entrance hallway from the lot door, basement stairs, retexture of grey parts (`Night3Map`, `ParkingLot.Facade`, Baseplate, `HideSpots.BackstageDoor`, `VanZone`) | done 15:10 |
-| 2026-12-07 15:15 | quindejason's Claude (main session) | Night 3: vent ducts (`Night3Map` vent meshes/colliders) | open |
+| 2026-12-07 15:15 | quindejason's Claude (main session) | Night 3: vent ducts (`Night3Map` vent meshes/colliders) | done 16:20 |

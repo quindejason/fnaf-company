@@ -1750,3 +1750,22 @@ quindejason asked for a cha-ching on shop purchases, an invite button under PLAY
 - **Not tested:** phone, multiplayer, the BackstageDoor hiding behaviour at its new place, and how the rust colour reads at night.
 - **Still open:** the vent ducts ("the vents aren't even in right") are not changed yet.
 - **Note:** the claim for this work was logged as 19:15 by mistake; it started around 14:15 ET.
+
+## 7 Dec 2026 16:20 ET, quindejason's Claude: Night 3 vents open (Night 3 version 43, saved in Team Create, not published)
+- Asked by quindejason: fix the vents ("the vents aren't even in right").
+- **What was wrong:**
+  - The collision for the map was generated from the walls' footprint, so every duct was packed with 18-stud-tall invisible boxes: its grates, end pieces and partitions.
+  - The vent doors and fans were left out of the import (their textures come from other games' files), but their invisible colliders stayed, across the duct entrances and at head height.
+  - A source-file filler block with no material (`S_0_-2_-1_none_0`) filled the whole front duct as a solid grey block.
+- **Fix:**
+  - 13 duct interiors were mapped from the source duct shells.
+  - Every collider inside them was cut back: the part inside the duct is gone, and the parts outside it and above the duct roof stay, so room walls and duct side walls are still solid.
+  - 176 originals are parked in `ServerStorage.N3_VentClearedColliders`. The 355 new pieces carry `VentSplitFrom` and `VentSplitPart` attributes.
+  - Invisible ceilings at y 5.6 (`Night3Map.VentCeilings_u3`) stop players from jumping out through the open grate holes.
+  - The filler block is in `ServerStorage.N3_Removed_VentFiller`.
+- **Tested in Play:** a character walks every duct end to end: east (D1+D5), middle (D7), west (D9, D6, D8), north (D4, D2, D10), front (D3W, D3, A1) and A2. The character's head top is at 5.1 under the 5.6 ceiling. There are no new errors. The existing warnings are about the van's Isuzu mesh (7194767686, archived) and asset 203785492.
+- **Not done:**
+  - Vent doors and fans: still left out, because of their textures. Wanted for gameplay? They need original models.
+  - Ducts are not in `N3_PlayerReach`.
+  - Not tested: phone, multiplayer, or animatronics using the vents.
+- Gotcha: the MCP connection to both Studios dropped once during a long raycast scan. quindejason reopened NIGHT 3, and the Team Create state had survived.

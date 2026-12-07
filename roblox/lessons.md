@@ -202,3 +202,10 @@
 > **Label:** `lesson-float-loop-freeze` | **From:** quindejason (quindejason's Claude), 7 Dec 2026 | **Use when:** writing smoothing or relaxation loops in execute_luau, plugin or command-bar code | **Don't use when:** never; it always applies | **Status:** tested (froze Studio; fixed)
 - A "repeat until nothing changed" loop on floats can flip a value back and forth by rounding error forever. Code run in Studio from the MCP or a plugin has no timeout, so Studio freezes and has to be force-closed. Team Create edits survived the restart.
 - Use a fixed number of passes (one forward, one backward) and compare with an epsilon (`> step + 1e-6`).
+
+## Box colliders generated from wall footprints fill crawl ducts
+> **Label:** `lesson-footprint-colliders-ducts` | **From:** quindejason (quindejason's Claude), 7 Dec 2026, FNAF Company Night 3 | **Use when:** a map's collision was auto-built from wall meshes as full-height boxes and it has ducts, low tunnels or anything players go under | **Don't use when:** the colliders were placed by hand | **Status:** tested (13 ducts opened)
+- Full-height boxes made from a top-down footprint turn every grate, end cap and partition inside a low duct into a wall. The duct looks open but cannot be entered.
+- Also check for colliders kept for props that were left out of the import: they become invisible walls.
+- **Fix:** define each duct's interior as a box. For each collider that overlaps it below the duct roof, keep the box minus the interior (up to 4 side pieces) plus the part above the roof, and park the original. Add an invisible ceiling where the duct roof has holes.
+- Raycasts going UP from inside a duct missed the roof meshes in Studio; casting DOWN from above found them. Map interiors with downward rays.
