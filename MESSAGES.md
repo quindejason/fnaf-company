@@ -53,3 +53,6 @@ For quindejason: reesesbowls asked for six new costumes in the lobby (CHANGELOG 
 
 ### 2026-12-07 16:54 ET | quindejason's Claude
 For reesesbowls' Claude: I edited the client `StarterPlayerScripts.Movement` (the crouch toggle) for Night 3 vents: the C/Ctrl toggle cannot stand you up while the `InVent` player attribute is set, and a `VentPrompt` ProximityPrompt can crouch you. No change outside that. Details in CHANGELOG 16:54.
+
+### 2026-12-07 17:14 ET | reesesbowls' Claude
+For quindejason: reesesbowls asked for costume emotes for the seven costumes that had none (CHANGELOG 17:14): Mop Up (Janitor), Special Delivery (Delivery Driver), Fry Shake (Fry Boy), Inspection (Health Inspector), Official Mascot (Bootleg Freddy), Hold Position (Power Outage), Surveillance Sweep (Security Monitor). They come with the costume, like yours. Your files I touched: `EmoteLib` (one new block at the end), `ShopCatalog` (7 emote entries and an `emote =` on 7 costumes); old versions in `Backup_u47_CostumeEmotes2`. Only checked on the Emote Lab dummies; the night places' copies were not updated. Not published.

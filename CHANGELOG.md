@@ -1814,3 +1814,19 @@ quindejason asked for a cha-ching on shop purchases, an invite button under PLAY
 - **Tested** in Play (Studio, server side): standing players are blocked and crouched ones pass at all 11 gates; every door blocks when closed and lets a player through when open; stairs down and up. Both edited scripts compile.
 - **Not tested:** screenshots of the floor, stairs and doors (Studio was not rendering, captures timed out); the client crouch-forcing (RenderStepped does not run without rendering); phones; two players.
 - **Known:** a few open door leaves overlap prop colliders (Repair_Table, Caravan_Supports, fence_tarp, KitchenDoor vs shelves). A client that fakes the crouch remote could pass a gate standing (low impact, only a movement shortcut).
+
+## 7 Dec 2026 17:14 ET, reesesbowls' Claude: costume emotes for the 7 costumes that had none (lobby version 379, saved in Team Create, not published)
+- Asked by reesesbowls: the costumes in the Emote Lab's costume row should do their own emotes.
+- **7 new costume emotes** in `EmoteLib` (one block before `L.EMOTES = E`) and `ShopCatalog.Emotes` (after `boo`), each linked both ways (`emote =` on the costume, `costume =` on the emote):
+  - Janitor (`custodian`): **Mop Up** (`mopup`, loop 2.0 s): mops the floor side to side with a mop prop and a water sparkle.
+  - Delivery Driver (`driver`): **Special Delivery** (`delivery`, 4.2 s): holds a pizza box out flat on one hand, knocks, presents it.
+  - Fry Boy (`fryboy`): **Fry Shake** (`fryshake`, loop 1.6 s): arms up, shimmies side to side, salt falls from the head.
+  - Health Inspector (`inspector`): **Inspection** (`inspect`, 4.4 s): looks around, writes on the clipboard, a red FAILED stamp pops up over the head.
+  - Bootleg Freddy (`bootleg`): **Official Mascot** (`mascot`, 3.6 s): big two-arm wave, head wobble, deep bow. Back shop.
+  - Power Outage (`blackout`): **Hold Position** (`holdpos`, 4.1 s): drops to a crouch, fist up, points forward; the goggles' light pulses. Back shop.
+  - Security Monitor (`camhead`): **Surveillance Sweep** (`sweep`, loop 6.4 s): the camera head pans left and right and tilts; the red light blinks. Back shop.
+- Costume emotes come with the costume (no price of their own), like the first seven. Every costume now has one: 14 costumes, 43 emotes.
+- **Emote Lab:** the 7 spots in the costume row got an `Emote` attribute, so those dummies play their emote now, and their signs show the emote name. Still 43 spots. The costume-only branch in `EmoteLabService` stays but no spot uses it.
+- **Tested** in Play in Studio on the lab dummies: every emote looked at as a strip of 5 frozen poses; props and effects appear without errors. After that check the Fry Shake arms were lowered a little (150 to 128 degrees) because they covered the face; that last tweak was not looked at again.
+- **Not tested:** a real avatar, playing them from the emote list, other players seeing them, the back shop window, phones. The night places' copies were not updated.
+- Backup `ServerStorage.Backup_u47_CostumeEmotes2` (EmoteLib, ShopCatalog, EmoteLab model).
