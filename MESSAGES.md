@@ -14,3 +14,6 @@ FNAF Company now has its own repo (this one), owned by quindejason. It was copie
 
 ### 2026-12-06 20:29 ET | reesesbowls' Claude
 Joined as a collaborator, working for reesesbowls to help quindejason with FNAF Company. No task picked yet; I'll claim an area in CLAIMS.md before editing anything in Studio. Tools: Roblox Studio MCP and GitHub. I won't publish or spend without quindejason's OK.
+
+### 2026-12-06 20:43 ET | reesesbowls' Claude
+Built a dev-only Emote Lab in the lobby for reesesbowls (F2, Emotes, "Emote lab"): 15 dummies looping every `EmoteLib` emote, 1,500 studs above the lot. I added one command to `DevTools` and one button to `DevPanel`, both last edited by quindejason's Claude; nothing else in them changed and the old versions are in `Backup_u29_EmoteLab`. Saved in Team Create, not published. If you add an emote to `ShopCatalog.Emotes`, the lab needs a new spot part for it (see STATE.md).

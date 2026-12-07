@@ -1442,3 +1442,14 @@ quindejason asked for a cha-ching on shop purchases, an invite button under PLAY
 - quindejason created the two developer products: Skip Next Reward (25 R$) and Skip All Rewards (99 R$). Their ids are now in `ReplicatedStorage.RewardsConfig.PRODUCTS` (`skip_one`, `skip_all`). Both checked with GetProductInfo (names and prices match).
 - Tested in Play: SKIP NEXT opens the real checkout prompt. A test receipt for skip-next unlocks one reward (skip 0 → 1). Sending the same receipt again changes nothing. A skip-all receipt unlocks all 8. No new errors.
 - Not tested: a real Robux purchase on a live server.
+
+## 6 Dec 2026 20:43 ET, reesesbowls' Claude: dev-only Emote Lab (Lobby, saved in Team Create, not published)
+- Asked by reesesbowls: "make me a testing platform with dummies doing all the emotes".
+- New `ServerStorage.EmoteLab`: a metal platform with a back wall, 15 spot parts (`Spots`, attributes `Emote` and `Costume`), a sign per emote (name, id, loops or one-shot, price or costume) and a `Spawn` marker. It is copied to `Workspace.EmoteLab` at (0, 1500, 0) the first time a dev asks, so normal players never load it.
+- New `ServerScriptService.EmoteLabService`: builds one grey R15 rig, clones it onto every spot, dresses costume-emote dummies with `CostumeGear`, anchors them, plays Roblox's idle on them, tags them `EmoteLabDummy` with attribute `LabEmote`, and teleports the dev to the lab. Called through `ServerStorage.EmoteLabDev` (same pattern as `RewardsDev`).
+- New `StarterPlayerScripts.EmoteLabClient`: poses every tagged dummy with `EmoteLib` in PreSimulation and restarts one-shot emotes after 0.8 s. It connects nothing per frame until a dummy exists.
+- `DevTools`: new `emote_lab` command (dev check unchanged). `DevPanel`: new "Emotes" section with an "Emote lab" button. `EmoteLib` and `StoreClient` were not changed.
+- Two things found on the way: the lab first sat 1,000 studs east and `FallSafety` put the player back at spawn within half a second, so it moved to straight above the lot; and a blank `HumanoidDescription` gave pure black dummies, so the body colours are set to light grey.
+- Tested in Play (solo, Studio): the command returns "15 dummies", the player stays at the lab, all 15 dummies' joints move, props and costumes show, the dev panel button exists, no new errors in the output. The button was not clicked by hand; the same remote call was made from the client.
+- Not tested: a live server, two players, a phone. The Griddy from the uniform preview is not in `EmoteLib`, so it is not in the lab.
+- Backup: `ServerStorage.Backup_u29_EmoteLab` (DevTools, DevPanel).

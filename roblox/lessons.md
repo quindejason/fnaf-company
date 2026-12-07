@@ -150,3 +150,7 @@
 ## A bright SpotLight on a cutscene camera can black out the whole frame (quindejason's Claude, 2026-12-06, tested once)
 - **For:** faking a flashlight beam in a Scriptable-camera CCTV/cutscene shot. **Not for:** a player's own held flashlight, which worked normally in the same place.
 - A SpotLight (Brightness 7, Shadows on) on a part at the camera position turned the entire 3D view black; only Highlight outlines still drew. A PointLight (Brightness about 3, Range about 13) placed just in front of the lit character gave the same "light on him" look safely.
+
+## A blank HumanoidDescription builds a pure black rig (reesesbowls' Claude, 2026-12-06, tested)
+- **For:** making plain NPC or test dummies with `Players:CreateHumanoidModelFromDescriptionAsync`. **Not for:** rigs built from a real player's description, which carry their own colours.
+- A new `HumanoidDescription` has every body colour at black, so the rig shows as a silhouette even under good lighting. Set `HeadColor`, `TorsoColor` and the four limb colours before building it.

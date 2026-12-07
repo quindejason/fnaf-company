@@ -107,6 +107,7 @@ Multiplayer FNAF-style game with four places: Lobby, Night 1, Night 2, Night 3. 
 
 - 6 Dec 01:49 ET (lobby version 316, not published): Outfitters emotes polished in `EmoteLib`: flowing monotone-cubic motion between keys, a smooth fade out when an emote ends or you walk away, subtle breathing on holds, and the servo-emote 12% pop fixed. Backup `Backup_u25_EmotePolish`.
 - 6 Dec 13:05 ET, SCAREDEX portraits = real 3D models (ReplicatedStorage.ScaredexModels, lobby v325) + dev panel SCAREDEX/invite/sound previews; (lobby v323, Night 1 v264, Night 2 v222, not published): **cha-ching** on shop purchases (`SoundService.LobbyChaChing`); **INVITE FRIENDS** under PLAY pays +100 CR once per new friend who joins from your invite (`InviteService`, `ServerStorage.CreditGrant`, DataStores `Referrals_v1` / `ReferredBy_v1`, cap 10, account age 14 days); LOCKER.EXE replaced on the dock by **SCAREDEX.EXE** (DataStore `Scaredex_v1`, written by `ScaredexService` in Nights 1 and 2 on every jumpscare). Night 3 needs its own `ScaredexService` + one line per Brain. Invites untested until published. Night 2 tape: hand torch hidden on the loading card (v220).
+- 6 Dec 21:05 ET (lobby, saved in Team Create, not published; reesesbowls' Claude): **EMOTE LAB**, a dev-only test platform. F2 dev panel, Emotes, "Emote lab" builds it on that server and takes you there; "Back to spawn" leaves. One grey R15 dummy per emote in `ShopCatalog.Emotes` (15 today), each looping its emote with a 0.8 s pause, costume emotes wearing their costume, a name sign in front of each. The platform is `ServerStorage.EmoteLab` and is copied to `Workspace.EmoteLab` at (0, 1500, 0) only when a dev asks, so players never load it. New `ServerScriptService.EmoteLabService` (places dummies, `ServerStorage.EmoteLabDev`) and `StarterPlayerScripts.EmoteLabClient` (poses them with `EmoteLib`). `DevTools` got the `emote_lab` command and `DevPanel` one button. `EmoteLib` and `StoreClient` unchanged. A new emote added to `ShopCatalog.Emotes` needs a new spot part in `ServerStorage.EmoteLab.Spots` (attribute `Emote`, and `Costume` for costume emotes) and a sign. Tested solo in Studio only. Backup `Backup_u29_EmoteLab`.
 
 ### Original request (asked 4 Dec 2026 11:03 ET)
 - Redesign the lobby as a realistic, scary horror parking lot and change the lobby music to match. Look decided 4 Dec 2026 11:10: foggy night, mostly dark with flickering streetlights, abandoned cars, broken signs, pizzeria in the background, creepy drone plus a slow unsettling tune. See ART_DIRECTION.md.
@@ -122,6 +123,7 @@ Multiplayer FNAF-style game with four places: Lobby, Night 1, Night 2, Night 3. 
 - Credits go through the safe ledger. Don't grant or spend credits any other way.
 - Keep Foxy as hold-to-stun. Flash on/off confused players.
 - Dead bodies must stay pass-through so vents can't be blocked.
+- Lobby `FallSafety` sends anyone outside X ±82, Z -75 to 78 or below Y -12 back to spawn twice a second. It has no height limit, so dev-only areas (the Emote Lab) go straight above the lot, not beside it.
 
 ## Backups
 - Lobby: `ServerStorage.Backup_u1_ScaryLobby` (lobby model, lighting, old LobbyClient, before the scary lobby).
@@ -131,3 +133,4 @@ Multiplayer FNAF-style game with four places: Lobby, Night 1, Night 2, Night 3. 
 - Lobby, also: `Backup_u26_TitlesShop` (TitleCatalog, TitleService, StoreClient, LobbyComputer before titles moved to the Outfitters).
 - Lobby, also: `Backup_u1_NoPlayButton` (QuickPlay, LobbyHUD) and `Backup_u1_LobbyDawn` (night lighting).
 - Lobby, also: `Backup_u28_Rewards` (ShopService, QueueService, PlaytimeService, DevTools, LobbyComputer, DailyBonus, DevPanel before the REWARDS.EXE rebuild).
+- Lobby, also: `Backup_u29_EmoteLab` (DevTools, DevPanel before the Emote Lab command and button).
