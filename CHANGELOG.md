@@ -1551,3 +1551,11 @@ quindejason asked for a cha-ching on shop purchases, an invite button under PLAY
 - A playtest of reesesbowls' was running in Studio; it was stopped to make the edit.
 - Tested in Play (solo, Studio): the 6 avatars stand on their pedestals (feet within 0.11 studs of the pedestal top) and dance; screenshot of the pedestals and boards.
 - Backup: `ServerStorage.Backup_u36_BagsStage`.
+
+## 6 Dec 2026 23:36 ET, reesesbowls' Claude: pedestal plaques straightened, even spacing (Lobby, saved in Team Create, not published)
+- Asked by reesesbowls (with two screenshots): the plaques were slanted and the pedestals unevenly spaced.
+- Cause: the plaques were built leaning back 20 degrees for the stage; when the stage was removed the plaque and its gold trim were dropped to the ground separately, so they sat crooked against each other. The spacing was uneven because the pedestals had been grouped under their boards (one, one and four).
+- `Lobby.HallOfFame.Spots`: pedestals at x -25, -15, -5, 5, 15, 25 (weekly, endless1, fastest1, playtime, fastest2, endless2). Each `Plaque` and `PlaqueTrim` is upright (no tilt), square to the lot, on the ground, the trim centred behind the plaque.
+- A playtest was running in Studio; it was stopped to make the edit.
+- Tested: close screenshot of the plaques in Edit; wide screenshot in Play with the 6 avatars dancing on evenly spaced pedestals.
+- Backup: `ServerStorage.Backup_u37_Pedestals`.
