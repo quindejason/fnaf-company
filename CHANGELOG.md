@@ -1518,3 +1518,11 @@ quindejason asked for a cha-ching on shop purchases, an invite button under PLAY
 - Tested in Play (solo, Studio): walked from the lot through the west gap, down the west path and along the back to the Dealer without being sent to spawn; walking into the south, east and west fences and into the west mouth panel from inside stops at the fence.
 - Not tested: the east route again after the changes (its parts were not touched, only its bound and fence replaced); jumping at the fences; two players; a live server; a phone.
 - Backup: `ServerStorage.Backup_u34_BackYard`.
+
+## 6 Dec 2026 22:56 ET, reesesbowls' Claude: back yard clean-up (Lobby, saved in Team Create, not published)
+- Asked by reesesbowls: the trees were too small, the terrain messy, gaps everywhere; no trees inside the fence, only a forest outside; remove the ramps; fix all the gaps.
+- What was wrong: the two side paths were asphalt strips 0.6 studs above the lot and 0.9 above the snow, joined by four ramps, over a hole in the ground; the chain-link panels at the two mouths floated 0.5 to 0.7 studs above the ground; the yard fence stood at x 75 while the lot's fence is at x 80, with only an invisible wall between them; 8 trees at a third of full size stood inside the fence.
+- `Lobby.BackAlley`: removed `Asphalt`, `Floor`, `Ramp`, `BackRamp`, `Puddle`, `WestPath`, every old fence part, the old bounds and all 38 trees. New `YardGround` (160 x 2 x 53.5, top y 0, the lot's asphalt and colour, butted against the lot at z -35). Props that stood on the strips or the snow were moved to y 0. New `YardFence` from copies of the lot fence's Post, Mesh and Rail; mesh runs from the ground to the rail. New bounds. New `YardTrees`: 71 pines at scale 1.0 to 1.45, outside the fence only. `Lobby.Fence`'s west bound at z -31.5 now mirrors the east one (x -81.5 to -72.5).
+- Tested in Play (solo, Studio): walked both routes from the lot to the Dealer; height stayed within 0.12 studs the whole way (no steps or ramps) and nothing sent the player to spawn; walking into the south, east and west fences and into a mouth panel from inside stops at the fence. Looked at the yard from above and from the back corner.
+- Not tested: jumping at the fences; two players; a live server; a phone.
+- Backup: `ServerStorage.Backup_u35_YardCleanup`.
