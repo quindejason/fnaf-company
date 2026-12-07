@@ -171,3 +171,10 @@
 - **CollisionFidelity only sticks once the MeshPart is in the DataModel.** Set it after parenting. A merged wall chunk on the Default fidelity gets hulls that fill the rooms between its walls; PreciseConvexDecomposition fixed most of it (pathfinding 33 -> 38 of 46 spots).
 - **Plain Parts and data can go up as a .rbxmx Model** (content type `model/x-rbxm`), handy because the Studio MCP's execute_luau can't reach localhost (HTTP allowlist).
 - **Decimate does nothing on meshes full of duplicate/inner faces** (common in imported props): weld first, and for small props fall back to a convex hull (delete `geom_interior` and `geom_unused`, or it keeps every vertex). Use a fresh `evaluated_depsgraph_get()` after adding the modifier.
+
+## Anchored NPCs drift when a dance moves the hips
+> **Label:** `lesson-anchored-npc-dance-drift` | **From:** reesesbowls (reesesbowls' Claude), 6 Dec 2026, FNAF Company lobby | **Use when:** an NPC or statue with an anchored root plays emotes or dances made for players | **Don't use when:** the animation is your own and keeps the hips over the root | **Status:** tested (lobby stand avatars, 10 dances)
+- **Anchoring the root does not keep the body in place.** Many marketplace dances move the hip joint (`LowerTorso.Root`) 1 to 2 studs, so the avatar slides off whatever it stands on.
+- **Fix on the client:** in `RunService.Stepped` (animations are already applied by then) clamp the X and Z of the joint's `Transform` and leave Y and rotation alone. `PreAnimation`, `PreRender` and `Heartbeat` are the wrong moments: the clamp is overwritten or comes too late.
+- **Check the joint's class.** Rigs from `CreateHumanoidModelFromUserIdAsync` can have `AnimationConstraint` joints, not `Motor6D`. Both have `.Transform`; an `IsA("Motor6D")` check silently skips the new ones.
+- **Measure, don't eyeball:** log the largest horizontal distance between `LowerTorso` and the root over a full cycle of dances before and after.

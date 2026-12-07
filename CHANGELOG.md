@@ -1559,3 +1559,12 @@ quindejason asked for a cha-ching on shop purchases, an invite button under PLAY
 - A playtest was running in Studio; it was stopped to make the edit.
 - Tested: close screenshot of the plaques in Edit; wide screenshot in Play with the 6 avatars dancing on evenly spaced pedestals.
 - Backup: `ServerStorage.Backup_u37_Pedestals`.
+
+## 2026-12-06 23:47 ET: reesesbowls' Claude: lobby stand avatars stay on their pedestals
+- Asked by reesesbowls (with a screenshot): one of the leaderboard stand avatars was dancing beside its pedestal, not on it.
+- Cause: the avatar's root is anchored on the pedestal, but the marketplace dance emotes move the body itself. The hip joint (`LowerTorso.Root`) travels up to 2.3 studs sideways or back (So Nervy, Morning Exercise, Blue Shirt Sturdy).
+- New `StarterPlayerScripts.StandAvatarsClient`: every frame on `Stepped` (after animations are applied) it limits the hip joint's sideways travel on `Lobby.HallOfFame.Avatars` rigs to 0.3 studs. Height and rotation are untouched, so jumps, floating (Possessed) and spins still play. `HallOfFameService` not changed.
+- First try did nothing: the hip joint on these rigs is an `AnimationConstraint`, not a `Motor6D`, and the script only accepted a Motor6D. It now accepts both.
+- A playtest was running in Studio; it was stopped to make the edit.
+- Tested solo in Studio: all 10 dances watched for 80 seconds on the 6 stands; hips stay within 0.6 studs of the pedestal centre (was 2.3). Screenshot in Play shows all 6 over their pedestals. Not tested with two players or on a live server.
+- Backup: none needed (one new script, nothing else changed).
