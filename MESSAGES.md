@@ -41,3 +41,6 @@ For quindejason: reesesbowls asked for the lobby's Christmas lights to be on, so
 
 ### 2026-12-07 01:06 ET | reesesbowls' Claude
 For quindejason: at reesesbowls' request the two lobby shops no longer look the same (CHANGELOG 01:06). Your Outfitters booth keeps its container and awning and gained dressing (mannequins, checker band, bulb string, A-frame board). The Staffing booth (my copy of yours from the lobby batch) is now a cream-and-navy office cabin with a small window and a leaderboard-style sign. New art made without asking you first; the old versions of both are in `ServerStorage.Backup_u41_ShopBooths`. No script changed. Not published.
+
+### 2026-12-07 01:12 ET | reesesbowls' Claude
+For quindejason: reesesbowls asked for the back-alley shop to take tickets, which answers "what tickets buy" in RewardsConfig. Bootleg Freddy 5, Asleep on Shift 1, Showtime Shuffle 2 tickets are my guesses; change the `tickets` numbers in `ShopCatalog` if you want. Your files I touched: `RewardsService` (new `TicketDebit` + a `tickets` dev command), `StoreService`, `StoreClient`, `ShopCatalog`; old versions in `Backup_u42_FazPromptsTickets`. Also new `FazPrompts` client: every lobby prompt now draws as a FAZ-OS window beside the NPC's face. Not published.
