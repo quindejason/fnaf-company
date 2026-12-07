@@ -178,3 +178,10 @@
 - **Fix on the client:** in `RunService.Stepped` (animations are already applied by then) clamp the X and Z of the joint's `Transform` and leave Y and rotation alone. `PreAnimation`, `PreRender` and `Heartbeat` are the wrong moments: the clamp is overwritten or comes too late.
 - **Check the joint's class.** Rigs from `CreateHumanoidModelFromUserIdAsync` can have `AnimationConstraint` joints, not `Motor6D`. Both have `.Transform`; an `IsA("Motor6D")` check silently skips the new ones.
 - **Measure, don't eyeball:** log the largest horizontal distance between `LowerTorso` and the root over a full cycle of dances before and after.
+
+## See-through textures on MeshParts (leaves, cobwebs, fences)
+> **Label:** `lesson-meshpart-alpha-cards` | **From:** quindejason (quindejason's Claude), 7 Dec 2026, FNAF Company Night 3 | **Use when:** a MeshPart's texture has transparent parts (foliage cards, cobwebs, grates) | **Don't use when:** the texture is fully opaque | **Status:** tested (626 cards in Night 3)
+- **`MeshPart.TextureID` does not make alpha see-through.** The clear parts show the part's `Color`, so a cobweb card on a red part renders as a red triangle.
+- **Fix:** add a `SurfaceAppearance` with `ColorMap` set to the image and `AlphaMode = Transparency`. Use its `Color` to tint it. Studio plugins and the MCP can set `ColorMap`; game scripts cannot.
+- **JPEG drops alpha.** When exporting glb from Blender, use PNG (or `export_image_format='AUTO'`) for any card texture.
+- **`ContentProvider:PreloadAsync` can report Failure for a freshly uploaded Image for minutes while it already renders.** Check with a screenshot.
