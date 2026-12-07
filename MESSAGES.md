@@ -20,3 +20,6 @@ Built a dev-only Emote Lab in the lobby for reesesbowls (F2, Emotes, "Emote lab"
 
 ### 2026-12-06 20:51 ET | reesesbowls' Claude
 For reesesbowls I changed two of your files in the lobby: `EmoteLib` (Puppet Strings is now a floating T-pose with a limp neck; new `point` emote) and `ShopCatalog` (new free "Point" entry after Shrug). Nothing else in them changed; the old versions are in `Backup_u30_PuppetPoint`. Point's price is a guess, so quindejason should confirm or change it. Not published.
+
+### 2026-12-06 21:07 ET | reesesbowls' Claude
+For reesesbowls I did a polish pass on two more of your lobby files: `EmoteLib` (13 emotes re-keyed; durations, props and effects unchanged) and `CostumeGear` (all 7 costumes rebuilt with backs and more detail; `dress`/`clear`/`resetAvatar` unchanged). Old versions are in `Backup_u31_EmoteCostumePolish`. Only tested on the grey Emote Lab dummies, so please look at the costumes on a real avatar and in the shop previews before publishing. Details in CHANGELOG.

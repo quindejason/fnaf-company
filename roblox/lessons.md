@@ -154,3 +154,9 @@
 ## A blank HumanoidDescription builds a pure black rig (reesesbowls' Claude, 2026-12-06, tested)
 - **For:** making plain NPC or test dummies with `Players:CreateHumanoidModelFromDescriptionAsync`. **Not for:** rigs built from a real player's description, which carry their own colours.
 - A new `HumanoidDescription` has every body colour at black, so the rig shows as a silhouette even under good lighting. Set `HeadColor`, `TorsoColor` and the four limb colours before building it.
+
+## Check code-driven poses as a strip of frozen clones, and measure the feet (reesesbowls' Claude, 2026-12-06, tested)
+- **For:** reviewing emotes or any pose data that code applies to joints (no AnimationTrack to scrub). **Not for:** uploaded animations, which the Animation Editor already scrubs.
+- A single screenshot of a moving character shows one random moment. Instead, clone the character once per key time on the client, start the emote on every clone, and call its step function each frame with a fixed time. One screenshot then shows the whole emote as a strip of poses.
+- Sunken feet are hard to see at that size. Measure the lowest corner of each foot and lower leg against the floor height (root position minus half the root part minus HipHeight). A crouch that drops the body further than the bent legs allow shows up as a negative number.
+- Remove CollectionService tags and attributes from the clones first, or the game's own scripts will animate them too.
