@@ -1637,3 +1637,11 @@ quindejason asked for a cha-ching on shop purchases, an invite button under PLAY
 - Donation: `Lobby.DonationJar.Reeses` moved onto the west fire-barrel bench (x -36.4, z -9.1), playing R15 sit (`IdleAnim` attribute read by `DonateClient`); jar and crate at the bench's right end; `DonatePrompt` moved to Reeses' HumanoidRootPart (shows beside his face via FazPrompts); BillboardGui `Head.DonateTag` "DONATE" in Press Start 2P, gold with a dark outline, bobbing.
 - Tested solo in Studio (Play): dock order and hints; playtime cards in all 3 states and a claim; STAFFING.EXE free reroll then the TEST paid reroll, buying a rerolled role works and a role not on offer is refused; walking 17 studs kept a looping emote, a jump stopped it; reeses sits on the bench (thighs at seat height), prompt opens DONATE.EXE. Not tested: real Robux purchase (no product yet), phone, two players.
 - Backup: `ServerStorage.Backup_u43_LobbyBatch3` (LobbyComputer, LobbyHUD, RoleShopClient, StoreClient, ShopCatalog, EmoteLib, StoreService, ShopService, DonationJar before; DonateClient not included, its change is 2 small additions).
+
+### 2026-12-07 02:02 ET | reesesbowls' Claude | Recruiter uses reesesbowls' avatar
+- Asked for: reesesbowls wants the role shop NPC to be user 435214114 (their own account).
+- Changed: `Lobby.Staffing.Recruiter` rebuilt from that user's HumanoidDescription as an R15 rig, in the same spot with the same facing and foot height. The `RoleShopPrompt`, `Animate` script, display settings and `FeetY` attribute were carried over. No scripts changed.
+- Backups: `ServerStorage.Backup_u44_RecruiterAvatar` (old recruiter).
+- Tested: in Play the prompt shows in the Faz OS style and opens STAFFING.EXE, and the R15 idle plays.
+- Published: no.
+- Next: nothing.
