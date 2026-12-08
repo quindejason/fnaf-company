@@ -43,3 +43,4 @@
 | 2026-12-07 20:55 | reesesbowls' Claude | Lobby: new update countdown board on the pizzeria front (new `Workspace.Lobby.UpdateCountdown` model + new server script `UpdateCountdown`), new group recruiter NPC near spawn (new model + new scripts `GroupRecruiter`/`GroupRecruiterClient`). No existing scripts changed | done 21:13 |
 | 2026-12-07 20:58 | quindejason's Claude (main session) | Night 3: second playtest pass (doors removed, vent prompts removed, vending machine, posters, clutter, stairs, broken wall, flashlight: `Night3Map`, `Facility.HideSpots`, client `Movement`, `Flashlight`, `HubClient`). Claimed late, after the work | done 20:58 |
 | 2026-12-07 21:16 | quindejason's Claude (main session) | Night 3: hide torches during the arrival film and drive-off (client `OtherFlashlights`, `Flashlight`, `VanDriveOff`) | done 21:16 |
+| 2026-12-07 21:15 | reesesbowls' Claude | Phone crouch button, Nights 1-3 (`Movement`, `ReplicatedStorage.TouchLayout`) | in progress |
