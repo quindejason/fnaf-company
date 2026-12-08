@@ -52,4 +52,4 @@
 | 2026-12-08 06:51 | quindejason's Claude (main session) | Night 3: fourth playtest pass (clutter, floating props, Foxy posters, table colliders, vent floors, stage barrier, top of stairs: `Night3Map`) | in progress |
 | 2026-12-08 06:55 | quindejason's Claude (Night 2 session) | Night 2: van supply terminal size (match Night 1) | done 07:00 |
 | 2026-12-08 07:03 | quindejason's Claude (Night 2 session) | Night 2: remove FAZ-SNAX vending machine and portals (`Facility.VendingMachine`, `Facility.ReturnRift`, `TimeHub.Gate` rift; Vending/Rift client scripts) | in progress |
-| 2026-12-08 07:03 | quindejason's Claude (Night 1 session) | Night 1: remove FAZ-SNAX vending machine and portal (`Facility.VendingMachine`, `TimeHub.Gate.Chamber` rift; client `VendingUI`/`VendingFx`/`RiftAnimator`/`RiftChargeUI`; any server scripts that need them) | in progress |
+| 2026-12-08 07:03 | quindejason's Claude (Night 1 session) | Night 1: remove FAZ-SNAX vending machine and portal (`Facility.VendingMachine`, `TimeHub.Gate.Chamber` rift; client `VendingUI`/`VendingFx`/`RiftChargeUI`) | waiting for quindejason's OK, nothing changed yet |
