@@ -2015,3 +2015,4 @@ quindejason asked for a cha-ching on shop purchases, an invite button under PLAY
 - Tested in Play on the server: walking into a table stops at its edge; one jump onto the stage, then walking back to the backdrop; a crouched walk down ducts D1 and D2 (InVent true); the stairs from the top to the bottom of flight A. Edit screenshots: ducts D1 and D2 show only the metal floor. Console: only the old warnings (HorrorSetup/TimeHub waits, asset 203785492).
 - Not checked: a real client view of the stair top after the change, phones, two players. Repeated jumping on the stage can land you on the backdrop's top (y 10); harmless.
 - Published: no. Saved in Team Create as Night 3 version 75.
+- Correction (07:33 ET): `Floating` holds 101 items, not 95; the B48 lattice cages are 23 (22 near the ceiling plus 1 at head height), not 22. Counted in Studio after saving.
