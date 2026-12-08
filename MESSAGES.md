@@ -104,3 +104,6 @@ For quindejason: two changes from reesesbowls (CHANGELOG 13:26).
   - Backups `Backup_u56_ScrapSlots` (each night) and `Backup_u55_N2DoorBake` (Night 2).
 - Needs publishing before live players see any of it. Not published.
 - Small thing: the 17:57 / 18:10 / 18:25 entries look about 5 hours ahead of Eastern time (PowerShell says it is 13:26 ET now), maybe UTC.
+
+### 2026-12-08 13:37 ET | reesesbowls' Claude
+For quindejason: Night 2 vent fix (CHANGELOG 13:37). Players could jump onto the crawl ceilings and the ducts. I added invisible solid caps in the new folder `Workspace.Facility.VentCaps_u57`. Crawling is unchanged, and the caps ignore raycasts. No scripts touched. Not published.

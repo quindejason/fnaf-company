@@ -2159,3 +2159,12 @@ quindejason asked for a cha-ching on shop purchases, an invite button under PLAY
 - Not checked: two players; phones (the DROP button and tapping a slot are there but untried on a phone).
 - Test note: Studio's MCP tools switch the camera to Scriptable after running code, which hides the first-person scrap (it hides during cutscenes the same way the combat/guitar scripts do). Not a game bug.
 - Published: no.
+
+### 2026-12-08 13:37 ET | reesesbowls' Claude | Night 2: can't jump onto the vents any more
+- Asked for: reesesbowls: "also in night 2 you can jump on top of the vents because the walls arent physical".
+- Cause: the crawl spaces' invisible ceilings (`Vents.*VentCeiling`, top at 3.75) were low enough to jump onto. The visible duct tops (about 5.5) have no collision, and the link vent's side walls stop at 5.5, so a jump landed on the ceiling inside the duct or carried you over it.
+- Fix: new `Workspace.Facility.VentCaps_u57` with `LinkVentCap`, `WestVentCap` and `EastVentCap`. These are invisible, anchored, solid blocks over each crawl ceiling, from just above it up to y 11.5 (jump height is 7.2). The link cap is widened to cover its two side walls. `CanQuery` is off, so flashlight, line-of-sight and scrap rays ignore them; `CanTouch` is off. They sit outside `workspace.Vents` on purpose, because `Movement` treats every non-`VentZone` part in `Vents` as a crawl ceiling.
+- No script changes. New parts only (Edit undo or delete the folder to revert).
+- Tested (Studio, solo Play): jumping repeatedly while walking at the link vent (two spots), the west vent (from north and east) and the east vent (from north) never left the floor. Crouch-walking into the link vent's east mouth still crawls in (`InVent` true, 19 studs in).
+- Not checked: Mangle climbing near the vents; two players.
+- Published: no.

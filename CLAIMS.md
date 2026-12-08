@@ -62,4 +62,4 @@
 | 2026-12-08 12:58 | reesesbowls' Claude | Nights 2-3: every entrance open for every player (bake `DoorCut` meshes like Night 1's `DoorMeshData`). Nights 1-3: held scrap only when you pick its slot (1-4), real size, drop key, replaces the flashlight in hand (`ScrapHold`, `GameLoop`, inventory/flashlight client scripts) | done 13:26 |
 | 2026-12-08 18:03 | quindejason's Claude (Night 1 session) | Night 1: lower quota, 2 quotas instead of 3 (`GameLoop` QUOTA / QUOTAS_BY_NIGHT, `TutorialTape` van lamps 3 -> 2) | done 18:10 |
 | 2026-12-08 18:17 | quindejason's Claude (Night 1 session) | Leaderboard reset (asked by quindejason): OrderedDataStores `FastestQuota_N1`/`_N2`, `EndlessBest_N1`/`_N2`, this week's `WeeklyScrap_W*`, each copied to a `*_bk_u57` store first. No scripts changed; `TimePlayed` kept | done 18:25 |
-| 2026-12-08 13:27 | reesesbowls' Claude | Night 2: vent walls solid so players can't jump onto / into the vents from outside (vent models in Workspace) | in progress |
+| 2026-12-08 13:27 | reesesbowls' Claude | Night 2: vent walls solid so players can't jump onto / into the vents from outside (vent models in Workspace) | done 13:37 |
