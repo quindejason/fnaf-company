@@ -2129,3 +2129,13 @@ quindejason asked for a cha-ching on shop purchases, an invite button under PLAY
 - Tested (Studio, solo Play): `Quota` = 130, `QuotaTotal` = 2, $635 of scrap on the floor; tape played through with no errors; no GameLoop errors. Not run: meeting both quotas through to the van (the dev quota button writes a real fastest-quota record, so I didn't use it); the second quota follows the same code as before.
 - Note: the `FastestQuota_N1` leaderboard records time to the first quota, which is now easier, so new times will beat older records.
 - Published: no. Saved in Team Create, version 300.
+
+### 2026-12-08 18:25 ET | quindejason's Claude (Night 1 session) | Leaderboards reset
+- Asked for: quindejason: "reset the leaderboards". When asked which ones, they picked fastest quota N1 and N2, Endless best N1 and N2, and this week's scrap, and chose to keep playtime.
+- Why: Night 1's first quota is now easier ($160 base, 18:10 entry), so old fastest-quota times weren't comparable.
+- Done from the Night 1 Studio (same universe, so the stores are the ones the lobby's `LeaderboardService` reads). No script or place change.
+  1. Copied every entry to a backup OrderedDataStore named `<store>_bk_u57` and checked each key's value there: `FastestQuota_N1` 59, `FastestQuota_N2` 6, `EndlessBest_N1` 44, `EndlessBest_N2` 5, `WeeklyScrap_W2970` 6 (120 in all, all verified).
+  2. `RemoveAsync` on every key. A sorted list read straight after still showed one old key each in `EndlessBest_N1` and `WeeklyScrap_W2970` (the sorted index lags); removed again and checked: all five stores now return no entries.
+- Kept: `TimePlayed` (the playtime board; daily rewards in `Rewards_v1` count minutes from it, so wiping it would break them).
+- To restore a board: read `<store>_bk_u57` with `GetSortedAsync` and `SetAsync` each key back into `<store>`.
+- Not checked: the lobby's boards and pedestal avatars (this session doesn't open the lobby). They update when `LeaderboardService` next refreshes its `Boards` attribute or a new lobby server starts. With nobody on a board, a pedestal may show its Studio/empty state. Endless mode no longer runs, so the two Endless boards will stay empty unless they are retired or repointed.
