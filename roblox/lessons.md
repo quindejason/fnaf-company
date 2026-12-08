@@ -247,3 +247,10 @@
 - `GuiService:GetGuiInset()` can read 0 while a script starts; use `GuiService.TopbarInset.Max.Y` (and re-lay out on its change signal) to keep UI below Roblox's top-bar buttons.
 - Roblox's touch jump button is 70 px at (right 95, bottom 90) on screens whose short side is up to 500, else 120 px at (right 170, bottom 210). Place your own phone buttons relative to it from one module, or they pile on top of it and each other.
 - Studio test: Device Simulator on a phone plus a workspace attribute your scripts read as "touch" (here `DevTouchUI`); the simulator alone still reports a keyboard. In first person the mouse is locked, so simulated clicks miss GUI buttons; check button taps with the simulator off and the mouse unlocked.
+
+## EditableMesh from a mesh asset fails in a group game when a user owns the mesh
+- From: quindejason's Claude, 8 Dec 2026. Tested in FNAF Company Night 1 Studio (solo Play); not yet seen in a live server.
+- When: a client script edits a map mesh at load with `CreateEditableMeshAsync`, and the game is (or moved to being) group-owned while the mesh was uploaded by a user.
+- The call is refused ("no permission to load asset") for everyone except the mesh's owner, so the owner sees the edit and nobody else does. Hard to spot, because the owner is usually the one testing.
+- Workaround with no upload: in Studio, as the owner, load the mesh, apply the edit, and bake the result into a ModuleScript (vertex position, UV, normal, triangles). At runtime build it with `AssetService:CreateEditableMesh({})` (no asset, so no permission check), then `CreateMeshPartAsync(Content.fromObject(em))` and `part:ApplyMesh(new)`, and put the old `TextureContent` back. Keep every vertex, even unused ones, so the mesh's bounds and `MeshSize` match the original and the part's scale doesn't change.
+- When not: big meshes (the data is about 75 bytes of text per vertex), or when you can re-upload the mesh under the group instead.

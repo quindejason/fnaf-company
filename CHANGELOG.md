@@ -2105,3 +2105,17 @@ quindejason asked for a cha-ching on shop purchases, an invite button under PLAY
 - Backup: `ServerStorage.Backup_u54_LobbyDoorClip` (the old DoorGlass).
 - Tested: Studio screenshots before and after. The door is solid black with the CLOSED sign and handles, and nothing shows through. Not checked on a phone or a live server.
 - Published: no. Saved in Team Create.
+
+### 2026-12-08 17:57 ET | quindejason's Claude (Night 1 session) | Night 1: both doorways open for everyone
+- Asked for: quindejason (screenshot from the lot): "left door has like a black void right has a door already in front of it, also if u could pls remove the doors that players see because i cant see them but others can".
+- **Cause:** the entrance wall meshes (Walls14, Screen1, Shadeless1) and the closed double doors belong to the user FastJasonthefox; the game is group-owned, so `CreateEditableMeshAsync` refuses them for everyone except their owner (reesesbowls' Claude found this at 11:13). Uncut, the wall panel and window glass fill both doorways: from the lot the panel reads as a black void at the side entrance, and at the EXIT door the closed double doors (`Entrance__Endo01`) showed. The owner's own client cut them, which is why quindejason saw it open.
+- **Fix:**
+  - Closed double doors `Entrance__Endo01` and `Entrance__Sliver4` parked in `ServerStorage.N1_Removed_u54_ClosedDoors` (each has `OriginalPath`), so no client draws them.
+  - New `ReplicatedStorage.DoorMeshData` (ModuleScript, about 184 KB): the three wall meshes with both doorways already cut, baked in Studio from the originals by the owner's account using `DoorCut`'s own rules (vertex position, UV, normal; kept triangles). Walls14 212 of 228 faces kept, Screen1 958 of 3320, Shadeless1 116 of 188.
+  - `DoorCut`: new `buildFromData` runs first. It builds each mesh with `AssetService:CreateEditableMesh({})` (no asset, so no permission check), then `CreateMeshPartAsync` + `ApplyMesh`, and keeps the original texture. Mesh sizes match the originals, so the scale is unchanged. The old asset-load cut is the second try; reesesbowls' dark fallback is the last.
+  - The dark fallback is now one-sided (a SurfaceGui on the inward face of an invisible part), so from the lot you see into the room even if it ever runs.
+  - Side entrance: dim cool fill light inside (`Facade.SideEntrance_u52.InteriorFill`, PointLight 1.2 / range 18 at -30.5, 9, 176), so the room behind it isn't pitch black.
+- Backup: `ServerStorage.Backup_u54_DoorFix` (DoorCut, disabled).
+- Tested (Studio): rebuilt meshes seen from the lot in Edit on temporary copies, both doorways open into the room (screenshot). In Play (solo), all three meshes came out as rebuilt Object content with the original sizes and textures, closed doors absent, no dark covers, no DoorCut warnings, no new errors. Collision unchanged (`Facility.Walls`).
+- Not checked: a live server with a non-owner player (the path that failed before; the rebuild uses no asset load, so it should not depend on who joins); the inside view after the rebuild (Studio's viewport went blank); phones' EditableMesh memory budget (if it is refused, the one-sided dark covers appear).
+- Published: no. Saved in Team Create, version 299.
