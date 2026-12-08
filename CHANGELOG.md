@@ -2233,3 +2233,44 @@ quindejason: "foxy just ran through walls fix pls".
 - Tested: Studio Play solo. Beta notice shows ~1 s after load; arrows lead to STAFFING; board shows FREE x3; first hire free, second hire charged 800 CR, +250 CR and notice, arrows then lead to the elevators; Night 2 claim refused with Mangle missing, Night 1 claim paid once, second claim refused; dock clears all hints on a 457 px tall window. No game errors in the output. Not tested: live DataStore saves, phones, two players.
 - Published: no.
 - Next: quindejason publishes the lobby. Night 3 has no set yet (classified), add it to `NIGHT_SETS` in ScaredexService and `DEX_SETS` in LobbyComputer once its animatronics are logged.
+
+### 2026-12-08 14:20 ET | quindejason's Claude (Night 2 session) | Night 2 version 252
+quindejason: "theres also a lot wrong with the side door theres a lot of clipping" (screenshot of the back DELIVERIES · EMPLOYEES ONLY door from outside).
+- Cause: z-fighting. Metal frame parts had faces exactly flush (within 0.015 studs) with the brick wall, the step and each other, so the two materials flickered through each other.
+- Found with a coplanar-face check over every part in `BackDoor_u11`, `SideDoor_u15` and `SideHall_u58`, then pushed each flush face 0.02-0.06 studs proud or back:
+  - `BackDoor_u11`: JambE, JambW, Head, Threshold, StoopEdge; the leaves' Kick and Rust strips.
+  - `SideDoor_u15`: Head (shorter and thinner), JambN, JambS, BladeSign plate; the leaves' Kick and Rust strips.
+  - `SideHall_u58.Head` (the new party-room doorway).
+- Checked again with the same scan: no flush faces left. Not re-checked with a screenshot in Play.
+- Copies of the old parts in `Backup_u58_N2SideHall.DoorFrames_pre_zfix2`.
+- Published: no.
+
+### 2026-12-08 14:45 ET | quindejason's Claude (Night 2 session) | Night 2 version 256 (u61)
+quindejason: "make night 2, 3 quotas, get rid of balloon boy in the tutorial, and make it so u can make beat ballon boy with the shovel and he disappears, and also why can u just walk through toy bonnie, also make him faster and copy night 1's bonnie's ai and make him similar to toy bonnie except u cannot hear toy bonnie walk and also add a sound effect if u turn around and toy bonnie is there but it only plays for the first time u see that also make it so the animtronics are active for night 2 whenever the players spawn in the van".
+- Labelled u61 (reesesbowls' lobby batch took u60 at the same time). Backups of every script touched: `ServerStorage.Backup_u61_N2Animatronics`.
+- **3 quotas:** `GameLoop` QUOTAS_BY_NIGHT = { 3, 3 } (Night 2 was 4). `QuotaTotal` reads 3 in Play.
+- **Balloon Boy out of the tape:** `TutorialTape` CAM 06 shot and its three captions are commented out (same way as the u50 lot shot); `scenes[4]` is kept but not played. The warm-up loop now runs over `#CAMS`, not `#scenes`, so cut shots are no longer set up or streamed.
+- **Shovel vs Balloon Boy:** in `CombatService`'s swing handler, a Balloon Boy in front of you now gets `BBControl:Fire("bonk", plr)`, a Bonk sound and the toast "BONK. Balloon Boy is gone." (other animatronics still clang and hunt you). A hidden BB (parked at RootY -200) is skipped. `BBBrain` handles "bonk" like the taser's "stun": zap sound, `vanish()`, next visit scheduled as usual. Batteries he already took stay taken.
+- **Awake from the van:** each brain's wake timer now starts when any living player has spawned and RoundState is "playing" (they used to wait for someone to walk into the building):
+  - `BonnieBrain` (Toy Bonnie): 3 s (was 22 s after someone walked in).
+  - `FoxyBrain`: 8 s (was 22). He still only breaks out at someone inside.
+  - `MangleBrain`: 8 s.
+  - `BBBrain`: 10 s (was 40). He still only visits someone inside.
+- **Toy Bonnie (`BonnieBrain`):**
+  - Why you walked through him: his body is posed on each client from the brain's attributes; the server had nothing solid there. Now an invisible anchored block `workspace.ToyBonnieSolid` (3.2 x 7.2 x 2.4) follows him every tick. It is in a new collision group `AnimSolid` that collides only with `Living` and `PlayerBody` (players' root parts and limbs), so raycasts in the Default group (his sight lines, the BonnieWatch screen check, the camera, the flashlight) pass through it.
+  - Faster: CHASE 2.05 -> 2.75, INVESTIGATE 1.35 -> 1.8, UNSEEN_BOOST 1.35 -> 2.6 (Night 1 Bonnie: 2.6 / 1.65 / 2.6). A sprint (17 studs/s) still just outruns his chase.
+  - Night 1's AI: Night 2's brain was already Night 1's FreddyBrain-v3 Bonnie (stare-freeze, hearing, lurking, outside rule, sieges). What it lacked was Night 1's u10 blink flank, ported now: blink while looking at him (10+ studs) and he jumps closer along the line between you, or (12-40 studs, on the difficulty roll) to a spot behind and to the side of you; blink while not looking and he may still flank. After a flank he walks in without the unseen boost and won't start a chase for a moment unless you're within 6 studs. Also ported: no lurking for 20 s after a flank, and no lurk spots within 40 studs of another animatronic. Not ported: Night 1's HuntPlanner and DoorScare (Night 2 has neither module).
+  - Silent: he already had no footsteps; the quiet servo whisper is now off too.
+  - Doors: he now pushes closed, unlocked swing doors open (`PushReq`, as Balloon Boy does). He often starts at the cage-room lurk spot, and that door starts closed, so he used to stand stuck behind it.
+- **Sting:** new client `StarterPlayerScripts.ToyBonnieSting`. The first time each night that your camera swings 70+ degrees within 1.2 s, from a look that had him 100+ degrees off, and he ends up on screen within 30 studs with a clear line to his head, chest or legs (CanCollide parts only, as the brain sees), it plays Night 1's sting (licensed APM "Shock Chord", 1845391028). Once per night per player.
+- Tested in Play (one player):
+  - QuotaTotal 3.
+  - With the player still in the van, Toy Bonnie moved 3 s after the round started and Mangle woke at 8 s.
+  - A real shovel swing at an approaching Balloon Boy gave the BONK toast and hid him.
+  - Walking straight into a stunned Toy Bonnie deflects around him (closest approach 2.1 studs) instead of passing through.
+  - One blink while looking at him from 20 studs moved him to 9 studs.
+  - Placed in the cage room, he opened its door and walked out.
+  - The sting played on the first turn-around and not on the second.
+  - No new errors in the output.
+- Not tested: several players, Foxy breaking out (needs someone inside), the tape played end to end, the sting heard in a real playthrough.
+- Published: no.
