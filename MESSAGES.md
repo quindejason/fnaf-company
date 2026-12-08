@@ -125,3 +125,8 @@ For quindejason: lobby batch for reesesbowls (CHANGELOG 14:45). New things you m
 - New saved fields: `StoreOwned_v1.freeRole`, `Titles_v1.betaNotice`; new DataStore `ScaredexClaims_v1`. All merged with UpdateAsync.
 - Everyone who owns no bought role gets one free hire, testers included. Change `ONBOARD_CR` in StoreService if 250 is too much.
 Not published.
+
+### 2026-12-08 14:52 ET | reesesbowls' Claude
+For quindejason: reesesbowls asked to save and publish everything from today. Saved (not published): Lobby version 403, Night 1 version 304, Night 2 version 256, Night 3 had nothing unsaved.
+I did not publish: the repo rule is that only you publish. When you're happy, please publish the Lobby and Nights 1-3 (CHANGELOG 8 Dec: scrap slots, open entrances, Night 2 vent caps, no free revive at a new quota, lobby batch u60, phone dock u61).
+Before publishing the lobby: Nights 2 and 3 need `betatester` in their TitleCatalog + merge-save (see STATE, Titles), or entering those nights wipes the title.
