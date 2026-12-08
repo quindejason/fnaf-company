@@ -15,12 +15,50 @@ Multiplayer FNAF-style game with four places: Lobby, Night 1, Night 2, Night 3. 
 - **Purple guitar (code GUITAR, 5 Dec 2026):** Lobby and Night 1 have `GuitarService` + `GuitarClient` + `ServerStorage.PurpleGuitar`. Blender mesh (asset 113196156581563). T swaps it in (lobby: with the torch; nights: shovel/taser/guitar cycle), no button; click swings and knocks other players back (no damage, never animatronics, not in elevators tagged `NoWhack`). Night 2 has it too (5 Dec 23:12 ET, version 184); Night 3 still needs it. Code BETA gives 500 CR.
 
 ## Roblox store items
-| Item | Type | Price | ID |
+Every Robux purchase in the game (checked 8 Dec 2026 13:48 ET: ids from the scripts, names and prices read live from Roblox). Passes belong to the group Animatronic Co. Ids live in `ReplicatedStorage.Monetization` (all four places, identical), `PlaceConfig.SHOP`, `RewardsConfig.PRODUCTS`, `ShopCatalog` and `DonationConfig`. One `ProcessReceipt` per place: lobby `ShopService` (forwards to Rewards, then Store), nights `NightProducts`.
+
+**Game passes** (bought once, kept forever)
+| Item | Price | ID | Sold in | What it does |
+|---|---|---|---|---|
+| Master Keycard | 199 R$ | 2105531096 | Lobby SHOP.EXE | Pick any released night without clearing the ones before it |
+| VIP | 149 R$ | 2107282959 | Lobby SHOP.EXE | VIP perks (crown on the name tag) |
+| Bigger Backpack | 149 R$ | 2108254432 | Lobby SHOP.EXE | +2 carry slots |
+| All Beams | 149 R$ | 2105740951 | Lobby SHOP.EXE | Every flashlight beam colour |
+| Red Beam | 49 R$ | 2108716328 | Lobby SHOP.EXE | Red flashlight beam |
+| Green Beam | 49 R$ | 2103970999 | Lobby SHOP.EXE | Green flashlight beam |
+| Purple Beam | 49 R$ | 2107624565 | Lobby SHOP.EXE | Purple flashlight beam |
+| Gold Beam | 49 R$ | 2108074474 | Lobby SHOP.EXE | Gold flashlight beam |
+| Night Guard Uniform | 99 R$ | 2108866295 | Lobby OUTFITTERS | Uniform |
+| Technician Uniform | 99 R$ | 2108566372 | Lobby OUTFITTERS | Uniform |
+| Manager Uniform | 99 R$ | 2107564549 | Lobby OUTFITTERS | Uniform |
+
+**Developer products** (can be bought again)
+| Item | Price | ID | Sold in | What it does |
+|---|---|---|---|---|
+| Pocket Change | 29 R$ | 3738392581 | Lobby SHOP.EXE | 300 CR |
+| Paycheck | 99 R$ | 3738392677 | Lobby SHOP.EXE | 1,100 CR (+10%) |
+| Overtime | 299 R$ | 3738392696 | Lobby SHOP.EXE | 3,600 CR (+20%) |
+| Second Shift | 25 R$ | 3738315005 | Nights (NightShop) | Revive yourself, once a night (bought while alive: banked as a token) |
+| Team Revive | 75 R$ | 3738315119 | Nights (NightShop) | Revive the whole crew |
+| +1 Taser Charge | 15 R$ | 3738315222 | Nights | One taser charge (max 5) |
+| +3 Taser Charges | 35 R$ | 3738315312 | Nights | Three taser charges |
+| Skip Next Reward | 25 R$ | 3740945581 | Lobby REWARDS.EXE | Unlock the next playtime reward now |
+| Skip All Rewards | 99 R$ | 3740945674 | Lobby REWARDS.EXE | Unlock every playtime reward left today |
+
+**In the code but not created on Roblox yet** (id 0: shows COMING SOON or is hidden live, free in Studio for testing)
+| Item | Planned price | Where the id goes | Sold in |
 |---|---|---|---|
-| Pocket Change (300 CR) | Developer Product | 29 R$ | 3738392581 |
-| Paycheck (1,100 CR) | Developer Product | 99 R$ | 3738392677 |
-| Overtime (3,600 CR) | Developer Product | 299 R$ | 3738392696 |
-| Master Keycard | Game Pass | 199 R$ | 2105531096 |
+| Donation: Spare Change | 5 R$ | `DonationConfig.TIERS` | Lobby tip jar (reeses' avatar by the Christmas tree) |
+| Donation: Pizza Slice | 25 R$ | `DonationConfig.TIERS` | Lobby tip jar |
+| Donation: Whole Pizza | 100 R$ | `DonationConfig.TIERS` | Lobby tip jar |
+| Donation: Night Shift Pay | 500 R$ | `DonationConfig.TIERS` | Lobby tip jar |
+| Donation: Golden Tip | 1,000 R$ | `DonationConfig.TIERS` | Lobby tip jar |
+| Team Revive (2 down) | 40 R$ suggested | `Monetization.Products.team_revive2` | Nights (until made, Team Revive 75 R$ is used) |
+| Team Revive (3 down) | 55 R$ suggested | `Monetization.Products.team_revive3` | Nights (same) |
+| Role reroll | 199 R$ | `ShopCatalog.ROLE_REROLL_PRODUCT` | Lobby role shop |
+| Ghost Sheet costume | 79 R$ | `ShopCatalog` item `ghost`, `passId` | Lobby OUTFITTERS |
+| Malfunction emote | 49 R$ | `ShopCatalog` item `malfunction`, `passId` | Lobby OUTFITTERS |
+A donation buys nothing, but its receipt still has to be granted in `ShopService.ProcessReceipt`.
 
 ## Parking lot and van: BUILT in Night 1 (saved 4 Dec 2026, version 156, not published) and Night 2 (5 Dec 2026, version 182, not published); Night 3 not done
 - 8 Dec 07:53 ET (Night 2 version 241, not published): **third entrance, sealed lot, brown tree bark** (quindejason). **Side door** `Facility.SideDoor_u15` in the west wall of the south dining room (z -41.3..-35.3, 10 high, where boarded Window3 was), between the front door and the lot's south edge: steel frame, propped leaves, caged sodium lamp, SIDE ENTRANCE door sign, red EXIT inside, two glowing bollards, and a red ENTRANCE / SIDE DOOR blade sign that sticks out from the wall so it can be seen from the lot. The shell was split round it (`WestS`, `WestS_N_u15`, `WestS_DoorTop_u15`; plinth `PlinthL` + `PlinthL_N_u15`). `VanZone.DOORS` has a third entry, "side" (Mangle uses it). **Anti-clip:** invisible blocks in `SideDoor_u15.AntiClip` (3.2-stud jambs and lintel, 2-stud backing inside the west shell from z -92 to -6 and along the south-west corner). **Lot sealed:** players could walk off the map south of the lot and east past the back door. `ParkingLot.LotFence_u15`: wooden fences with invisible 40-stud walls at z -58 (lot to the shell, joins `Roadside.Bounds.EdgeSW`) and round the back-door path (x -117 z 119.5..131, z 131 x -117..12, x 12 z 102.5..131). Pathfinding from the lot can no longer reach anywhere outside; all four animatronics path through the side door (Bonnie needs 8.75 high, hence 10). **Bark:** `ParkingLot.Forest.Trunks_u15`: a brown wood trunk (one scaled union) over the base of each of the 1,388 tall pines; the 244 wide pines have needles down to the ground and were left. Backups `Backup_u15_N2SideDoor` (WestS, PlinthL, VanZone); Window3 in `ServerStorage.N2_Removed_SideDoor_u15`.

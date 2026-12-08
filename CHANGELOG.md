@@ -2200,3 +2200,8 @@ quindejason: the side doorway into the party room "u cant even go through it", a
 - **Clipping fixed:** the u15 side door's steel jambs and head were flush with the cut ends of the brick wall (`WestS`, `WestS_N_u15`, `WestS_DoorTop_u15`), so brick flickered through the diamond plate. `SideDoor_u15.JambS` / `JambN` now stand 0.06 proud of the brick ends (z -41.76..-41.24 and -35.36..-34.84), and `Head` sits 0.06 below the brick (y 9.94..10.45, z -41.76..-34.84). Old frame parts in `Backup_u58_N2SideHall.SideDoorFrame_pre_zfix`.
 - **The party-room doorway works in a running game.** The old wall still shows inside the frame in Studio's Edit view, because `DoorCut` removes that slab on each client when the game runs, the same way as the front door. Re-tested in Play: the doorway is open on screen, and a character walked lot → side door → hall → doorway → party room → main hall, and back out the same way.
 - Published: no.
+
+### 2026-12-08 13:48 ET | reesesbowls' Claude | Notes: every Robux purchase listed
+- Asked for: reesesbowls: "Add all the robux transactions (like donations, etc)".
+- `STATE.md` "Roblox store items" now lists every Robux purchase: 11 game passes, 9 developer products, and the 10 still at id 0 in the code (5 donation tiers, Team Revive for 2 / 3 down, role reroll, Ghost Sheet, Malfunction). Each row has its price, id, where it is sold and what it does. Ids were read from the scripts; names and prices were read live from Roblox (`GetProductInfo`). All four places use the same `Monetization` ids.
+- No game change.
