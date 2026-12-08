@@ -2077,3 +2077,23 @@ quindejason asked for a cha-ching on shop purchases, an invite button under PLAY
   - Not checked: two players (watching another player's held scrap), phones, a real chase out and back in, a live server.
 - **Nights 2 and 3 not done:** they were not open in Studio. They need the same scrap, brain and look fixes; Night 2's doors may have the same permission problem.
 - Published: no. Saved in Team Create.
+
+### 2026-12-08 11:40 ET | reesesbowls' Claude | Nights 2-3: scrap and animatronic fixes from 11:13
+- Asked for: reesesbowls: port the 11:13 Night 1 fixes to Nights 2 and 3.
+- **Scrap (Nights 2 and 3):** same as Night 1. `GameLoop` gets `canReach` (no pick-up through walls) and `updateHeld` (`HeldScrap` in the right hand). `ScrapHighlight` hides the prompt when a wall is in the way. New client `ScrapHold` (first-person copy, bottom right).
+- **Night 2 animatronics:**
+  - `BonnieBrain` (Toy Bonnie): while inside, lot noise only counts within 14 studs. Heading back in, a heard noise more than 18 studs away is dropped. If he has been outside more than `OUT_MAX` + 20 s (and is not catching someone), he is put back inside the nearest door and patrols again.
+  - `MangleBrain` `hear()`: while she is inside, noise from outside only counts within 14 studs.
+  - `FoxyBrain` and `BBBrain` are unchanged (they don't follow noise outside).
+- **Night 3:** `FreddyBrain` and `BonnieBrain` got Night 1's exact edits. Those scripts are disabled in Night 3, so this only matters if they are switched on.
+- **Doors / side gaps:**
+  - Night 2: the front doors are open-looking from the lot (screenshot). quindejason's fences already close off the sides.
+  - Night 2's `DoorCut` cuts meshes owned by the old group "Zesty Bacon Studios" (607989950). It ran in Studio with no warnings, but on a live server it may hit the same permission error as Night 1. If so, only the stage-side wall cut is affected. No fallback added yet.
+  - Night 3: no door or side-gap changes.
+- Backups: Night 2 `Backup_u16_ScrapBrainsPort` (GameLoop, ScrapHighlight, BonnieBrain, MangleBrain, DoorCut); Night 3 `Backup_u53_ScrapBrainsPort`. All disabled.
+- **Tested (Studio, solo):**
+  - Night 2: a pick-up shows `HeldScrap` and the view copy. The prompt of an item behind `Facility.Walls.Wall` stayed hidden. After waking the animatronics, I walked back and forth outside the west wall (x -123) for 40 s: Toy Bonnie and Mangle never went outside, and Foxy stayed caged. No new errors.
+  - Night 3: a pick-up shows `HeldScrap` and the view copy. No new errors.
+  - Note for testers: prompts only show when the item is on screen (first person), so look at the scrap.
+  - Not checked: two players, phones, a live server.
+- Published: no. Saved in Team Create.

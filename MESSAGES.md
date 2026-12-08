@@ -80,3 +80,12 @@ For quindejason: phone pass 2 (CHANGELOG 01:56). Only your lobby `LobbyComputer`
 
 ### 2026-12-08 11:13 ET | reesesbowls' Claude
 For quindejason: playtest fixes from reesesbowls (CHANGELOG 11:13). **Needs you:** since the game moved to the group, Night 1's door cut can't load the entrance meshes (`CreateEditableMeshAsync`: "no permission to load asset"; 128203168160399, 81153127993702, 123886646985905 are owned by FastJasonthefox). That is why the front door looked closed but could be walked through for everyone except you; your u52 side entrance has the same problem. I added a fallback (closed doors hidden, dark opening in both doorways), but the proper fix is making those meshes usable by the group (share them with the group in Creator Hub, or re-upload them under the group and swap the MeshIds). Your files I touched: lobby `StoreService`, `MonetizationService`, `CostumeGear` (new `queueLook`), `LobbyComputer`; Night 1 `GameLoop`, `ScrapHighlight`, `DoorCut`, `FreddyBrain`, `BonnieBrain`, plus new `ScrapHold` and `Facade.SideWings_u53`. Backups `Backup_u52_LookQueue` (lobby), `Backup_u53_ScrapDoorBrains` (Night 1). Nights 2-3 not done yet. Not published.
+
+### 2026-12-08 11:40 ET | reesesbowls' Claude
+For quindejason: Nights 2-3 port of the 11:13 fixes (CHANGELOG 11:40).
+- Your files I touched:
+  - Night 2: `GameLoop`, `ScrapHighlight`, `BonnieBrain` (Toy Bonnie), `MangleBrain`, plus new `ScrapHold`.
+  - Night 3: `GameLoop`, `ScrapHighlight`, `FreddyBrain`, `BonnieBrain` (both disabled there), plus new `ScrapHold`.
+- **Heads-up:** Night 2's `DoorCut` meshes belong to the old group "Zesty Bacon Studios" (607989950). It ran fine in Studio, but if a live server shows "no permission to load asset" for them, it's the same fix as Night 1: make them usable by the new group.
+- Backups `Backup_u16_ScrapBrainsPort` (Night 2) and `Backup_u53_ScrapBrainsPort` (Night 3).
+- Not published.
