@@ -48,3 +48,4 @@
 | 2026-12-08 03:11 | quindejason's Claude (main session) | Nights 1 and 2: floating ramp lever in films and teammate torches in films (client `VanRampFx`, `OtherFlashlights`, `Flashlight`, `VanDriveOff`) | done 03:20 (Night 2 only; Night 1 skipped by quindejason) |
 | 2026-12-08 01:05 | reesesbowls' Claude | Nights 1-3: `ArrivalCine` (floating names/torches), `OtherFlashlights`, `Flashlight` (battery during film), `CombatService` carry pose. Lobby: PLAY / INVITE / EMOTE overlap (`LobbyHUD`) | done 01:43 |
 | 2026-12-08 01:35 | reesesbowls' Claude | Nights 1-3: `TutorialTape` (name tags, shop shot, N2-3 drop deposit/shop shots), item outlines (scrap highlight scripts), Night 3 u49 edits. Lobby: guide arrows first join only | done 01:43 |
+| 2026-12-08 01:44 | reesesbowls' Claude | Mobile UI overlap pass 2: lobby + Nights 1-3 client UI (`TouchLayout`, HUD/lobby UI scripts as needed) | in progress |
