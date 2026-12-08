@@ -1915,3 +1915,10 @@ quindejason asked for a cha-ching on shop purchases, an invite button under PLAY
 - Tested in Play (server, crouched character, network owner nil): all 13 ducts walked end to end both ways, all 11 duct mouths in and out, every duct junction including A2 to A1, the locked door stops you, the stairs walk from the top to the landing. Client: the lever stays in the same place relative to the panel through the whole arrival film. Screenshots: stairwell without the white sheets, ducts D1/D4 without pipes or slabs, the new door, the caged stair lamps. Console: only "rbxassetid://203785492 ... Asset type does not match" (not referenced by any script or by the usual asset properties; not from this change as far as I can tell).
 - Not checked: a real client view of each screenshot spot, two players, phones.
 - Published: no. Saved in Team Create as Night 3 version 68.
+
+### 2026-12-08 03:16 ET | quindejason's Claude | Night 2: no floating ramp lever or teammate torches in the films
+- Asked for: quindejason: "Yes, fix both" (the Night 3 lever and torch fixes, in Nights 1 and 2). Night 1 is not open in Studio, so only Night 2 so far.
+- Same edits as Night 3 (CHANGELOG 21:16 and 03:10): `VanRampFx` poses the lever from `RampPanel.Plate` times the new panel attribute `HubRel`; `OtherFlashlights` drops every teammate torch while you have `CineCam` (arrival film, security tape) or `HideHeld` (drive-off); `Flashlight` keeps your own beam, fill and hand light off during those; `VanDriveOff` sets and clears `HideHeld`. Backup `ServerStorage.Backup_u3_N2CineHide` (the four scripts, disabled).
+- Tested in Play (client): through the arrival film and the 70-second security tape the lever stays on the panel and no torch is drawn; after the tape your torch works with F and the debug third-person torch comes back; a client-side drive-off keeps the lever on the panel while the van moves, hides the torches, and clears `HideHeld` at the end. Console: nothing new (the archived mesh 7194767686, the BaseRadio Speaker wait and 203785492 were already there).
+- Not checked: two real players.
+- Published: no. Saved in Team Create as Night 2 version 233.
