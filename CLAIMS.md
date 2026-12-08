@@ -74,3 +74,4 @@
 | 2026-12-08 14:46 | reesesbowls' Claude | Lobby: phone dock smaller and top right, hidden in the elevator menu; lobby guitar phone buttons off (`LobbyComputer`, `GuitarClient`). Claimed late, after the work | done 14:46 |
 | 2026-12-08 19:53 | quindejason's Claude (Night 3 session) | Night 3: fifth playtest pass (roof you can walk through, white slab, floating boxes and pole, invisible door near the exit: `Night3Map`) | done 20:01 |
 | 2026-12-08 20:09 | quindejason's Claude (Night 3 session) | Night 3: sixth playtest pass (floating fan/cup/panels, vent section, ticket booth clipping, scrap placement, 3 quotas: `Night3Map`, `ParkingLot.Facade` ticket booth, scrap spawns, `GameLoop` QUOTAS_BY_NIGHT) | done 20:24 |
+| 2026-12-08 20:45 | quindejason's Claude (Night 3 session) | Night 3: vent duct walls follow-up (straight lined duct walls and ceilings, mid-duct frames: `Night3Map.VentLining_u7`, `VentFloors_u4`, vent frame props) | active |
