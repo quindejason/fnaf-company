@@ -60,3 +60,4 @@
 | 2026-12-08 17:40 | quindejason's Claude (Night 1 session) | Night 1: both doorways (black void at the side entrance, closed doors others see at the EXIT door): `DoorCut` (re-read after reesesbowls' u53 edit), `PizzeriaMap.Entrance` door meshes, `Facade.SideEntrance_u52` | done 17:57 |
 | 2026-12-08 12:54 | reesesbowls' Claude | Lobby: pizzeria door flicker (`Lobby.Pizzeria.DoorGlass`) | done 12:54 |
 | 2026-12-08 12:58 | reesesbowls' Claude | Nights 2-3: every entrance open for every player (bake `DoorCut` meshes like Night 1's `DoorMeshData`). Nights 1-3: held scrap only when you pick its slot (1-4), real size, drop key, replaces the flashlight in hand (`ScrapHold`, `GameLoop`, inventory/flashlight client scripts) | in progress |
+| 2026-12-08 18:03 | quindejason's Claude (Night 1 session) | Night 1: lower quota, 2 quotas instead of 3 (`GameLoop` QUOTA / QUOTAS_BY_NIGHT, `TutorialTape` van lamps 3 -> 2) | done 18:10 |

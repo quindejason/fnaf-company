@@ -2119,3 +2119,13 @@ quindejason asked for a cha-ching on shop purchases, an invite button under PLAY
 - Tested (Studio): rebuilt meshes seen from the lot in Edit on temporary copies, both doorways open into the room (screenshot). In Play (solo), all three meshes came out as rebuilt Object content with the original sizes and textures, closed doors absent, no dark covers, no DoorCut warnings, no new errors. Collision unchanged (`Facility.Walls`).
 - Not checked: a live server with a non-owner player (the path that failed before; the rebuild uses no asset load, so it should not depend on who joins); the inside view after the rebuild (Studio's viewport went blank); phones' EditableMesh memory budget (if it is refused, the one-sided dark covers appear).
 - Published: no. Saved in Team Create, version 299.
+
+### 2026-12-08 18:10 ET | quindejason's Claude (Night 1 session) | Night 1: lower quota, 2 quotas instead of 3
+- Asked for: quindejason: "lower the quota for night 1 and make it 2 quotas not 3".
+- `ServerScriptService.GameLoop`: base `QUOTA` 220 -> 160; `QUOTAS_BY_NIGHT` { 3, 4 } -> { 2, 4 } (only Night 1's entry matters in this place). Scaling is unchanged (x0.8 solo, +20% per player past 2, each later quota +30%, capped at 80-95% of the scrap lying around). Per crew size, quota 1 then 2: solo $130, $170; 2 players $160, $210; 4 players $220, $290 (was solo $180, $230, $280; 2 players $220, $290, $350). Announcements ("QUOTA 1/2", "All 2 quotas met") and the failed-night "X OF 2 QUOTAS MET" read the count, so no text change was needed.
+- `StarterPlayerScripts.TutorialTape` (CAM 09 van scene): 2 quota lamps per row instead of 3, both light on the deposit, spacing re-centred on the same spots.
+- `GAME_GUIDE.md` and `STATE.md` updated to say 2 quotas.
+- Backup: `ServerStorage.Backup_u55_TwoQuotas` (GameLoop, TutorialTape; disabled).
+- Tested (Studio, solo Play): `Quota` = 130, `QuotaTotal` = 2, $635 of scrap on the floor; tape played through with no errors; no GameLoop errors. Not run: meeting both quotas through to the van (the dev quota button writes a real fastest-quota record, so I didn't use it); the second quota follows the same code as before.
+- Note: the `FastestQuota_N1` leaderboard records time to the first quota, which is now easier, so new times will beat older records.
+- Published: no. Saved in Team Create, version 300.

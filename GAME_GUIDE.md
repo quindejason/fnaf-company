@@ -26,7 +26,7 @@ _To be written by quindejason: what the game is, who it's for, what makes it fun
 - **Limit:** at most 1 or 2 animatronics outside at the same time, so the restaurant never empties.
 
 **More answers (quindejason, 4 Dec 2026 11:03 ET):**
-- **Rounds:** Night 1 has about 3 quotas. The crew deposits scrap to meet each quota in turn; after the third, they can leave in the van.
+- **Rounds:** Night 1 has 2 quotas (since 8 Dec 2026; was 3). The crew deposits scrap to meet each quota in turn; after the second, they can leave in the van.
 - **Van not safe:** animatronics can reach and attack players inside the van.
 - **Leaving:** the whole crew must be in the van before it can leave.
 - **Drive-off cutscene:** when the van leaves, a cutscene shows it driving off into the distance, then the results screen appears.
@@ -39,7 +39,7 @@ _To be written by quindejason: what the game is, who it's for, what makes it fun
 **As built in Night 1 (quindejason's Claude, 4 Dec 2026 11:50 ET; choices Claude made are marked "Claude's choice", easy to change):**
 - **Door and lot:** the back door is at the north wall of the restaurant (x 5.4 to 13.4). It leads to a fenced parking lot with the van; a road runs north from the lot's gate into the fog.
 - **Van:** the scrap intake, supply terminal and quota board sit inside the van's cargo bay. Players spawn in the van. Being in the van is the "base" (Zone "Hub") for shop and upgrade purchases and body recovery.
-- **Quotas:** Night 1 has 3 quotas met in turn (`QUOTAS_BY_NIGHT` in GameLoop). Each new quota brings fresh scrap, a timer reset and a credit bonus, as Endless shifts did. The Endless keep-going/clock-out vote no longer runs.
+- **Quotas:** Night 1 has 2 quotas met in turn (`QUOTAS_BY_NIGHT` in GameLoop; base `QUOTA` 160 for a 2-player crew, x0.8 solo, +20% per extra player, each later quota +30%). Each new quota brings fresh scrap, a timer reset and a credit bonus, as Endless shifts did. The Endless keep-going/clock-out vote no longer runs.
 - **After the last quota:** "GET TO THE VAN". Once every living player is in the cargo bay for 4 seconds, the van leaves (Claude's choice). There is a 120-second dawn timer (Claude's choice): at 0 the van leaves with whoever is aboard, and if nobody is aboard the night is lost. This stops one idle player from holding everyone hostage.
 - **Van not safe:** (changed by quindejason, 5 Dec 2026) animatronics follow their target into the van and can attack inside. The counter is the van's rear ramp: anyone inside can fold it up from the panel on the left wall. While it is up, an animatronic outside gives up on a target in the van; one already inside stays. It holds for 20 s, then drops and needs 15 s to cool, and it won't lift onto someone standing on it. Closing it can shut crewmates out, which is the intended risk. Built: `ServerScriptService.VanRamp`, `VanRampFx`, `OutsideRule.sealedOut`.
 - **Freddy is blind** (quindejason, 5 Dec 2026): he finds players only by sound and catches by touch. Standing still and quiet near him is safe; noise within 16 studs makes him charge.
