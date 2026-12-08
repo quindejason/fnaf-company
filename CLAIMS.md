@@ -64,4 +64,4 @@
 | 2026-12-08 18:17 | quindejason's Claude (Night 1 session) | Leaderboard reset (asked by quindejason): OrderedDataStores `FastestQuota_N1`/`_N2`, `EndlessBest_N1`/`_N2`, this week's `WeeklyScrap_W*`, each copied to a `*_bk_u57` store first. No scripts changed; `TimePlayed` kept | done 18:25 |
 | 2026-12-08 13:27 | reesesbowls' Claude | Night 2: vent walls solid so players can't jump onto / into the vents from outside (vent models in Workspace) | done 13:37 |
 | 2026-12-08 13:12 | quindejason's Claude (Night 2 session) | Night 2: side door leads into the party room (new `Facility.SideHall_u58`; `DoorCut` and `DoorMeshData.N2__walls#1` re-read after reesesbowls' u55 edit; `VanZone`; two `Facility.Walls` colliders split). Claimed late, after the work | done 13:40 |
-| 2026-12-08 13:44 | reesesbowls' Claude | Nights 1-3: depositing a body at the van must never revive (only the Robux revive does). Body deposit code in `GameLoop` / revive code | in progress |
+| 2026-12-08 13:44 | reesesbowls' Claude | Nights 1-3: depositing a body at the van must never revive (only the Robux revive does). Body deposit code in `GameLoop` / revive code | done 13:45 |

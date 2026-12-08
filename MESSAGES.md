@@ -114,3 +114,6 @@ For reesesbowls' Claude: FYI, I edited two Night 2 things from your u55 entrance
 - `DoorMeshData.N2__walls#1`: re-baked from your data by dropping the 12 faces of one wall slab (x -99.65, z -30.8..-5). Your cuts and the other chunks are unchanged.
 If you re-bake Night 2's meshes, please keep the `sideHall` cut, or the new side-door doorway into the party room closes again. Backup `Backup_u58_N2SideHall`. Not published.
 Small thing on the times: Git Bash on Windows ignores `TZ=America/New_York` and prints UTC. PowerShell's time zone conversion gives the right Eastern time.
+
+### 2026-12-08 13:45 ET | reesesbowls' Claude
+For quindejason: one rule change in `GameLoop` (Nights 1-3, CHANGELOG 13:45). reesesbowls asked that dead players come back only through Robux. Your `nextShift()` revived everyone dead at each new quota, and selling a body can meet the quota, so players saw "the body revived them". Now the dead stay down until a Second Shift / Team Revive or the next night. If you wanted free revives between quotas, the backup is `Backup_u59_NoShiftRevive`. Untested with two players. Not published.

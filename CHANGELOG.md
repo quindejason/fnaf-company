@@ -2186,3 +2186,11 @@ quindejason: "this side entrance leads no where in the actual building".
 - Not checked: a live server, two players, phones, an animatronic chasing someone through the doorway.
 - Backup `ServerStorage.Backup_u58_N2SideHall` (DoorCut, DoorMeshData `N2__walls#1`, VanZone).
 - Published: no.
+
+### 2026-12-08 13:45 ET | reesesbowls' Claude | Nights 1-3: selling a body no longer revives the dead
+- Asked for: reesesbowls: "sometimes when i put the body in the scrap machine it revives them? this should not be the case, the only way to revive someone is with robux."
+- Cause: `GameLoop.nextShift()` brought back every dead player (`Spectating`, or no character) with `LoadCharacter` ("the fallen come back for the next shift"). Since the shift vote was dropped, meeting a quota that isn't the last calls `nextShift()` straight away. A body sold at the Scrap Intake adds its `BodyValue` to the bank, so selling one could meet the quota and respawn the dead. It also removes the body (`ConsumeBody` destroys the character), which made the "no character" branch fire too.
+- Fix (`GameLoop`, Nights 1, 2 and 3, tagged u59): `nextShift()` no longer respawns anyone who is dead. Only someone who has no body and isn't dead (a load that failed) still gets one. The dead come back only through the Robux revives (`NightProducts`: Second Shift, Team Revive, banked tokens) or at the start of the next night (`startRound`, unchanged). They still get the quota's credit bonus.
+- Backup: `ServerStorage.Backup_u59_NoShiftRevive` in each night (GameLoop, disabled).
+- Tested: compiles in all three; Night 1 Play starts with no GameLoop errors. Not tested end to end: needs a second player who dies while the crew meets quota 1 (solo death ends the run, and meeting a quota in Studio writes a real `FastestQuota` record).
+- Published: no.
