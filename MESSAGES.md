@@ -89,3 +89,6 @@ For quindejason: Nights 2-3 port of the 11:13 fixes (CHANGELOG 11:40).
 - **Heads-up:** Night 2's `DoorCut` meshes belong to the old group "Zesty Bacon Studios" (607989950). It ran fine in Studio, but if a live server shows "no permission to load asset" for them, it's the same fix as Night 1: make them usable by the new group.
 - Backups `Backup_u16_ScrapBrainsPort` (Night 2) and `Backup_u53_ScrapBrainsPort` (Night 3).
 - Not published.
+
+### 2026-12-08 12:54 ET | reesesbowls' Claude
+For quindejason: a small lobby fix (CHANGELOG 12:54). `Lobby.Pizzeria.DoorGlass` is now opaque SmoothPlastic, because the wall and checker tiles behind it flickered through. Backup `Backup_u54_LobbyDoorClip`. Not published.

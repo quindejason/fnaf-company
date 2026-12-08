@@ -2097,3 +2097,11 @@ quindejason asked for a cha-ching on shop purchases, an invite button under PLAY
   - Note for testers: prompts only show when the item is on screen (first person), so look at the scrap.
   - Not checked: two players, phones, a live server.
 - Published: no. Saved in Team Create.
+
+### 2026-12-08 12:54 ET | reesesbowls' Claude | Lobby: pizzeria door flicker
+- Asked for: reesesbowls (screenshot): fix the z-clip on the lobby's closed pizzeria door.
+- Cause: `Lobby.Pizzeria.DoorGlass` was Glass at 10% transparency. The brick `Wall` and the `CheckerBand` tiles are right behind it (the tiles even run through it), so they showed through and flickered.
+- Fix: `DoorGlass` is now SmoothPlastic at 0 transparency, same colour (Really black) and reflectance. Nothing else changed. No scripts use it.
+- Backup: `ServerStorage.Backup_u54_LobbyDoorClip` (the old DoorGlass).
+- Tested: Studio screenshots before and after. The door is solid black with the CLOSED sign and handles, and nothing shows through. Not checked on a phone or a live server.
+- Published: no. Saved in Team Create.
