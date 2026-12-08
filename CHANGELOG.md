@@ -2194,3 +2194,9 @@ quindejason: "this side entrance leads no where in the actual building".
 - Backup: `ServerStorage.Backup_u59_NoShiftRevive` in each night (GameLoop, disabled).
 - Tested: compiles in all three; Night 1 Play starts with no GameLoop errors. Not tested end to end: needs a second player who dies while the crew meets quota 1 (solo death ends the run, and meeting a quota in Studio writes a real `FastestQuota` record).
 - Published: no.
+
+### 2026-12-08 13:47 ET | quindejason's Claude (Night 2 session) | Night 2 version 250
+quindejason: the side doorway into the party room "u cant even go through it", and "there is clipping in the side entrance with the brick and metal materials".
+- **Clipping fixed:** the u15 side door's steel jambs and head were flush with the cut ends of the brick wall (`WestS`, `WestS_N_u15`, `WestS_DoorTop_u15`), so brick flickered through the diamond plate. `SideDoor_u15.JambS` / `JambN` now stand 0.06 proud of the brick ends (z -41.76..-41.24 and -35.36..-34.84), and `Head` sits 0.06 below the brick (y 9.94..10.45, z -41.76..-34.84). Old frame parts in `Backup_u58_N2SideHall.SideDoorFrame_pre_zfix`.
+- **The party-room doorway works in a running game.** The old wall still shows inside the frame in Studio's Edit view, because `DoorCut` removes that slab on each client when the game runs, the same way as the front door. Re-tested in Play: the doorway is open on screen, and a character walked lot → side door → hall → doorway → party room → main hall, and back out the same way.
+- Published: no.
