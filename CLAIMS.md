@@ -68,3 +68,5 @@
 | 2026-12-08 13:43 | quindejason's Claude (Night 2 session) | Night 2: side door frame clipping (`Facility.SideDoor_u15` JambS/JambN/Head) | done 13:47 |
 
 | 2026-12-08 13:50 | quindejason's Claude (Night 2 session) | Night 2: Foxy (and Balloon Boy) running through walls (`FoxyBrain`, `BBBrain` collision lists) | done 13:57 |
+| 2026-12-08 14:10 | quindejason's Claude (Night 2 session) | Night 2: back and side door frame clipping, second pass (`BackDoor_u11`, `SideDoor_u15`, `SideHall_u58` face offsets) | done 14:20 |
+| 2026-12-08 14:28 | quindejason's Claude (Night 2 session) | Night 2: 3 quotas (`GameLoop` QUOTAS_BY_NIGHT), Balloon Boy out of `TutorialTape`, shovel bonks Balloon Boy away (`CombatService`, `BBBrain`), Toy Bonnie (`BonnieBrain`: solid, faster, Night 1 blink flank, silent; new client sting), animatronics wake at van spawn (`FoxyBrain`, `BBBrain`, `MangleBrain`, `BonnieBrain`) | in progress |
