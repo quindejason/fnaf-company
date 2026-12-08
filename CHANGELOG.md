@@ -2218,3 +2218,18 @@ quindejason: "foxy just ran through walls fix pls".
   - Balloon Boy: same change, compiles with no errors, not watched moving.
 - Backups `Backup_u58_N2SideHall.FoxyBrain` / `.BBBrain`.
 - Published: no.
+
+### 2026-12-08 14:45 ET | reesesbowls' Claude | Lobby batch: dock, sounds, notices, free first role, onboarding, Scaredex rewards
+- Asked for (reesesbowls): rewarding purchase sounds; first role free (all 3 on the board free, pick 1); yellow arrows on the first playthrough leading to the roles shop first, then 200+ CR for finishing onboarding; FAZ-OS dock higher (it covered the key hints); a reward for being scared by every animatronic of a night, claimed in SCAREDEX; a FAZ-OS style notice with a sound for the beta tester title; no UNIFORMS tab in SHOP.EXE.
+- Changed (lobby):
+  - `LobbyComputer`: dock pinned under the top bar, shrinks to stay 10 px above the highest LobbyHUD key hint (re-checked every 1.5 s); UNIFORMS tab removed from SHOP.EXE (locker's TRY ON UNIFORMS hidden); FAZ-OS notice queue listening to `RS.FazNotice` `{bar, head, body, glyph, color?, secs?, sound?}`; SCAREDEX.EXE is taller with one claim button per night set.
+  - `LobbySfx`: new sounds `LobbyCoinShower`, `LobbySparkle`, `LobbyFanfare`, `LobbyNotify` in SoundService; every cha-ching layers coins + sparkle, Robux buys add the fanfare.
+  - `TitleService`: creates `RS.FazNotice`; sends the Early Beta Tester notice once per player (saved `Titles_v1.betaNotice`; every join in Studio).
+  - `StoreService`: free first hire when the player owns no bought role (`StoreOwned_v1.freeRole`, attribute `FreeRole`). Claiming it pays 250 CR through `ServerStorage.CreditGrant` (receipt `onboard-role`), sends an ONBOARDING COMPLETE notice with the fanfare and sets `GuideArrows` so the arrows go on to the elevators.
+  - `RoleShopClient`: FREE (PICK 1) prices and HIRE ME - FREE buttons while `FreeRole` is true.
+  - `LobbyGuide`: while `FreeRole` is true the arrows lead to the STAFFING counter (stop at it), then to the elevators.
+  - `ScaredexService`: RemoteFunction `RS.ScaredexClaim(night)`, DataStore `ScaredexClaims_v1` (key `u_<id>` = {n1, n2}), attribute `DexClaims`. Night 1 set 300 CR, Night 2 set 500 CR. The server checks its own Scaredex read, marks the claim first, then pays (receipt `scaredex-n<night>`); a failed payment un-marks it.
+- Backups: `ServerStorage.Backup_u60_LobbyBatch4` (LobbyComputer, LobbySfx, TitleService, StoreService, RoleShopClient, LobbyGuide, ScaredexService).
+- Tested: Studio Play solo. Beta notice shows ~1 s after load; arrows lead to STAFFING; board shows FREE x3; first hire free, second hire charged 800 CR, +250 CR and notice, arrows then lead to the elevators; Night 2 claim refused with Mangle missing, Night 1 claim paid once, second claim refused; dock clears all hints on a 457 px tall window. No game errors in the output. Not tested: live DataStore saves, phones, two players.
+- Published: no.
+- Next: quindejason publishes the lobby. Night 3 has no set yet (classified), add it to `NIGHT_SETS` in ScaredexService and `DEX_SETS` in LobbyComputer once its animatronics are logged.
