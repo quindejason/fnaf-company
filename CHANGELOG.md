@@ -1928,3 +1928,15 @@ quindejason asked for a cha-ching on shop purchases, an invite button under PLAY
 - Changed: `UpdateTag` moved from `Recruit.Head` to `Recruit.HumanoidRootPart` (anchored), StudsOffset raised by the head's height (1.67) so it sits where it was. `UpdateCountdown` points at the new path.
 - Tested: playtest, countdown ticking and still above him while he danced.
 - Published: no. Saved in Team Create as lobby version 387.
+
+### 2026-12-08 01:25 ET | reesesbowls' Claude | Nights 1-2: no floating names in the film, full torch at the start, fireman's carry; lobby EMOTE button no longer overlaps PLAY
+- Asked for: reesesbowls (screenshots): names, health bars and torches floating in the air in the night arrival film; the lobby PLAY / INVITE FRIENDS panel overlapping the EMOTE [G] button; carried bodies looking "real weird" (upside down in front of the carrier, Night 3 van); the torch draining during the film so players start at ~60%.
+- `ArrivalCine` (Nights 1, 2): `hideCharacters()` runs every frame and now also turns off each character's default name + health bar (`Humanoid.DisplayDistanceType = None`, restored after) and any BillboardGui added after the film began (it only caught the ones present at the start).
+- `OtherFlashlights` (Night 1 only): drops every teammate torch while you have `CineCam`. Night 2 (and Night 3) already had quindejason's version of this, so it was not touched there.
+- `Flashlight` (Nights 1, 2): while `CineCam` is set or the `BootCover` loading screen is up, the battery stays at 100% and does not drain.
+- `CombatService` (Nights 1, 2): new `carryPose()`: picking up a body puts it in a fixed fireman's carry over the right shoulder (`CARRY_AT` 1.2, 2.0, 0.15 in the carrier's frame): hips on the shoulder, upper body and head down the back, legs down the front, arms hanging. Each limb is placed from its AnimationConstraint attachments; accessories move with the part they are welded to. Rigs without a LowerTorso keep the old whole-body move.
+- Lobby `StoreClient`: `emRescale()` places the EMOTE button from QuickPlay's own scale (just right of the 232 px panel, hover and glow included) instead of a fixed +130 px, which overlapped at scales above 1.
+- Backups: `ServerStorage.Backup_u49_CineCarryFix` (Nights 1, 2), `Backup_u49_LobbyOverlap` (lobby). All disabled.
+- Tested: Night 1 solo playtest: names hidden during the film and restored after, battery 100% through the film and tape; carry pose checked on two R15 dummies in Edit (front and back views). Lobby playtest: 21 px gap between INVITE FRIENDS and EMOTE.
+- Not done: **Night 3** (not open in Studio). Not checked: two real players, phones.
+- Published: no. Saved in Team Create.
