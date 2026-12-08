@@ -1898,3 +1898,9 @@ quindejason asked for a cha-ching on shop purchases, an invite button under PLAY
 - Tested: playtest in Studio. Saw Griddy, Blue Shirt Sturdy and Speed Bounce play, the countdown ticking over his head and the bubble above it. Studio's player is in the group, so only the member lines (no E prompt) were seen; the non-member join dialog is still untested. No errors from these scripts.
 - Published: no. Saved in Team Create as lobby version 385.
 - Next: the real update date; test the join prompt with an account that isn't in the group.
+
+### 2026-12-07 21:48 ET | reesesbowls' Claude | Lobby: Saubai's speech bubble beside him
+- Asked for: reesesbowls: "have the chat stop moving with his head. just add it coming out the side."
+- Changed: `GroupRecruiterClient`: the RECRUIT.EXE bubble is attached to the anchored HumanoidRootPart (not the dancing head) and offset in camera space (3.4 right, 2.1 up), so it sits to his right at head height and stays still. Its tail is on the left edge, pointing at him. The countdown over his head is unchanged.
+- Tested: playtest, bubble seen beside him while he danced.
+- Published: no. Saved in Team Create as lobby version 386.
