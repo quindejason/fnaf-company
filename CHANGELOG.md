@@ -1883,3 +1883,10 @@ quindejason asked for a cha-ching on shop purchases, an invite button under PLAY
 - Fix: `OtherFlashlights` draws no torches while the local player has `CineCam` (set by ArrivalCine) or the new `HideHeld` attribute (set by VanDriveOff for its shot). `Flashlight` turns its spot, fill and hand light off at those times. Backups in `ServerStorage.Backup_u3_N3CineHide`.
 - Tested in Play (solo, with `workspace.DebugSelfTorch` drawing my own third-person torch as the stand-in teammate, film held at 11.5 s with `DevCineT`): during the film 0 torches and the torch light off; after it the torch is back in the hand and the light on; `HideHeld` toggles both the same way. No console errors. Not tested with two real players.
 - Night 1 has the same scripts and the same bug; not changed (that place was not open here).
+
+## 7 Dec 2026 21:40 ET, reesesbowls' Claude: phone crouch button (Nights 1-3, not published)
+- Asked by reesesbowls ("yes, add crouch"): phones had no way to crouch, so no way into Night 3's vents.
+- `Movement` (all three nights): a CROUCH button next to SPRINT in the `SprintButton` ScreenGui, styled the same, amber while crouched, hidden when SPRINT is (dead, spectating, watching the tape). The keyboard crouch moved into a `toggleCrouch()` function the button calls too, so each night keeps its own rule: Night 1 plain toggle, Night 2 "No room to stand up" (`canStand`), Night 3 no standing up while `InVent`.
+- `ReplicatedStorage.TouchLayout` (all three): new slot `crouch` where DROP was (x -4.3, y 0.75); `drop` moved to x -6.2, y -1.4 (above the CARRY hotbar, left of SWITCH).
+- Tested in Studio: Night 3 on the Galaxy S25 Ultra simulator, CROUCH clear of the other buttons; taps (simulator off, `DevTouchUI`) crouch (speed 11 -> 5, amber), stay crouched while `InVent`, stand up outside. Night 2 tap crouches after the tape; Night 1 button present, no errors. DROP's new spot not seen with a body carried.
+- Backups `ServerStorage.Backup_u49_CrouchButton` (Movement + TouchLayout) in each night. `DevTouchUI` removed. Saved: Night 1 v278, Night 2 v232, Night 3 v62.
