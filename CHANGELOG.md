@@ -1985,3 +1985,15 @@ quindejason asked for a cha-ching on shop purchases, an invite button under PLAY
 - Tested: Play, solo. Through the film and into the round: no vending machine or rift in the workspace, `IntakeFx` runs (its deposit marker is made), and no new errors. Some "Infinite yield possible" warnings showed for `Van.Ramp`, `Foxy` and the radio `Speaker` while streaming loaded; all three were present a moment later.
 - Not checked: two players, phones.
 - Published: no. Saved in Team Create as Night 2 version 237.
+
+### 2026-12-08 07:11 ET | quindejason's Claude (Night 1 session) | Night 1: FAZ-SNAX vending machine and portal removed
+- Asked for: quindejason, "get rid of faz snacks machine in fnaf 1 and 2 and also the portal" (passed on by the Night 2 session; quindejason confirmed for Night 1 here).
+- Parked, not deleted, in the new `ServerStorage.N1_Removed_u51_VendingPortal` (each item has an `OriginalPath` attribute):
+  - `Workspace.Facility.VendingMachine` (the FAZ-SNAX machine by the security office, with its `VendPrompt`).
+  - `Workspace.TimeHub.Gate.Chamber` (the old Temporal Gate portal: `PortalRing`, `RiftFX` with the `PortalHum` sound, `RiftTrigger`, chamber walls, roof, floor and details).
+  - Disabled copies of client `VendingUI`, `VendingFx` and `RiftChargeUI`. The live ones in `StarterPlayerScripts` are now **disabled** (re-enable them if the machine or the portal is put back).
+- Left on purpose: the Gate's frame, shut doors and "OUT OF SERVICE" sign (`TimeHub.Gate`), because `HubService` waits for `DoorL`, `DoorR` and `GateSign` at startup and the same script loads and saves credits; with the Chamber gone, nothing is behind the shut doors. `RiftAnimator` stays on because it also starts the machine-hum and generator ambience; with no `RiftFX` tagged in the workspace it animates nothing.
+- No script edits. `HubService` already refuses vending purchases away from the machine, so with the machine gone a "vend" purchase is always refused ("Walk up to the vending machine."). `ShopCatalog.VendItems` is unused now but kept.
+- Tested: Play, solo. Credits loaded (`CreditsLoaded` true), Zone set, no machine or Chamber in the workspace, no VendingUI or RiftChargeUI gui made, a `ShopPurchase("battery", "vend")` from the client refused. Console: only the usual streaming "infinite yield possible" warnings (all of those objects then loaded) and the old archived-asset lines; nothing new. The security-office corner is darker now, since the machine lit it.
+- Not checked: two players, phones.
+- Published: no. Saved in Team Create as Night 1 version 284.

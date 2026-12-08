@@ -153,6 +153,7 @@ Multiplayer FNAF-style game with four places: Lobby, Night 1, Night 2, Night 3. 
 - Redesign the lobby as a realistic, scary horror parking lot and change the lobby music to match. Look decided 4 Dec 2026 11:10: foggy night, mostly dark with flickering streetlights, abandoned cars, broken signs, pizzeria in the background, creepy drone plus a slow unsettling tune. See ART_DIRECTION.md.
 
 ## In progress / waiting
+- 8 Dec 07:11 ET (Night 1 version 284, not published): FAZ-SNAX vending machine and the old Temporal Gate portal (Chamber) removed from Night 1, parked in `ServerStorage.N1_Removed_u51_VendingPortal`; client `VendingUI`, `VendingFx`, `RiftChargeUI` disabled. Gate doors/sign stay (HubService waits on them). Tested solo.
 - 8 Dec 01:56 ET (reesesbowls): lobby FAZ-OS dock is a top-left row on phones (was a column over the movement-stick area); Nights 1-3 phone HUDs checked, no overlaps. Device Simulator only.
 - 8 Dec 01:43 ET (reesesbowls): tapes hide name tags; Night 1 tape has a CAM 10 shop shot; Nights 2-3 tapes no longer show scrap/van (Night 3 tape is disabled anyway); scrap outlines faint, within 24 studs; lobby arrows only on the first visit (`LobbyGuideFlag`, DataStore `LobbyGuideSeen_v1`). Untested on a live server: the second-join save.
 - 8 Dec 01:25 ET (reesesbowls): night films hide names/health bars, torch battery full at the start, bodies carried over the shoulder, lobby EMOTE button moved off the PLAY panel. Done in all three nights and the lobby (CHANGELOG 01:25, 01:43).
