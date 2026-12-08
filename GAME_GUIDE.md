@@ -46,6 +46,7 @@ _To be written by quindejason: what the game is, who it's for, what makes it fun
 - **Blink meter** appears only after the first forced blink (door scare). Items: one held from a left-side inventory, T / wheel switches, LMB uses.
 - **Outside limit:** with 2 animatronics (Freddy, Bonnie), only 1 may be outside at a time. The formula is the count minus 1, capped at 2.
 - **Drive-off:** rear doors slam, then the van drives up the road into the fog with the camera watching from the lot. It fades to black and the results screen follows (about 9 seconds). The results screen shows the whole night's scrap against the sum of all quotas.
+- **Night 2 doors (8 Dec 2026):** three ways in and out: the front door in the stage room's west wall (facing the van), the back (deliveries) door on the north side, and the side door in the west wall of the south dining room (ENTRANCE blade sign). The outside area is fenced: the lot, the road and the path round the back door.
 
 Still to decide:
 - Night 3 quota count.

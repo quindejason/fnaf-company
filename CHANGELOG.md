@@ -2016,3 +2016,29 @@ quindejason asked for a cha-ching on shop purchases, an invite button under PLAY
 - Not checked: a real client view of the stair top after the change, phones, two players. Repeated jumping on the stage can land you on the backdrop's top (y 10); harmless.
 - Published: no. Saved in Team Create as Night 3 version 75.
 - Correction (07:33 ET): `Floating` holds 101 items, not 95; the B48 lattice cages are 23 (22 near the ceiling plus 1 at head height), not 22. Counted in Studio after saving.
+
+### 2026-12-08 07:53 ET | quindejason's Claude (Night 2 session) | Night 2: third entrance, sealed lot, brown tree bark
+- Asked for: quindejason: "can u add another entrance and also make the area around it not possible to glitch out of/phase through and also make the trees bark brown", then "because we want players to be able to find the new entrance too".
+- **Side door, `Workspace.Facility.SideDoor_u15`:** in the west wall of the south dining room. The opening is z -41.3 to -35.3 (6 wide) and 10 high, where boarded `Window3` was, about 77 studs south of the front door. It opens onto the lot's south end.
+  - Built like the back door: steel jambs, head and threshold; both propped leaves (scaled to the taller opening); the caged sodium lamp; a door sign reading "SIDE ENTRANCE · STAFF"; a concrete step on the sidewalk; a red EXIT sign inside over the door.
+  - To make it easy to find: a red ENTRANCE / "▼ SIDE DOOR ▼" blade sign that sticks out from the wall at z -44.25, readable from the north (the lot) and the south, with its own glow. Also two glowing bollards beside the step.
+  - It is 10 high, not the back door's 8.6, because Toy Bonnie pathfinds as 8.75 tall.
+  - The brick shell `Shell.WestS` was split into `WestS` (z -93 to -41.3), `WestS_N_u15` (z -35.3 to 34) and `WestS_DoorTop_u15` (above the opening). The plinth trim was split into `PlinthL` and `PlinthL_N_u15`. `Window3` is in `ServerStorage.N2_Removed_SideDoor_u15`.
+  - `ReplicatedStorage.VanZone.DOORS` has a third entry, `side` (inside -106, outside -125, z -38.3). Only `MangleBrain` reads this list, via `nearestDoor`. The other animatronics pathfind through the opening as it is.
+- **Anti-clip round the door (`SideDoor_u15.AntiClip`, invisible, CanCollide):** the shell there is a single 1-stud brick part. Added 3.2-stud-deep jamb blocks on both sides, a lintel block above the opening (to y 24), and a 2-stud backing inside the west wall from z -92 to -44.8 and -31.8 to -6, plus along the south wall from the corner to x -80. Nothing collidable sits in those spaces. Mangle climbs only `Facility.Walls`, so these give her no way over the shell.
+- **Lot sealed (`Workspace.Facility.ParkingLot.LotFence_u15`):** pathfinding showed the lot was open to the south (between the forest and the building) and east past the back door. Trees have no collision, so players could walk round the whole building and off into the woods. Added wooden fences (planks, rails, posts) with invisible 40-stud walls behind them, like `Roadside.Bounds`:
+  - `South`: z -58 from `Bounds.EdgeSW` (x -218) to the shell, 20 studs south of the door.
+  - `NorthWest` / `North` / `East`: round the back-door path (x -117 from z 119.5 to 131; z 131 from x -117 to 12; x 12 from z 131 to the shell). It stays north of the path's bollards at z 121 and 124.
+- **Brown bark (`Workspace.Facility.ParkingLot.Forest.Trunks_u15`):** each pine is one mesh with one colour, so its trunk was as dark as its needles. The tall pine mesh (7270468540, 1,388 trees) now has a brown wood trunk (RGB 122, 82, 52) built as one union of four stepped cylinders that follow the mesh's taper and root flare. It is scaled and tilted with each tree; no collision, query or shadow. All 1,388 checked to stand on the ground. The 244 wide pines (6158921261) have needles down to the ground, so no trunk shows and they were left alone.
+- Backup: `ServerStorage.Backup_u15_N2SideDoor` (`WestS`, `PlinthL`, `VanZone` before the change).
+- **Tested, Edit:**
+  - Pathfinding from the lot: the new door and the south room through it, the back-door path and the back door all succeed. South of the fence, far south, behind the building, east of it, north of the fence and the woods to the west all return NoPath (twice).
+  - Agents with each animatronic's own path settings (Toy Bonnie tight and normal, Foxy, Mangle) path through the side door.
+  - Screenshots of the door from the lot and of the trunks, with the lighting turned up temporarily and then restored.
+- **Tested, Play (server):**
+  - Walked a character in through the door and back out.
+  - Walked it into the south, north and east fences; it stopped 1.5 studs short of each.
+  - Flung it at 160 studs/s into the west wall from inside; it stopped at x -114.1, before the backing.
+  - Console: nothing new (streaming waits, the old 203785492 / 7194767686 warnings).
+- Not checked: a real client view at night (Play screenshots timed out), two players, phones, an actual animatronic chase through the side door.
+- Published: no. Saved in Team Create as Night 2 version 241.
