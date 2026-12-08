@@ -1922,3 +1922,9 @@ quindejason asked for a cha-ching on shop purchases, an invite button under PLAY
 - Tested in Play (client): through the arrival film and the 70-second security tape the lever stays on the panel and no torch is drawn; after the tape your torch works with F and the debug third-person torch comes back; a client-side drive-off keeps the lever on the panel while the van moves, hides the torches, and clears `HideHeld` at the end. Console: nothing new (the archived mesh 7194767686, the BaseRadio Speaker wait and 203785492 were already there).
 - Not checked: two real players.
 - Published: no. Saved in Team Create as Night 2 version 233.
+
+### 2026-12-07 22:22 ET | reesesbowls' Claude | Lobby: Saubai's countdown pinned in place
+- Asked for: reesesbowls said yes to pinning the countdown too, so it stops bobbing with his head.
+- Changed: `UpdateTag` moved from `Recruit.Head` to `Recruit.HumanoidRootPart` (anchored), StudsOffset raised by the head's height (1.67) so it sits where it was. `UpdateCountdown` points at the new path.
+- Tested: playtest, countdown ticking and still above him while he danced.
+- Published: no. Saved in Team Create as lobby version 387.
