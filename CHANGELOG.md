@@ -2282,3 +2282,17 @@ quindejason: "make night 2, 3 quotas, get rid of balloon boy in the tutorial, an
 - Tested: Studio Play with workspace `DevTouchUI = true` (removed afterwards): dock 348 x 57 in the top-right corner, no guitar buttons, dock hidden inside an elevator with ELEVATOR.EXE open. Not tried on a real phone.
 - Published: no.
 - Next: check on a phone that the dock doesn't sit under anything Roblox draws in the top-right corner.
+
+## 8 Dec 2026 20:01 ET, quindejason's Claude (Night 3 session): Night 3 fifth playtest pass (version 81, not published)
+- Asked for: remove a white slab, floating boxes, a floating pole and an "invisible door"; stop players going through the roof.
+- Roof: nothing collided above the walls (N3Colliders walls top out at y 17.2, the visual ceiling is at y 14, and Structure meshes are CanCollide false). Added `Night3Map.Ceiling_u5`: 135 invisible Parts (CanCollide true, CanQuery/CanTouch false), 4 studs thick, one per 4-stud column run, bottom at the first visual ceiling hit when raycasting up from y 11.9 (mostly 14, 12 to 13.5 under beams). 9 strips over holes into the roof space (x -19..-3, z 108..124 and 4 small ones) were lowered to 14.
+- Removed (parked in `ServerStorage.N3_Removed_Pass5_u3`, each with an `OrigParent` attribute):
+  - WhiteSlab (1): B13, grey untextured 6 x 18.6 panel at (-28, 3, 108).
+  - BackExitDoorSet (4): U496-U499, a switchboard cabinet with an open door standing in the back-exit alcove at (5.6, 5, 182), walk-through.
+  - FloatingCratesMonitors (10): U318 crates x5, U280 monitors x4 hanging 1.8-3 studs over the floor, U281 monitors at (-0.7, 7.7, 183.5) and (11.5, 12.2, 127). 12 other U318/U280/U281 that rest on something were put back.
+  - FloatingPoleAndBits (19): U397 white pole and U56/U57/U65/U66/U402/U406 floating at (41, 8, 104) where the endo pile was; U92, U61, U200, U353, B47, U246, U250, U253, U261, U272 floating with nothing under them.
+  - Untextured (41): every remaining U522, U439, U461, U463.
+  - OrphanColliders (12): PropColliders/PropColliders2 parts inside removed props with no remaining prop around them (switchboard x2, monitors, shelf, roundcubes).
+- Tested (Studio Play, server): from the 10 highest standable surfaces plus the old hole at (-9, 117), three jumps each: highest root part y 13.1, nobody gets above the ceiling (before: 17.3 at the hole and unlimited from on top of things). Floor jump unchanged (root 10.5). Edit check: 9,312 points over the map all have collision at or below y 14.6 above them. Console: only the old asset 203785492 warning.
+- Not tested: a real client, phones, two players.
+- Published: no.
