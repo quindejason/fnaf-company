@@ -1971,3 +1971,17 @@ quindejason asked for a cha-ching on shop purchases, an invite button under PLAY
 - Tested: Play, solo. After the arrival film and the tape, I stood in front of the desk and triggered the prompt: SUPPLY.EXE opened, and the CRT shows the idle screen text. Screenshots in Edit and Play. Console: nothing new (only the old 203785492 / 7194767686 asset warnings).
 - Not checked: two players, phones.
 - Published: no. Saved in Team Create as Night 2 version 236.
+
+### 2026-12-08 07:08 ET | quindejason's Claude (Night 2 session) | Night 2: FAZ-SNAX vending machine and portals removed
+- Asked for: quindejason: "get rid of faz snacks machine in fnaf 1 and 2 and also the portal". This entry covers Night 2 only. The request was passed to the Night 1 session for Night 1.
+- Parked in `ServerStorage.N2_Removed_VendingPortal_u14` (each has an `OrigParent` attribute; to restore, move it back there):
+  - `Workspace.Facility.VendingMachine` (FAZ-SNAX by the security office).
+  - `Workspace.Facility.ReturnRift`, the old portal home by the office's west wall. It had not worked since the van replaced it (`HubService` never hooks it), but its swirl, label and backing were still drawn.
+  - `Workspace.TimeHub.Gate.Chamber.RiftFX`, `PortalRing` and `RiftTrigger` (the old Temporal Gate's portal, in the old base outside the map). The gate frame, doors and OUT OF SERVICE sign stay, because `HubService` does `WaitForChild` on `DoorL`, `DoorR` and `GateSign` at start-up.
+- Scripts:
+  - `StarterPlayerScripts.IntakeFx` waited forever for `ReturnRift.RiftTrigger`. It now looks the rift up with FindFirstChild and makes the "RETURN TO BASE / walk into the rift" marker only if the rift exists; that marker pointed players at the dead portal. The DEPOSIT HERE marker and everything else are unchanged. Backup: `ServerStorage.Backup_u14_N2NoVendingPortal.IntakeFx` (disabled).
+  - Already fine without the machine, so not changed: `VendingFx` (gives up after 30 s), `VendingUI` (opens only from the machine's prompt), `HubService.nearVending` (refuses vend buys when the machine is missing), and `RiftAnimator` (tag-based).
+- Effect: Night 2 has no mid-night shop now, the same as Night 3. Players buy only at the van's SUPPLY TERMINAL.
+- Tested: Play, solo. Through the film and into the round: no vending machine or rift in the workspace, `IntakeFx` runs (its deposit marker is made), and no new errors. Some "Infinite yield possible" warnings showed for `Van.Ramp`, `Foxy` and the radio `Speaker` while streaming loaded; all three were present a moment later.
+- Not checked: two players, phones.
+- Published: no. Saved in Team Create as Night 2 version 237.
