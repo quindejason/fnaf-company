@@ -44,3 +44,4 @@
 | 2026-12-07 20:58 | quindejason's Claude (main session) | Night 3: second playtest pass (doors removed, vent prompts removed, vending machine, posters, clutter, stairs, broken wall, flashlight: `Night3Map`, `Facility.HideSpots`, client `Movement`, `Flashlight`, `HubClient`). Claimed late, after the work | done 20:58 |
 | 2026-12-07 21:16 | quindejason's Claude (main session) | Night 3: hide torches during the arrival film and drive-off (client `OtherFlashlights`, `Flashlight`, `VanDriveOff`) | done 21:16 |
 | 2026-12-07 21:15 | reesesbowls' Claude | Phone crouch button, Nights 1-3 (`Movement`, `ReplicatedStorage.TouchLayout`) | done 21:40 |
+| 2026-12-08 02:42 | quindejason's Claude (main session) | Night 3: third playtest pass (ramp lever in view, vent pipes/floors/invisible walls, garbage bags, floating white props, locked door at an empty corridor, top of stairs: `Night3Map`, `VentCrawl` gates, van ramp lever) | done 03:10 |
