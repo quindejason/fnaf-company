@@ -151,6 +151,7 @@ Multiplayer FNAF-style game with four places: Lobby, Night 1, Night 2, Night 3. 
 - Redesign the lobby as a realistic, scary horror parking lot and change the lobby music to match. Look decided 4 Dec 2026 11:10: foggy night, mostly dark with flickering streetlights, abandoned cars, broken signs, pizzeria in the background, creepy drone plus a slow unsettling tune. See ART_DIRECTION.md.
 
 ## In progress / waiting
+- **Mobile pass (7 Dec 2026 21:05 ET, Lobby 382, Night 1 276, Night 2 230, Night 3 59, not published; reesesbowls' Claude):** on phones the night buttons sit in an arc around Roblox's jump button (`ReplicatedStorage.TouchLayout`: SPRINT, flashlight, USE, SWITCH, DROP), a new SPRINT toggle button (`Movement`), the blink covers the whole screen (`Eyelids`), the blink eye is top right, noise meter / battery % / REC timestamp are hidden, the edge vignette covers the whole screen and is lighter. Lobby: no health / noise / battery on phones, FAZ-OS dock and windows fit below the top bar, tap outside closes a window. Tested in the Studio Device Simulator only; not on a real phone. Phones still have no crouch button (no vents on Night 3). Details in CHANGELOG.
 - **Lobby update countdown + group recruiter (7 Dec 2026, version 384, not published):** LED board above the pizzeria door counting to `UpdateCountdown.TargetUTC` (placeholder date, Sat 12 Dec 12:00 ET); avatar by spawn (user 3685575719) waves/dances and asks players to join the group (E prompt). Not playtested yet.
 - **Titles in the lobby shop (5 Dec 2026, lobby v318, not published):** titles are bought with credits in OUTFITTERS.EXE's [4] TITLES tab (TitleService "buy" through the CreditDebit ledger, merge-saves). LOCKER.EXE wears them and links to the shop. **Early Beta Tester** (`betatester`) is given to everyone who joins the lobby while TitleService `BETA_GRANT = true`: switch it off at launch. Night 1 done (v255). Nights 2 and 3 still need `betatester` in their TitleCatalog and a merge-save in their TitleService before the lobby is published, or entering a night wipes it.
 - **Badges:** create 7 badges in the Creator Dashboard (Clocked In, N1 Cleared, N2 Cleared, Flawless, Hard Mode, MVP, Promoted) and put their IDs into `ReplicatedStorage.BadgeIds` in all three places.
@@ -160,6 +161,8 @@ Multiplayer FNAF-style game with four places: Lobby, Night 1, Night 2, Night 3. 
 - **Not yet playtested:** see TODO.md, Partly done / blocked.
 
 ## Hazards / do-not-change
+- `workspace` attribute `DevTouchUI` (all places) forces the phone layout in Studio for testing. Never leave it set when saving or publishing, or PC players get the phone HUD.
+- Night phone buttons are placed by `ReplicatedStorage.TouchLayout` (one copy in each night place). A new phone button should get a slot there instead of its own position, or it will land on the others.
 - Credits go through the safe ledger. Don't grant or spend credits any other way.
 - Keep Foxy as hold-to-stun. Flash on/off confused players.
 - Dead bodies must stay pass-through so vents can't be blocked.

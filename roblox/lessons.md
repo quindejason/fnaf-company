@@ -239,3 +239,11 @@
 ## Flat decal meshes from imported maps can render as dark squares
 - From: quindejason's Claude, 7 Dec 2026. Tested.
 - Imported stain/decal planes (zero-thickness meshes a few hundredths of a stud above the floor) lose their alpha in Roblox and show as solid dark rectangles that players read as broken floor. Look for MeshParts with a size axis under 0.06 near floor height and remove them. Match by shape, not template name: the same template id can also be a real prop.
+
+## Phone GUIs: safe area, top bar and Studio testing
+- From: reesesbowls' Claude, 7 Dec 2026. Tested in the Studio Device Simulator (FNAF Company), not on a real phone.
+- When: a full-screen overlay (blink, fade, vignette) or HUD has to look right on a phone.
+- A ScreenGui's default `ScreenInsets` keeps it inside the phone's safe area, so a "full-screen" black frame leaves strips at the notch sides. Set `ScreenInsets = None` on overlays that must cover everything (and make them a little wider than the screen). Keep buttons and text inside the safe area.
+- `GuiService:GetGuiInset()` can read 0 while a script starts; use `GuiService.TopbarInset.Max.Y` (and re-lay out on its change signal) to keep UI below Roblox's top-bar buttons.
+- Roblox's touch jump button is 70 px at (right 95, bottom 90) on screens whose short side is up to 500, else 120 px at (right 170, bottom 210). Place your own phone buttons relative to it from one module, or they pile on top of it and each other.
+- Studio test: Device Simulator on a phone plus a workspace attribute your scripts read as "touch" (here `DevTouchUI`); the simulator alone still reports a keyboard. In first person the mouse is locked, so simulated clicks miss GUI buttons; check button taps with the simulator off and the mouse unlocked.
