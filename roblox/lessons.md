@@ -229,3 +229,13 @@
 ## Raycasts against PreciseConvexDecomposition can miss from inside
 - From: quindejason's Claude, 7 Dec 2026. Tested.
 - A ray that starts inside one of a mesh's convex collision pieces does not hit that piece. Start probe rays above or outside the geometry when checking floors or walls.
+
+## Finding holes in a mesh (where collision should open) with EditableMesh
+- From: quindejason's Claude, 7 Dec 2026. Tested in FNAF Company Night 3.
+- When: a broken wall, window or arch mesh has an invisible box collider and you need to know where the real opening is.
+- `AssetService:CreateEditableMeshAsync(Content.fromUri(part.MeshId))` works in Studio for meshes the place owner uploaded. Map each vertex from the mesh's own bounding box onto `part.Size` and `part.CFrame`, project the triangles onto the wall plane, and rasterize a 0.5-stud grid; empty cells are the hole. Raycasts are no help: props are often CanQuery false, and convex decomposition fills holes.
+- Then rebuild collision as boxes around the gap, plus a wedge ramp if the hole's bottom is above the floor.
+
+## Flat decal meshes from imported maps can render as dark squares
+- From: quindejason's Claude, 7 Dec 2026. Tested.
+- Imported stain/decal planes (zero-thickness meshes a few hundredths of a stud above the floor) lose their alpha in Roblox and show as solid dark rectangles that players read as broken floor. Look for MeshParts with a size axis under 0.06 near floor height and remove them. Match by shape, not template name: the same template id can also be a real prop.
