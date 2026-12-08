@@ -1954,3 +1954,11 @@ quindejason asked for a cha-ching on shop purchases, an invite button under PLAY
 - Backups: `Backup_u50_TapeShopOutlines` (Nights 1-3: TutorialTape, ScrapHighlight), `Backup_u50_LobbyArrows` (LobbyGuide), `Backup_u49_LobbyOverlap` (StoreClient). All disabled.
 - Tested: Night 1 tape in Play (CAM 10 frames held with DevTapeT, then played to the end: no warnings, names back after, terminal screen text restored). Night 2 tape played through: CAM 03/05/08/06 only, names hidden during it and back after, no warnings. Lobby: arrows on with `GuideArrows` true, gone when false; 21 px between INVITE FRIENDS and EMOTE. Not checked: a real second join (DataStore save path, live server only), two players, phones, outlines in a live night.
 - Published: no. Saved in Team Create.
+
+### 2026-12-08 01:56 ET | reesesbowls' Claude | Mobile overlap pass 2 (lobby dock)
+- Asked for: reesesbowls: "make sure mobile UI doesnt overlap, make it good" (full go-ahead).
+- Changed: lobby `LobbyComputer`: on touch-only devices the FAZ-OS dock is one row across the top-left, just under Roblox's top bar (credits, then SHOP / NIGHTS / REWARDS / SCAREDEX / CODES), at most two thirds of the screen wide. The old column filled the left edge, where Roblox's movement stick appears, so a thumb landing there opened a window instead of walking. PC unchanged; the dock still steps aside while a window is open on phones.
+- Checked, no change needed: lobby torch button vs jump button (about 60 px apart), EMOTE vs PLAY/INVITE, Nights 1-3 HUDs on a phone after the tape (torch, attack, SPRINT, CROUCH, hotbar, jump, quota/health panels: no overlaps). Night 2's tape SKIP button sits 3 px above where the jump button would be, but the touch controls are hidden during the tape.
+- Backups: `Backup_u51_MobilePass2` (lobby LobbyComputer, disabled).
+- Tested: Studio Device Simulator, Galaxy A06 (705x338) for the lobby and all three nights, iPhone 16 Pro (750x401) for the lobby. Simulation switched off again in all four places. Not on a real phone.
+- Published: no. Saved in Team Create.

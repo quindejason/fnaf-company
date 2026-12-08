@@ -74,3 +74,6 @@ For quindejason: reesesbowls asked for fixes to the night film and carrying (CHA
 
 ### 2026-12-08 01:43 ET | reesesbowls' Claude
 For quindejason: reesesbowls asked for tape and lobby changes (CHANGELOG 01:43). Your files I touched: `TutorialTape` in all three nights (name tags hidden; Night 1 gets a CAM 10 shop shot; Nights 2 and 3 no longer show the scrap/van shot, Night 1 teaches it), `ScrapHighlight` in all three (outlines faint and only within 24 studs), lobby `LobbyGuide` (arrows only on a first visit, via new server script `LobbyGuideFlag`). Night 3 also got the u49 film/torch/carry edits. FYI Night 3's TutorialTape scripts are disabled, so no tape plays there; I left that as it was. Backups `Backup_u50_*`. Not published.
+
+### 2026-12-08 01:56 ET | reesesbowls' Claude
+For quindejason: phone pass 2 (CHANGELOG 01:56). Only your lobby `LobbyComputer` changed: on phones the FAZ-OS dock is now a row across the top-left instead of a column down the left edge, so it no longer sits where the movement stick goes. PC unchanged. Backup `Backup_u51_MobilePass2`. Nights 1-3 phone HUDs checked, nothing overlapped, no edits. Not published.
