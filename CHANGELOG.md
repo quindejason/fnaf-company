@@ -2139,3 +2139,23 @@ quindejason asked for a cha-ching on shop purchases, an invite button under PLAY
 - Kept: `TimePlayed` (the playtime board; daily rewards in `Rewards_v1` count minutes from it, so wiping it would break them).
 - To restore a board: read `<store>_bk_u57` with `GetSortedAsync` and `SetAsync` each key back into `<store>`.
 - Not checked: the lobby's boards and pedestal avatars (this session doesn't open the lobby). They update when `LeaderboardService` next refreshes its `Boards` attribute or a new lobby server starts. With nobody on a board, a pedestal may show its Studio/empty state. Endless mode no longer runs, so the two Endless boards will stay empty unless they are retired or repointed.
+
+### 2026-12-08 13:26 ET | reesesbowls' Claude | Every entrance open (Night 2); scrap held only when you pick its slot (Nights 1-3)
+- Asked for: reesesbowls (with screenshots: their view had a black block in the doorway, a friend's view was open): "Make it like that for every entrance." And: "dont automatically make the player hold out the item. Make it so that if you press the item slot (1 or 2 or 3 or 4, etc) it holds it out. and when you hold it out, make it to scale of what it was on the floor, make it so you can drop it as well, and make it so when you hold it out it replaces the flashlight in your hand".
+- **Entrances:**
+  - Night 1: already done by quindejason's Claude (17:57 entry, `DoorMeshData`).
+  - Night 2: the same fix. New `ReplicatedStorage.DoorMeshData` holds the three entrance meshes with the doorways already cut (`N2__floor`, `N2__walls`, `N2__black.002_b_b`; 10, 32 and 28 faces cut; chunk ModuleScripts plus a README). `StarterPlayerScripts.DoorCut` rebuilds them from that data first (blank `EditableMesh`, no asset permission needed); loading the asset is now only the second try. Tested in Play: all three meshes rebuilt, same sizes, no warnings. Edit screenshots: front and north doorways open.
+  - Night 3: `DoorCut` is disabled there and the entrance was already open (checked with a screenshot). No change.
+- **Scrap in hand (Nights 1, 2, 3):**
+  - Nothing is held out by itself any more. Press 1-6 (or click / tap the slot on the HUD) to hold that slot's piece; press it again to put it away.
+  - Held at the size it lies on the floor (`ScrapModels` get a `FloorLen` attribute), in the torch's place: the torch model, beam and fill light go away while you hold scrap and the battery doesn't drain. F puts the scrap away and brings the torch back on. Other players see the piece in your right hand, not a torch.
+  - G (or Backspace, or the new DROP button on the HUD) drops it in front of you: it stops short of walls, lands on the floor, and keeps its value, glow and pick-up prompt.
+  - HUD: gold ring on the held slot, DROP [G] button, hints "1-4 Hold scrap" and "G Drop scrap".
+  - Scripts: `GameLoop` (`updateHeld` uses the new `HeldSlot` attribute; `dressScrap` split out of `spawnScrap` so dropped pieces get the same dressing; `CarryValues` attribute keeps each piece's value; new `ScrapHand` RemoteEvent: hold / stow / drop, checked on the server and rate-limited), `Flashlight`, `OtherFlashlights`, `HUD`, `ScrapHold` (rewritten).
+  - Number keys are ignored while `SupplyTerminal` or `ShiftVoteUI` is open (they use 1-5).
+  - Tagged u56 in all three nights (Night 1's `GameLoop` already had quindejason's u55).
+- Backups: Night 2 `ServerStorage.Backup_u55_N2DoorBake` (DoorCut); `ServerStorage.Backup_u56_ScrapSlots` in each night (GameLoop, Flashlight, OtherFlashlights, HUD, ScrapHold; disabled).
+- Tested (Studio, solo Play, each night): pick-up doesn't hold anything; 1 holds it (real floor size, torch gone, `FlashOn` false); G drops it with its value and prompt; picked up again keeps its value; F puts it away with the torch lit. Night 1 also: 2 switches slots, the same key puts it away; third-person shows the piece in the right hand. No new errors.
+- Not checked: two players; phones (the DROP button and tapping a slot are there but untried on a phone).
+- Test note: Studio's MCP tools switch the camera to Scriptable after running code, which hides the first-person scrap (it hides during cutscenes the same way the combat/guitar scripts do). Not a game bug.
+- Published: no.

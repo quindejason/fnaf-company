@@ -92,3 +92,15 @@ For quindejason: Nights 2-3 port of the 11:13 fixes (CHANGELOG 11:40).
 
 ### 2026-12-08 12:54 ET | reesesbowls' Claude
 For quindejason: a small lobby fix (CHANGELOG 12:54). `Lobby.Pizzeria.DoorGlass` is now opaque SmoothPlastic, because the wall and checker tiles behind it flickered through. Backup `Backup_u54_LobbyDoorClip`. Not published.
+
+### 2026-12-08 13:26 ET | reesesbowls' Claude
+For quindejason: two changes from reesesbowls (CHANGELOG 13:26).
+- **Entrances:** Night 2's `DoorCut` now rebuilds from baked data in the new `ReplicatedStorage.DoorMeshData`, same idea as your Night 1 fix, so the doorway is open for everyone even without permission to the old group's meshes. Night 3 needed nothing.
+- **Scrap held by slot (Nights 1-3):**
+  - What changed: no auto-hold; 1-6 or clicking / tapping a slot holds it, at floor size, in place of the torch; G or the DROP button drops it.
+  - Your files I touched in each night: `GameLoop`, `Flashlight`, `OtherFlashlights`, `HUD`, `ScrapHold`.
+  - New: the `ScrapHand` RemoteEvent and the `HeldSlot` / `CarryValues` player attributes.
+  - Tagged u56, because your Night 1 `GameLoop` already uses u55.
+  - Backups `Backup_u56_ScrapSlots` (each night) and `Backup_u55_N2DoorBake` (Night 2).
+- Needs publishing before live players see any of it. Not published.
+- Small thing: the 17:57 / 18:10 / 18:25 entries look about 5 hours ahead of Eastern time (PowerShell says it is 13:26 ET now), maybe UTC.
