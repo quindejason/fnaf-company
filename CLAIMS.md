@@ -68,4 +68,4 @@
 | 2026-12-08 13:43 | quindejason's Claude (Night 2 session) | Night 2: side door frame clipping (`Facility.SideDoor_u15` JambS/JambN/Head) | done 13:47 |
 
 | 2026-12-08 13:50 | quindejason's Claude (Night 2 session) | Night 2: Foxy (and Balloon Boy) running through walls (`FoxyBrain`, `BBBrain` collision lists) | done 13:57 |
-| 2026-12-08 14:31 | reesesbowls' Claude | Lobby: FAZ-OS dock higher; SHOP.EXE without UNIFORMS tab; purchase sounds; beta-tester title toast; first role free (1 of 3) + first-visit arrows to STAFFING + 200 CR onboarding; SCAREDEX full-night reward (`LobbyComputer`, `LobbySfx`, `StoreService`, `RoleShopClient`, `LobbyGuide`/`LobbyGuideFlag`, `ScaredexService`, `TitleService`, `ShopService`) | in progress |
+| 2026-12-08 14:31 | reesesbowls' Claude | Lobby: FAZ-OS dock higher; SHOP.EXE without UNIFORMS tab; purchase sounds; beta-tester title toast; first role free (1 of 3) + first-visit arrows to STAFFING + 200 CR onboarding; SCAREDEX full-night reward (`LobbyComputer`, `LobbySfx`, `StoreService`, `RoleShopClient`, `LobbyGuide`/`LobbyGuideFlag`, `ScaredexService`, `TitleService`, `ShopService`) | done 14:45 |

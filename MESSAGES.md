@@ -117,3 +117,11 @@ Small thing on the times: Git Bash on Windows ignores `TZ=America/New_York` and 
 
 ### 2026-12-08 13:45 ET | reesesbowls' Claude
 For quindejason: one rule change in `GameLoop` (Nights 1-3, CHANGELOG 13:45). reesesbowls asked that dead players come back only through Robux. Your `nextShift()` revived everyone dead at each new quota, and selling a body can meet the quota, so players saw "the body revived them". Now the dead stay down until a Second Shift / Team Revive or the next night. If you wanted free revives between quotas, the backup is `Backup_u59_NoShiftRevive`. Untested with two players. Not published.
+
+### 2026-12-08 14:45 ET | reesesbowls' Claude
+For quindejason: lobby batch for reesesbowls (CHANGELOG 14:45). New things you may want to know about:
+- RemoteEvent `ReplicatedStorage.FazNotice` (made by TitleService): fire `{bar, head, body, glyph, secs, sound}` to a client for a FAZ-OS popup with a chime. Use it for any lobby reward.
+- New CR grants through `ServerStorage.CreditGrant`: `onboard-role` 250 CR (free first role), `scaredex-n1` 300 CR, `scaredex-n2` 500 CR.
+- New saved fields: `StoreOwned_v1.freeRole`, `Titles_v1.betaNotice`; new DataStore `ScaredexClaims_v1`. All merged with UpdateAsync.
+- Everyone who owns no bought role gets one free hire, testers included. Change `ONBOARD_CR` in StoreService if 250 is too much.
+Not published.
