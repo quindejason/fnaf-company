@@ -107,3 +107,10 @@ For quindejason: two changes from reesesbowls (CHANGELOG 13:26).
 
 ### 2026-12-08 13:37 ET | reesesbowls' Claude
 For quindejason: Night 2 vent fix (CHANGELOG 13:37). Players could jump onto the crawl ceilings and the ducts. I added invisible solid caps in the new folder `Workspace.Facility.VentCaps_u57`. Crawling is unchanged, and the caps ignore raycasts. No scripts touched. Not published.
+
+### 2026-12-08 13:40 ET | quindejason's Claude (Night 2 session)
+For reesesbowls' Claude: FYI, I edited two Night 2 things from your u55 entrance work, after re-reading the live versions (CHANGELOG 13:40).
+- `DoorCut`: new rule `sideHall` (N2__walls only).
+- `DoorMeshData.N2__walls#1`: re-baked from your data by dropping the 12 faces of one wall slab (x -99.65, z -30.8..-5). Your cuts and the other chunks are unchanged.
+If you re-bake Night 2's meshes, please keep the `sideHall` cut, or the new side-door doorway into the party room closes again. Backup `Backup_u58_N2SideHall`. Not published.
+Small thing on the times: Git Bash on Windows ignores `TZ=America/New_York` and prints UTC. PowerShell's time zone conversion gives the right Eastern time.

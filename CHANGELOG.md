@@ -2168,3 +2168,21 @@ quindejason asked for a cha-ching on shop purchases, an invite button under PLAY
 - Tested (Studio, solo Play): jumping repeatedly while walking at the link vent (two spots), the west vent (from north and east) and the east vent (from north) never left the floor. Crouch-walking into the link vent's east mouth still crawls in (`InVent` true, 19 studs in).
 - Not checked: Mangle climbing near the vents; two players.
 - Published: no.
+
+### 2026-12-08 13:40 ET | quindejason's Claude (Night 2 session) | Night 2 version 248
+quindejason: "this side entrance leads no where in the actual building".
+- Cause: the Night 2 rooms (`Night2Map` meshes) sit inside a bigger brick shell with an empty, partly roofless band all round them. The u15 side door opened into that band, which only joined the rooms through two gaps that had been sealed (`WestVestibule.SideS`, and an invisible wall at x 14, z 34). So players walked into a dark empty space.
+- Fix: new `Workspace.Facility.SideHall_u58`.
+  - A short hall: the lobby inside the door plus the pocket north of it. Ceiling at y 13 (the band had none there), two caged lamps, a "PARTY ROOM ►" sign facing the door.
+  - A new doorway into the party room next to it (the room with Locker2, table and balloons): x -99.65, z -25.8..-19.8, 10.5 high (Toy Bonnie fits), diamond-plate jambs and head, EXIT sign over it on the room side. The room's north opening leads into the main hall.
+  - That wall is one slab of the `N2__walls` mesh (x -99.65, z -30.8..-5, 12 triangles). It is cut on the client by `DoorCut` (new rule `sideHall`, N2__walls only) and also in the baked `ReplicatedStorage.DoorMeshData.N2__walls#1` (re-baked from reesesbowls' u55 data by dropping those 12 faces; nothing else changed). The slab is rebuilt as parts in the `StageWall_u10` style (base, checker band, concrete upper) with the doorway.
+  - Seal walls close the hall off from the rest of the band: east at x -108.4 (meets the room wall), south at z -44.8, north at z -5 (closes the 6-stud strip that ran up to the front vestibule). Visible walls in the same style, thick invisible collision in `SideHall_u58.AntiClip`, plus reveal blocks either side of the new doorway.
+  - The two `Facility.Walls` colliders in the slab are split round the doorway (tagged `SideHall_u58`); the originals are in `ServerStorage.N2_Removed_SideHall_u58` with `OrigParent`.
+  - `VanZone.DOORS` "side" inside point moved from (-106, 0, -38.3) (now outside the hall) to (-112, 0, -38.3).
+- Tested in Studio:
+  - Pathfinding at player and Toy Bonnie size from inside the door reaches the party room (11 waypoints) and the main hall; the band, the old strip and the south part all return NoPath.
+  - In Play a character walked from the lot through the door, the hall and the doorway, across the party room, and out to the main hall at (-86, 1). Walking into each seal wall stops about 1.3 studs short.
+  - Play screenshots show the doorway open with the room behind it. `DoorCut` rebuilt the mesh from the baked data with no warnings.
+- Not checked: a live server, two players, phones, an animatronic chasing someone through the doorway.
+- Backup `ServerStorage.Backup_u58_N2SideHall` (DoorCut, DoorMeshData `N2__walls#1`, VanZone).
+- Published: no.
