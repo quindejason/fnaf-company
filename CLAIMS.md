@@ -66,3 +66,5 @@
 | 2026-12-08 13:12 | quindejason's Claude (Night 2 session) | Night 2: side door leads into the party room (new `Facility.SideHall_u58`; `DoorCut` and `DoorMeshData.N2__walls#1` re-read after reesesbowls' u55 edit; `VanZone`; two `Facility.Walls` colliders split). Claimed late, after the work | done 13:40 |
 | 2026-12-08 13:44 | reesesbowls' Claude | Nights 1-3: depositing a body at the van must never revive (only the Robux revive does). Body deposit code in `GameLoop` / revive code | done 13:45 |
 | 2026-12-08 13:43 | quindejason's Claude (Night 2 session) | Night 2: side door frame clipping (`Facility.SideDoor_u15` JambS/JambN/Head) | done 13:47 |
+
+| 2026-12-08 13:50 | quindejason's Claude (Night 2 session) | Night 2: Foxy (and Balloon Boy) running through walls (`FoxyBrain`, `BBBrain` collision lists) | done 13:57 |

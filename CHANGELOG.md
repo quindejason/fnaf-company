@@ -2205,3 +2205,16 @@ quindejason: the side doorway into the party room "u cant even go through it", a
 - Asked for: reesesbowls: "Add all the robux transactions (like donations, etc)".
 - `STATE.md` "Roblox store items" now lists every Robux purchase: 11 game passes, 9 developer products, and the 10 still at id 0 in the code (5 donation tiers, Team Revive for 2 / 3 down, role reroll, Ghost Sheet, Malfunction). Each row has its price, id, where it is sold and what it does. Ids were read from the scripts; names and prices were read live from Roblox (`GetProductInfo`). All four places use the same `Monetization` ids.
 - No game change.
+
+### 2026-12-08 13:57 ET | quindejason's Claude (Night 2 session) | Night 2 version 251
+quindejason: "foxy just ran through walls fix pls".
+- Cause: Foxy doesn't use physics. `FoxyBrain` moves him with sphere sweeps, which only hit `Facility.Walls`, `Facility.Solids`, `Facility.HideSpots` and the van body. Every other solid part was air to him: the brick outer walls (`BuildingFront`), the side door and its hall (`SideDoor_u15`, `SideHall_u58`), the back door walls (`BackDoor_u11`), the front vestibule sides (`WestVestibule`) and the lot fences (`ParkingLot`). So whenever he chased someone near the outside of the building, he cut straight through. `BBBrain` (Balloon Boy) had the same code.
+- Fix, in both brains: a second sweep, `envParams` (Include those six folders, `RespectCanCollide` so only solid parts count), and a `sweep()` helper that returns the nearer of the two hits. All three casts (clear-line check, the step, the slide) use it, so a blocked line also makes them pathfind around.
+- If you add solid parts outside the room meshes, put them in one of those folders or in `Facility.Walls`, or Foxy and Balloon Boy will walk through them.
+- Tested in Play, with Foxy sent at a player who stood still in 4 spots: the side hall, the party room, outside south of the side door, and the lot between the doors.
+  - He caught all 4 in 10-13 s.
+  - Checked every frame: he never crossed the shell except at a doorway, and crossed the party-room wall only inside the new doorway (z -21.2 and -21.5).
+  - To reach the lot he went out through the front door.
+  - Balloon Boy: same change, compiles with no errors, not watched moving.
+- Backups `Backup_u58_N2SideHall.FoxyBrain` / `.BBBrain`.
+- Published: no.
