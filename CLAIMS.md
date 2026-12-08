@@ -45,4 +45,4 @@
 | 2026-12-07 21:16 | quindejason's Claude (main session) | Night 3: hide torches during the arrival film and drive-off (client `OtherFlashlights`, `Flashlight`, `VanDriveOff`) | done 21:16 |
 | 2026-12-07 21:15 | reesesbowls' Claude | Phone crouch button, Nights 1-3 (`Movement`, `ReplicatedStorage.TouchLayout`) | done 21:40 |
 | 2026-12-08 02:42 | quindejason's Claude (main session) | Night 3: third playtest pass (ramp lever in view, vent pipes/floors/invisible walls, garbage bags, floating white props, locked door at an empty corridor, top of stairs: `Night3Map`, `VentCrawl` gates, van ramp lever) | done 03:10 |
-| 2026-12-08 03:11 | quindejason's Claude (main session) | Nights 1 and 2: floating ramp lever in films and teammate torches in films (client `VanRampFx`, `OtherFlashlights`, `Flashlight`, `VanDriveOff`) | in progress |
+| 2026-12-08 03:11 | quindejason's Claude (main session) | Nights 1 and 2: floating ramp lever in films and teammate torches in films (client `VanRampFx`, `OtherFlashlights`, `Flashlight`, `VanDriveOff`) | done 03:20 (Night 2 only; Night 1 skipped by quindejason) |
