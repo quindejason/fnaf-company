@@ -1962,3 +1962,12 @@ quindejason asked for a cha-ching on shop purchases, an invite button under PLAY
 - Backups: `Backup_u51_MobilePass2` (lobby LobbyComputer, disabled).
 - Tested: Studio Device Simulator, Galaxy A06 (705x338) for the lobby and all three nights, iPhone 16 Pro (750x401) for the lobby. Simulation switched off again in all four places. Not on a real phone.
 - Published: no. Saved in Team Create.
+
+### 2026-12-08 07:00 ET | quindejason's Claude (Night 2 session) | Night 2: van supply terminal as big as Night 1's
+- Asked for: quindejason (screenshot of the van terminal): "the shop is smaller than compared to night 1".
+- Cause: on 5 Dec Night 1's `TimeHub.Props2.SupplyTerminal` was scaled 1.5x, with its sign and chains kept at their size (CHANGELOG 5 Dec 01:52). Night 2 got the terminal before that and was never scaled.
+- Changed: in Night 2, every terminal part except `TerminalSign`, `TerminalSignGlow`, `TerminalSpot` and the two `Chain`s is 1.5x bigger, scaled about the desk's back-bottom edge. That pivot comes from Night 1's scaled copy, so each part now matches Night 1 relative to the sign to within 0.001 studs. The screen light (8 to 12) and lamp light (9 to 13.5) ranges are 1.5x, as in Night 1. The E prompt anchor `TimeHub.Props.ShopPromptAnchor` moved to Night 1's spot in front of the keyboard. Its range stays at 9; Night 1's is 7. No collidable overlaps with the van. The SUPPLY.EXE window was already the same as Night 1's, so it was not touched.
+- Backup: `ServerStorage.Backup_u13_N2BigTerminal` (the terminal and prompt anchor before the change).
+- Tested: Play, solo. After the arrival film and the tape, I stood in front of the desk and triggered the prompt: SUPPLY.EXE opened, and the CRT shows the idle screen text. Screenshots in Edit and Play. Console: nothing new (only the old 203785492 / 7194767686 asset warnings).
+- Not checked: two players, phones.
+- Published: no. Saved in Team Create as Night 2 version 236.
