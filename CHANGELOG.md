@@ -2274,3 +2274,11 @@ quindejason: "make night 2, 3 quotas, get rid of balloon boy in the tutorial, an
   - No new errors in the output.
 - Not tested: several players, Foxy breaking out (needs someone inside), the tape played end to end, the sting heard in a real playthrough.
 - Published: no.
+
+### 2026-12-08 14:46 ET | reesesbowls' Claude | Lobby: smaller phone dock top right, no lobby guitar buttons
+- Asked for (reesesbowls, phone screenshots): "make the Faz OS smaller and make it on the top right. This legit takes up my entire screen. Remove guitar button." and the dock covered ELEVATOR.EXE.
+- Changed (lobby): `LobbyComputer` `fitDock` touch branch: dock anchored top right, at most 38% of the screen wide (scale <= 0.55). `dockVisibility` also hides the dock while `LobbyHUD.ShiftMenu` is visible (all devices). `GuitarClient`: the lobby phone buttons block is behind `LOBBY_TOUCH_BUTTONS = false` (night places unchanged).
+- Backups: `ServerStorage.Backup_u61_MobileDock` (LobbyComputer, GuitarClient).
+- Tested: Studio Play with workspace `DevTouchUI = true` (removed afterwards): dock 348 x 57 in the top-right corner, no guitar buttons, dock hidden inside an elevator with ELEVATOR.EXE open. Not tried on a real phone.
+- Published: no.
+- Next: check on a phone that the dock doesn't sit under anything Roblox draws in the top-right corner.
