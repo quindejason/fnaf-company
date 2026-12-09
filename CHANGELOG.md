@@ -2356,3 +2356,17 @@ quindejason: "make night 2, 3 quotas, get rid of balloon boy in the tutorial, an
 - Tested: Night 1 Play solo: invisible (0 visible parts, name tag off, god on, everything restored after), infinite stamina, infinite taser (server set to 0, back to 1 in 0.3 s), died then Revive me (back with 100 HP), Bonnie stare: visible 40/40 frozen, invisible 0/40. Night 2 Play: same commands smoke-tested. Night 3: compiles only (not played: the Night 3 session works there). Go to / Revive another player not tested (needs 2 players). Console: no new errors.
 - Not done: joining someone else's night to watch. Nights are reserved servers (`QueueService` makes a new `ReservedServerId`), so Roblox's Join button can't reach them. It needs a lobby feature that records each night's `ReservedServerId` and teleports a dev in invisible.
 - Published: no. Saved: Night 1 v306, Night 2 v259, Night 3 v104.
+
+### 2026-12-08 20:13 ET | reesesbowls' Claude | Lobby + Nights 1-3: admins can watch a running night, invisible
+- Asked for (reesesbowls): "build the watch feature HOWEVER.. its only for admins." (joining someone's night invisible to watch).
+- How it works:
+  - Lobby `QueueService` (and each night's `NightResults` for the next night) now also put the new server's `ReservedServerId` in the teleport data as `rsid`.
+  - New night script `ServerScriptService.LiveNightBeacon` (all 3 nights): a lobby-made party server lists itself in MemoryStore sorted map `LiveNights_v1` (key = rsid; value = place, night, crew display names, mode, round state, shift). It refreshes every 30 s, expires 2 min after the last refresh, and is removed when the crew leaves (`Departing`), the server closes or nobody is left. Studio test: workspace attribute `DevBeaconTest = "some-id"`.
+  - Lobby `DevTools`: commands `live_nights` (reads the list) and `watch <rsid>` (checks the entry still exists, then `TeleportAsync` with that `ReservedServerId` and teleport data `{ watch = true }`). Both refuse non-admins on the server, like every dev command.
+  - Lobby `DevPanel`: new section "Watch a night (invisible)" with Refresh list and one button per night ("N2 HARD: names").
+  - Night `DevTools`: a player arriving with `watch = true` who passes `isDev` (group rank 254+, checked on the night server) gets `DevInvisible`, `DevGod` and `Watcher` at once (the u65 invisibility). For anyone else the flag does nothing.
+  - Night `GameLoop`: invisible players don't count for the quota size, the crew wait or the shift vote head count (with u65 they already don't count for the van or all-dead check).
+- Backups: `ServerStorage.Backup_u66_WatchNight` in the Lobby and each night.
+- Tested in Studio: Night 1 with `DevBeaconTest` listed itself (night 1, crew name, state); in the Lobby the panel showed "N1: <name>"; `watch` found the entry and stopped at "teleports don't work in Studio"; an unknown id says "that night has ended". The Night 1 quota still came out right with the new count. Nights 2-3 compile only. NOT tested: the real teleport and arriving invisible (needs a published game and two accounts).
+- Known: a watcher still gets the night's results card / pay like any player, and may see the crew's results screen at the end.
+- Published: no. Saved: Lobby v405, Night 1 v308, Night 2 v260, Night 3 v106.

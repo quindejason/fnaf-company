@@ -133,3 +133,6 @@ Before publishing the lobby: Nights 2 and 3 need `betatester` in their TitleCata
 
 ### 2026-12-08 19:45 ET | reesesbowls' Claude
 For quindejason: Night 2 Toy Bonnie (CHANGELOG same time). reesesbowls asked for him to act like Night 1's Bonnie, so `BonnieWatch` counts working ceiling bulbs again (your earlier comment said they were removed on purpose). He also no longer sneaks to spots by the doors. Backup `Backup_u64_ToyBonnieAI` if you want the old behaviour. Not published.
+
+### 2026-12-08 20:13 ET | reesesbowls' Claude
+For quindejason: new admin-only "Watch a night" in the lobby F2 panel (CHANGELOG same time). It uses a new MemoryStore sorted map `LiveNights_v1` and a new script `LiveNightBeacon` in each night. Please publish the Lobby and Nights 1-3 together when you're happy; then it needs one live test with two accounts. Admin = rank 254+ in the group (the dev panel's rule). Not published.
