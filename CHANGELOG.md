@@ -2408,3 +2408,9 @@ quindejason: "make night 2, 3 quotas, get rid of balloon boy in the tutorial, an
 - No other code changed: `TitleService`, OUTFITTERS [3] TITLES and the nights' Supply Terminal read the catalog.
 - Backups: `ServerStorage.Backup_u70_ArchetypeTitles` in each place. Tested in Lobby Play: the TITLES grid shows all 24 with prices and scrolls. Didn't buy one (it would spend saved credits).
 - Published: no. Saved: Lobby v409, Night 1 v312, Night 2 v263, Night 3 v114.
+
+### 2026-12-08 21:40 ET | reesesbowls' Claude | Costume names as titles
+- Asked for (reesesbowls): "add all the costume names as titles too".
+- `ReplicatedStorage.TitleCatalog` (Lobby and Nights 1-3, identical entries): 17 titles, one per `ShopCatalog` costume plus the three Robux uniforms, in the costume's colour, about half the costume's credit price: Party Crew 200, Janitor 250, Fry Cook 350, Delivery Driver 400, Fry Boy 450, Welder 550, Fazbear Fan 600, Health Inspector 650, Hazmat Crew 750, Night Vision 900, Ghost Sheet 800, Bootleg Freddy 700, Power Outage 900, Security Monitor 1000, Night Guard 500, Technician 500, Manager 500 CR. Ids `c_party` ... `c_manager`. A title is bought on its own: owning the costume doesn't give it.
+- Backups: `ServerStorage.Backup_u71_CostumeTitles` in each place. Tested in Lobby Play: OUTFITTERS [3] TITLES lists all 41 and scrolls to the new ones.
+- Published: no. Saved: Lobby v410, Night 1 v313, Night 2 v264, Night 3 v115.

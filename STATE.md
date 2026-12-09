@@ -194,6 +194,7 @@ A donation buys nothing, but its receipt still has to be granted in `ShopService
 - Redesign the lobby as a realistic, scary horror parking lot and change the lobby music to match. Look decided 4 Dec 2026 11:10: foggy night, mostly dark with flickering streetlights, abandoned cars, broken signs, pizzeria in the background, creepy drone plus a slow unsettling tune. See ART_DIRECTION.md.
 
 ## In progress / waiting
+- 8 Dec 21:40 ET (reesesbowls; Lobby v410, Nights v313 / v264 / v115; not published): **17 costume titles added (u71)**, one per OUTFITTERS costume and Robux uniform (ids `c_*`); `TitleCatalog` now has 41 titles in all four places.
 - 8 Dec 21:37 ET (reesesbowls; Lobby v409, Nights v312 / v263 / v114; not published): **18 player-archetype titles added (u70)** to `TitleCatalog` in all four places (24 titles now), sold for credits like the others.
 - 8 Dec 20:53 ET (reesesbowls; Lobby v408, Nights v311 / v262 / v113; not published): **The last 5 Robux items are created and wired (u69):** Ghost Sheet pass, Malfunction emote pass, Role Reroll, Team Revive (2 down), Team Revive (3 down). See Roblox store items.
 - 8 Dec 20:45 ET (reesesbowls; Night 1 v310, Night 2 v261, Night 3 v111; not published): **Dev Invisible is now complete (u68):** no footsteps, no torch model, no particles / lights / guis / sounds on the character, no collision with players or bodies (collision group `DevGhost`), not hit by raycasts.
