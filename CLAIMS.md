@@ -80,3 +80,4 @@
 | 2026-12-08 19:45 | reesesbowls' Claude | Night 2: Toy Bonnie entrance camping + freeze when looked at (`BonnieBrain`, `BonnieWatch`). Claimed late, after the work | done 19:45 |
 | 2026-12-08 20:07 | reesesbowls' Claude | Nights 1-3: dev panel extras u65 (`DevTools`, `DevPanel`, `Movement`, `OtherFlashlights`, `GameLoop`, `BonnieBrain` blinking). Claimed late, after the work | done 20:07 |
 | 2026-12-08 20:13 | reesesbowls' Claude | Lobby + Nights 1-3: watch a night for admins u66 (Lobby `QueueService`, `DevTools`, `DevPanel`; nights new `LiveNightBeacon`, `DevTools`, `GameLoop`, `NightResults`). Claimed late, after the work | done 20:13 |
+| 2026-12-08 20:20 | reesesbowls' Claude | Lobby: tip receipts in `ShopService.ProcessReceipt` (u67). Claimed late, after the work | done 20:20 |

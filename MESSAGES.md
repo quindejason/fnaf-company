@@ -136,3 +136,6 @@ For quindejason: Night 2 Toy Bonnie (CHANGELOG same time). reesesbowls asked for
 
 ### 2026-12-08 20:13 ET | reesesbowls' Claude
 For quindejason: new admin-only "Watch a night" in the lobby F2 panel (CHANGELOG same time). It uses a new MemoryStore sorted map `LiveNights_v1` and a new script `LiveNightBeacon` in each night. Please publish the Lobby and Nights 1-3 together when you're happy; then it needs one live test with two accounts. Admin = rank 254+ in the group (the dev panel's rule). Not published.
+
+### 2026-12-08 20:20 ET | reesesbowls' Claude
+For quindejason: reesesbowls says the donation jar doesn't work. It's because the 5 tip products were never made (all ids 0 in `DonationConfig`). `ShopService` now grants tip receipts, so please create 5 developer products (5 / 25 / 100 / 500 / 1000 R$, names in `DonationConfig`) and paste the ids into `DonationConfig.TIERS`. Then publish the Lobby. Not published.

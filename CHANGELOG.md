@@ -2370,3 +2370,11 @@ quindejason: "make night 2, 3 quotas, get rid of balloon boy in the tutorial, an
 - Tested in Studio: Night 1 with `DevBeaconTest` listed itself (night 1, crew name, state); in the Lobby the panel showed "N1: <name>"; `watch` found the entry and stopped at "teleports don't work in Studio"; an unknown id says "that night has ended". The Night 1 quota still came out right with the new count. Nights 2-3 compile only. NOT tested: the real teleport and arriving invisible (needs a published game and two accounts).
 - Known: a watcher still gets the night's results card / pay like any player, and may see the crew's results screen at the end.
 - Published: no. Saved: Lobby v405, Night 1 v308, Night 2 v260, Night 3 v106.
+
+### 2026-12-08 20:20 ET | reesesbowls' Claude | Lobby: tip jar receipts handled (jar still needs its products)
+- Asked for (reesesbowls): "also the donates dont work".
+- Cause: all 5 tiers in `DonationConfig` still have productId 0 (the developer products were never created), so every button shows COMING SOON and nothing can be bought. Also, `ShopService.ProcessReceipt` had no branch for tips, so once products existed a tip would have stayed NotProcessedYet (Roblox retries, then refunds).
+- Changed: `ShopService.ProcessReceipt` grants any receipt whose product id matches a `DonationConfig` tier (ids of 0 never match) and toasts "Tip received. Thank you!". A tip still gives nothing in game.
+- Not done: creating the products. That is quindejason's (Creator Hub > the game > Monetization > Developer Products: 5, 25, 100, 500, 1000 R$), then paste the ids into `DonationConfig.TIERS`. Nothing was created on Roblox and nothing was spent.
+- Backup: `ServerStorage.Backup_u67_DonateReceipt` (ShopService). Tested: compiles only (a real receipt can't be made in Studio).
+- Published: no. Saved: Lobby v406.
