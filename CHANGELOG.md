@@ -2401,3 +2401,10 @@ quindejason: "make night 2, 3 quotas, get rid of balloon boy in the tutorial, an
 - Backups: `ServerStorage.Backup_u69_StoreIds` in each place. Checked with GetProductInfo (names, prices, on sale) and by requiring the edited modules. No purchase was made.
 - STATE's Roblox store items list updated: the tips and these 5 moved into the live tables; nothing is left at id 0.
 - Published: no. Saved: Lobby v408, Night 1 v311, Night 2 v262, Night 3 v113.
+
+### 2026-12-08 21:37 ET | reesesbowls' Claude | 18 player-archetype titles
+- Asked for (reesesbowls): "add more titles based on archetypes of players because people want to be different" (example: The Troll).
+- `ReplicatedStorage.TitleCatalog`, same 18 entries appended in the Lobby and Nights 1-3 (every copy must list every id): The Rookie 150, The Jinx 300, The Screamer 350, The Coward 400, Class Clown 400, The Camper 450, The Troll 500, Too Chill 600, The Explorer 650, Loot Goblin 700, Lone Wolf 800, The Bait 900, The Tryhard 1000, Speedrunner 1100, The Hero 1200, Silent Ghost 1300, Shift Boss 1500, Main Character 2000 CR. Each has its own colour and a one-line description. Ids: rookie, jinx, screamer, coward, clown, camper, troll, chill, explorer, lootgoblin, lonewolf, bait, tryhard, speedrunner, hero, silentghost, shiftboss, maincharacter.
+- No other code changed: `TitleService`, OUTFITTERS [3] TITLES and the nights' Supply Terminal read the catalog.
+- Backups: `ServerStorage.Backup_u70_ArchetypeTitles` in each place. Tested in Lobby Play: the TITLES grid shows all 24 with prices and scrolls. Didn't buy one (it would spend saved credits).
+- Published: no. Saved: Lobby v409, Night 1 v312, Night 2 v263, Night 3 v114.
