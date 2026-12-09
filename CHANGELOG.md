@@ -2414,3 +2414,9 @@ quindejason: "make night 2, 3 quotas, get rid of balloon boy in the tutorial, an
 - `ReplicatedStorage.TitleCatalog` (Lobby and Nights 1-3, identical entries): 17 titles, one per `ShopCatalog` costume plus the three Robux uniforms, in the costume's colour, about half the costume's credit price: Party Crew 200, Janitor 250, Fry Cook 350, Delivery Driver 400, Fry Boy 450, Welder 550, Fazbear Fan 600, Health Inspector 650, Hazmat Crew 750, Night Vision 900, Ghost Sheet 800, Bootleg Freddy 700, Power Outage 900, Security Monitor 1000, Night Guard 500, Technician 500, Manager 500 CR. Ids `c_party` ... `c_manager`. A title is bought on its own: owning the costume doesn't give it.
 - Backups: `ServerStorage.Backup_u71_CostumeTitles` in each place. Tested in Lobby Play: OUTFITTERS [3] TITLES lists all 41 and scrolls to the new ones.
 - Published: no. Saved: Lobby v410, Night 1 v313, Night 2 v264, Night 3 v115.
+
+### 2026-12-08 21:44 ET | reesesbowls' Claude | Costume titles come free with the costume
+- Asked for (reesesbowls): owning a costume should give its title for free.
+- Lobby `TitleService`: new block after `PlayerRemoving`. It reads `StoreOwned` (StoreService's JSON of owned items) and the `Pass_uni_guard / uni_tech / uni_manager` attributes (MonetizationService), and adds the matching u71 title (`c_<costume id>`, `c_guard`, `c_tech`, `c_manager`) to the player's owned titles, then saves (merge-save, so the nights load it too) and shows a FAZ-OS "NEW TITLE" notice. Runs when the player's title data has loaded and whenever those attributes change (buying a costume or uniform). Nights unchanged: costumes are only bought in the lobby.
+- Backup: `ServerStorage.Backup_u72_CostumeTitlesFree` (Lobby). Tested in Lobby Play: faking ownership of Party Crew and Welder and the guard uniform pass gave `c_party`, `c_welder`, `c_guard` at once (Studio doesn't save titles).
+- Published: no. Saved: Lobby v411.
