@@ -2385,3 +2385,11 @@ quindejason: "make night 2, 3 quotas, get rid of balloon boy in the tutorial, an
 - `ReplicatedStorage.DonationConfig`: the 5 ids filled in. Old copy in `Backup_u67_DonateReceipt`.
 - Tested in Lobby Play: `GetProductInfo` gives the same name and price for all 5 and IsForSale; DONATE.EXE shows [ TIP ] on every row, no COMING SOON. Not tested: a real purchase (needs the published game).
 - Published: no. Saved: Lobby v407.
+
+### 2026-12-08 20:45 ET | reesesbowls' Claude | Nights 1-3: dev Invisible hides everything
+- Asked for (reesesbowls): "invisiblity should make me fully invisible, no footsteps, no floating flashlight, no random particle, no collision".
+- `DevTools.setInvisible` rewritten: every BasePart also goes to the new collision group `DevGhost` (collides with the world, not with `Living`, `DeadBody`, `PlayerBody` or itself), `CanTouch` and `CanQuery` off (no touch triggers, and the body no longer blocks anyone's line of sight, e.g. `BonnieWatch`); every ParticleEmitter, Trail, Beam, Sparkles, Fire, Smoke, Light, BillboardGui / SurfaceGui and Highlight on the character is disabled (VIP sparkles, crown); every Sound is muted. Old values are kept in attributes (`DevT`, `DevCG`, `DevTouch`, `DevQuery`, `DevE`, `DevV`) and restored when it goes off.
+- `Footsteps` (client) plays no steps for `DevInvisible` players; `OtherFlashlights` (client) draws no torch model for them (u65 only turned the beam off).
+- Backups: `ServerStorage.Backup_u68_FullInvisible` in each night (DevTools, Footsteps, OtherFlashlights).
+- Tested in Night 1 Play (own torch shown with `DebugSelfTorch`, a test particle and sound added to the head): invisible = torch model gone, 24 parts in DevGhost with CanQuery / CanTouch off and see-through, particle off, sound volume 0, DevGhost doesn't collide with Living but does with Default, walking 10 studs works with 0 step sounds (10 when visible). Turning it off put everything back. Nights 2-3 compile only.
+- Published: no. Saved: Night 1 v310, Night 2 v261, Night 3 v111.
