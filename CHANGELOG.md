@@ -2327,3 +2327,11 @@ quindejason: "make night 2, 3 quotas, get rid of balloon boy in the tutorial, an
 - Backups: `ServerStorage.Backup_u62_FriendsKeepCrew` (QueueService, LobbyElevators).
 - Tested: Studio Play solo (crew list fills, switching to FRIENDS works, no errors). Not tested with two players (needs a non-friend).
 - Published: no. Saved: lobby version 404.
+
+### 2026-12-08 19:40 ET | reesesbowls' Claude | Nights 1-3: no floating torches or name tags in the van drive-off
+- Asked for (reesesbowls, screenshot while spectating at the end of a night): "There are floating flashlights and name tags in the van leaving cutscene".
+- Cause: Night 1's `VanDriveOff` never set `HideHeld`, and Night 1's `OtherFlashlights` / `Flashlight` didn't check it, so teammates' torches stayed drawn at the hidden characters' hands. In every night the shot hid BillboardGuis but not Roblox's own Humanoid name + health bar.
+- Changed: `VanDriveOff` (Nights 1-3) turns every character Humanoid's `DisplayDistanceType` to None for the shot and restores it. Night 1: `VanDriveOff` sets / clears `HideHeld`; `OtherFlashlights` draws no torches while `CineCam` or `HideHeld`; `Flashlight` turns its spot and fill off then (same as Nights 2-3).
+- Backups: `ServerStorage.Backup_u63_DriveOffHide` in each night (Night 1: VanDriveOff, OtherFlashlights, Flashlight; Nights 2-3: VanDriveOff).
+- Tested: Night 1 Play (client, `DebugSelfTorch` as the stand-in teammate torch, `VanLeaving` set on the client): during the shot `HideHeld` on, Humanoid display None, 0 torches; after it the torch and display are back. Nights 2-3: compile check only. Not tested with two players.
+- Published: no. Saved: Night 1 v305, Night 2 v257, Night 3 v101.
