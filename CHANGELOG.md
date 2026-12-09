@@ -2437,3 +2437,9 @@ quindejason: "make night 2, 3 quotas, get rid of balloon boy in the tutorial, an
 - **Nights not done:** they weren't open. Their `MonetizationService` must also read `AdminPasses_v1` so given VIP / backpack / beams / uniforms work in a night (credits, tickets, titles, costumes, XP already carry over through their own saves).
 - Backups: `ServerStorage.Backup_u74_AdminGive` (DevTools, DevPanel, ShopService, StoreService, RewardsService, TitleService). Tested in Lobby Play: each gift (1000 CR, 5 tickets, 1000 XP, 3 taser, backpack, keycard, ghost, party costume, malfunction emote, The Troll) and EVERYTHING (13 passes, 45 titles, 14 costumes, 43 emotes, 11 roles) applied; all titles gave 0 pop-ups. Studio keeps everything session-only. Giving to another player not tested (solo).
 - Published: no. Saved: Lobby v413.
+
+### 2026-12-08 22:36 ET | reesesbowls' Claude | Nights honour passes given from the dev panel
+- Asked for (reesesbowls): yes, make given passes work in the nights too (follow-up to u74).
+- `MonetizationService` (Nights 1-3), in `added`: before the real pass checks, reads `AdminPasses_v1` (`u<userId>` { passes = { key = true } }) and sets `Pass_<key>` for every Monetization pass key in it, so a given VIP / Bigger Backpack / beam / uniform works in the night and the saved beam / uniform re-equips. Skipped in Studio (the lobby never writes it there).
+- Backups: `ServerStorage.Backup_u75_AdminPassesNights` in each night. Tested: compiles in all three; Night 1 Play starts with no MonetizationService errors. The live path (a real given pass) needs the published game.
+- Published: no. Saved: Night 1 v316, Night 2 v267, Night 3 v122.
