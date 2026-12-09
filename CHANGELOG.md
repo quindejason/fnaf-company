@@ -2393,3 +2393,11 @@ quindejason: "make night 2, 3 quotas, get rid of balloon boy in the tutorial, an
 - Backups: `ServerStorage.Backup_u68_FullInvisible` in each night (DevTools, Footsteps, OtherFlashlights).
 - Tested in Night 1 Play (own torch shown with `DebugSelfTorch`, a test particle and sound added to the head): invisible = torch model gone, 24 parts in DevGhost with CanQuery / CanTouch off and see-through, particle off, sound volume 0, DevGhost doesn't collide with Living but does with Default, walking 10 studs works with 0 step sounds (10 when visible). Turning it off put everything back. Nights 2-3 compile only.
 - Published: no. Saved: Night 1 v310, Night 2 v261, Night 3 v111.
+
+### 2026-12-08 20:53 ET | reesesbowls' Claude | All Lobby / Night Robux items now exist
+- Asked for (reesesbowls): create the 5 Robux items that were still id 0 in the code.
+- Created through Open Cloud in universe 10775635031, on sale, with pixel icons: game passes Ghost Sheet Costume 79 R$ (2115097406) and Malfunction Emote 49 R$ (2113929297); developer products Role Reroll 199 R$ (3741838509), Team Revive (2 down) 40 R$ (3741838518), Team Revive (3 down) 55 R$ (3741838526).
+- Ids filled in: Lobby `ShopCatalog` (`ROLE_REROLL_PRODUCT`, `ghost.passId`, `malfunction.passId`) and `Monetization.Products.team_revive2/3` in all four places (the nights' `ShopCatalog` doesn't list these items). No other code changes: `StoreService` and `NightProducts` already prompt, grant and save them once the id isn't 0.
+- Backups: `ServerStorage.Backup_u69_StoreIds` in each place. Checked with GetProductInfo (names, prices, on sale) and by requiring the edited modules. No purchase was made.
+- STATE's Roblox store items list updated: the tips and these 5 moved into the live tables; nothing is left at id 0.
+- Published: no. Saved: Lobby v408, Night 1 v311, Night 2 v262, Night 3 v113.

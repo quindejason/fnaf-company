@@ -15,7 +15,7 @@ Multiplayer FNAF-style game with four places: Lobby, Night 1, Night 2, Night 3. 
 - **Purple guitar (code GUITAR, 5 Dec 2026):** Lobby and Night 1 have `GuitarService` + `GuitarClient` + `ServerStorage.PurpleGuitar`. Blender mesh (asset 113196156581563). T swaps it in (lobby: with the torch; nights: shovel/taser/guitar cycle), no button; click swings and knocks other players back (no damage, never animatronics, not in elevators tagged `NoWhack`). Night 2 has it too (5 Dec 23:12 ET, version 184); Night 3 still needs it. Code BETA gives 500 CR.
 
 ## Roblox store items
-Every Robux purchase in the game (checked 8 Dec 2026 13:48 ET: ids from the scripts, names and prices read live from Roblox). Passes belong to the group Animatronic Co. Ids live in `ReplicatedStorage.Monetization` (all four places, identical), `PlaceConfig.SHOP`, `RewardsConfig.PRODUCTS`, `ShopCatalog` and `DonationConfig`. One `ProcessReceipt` per place: lobby `ShopService` (forwards to Rewards, then Store), nights `NightProducts`.
+Every Robux purchase in the game (checked 8 Dec 2026 13:48 ET, all created by 20:53 ET: ids from the scripts, names and prices read live from Roblox). Passes belong to the group Animatronic Co. Ids live in `ReplicatedStorage.Monetization` (all four places, identical), `PlaceConfig.SHOP`, `RewardsConfig.PRODUCTS`, `ShopCatalog` and `DonationConfig`. One `ProcessReceipt` per place: lobby `ShopService` (forwards to Rewards, then Store), nights `NightProducts`.
 
 **Game passes** (bought once, kept forever)
 | Item | Price | ID | Sold in | What it does |
@@ -31,6 +31,8 @@ Every Robux purchase in the game (checked 8 Dec 2026 13:48 ET: ids from the scri
 | Night Guard Uniform | 99 R$ | 2108866295 | Lobby OUTFITTERS | Uniform |
 | Technician Uniform | 99 R$ | 2108566372 | Lobby OUTFITTERS | Uniform |
 | Manager Uniform | 99 R$ | 2107564549 | Lobby OUTFITTERS | Uniform |
+| Ghost Sheet Costume | 79 R$ | 2115097406 | Lobby OUTFITTERS | Ghost Sheet costume (`ShopCatalog` item `ghost`) |
+| Malfunction Emote | 49 R$ | 2113929297 | Lobby OUTFITTERS | Malfunction emote (`ShopCatalog` item `malfunction`) |
 
 **Developer products** (can be bought again)
 | Item | Price | ID | Sold in | What it does |
@@ -44,20 +46,16 @@ Every Robux purchase in the game (checked 8 Dec 2026 13:48 ET: ids from the scri
 | +3 Taser Charges | 35 R$ | 3738315312 | Nights | Three taser charges |
 | Skip Next Reward | 25 R$ | 3740945581 | Lobby REWARDS.EXE | Unlock the next playtime reward now |
 | Skip All Rewards | 99 R$ | 3740945674 | Lobby REWARDS.EXE | Unlock every playtime reward left today |
+| Team Revive (2 down) | 40 R$ | 3741838518 | Nights (NightShop) | Team revive when 2 are down |
+| Team Revive (3 down) | 55 R$ | 3741838526 | Nights (NightShop) | Team revive when 3 are down (4+ uses Team Revive 75 R$) |
+| Role Reroll | 199 R$ | 3741838509 | Lobby role shop | New 3 roles now (1 free reroll a day) |
+| Tip: Spare Change | 5 R$ | 3741834937 | Lobby tip jar | Donation, buys nothing |
+| Tip: Pizza Slice | 25 R$ | 3741834979 | Lobby tip jar | Donation |
+| Tip: Whole Pizza | 100 R$ | 3741834985 | Lobby tip jar | Donation |
+| Tip: Night Shift Pay | 500 R$ | 3741834993 | Lobby tip jar | Donation |
+| Tip: Golden Tip | 1,000 R$ | 3741835003 | Lobby tip jar | Donation |
 
-**In the code but not created on Roblox yet** (id 0: shows COMING SOON or is hidden live, free in Studio for testing)
-| Item | Planned price | Where the id goes | Sold in |
-|---|---|---|---|
-| Donation: Spare Change | 5 R$ | `DonationConfig.TIERS` | Lobby tip jar (reeses' avatar by the Christmas tree) |
-| Donation: Pizza Slice | 25 R$ | `DonationConfig.TIERS` | Lobby tip jar |
-| Donation: Whole Pizza | 100 R$ | `DonationConfig.TIERS` | Lobby tip jar |
-| Donation: Night Shift Pay | 500 R$ | `DonationConfig.TIERS` | Lobby tip jar |
-| Donation: Golden Tip | 1,000 R$ | `DonationConfig.TIERS` | Lobby tip jar |
-| Team Revive (2 down) | 40 R$ suggested | `Monetization.Products.team_revive2` | Nights (until made, Team Revive 75 R$ is used) |
-| Team Revive (3 down) | 55 R$ suggested | `Monetization.Products.team_revive3` | Nights (same) |
-| Role reroll | 199 R$ | `ShopCatalog.ROLE_REROLL_PRODUCT` | Lobby role shop |
-| Ghost Sheet costume | 79 R$ | `ShopCatalog` item `ghost`, `passId` | Lobby OUTFITTERS |
-| Malfunction emote | 49 R$ | `ShopCatalog` item `malfunction`, `passId` | Lobby OUTFITTERS |
+Every item in the code now exists on Roblox (8 Dec 2026). 
 A donation buys nothing, but its receipt still has to be granted in `ShopService.ProcessReceipt`.
 
 ## Parking lot and van: BUILT in Night 1 (saved 4 Dec 2026, version 156, not published) and Night 2 (5 Dec 2026, version 182, not published); Night 3 not done
@@ -196,6 +194,7 @@ A donation buys nothing, but its receipt still has to be granted in `ShopService
 - Redesign the lobby as a realistic, scary horror parking lot and change the lobby music to match. Look decided 4 Dec 2026 11:10: foggy night, mostly dark with flickering streetlights, abandoned cars, broken signs, pizzeria in the background, creepy drone plus a slow unsettling tune. See ART_DIRECTION.md.
 
 ## In progress / waiting
+- 8 Dec 20:53 ET (reesesbowls; Lobby v408, Nights v311 / v262 / v113; not published): **The last 5 Robux items are created and wired (u69):** Ghost Sheet pass, Malfunction emote pass, Role Reroll, Team Revive (2 down), Team Revive (3 down). See Roblox store items.
 - 8 Dec 20:45 ET (reesesbowls; Night 1 v310, Night 2 v261, Night 3 v111; not published): **Dev Invisible is now complete (u68):** no footsteps, no torch model, no particles / lights / guis / sounds on the character, no collision with players or bodies (collision group `DevGhost`), not hit by raycasts.
 - 8 Dec 20:35 ET (reesesbowls, Lobby v407, not published): **Donation jar is live in Studio.** reesesbowls' Claude created the 5 tip developer products (reesesbowls said it has full access) and put their ids in `DonationConfig`; `ShopService.ProcessReceipt` grants them (u67). Ids: Spare Change 3741834937 (5 R$), Pizza Slice 3741834979 (25), Whole Pizza 3741834985 (100), Night Shift Pay 3741834993 (500), Golden Tip 3741835003 (1000). Publish the Lobby to switch it on for players.
 - 8 Dec 20:13 ET (reesesbowls; saved Lobby v405, Night 1 v308, Night 2 v260, Night 3 v106; not published): **Watch a night (admins only) u66.** Lobby F2 panel lists the party nights running now and sends an admin in, invisible. Needs a live test after publishing (Studio can't teleport). Admin = group rank 254+ (same rule as the dev panel). Publish the Lobby and all nights together: a night only lists itself if the lobby sent its server id.
