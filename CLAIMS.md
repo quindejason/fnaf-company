@@ -78,3 +78,4 @@
 | 2026-12-08 19:05 | reesesbowls' Claude | Lobby: friends-only elevator keeps non-friends already in the crew (`QueueService`, `LobbyElevators`). Claimed late, after the work | done 19:05 |
 | 2026-12-08 19:40 | reesesbowls' Claude | Nights 1-3: van drive-off hides torches and name tags (`VanDriveOff`; Night 1 also `OtherFlashlights`, `Flashlight`). Claimed late, after the work | done 19:40 |
 | 2026-12-08 19:45 | reesesbowls' Claude | Night 2: Toy Bonnie entrance camping + freeze when looked at (`BonnieBrain`, `BonnieWatch`). Claimed late, after the work | done 19:45 |
+| 2026-12-08 20:07 | reesesbowls' Claude | Nights 1-3: dev panel extras u65 (`DevTools`, `DevPanel`, `Movement`, `OtherFlashlights`, `GameLoop`, `BonnieBrain` blinking). Claimed late, after the work | done 20:07 |
