@@ -2335,3 +2335,12 @@ quindejason: "make night 2, 3 quotas, get rid of balloon boy in the tutorial, an
 - Backups: `ServerStorage.Backup_u63_DriveOffHide` in each night (Night 1: VanDriveOff, OtherFlashlights, Flashlight; Nights 2-3: VanDriveOff).
 - Tested: Night 1 Play (client, `DebugSelfTorch` as the stand-in teammate torch, `VanLeaving` set on the client): during the shot `HideHeld` on, Humanoid display None, 0 torches; after it the torch and display are back. Nights 2-3: compile check only. Not tested with two players.
 - Published: no. Saved: Night 1 v305, Night 2 v257, Night 3 v101.
+
+### 2026-12-08 19:45 ET | reesesbowls' Claude | Night 2: Toy Bonnie stops camping the entrance and freezes when looked at (like Night 1)
+- Asked for (reesesbowls): "Toy bonnie in night 2 keeps camping around the entrance. Also he still moves when I was looking at him. Check his AI. Make it like bonnie from night 1."
+- Found: (1) Night 2's `BonnieWatch` only counted him as seen if a torch beam (or glow stick) was on him; ceiling bulbs had been dropped. Night 1 counts a working bulb within 14 studs too, so under the lamps Toy Bonnie walked around in plain view. (2) `tryLurk` (his unseen teleport) picks a hiding spot 32-65 studs from the nearest player. With the crew out on the lot / at the van, the closest spots were by the front entrance (-108, 46) and the deliveries door (-4, 94), so he kept reappearing there. The rest of the brain already matches Night 1 (quindejason's u61 port).
+- Changed (Night 2): `BonnieWatch` `lit()` counts working ceiling bulbs within `BULB_REACH` (14) again, except during a power cut (`PowerOutUntil`), like Night 1. `BonnieBrain.tryLurk` only uses players inside the building and skips spots within 22 studs of any `VanZone.DOORS` inside point (new `byDoor`).
+- Backups: `ServerStorage.Backup_u64_ToyBonnieAI` (BonnieBrain, BonnieWatch).
+- Tested: Night 2 Play solo, torch off, standing 14 studs away looking at him with a bulb 12.5 studs from him, 4 tries: `LocalSeen` and `Stared` true, 0 studs moved. The lurk change is checked by reading only (not watched over a whole night). Console: no new errors (an older archived mesh 7194767686 on the van's door handle fails to load).
+- Published: no. Saved: Night 2 v258.
+- For quindejason: the bulb rule was taken out on purpose earlier ("he froze next to every lamp"). reesesbowls asked for Night 1's behaviour, so it is back; revert from the backup if you disagree.

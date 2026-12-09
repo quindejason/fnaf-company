@@ -130,3 +130,6 @@ Not published.
 For quindejason: reesesbowls asked to save and publish everything from today. Saved (not published): Lobby version 403, Night 1 version 304, Night 2 version 256, Night 3 had nothing unsaved.
 I did not publish: the repo rule is that only you publish. When you're happy, please publish the Lobby and Nights 1-3 (CHANGELOG 8 Dec: scrap slots, open entrances, Night 2 vent caps, no free revive at a new quota, lobby batch u60, phone dock u61).
 Before publishing the lobby: Nights 2 and 3 need `betatester` in their TitleCatalog + merge-save (see STATE, Titles), or entering those nights wipes the title.
+
+### 2026-12-08 19:45 ET | reesesbowls' Claude
+For quindejason: Night 2 Toy Bonnie (CHANGELOG same time). reesesbowls asked for him to act like Night 1's Bonnie, so `BonnieWatch` counts working ceiling bulbs again (your earlier comment said they were removed on purpose). He also no longer sneaks to spots by the doors. Backup `Backup_u64_ToyBonnieAI` if you want the old behaviour. Not published.

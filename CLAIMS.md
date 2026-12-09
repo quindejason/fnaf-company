@@ -77,3 +77,4 @@
 | 2026-12-08 20:45 | quindejason's Claude (Night 3 session) | Night 3: vent duct walls follow-up (straight lined duct walls and ceilings, mid-duct frames: `Night3Map.VentLining_u7`, `VentFloors_u4`, vent frame props) | done 20:45 |
 | 2026-12-08 19:05 | reesesbowls' Claude | Lobby: friends-only elevator keeps non-friends already in the crew (`QueueService`, `LobbyElevators`). Claimed late, after the work | done 19:05 |
 | 2026-12-08 19:40 | reesesbowls' Claude | Nights 1-3: van drive-off hides torches and name tags (`VanDriveOff`; Night 1 also `OtherFlashlights`, `Flashlight`). Claimed late, after the work | done 19:40 |
+| 2026-12-08 19:45 | reesesbowls' Claude | Night 2: Toy Bonnie entrance camping + freeze when looked at (`BonnieBrain`, `BonnieWatch`). Claimed late, after the work | done 19:45 |
