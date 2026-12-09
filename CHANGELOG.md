@@ -2319,3 +2319,11 @@ quindejason: "make night 2, 3 quotas, get rid of balloon boy in the tutorial, an
 - Known, not fixed: D3's old mesh floor is warped (0.3 to 1.2 studs above the collision floor, highest at the south end), so feet sink into it a little there. It is part of a Structure mesh that also holds non-vent geometry, so it can't be hidden on its own. The D3/A1 corner also has an old upward elbow surface that only shows when standing right in the corner. Hanging wires and red drips in the ducts are props and were left.
 - Not tested: a real client, phones, two players.
 - Published: no.
+
+### 2026-12-08 19:05 ET | reesesbowls' Claude | Lobby: friends-only elevators keep the crew already inside
+- Asked for (reesesbowls): "if someones in an elevator, then they switch it to friends only, their non-friends if theyre in the elevator dont get kicked out, it just makes it so non friends cant join."
+- Found: members were already never re-checked. The gap: a crew member who stepped out of the zone for a moment was dropped and, on coming back in, checked as a newcomer, so a non-friend got pushed out (and the client door blocked them).
+- Changed (lobby): `QueueService` keeps `q.admitted` (userIds who joined this crew; cleared when the elevator empties or leaves) and skips the friends check for them; `show()` publishes it as model attribute `Crew` (",id,id,"). `LobbyElevators` keeps the friends-only door open for anyone in `Crew`.
+- Backups: `ServerStorage.Backup_u62_FriendsKeepCrew` (QueueService, LobbyElevators).
+- Tested: Studio Play solo (crew list fills, switching to FRIENDS works, no errors). Not tested with two players (needs a non-friend).
+- Published: no. Saved: lobby version 404.
