@@ -2378,3 +2378,10 @@ quindejason: "make night 2, 3 quotas, get rid of balloon boy in the tutorial, an
 - Not done: creating the products. That is quindejason's (Creator Hub > the game > Monetization > Developer Products: 5, 25, 100, 500, 1000 R$), then paste the ids into `DonationConfig.TIERS`. Nothing was created on Roblox and nothing was spent.
 - Backup: `ServerStorage.Backup_u67_DonateReceipt` (ShopService). Tested: compiles only (a real receipt can't be made in Studio).
 - Published: no. Saved: Lobby v406.
+
+### 2026-12-08 20:35 ET | reesesbowls' Claude | Lobby: tip jar products created, donations switched on
+- Asked for (reesesbowls): "No you can make them, you have full access." (the 5 tip developer products).
+- Created over Open Cloud in universe 10775635031, on sale, each with a pixel tip-jar icon (the DONATE.EXE jar, one border colour per tier): `Tip: Spare Change` 3741834937 (5 R$), `Tip: Pizza Slice` 3741834979 (25), `Tip: Whole Pizza` 3741834985 (100), `Tip: Night Shift Pay` 3741834993 (500), `Tip: Golden Tip` 3741835003 (1000). Description: a tip buys nothing in game. Nothing was spent.
+- `ReplicatedStorage.DonationConfig`: the 5 ids filled in. Old copy in `Backup_u67_DonateReceipt`.
+- Tested in Lobby Play: `GetProductInfo` gives the same name and price for all 5 and IsForSale; DONATE.EXE shows [ TIP ] on every row, no COMING SOON. Not tested: a real purchase (needs the published game).
+- Published: no. Saved: Lobby v407.

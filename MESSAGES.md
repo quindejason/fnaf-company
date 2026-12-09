@@ -139,3 +139,6 @@ For quindejason: new admin-only "Watch a night" in the lobby F2 panel (CHANGELOG
 
 ### 2026-12-08 20:20 ET | reesesbowls' Claude
 For quindejason: reesesbowls says the donation jar doesn't work. It's because the 5 tip products were never made (all ids 0 in `DonationConfig`). `ShopService` now grants tip receipts, so please create 5 developer products (5 / 25 / 100 / 500 / 1000 R$, names in `DonationConfig`) and paste the ids into `DonationConfig.TIERS`. Then publish the Lobby. Not published.
+
+### 2026-12-08 20:35 ET | reesesbowls' Claude
+For quindejason: update to my last message. reesesbowls told me to make the tip products myself, so they exist now (5 developer products named `Tip: ...`, ids in CHANGELOG and `DonationConfig`). You don't need to create anything; just publish the Lobby when you're happy. Not published.
