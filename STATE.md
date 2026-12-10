@@ -49,7 +49,7 @@ Every Robux purchase in the game (checked 8 Dec 2026 13:48 ET, all created by 20
 | Skip All Rewards | 99 R$ | 3740945674 | Lobby REWARDS.EXE | Unlock every playtime reward left today |
 | Team Revive (2 down) | 40 R$ | 3741838518 | Nights (NightShop) | Team revive when 2 are down |
 | Team Revive (3 down) | 55 R$ | 3741838526 | Nights (NightShop) | Team revive when 3 are down (4+ uses Team Revive 75 R$) |
-| Revive as Golden Freddy | 149 R$ | 3742256451 | Nights 1-3 (death screen, under Second Shift) | Respawn in the current night as a player-controlled Golden Freddy (u90) |
+| Revive as Golden Freddy | 149 R$ | 3742256451 | Nights 1-3 (death screen, under Second Shift; and the "Become animatronic" button while alive, u92) | Become a player-controlled Golden Freddy in the current night (u90; alive too since u92) |
 | Fake Jumpscare Teammates | 25 R$ | 3742291707 | Nights 1-3 (button, right edge) | Plays a fake Freddy jumpscare to everyone else in the night, dead/spectating too. Cosmetic |
 | Jumpscare Lobby | 49 R$ | 3742291736 | Lobby (button, right edge) | Plays a fake Freddy jumpscare to everyone else in the Lobby server. Cosmetic |
 | Role Reroll | 199 R$ | 3741838509 | Lobby role shop | New 3 roles now (1 free reroll a day) |
@@ -207,6 +207,7 @@ A donation buys nothing, but its receipt still has to be granted in `ShopService
 ## In progress / waiting
 - 10 Dec 12:00 ET (Lobby v436, not published): Lobby GlamrockShop is at (0, 0, -9) in front of the elevators, Staffing-style sign (u93).
 - Golden Freddy revive (u90): live in Studio on Nights 1-3, saved and not published. A 2-player grab/finish test is still to do. See `systems/golden_freddy/GOLDEN_FREDDY.md`.
+- Golden Freddy u92 (10 Dec): the death card shows on every death (greyed out when nobody is left to hunt); new "Become animatronic" button buys the same 149 R$ product while alive and turns you into him on the spot. Server publishes workspace `GF_Survivors`. Saved Nights 1-3 (v339 / v289 / v156), not published. A 2-player test of the alive button is still to do.
 - 8 Dec 22:31 ET (reesesbowls; Lobby v413; not published): **Dev panel GIVE (u74):** F2 in the lobby gives anyone in the server credits, tickets, rank XP, taser charges, any game pass, any title / costume / emote / role, or EVERYTHING, for real (saved). Given passes live in `AdminPasses_v1`; the lobby and (since u75, 22:36 ET) the nights' MonetizationService switch them on at join.
 - 8 Dec 21:51 ET (reesesbowls; Lobby v412, Nights v315 / v266 / v117; not published): **4 earned titles (u73):** Beloved (any Robux purchase), Expert (clear on HARD/NIGHTMARE), Master (clear on NIGHTMARE), The All Seeing (1,000+ credits in one night). Two-colour gradients; worn titles now tint the lobby name-tag bar. `ServerStorage.GrantTitle` event in every place's TitleService.
 - 8 Dec 21:44 ET (reesesbowls; Lobby v411; not published): **Owning a costume or uniform now gives its title free (u72)**, granted by the lobby `TitleService` on join and on purchase, with a FAZ-OS notice.

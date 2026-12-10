@@ -11,6 +11,8 @@
 --   * purchase: NightProducts (the one ProcessReceipt) calls ServerStorage.GoldenFreddyRevive:Invoke(plr). True = he
 --     is coming back; false = not eligible right now, so a token is banked (GoldenFreddyTokens) and used the next time
 --     this player goes down in this server (same rule as a Second Shift bought while alive).
+--   * u92 (10 Dec 2026): the same product also works while ALIVE (the "Become animatronic" button): the survivor's body
+--     is removed and he appears where they stood. Still needs someone else alive to hunt (else a token is banked).
 --   * the Player is never replaced: plr.Character is set to a clone of ServerStorage.GoldenFreddyRig (R15 Humanoid,
 --     20 Motor6D joints), so proximity voice, text chat and the player's identity carry on as before.
 --   * he counts as an animatronic: CombatService lists him (ServerStorage.GFControl_<userId> gets "stun"), the AI
@@ -84,7 +86,15 @@ local function eligible(plr: Player): (boolean, string?)
 	if plr.Parent ~= Players then return false, "gone" end
 	if not playing() then return false, "The night is over." end
 	if active[plr] or reviving[plr] then return false, "Already Golden Freddy." end
-	if not plr:GetAttribute("Spectating") then return false, "Only while you're dead." end
+	-- u92 (10 Dec 2026, reesesbowls): alive players may buy it too (the "Become animatronic" button). Not while hidden in
+	-- a locker, knocked down, or already in his hand.
+	if not plr:GetAttribute("Spectating") then
+		local ch = aliveChar(plr)
+		if not ch then return false, "Not in the night." end
+		if plr:GetAttribute("Hiding") or plr:GetAttribute("GF_Captive") or ch:GetAttribute("Ragdolled") then
+			return false, "Not right now."
+		end
+	end
 	-- (Studio only: workspace attribute GF_StudioTest lets a solo playtest skip this check)
 	if not anySurvivor(plr) and not (RunService:IsStudio() and workspace:GetAttribute("GF_StudioTest")) then
 		return false, "Nobody is left alive to hunt."
@@ -276,6 +286,8 @@ local function start(plr: Player): boolean
 	local template = SS:FindFirstChild("GoldenFreddyRig") :: Model?
 	if not template then warn("[GoldenFreddy] ServerStorage.GoldenFreddyRig is missing") return false end
 	reviving[plr] = true
+	local wasAlive = not plr:GetAttribute("Spectating")   -- u92: bought while alive (the anytime button)
+	local oldChar = plr.Character
 	local spawnCF = pickSpawn(plr)
 	local char = template:Clone()
 	char.Name = plr.Name
@@ -319,6 +331,9 @@ local function start(plr: Player): boolean
 	char.Parent = workspace
 	plr.Character = char
 	plr:SetAttribute("Spectating", nil)
+	-- u92: an alive survivor's old body just disappears (Destroy fires no Died: no ragdoll, no sellable body, no
+	-- Spectating). A carried body is dropped by CombatService; scrap slots clear on CharacterAdded, same as a death.
+	if wasAlive and oldChar and oldChar ~= char then oldChar:Destroy() end
 	pcall(function() hrp:SetNetworkOwner(plr) end)
 	active[plr] = g
 	reviving[plr] = nil
@@ -327,7 +342,7 @@ local function start(plr: Player): boolean
 	table.insert(g.conns, char.AncestryChanged:Connect(function()
 		if not char:IsDescendantOf(workspace) then task.defer(endGF, plr, "character removed") end
 	end))
-	announce(plr.DisplayName .. " has come back as GOLDEN FREDDY...")
+	announce(plr.DisplayName .. (wasAlive and " has turned into GOLDEN FREDDY..." or " has come back as GOLDEN FREDDY..."))
 	local tok = g.token
 	task.delay(C.ACTIVATE_TIME, function()
 		if active[plr] == g and g.token == tok then setState(g, "idle") end
@@ -419,6 +434,16 @@ end)
 
 ------------------------------------------------------------------------------------------------- the loop
 local function ease(x: number): number x = math.clamp(x, 0, 1); return x * x * (3 - 2 * x) end
+-- u92: how many survivors are alive, for the clients' offer cards (a far-away character may not be streamed in on
+-- their screen, so they can't count it themselves). workspace attribute GF_Survivors.
+local lastCount = 0
+RunService.Heartbeat:Connect(function()
+	if os.clock() - lastCount < 0.25 then return end
+	lastCount = os.clock()
+	local n = 0
+	for _, p in ipairs(Players:GetPlayers()) do if isSurvivor(p) then n += 1 end end
+	if workspace:GetAttribute("GF_Survivors") ~= n then workspace:SetAttribute("GF_Survivors", n) end
+end)
 RunService.Heartbeat:Connect(function(dt)
 	for plr, g in pairs(active) do
 		if not g.char.Parent or not g.hrp.Parent then continue end

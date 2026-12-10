@@ -2,7 +2,8 @@
 -- GoldenFreddyClient (client, nights; u90). Everything the Golden Freddy revive looks and sounds like on this screen:
 --   1. every Golden Freddy in the world: procedural animation (GoldenFreddyAnimator), quiet 3D footsteps, servo
 --      whirrs, a faint hum, stun sparks, glowing eyes once he has powered on, no name tag over him
---   2. the death-screen offer: REVIVE AS GOLDEN FREDDY (149 R$), under the SECOND SHIFT card, only while it can work
+--   2. the death-screen offer: REVIVE AS GOLDEN FREDDY (149 R$), under the SECOND SHIFT card, on every death in a live
+--      night (u92: greyed out when nobody is left to hunt), plus the u92 "Become animatronic" button while alive
 --   3. playing him: first person from inside his head (his own head hidden, arms/body visible when you look down),
 --      footstep bob, heavier sprint shake, capped body turning, stamina HUD, [E] GRAB, [F] FINISH, survivor HUD hidden
 --   4. being caught: no movement, a "you've been caught" card, the jumpscare from his face, then the normal spectate
@@ -198,7 +199,8 @@ oClose.Text = "X"; oClose.TextSize = 16; oClose.Font = Enum.Font.GothamBold; oCl
 oClose.Size = UDim2.fromOffset(24, 24); oClose.Position = UDim2.new(1, -26, 0, 2); oClose.ZIndex = 3; oClose.Parent = offer
 local offerDismissed = false
 oClose.Activated:Connect(function() offerDismissed = true end)
-oBuy.Activated:Connect(function() MPS:PromptProductPurchase(player, C.PRODUCT_ID) end)
+local huntReady = false   -- u92: someone is left to hunt (set by the offer loop); the buttons only prompt then
+oBuy.Activated:Connect(function() if huntReady then MPS:PromptProductPurchase(player, C.PRODUCT_ID) end end)
 -- small pill to bring the offer back after closing it
 local offerPill = Instance.new("TextButton")
 offerPill.Name = "GoldenFreddyPill"; offerPill.AnchorPoint = Vector2.new(0.5, 0); offerPill.Position = UDim2.new(0.5, 0, 0, 252)
@@ -209,6 +211,14 @@ offerPill.Activated:Connect(function() offerDismissed = false end)
 player:GetAttributeChangedSignal("Spectating"):Connect(function() if not player:GetAttribute("Spectating") then offerDismissed = false end end)
 
 local function survivorsLeft(): boolean
+	-- u92: the server counts the survivors (workspace GF_Survivors); a far-away teammate may not be streamed in here
+	local n = workspace:GetAttribute("GF_Survivors")
+	if type(n) == "number" then
+		local myHum = player.Character and player.Character:FindFirstChildOfClass("Humanoid")
+		local meCounted = not player:GetAttribute("Spectating") and not player:GetAttribute("GoldenFreddy")
+			and not player:GetAttribute("DevInvisible") and myHum ~= nil and myHum.Health > 0
+		return n - (meCounted and 1 or 0) > 0
+	end
 	for _, p in ipairs(Players:GetPlayers()) do
 		if p ~= player and not p:GetAttribute("Spectating") and not p:GetAttribute("GoldenFreddy") and not p:GetAttribute("DevInvisible") then
 			local h = p.Character and p.Character:FindFirstChildOfClass("Humanoid")
@@ -217,6 +227,42 @@ local function survivorsLeft(): boolean
 	end
 	return false
 end
+
+-- u92 (10 Dec 2026, reesesbowls): "Become animatronic" - the same 149 R$ product, any time while alive in a night.
+-- Right edge, just above the fake-jumpscare button. In first person the mouse is locked: hold ALT to click (as the HUD).
+local anyBtn = Instance.new("TextButton")
+anyBtn.Name = "BecomeGoldenFreddy"; anyBtn.AnchorPoint = Vector2.new(1, 0.5)
+do
+	local pc = RS:FindFirstChild("PrankConfig")
+	local okP, P = pcall(function() return pc and require(pc) end)
+	local y = (okP and type(P) == "table" and P.BUTTON_Y) or 0
+	anyBtn.Position = UDim2.new(1, -10, 0.5, y - 54)
+end
+anyBtn.Size = UDim2.fromOffset(180, 46); anyBtn.AutoButtonColor = false; anyBtn.Text = ""
+anyBtn.BackgroundColor3 = INK; anyBtn.BackgroundTransparency = 0.12; anyBtn.Visible = false; anyBtn.Parent = gui
+corner(anyBtn, 8)
+local anyStroke = stroke(anyBtn, GOLD, 2)
+local anyTitle = label(anyBtn, "Become animatronic", 14, GOLD, Enum.Font.GothamBlack)   -- label named by reesesbowls
+anyTitle.Position = UDim2.fromOffset(10, 5); anyTitle.Size = UDim2.new(1, -16, 0, 16); anyTitle.TextXAlignment = Enum.TextXAlignment.Left
+anyTitle.TextWrapped = false
+local anySub = label(anyBtn, "", 13, BONE, Enum.Font.GothamBold)
+anySub.Position = UDim2.fromOffset(10, 23); anySub.Size = UDim2.new(1, -16, 0, 16); anySub.TextXAlignment = Enum.TextXAlignment.Left
+anySub.TextWrapped = false
+local anyHover = false
+anyBtn.MouseEnter:Connect(function() anyHover = true end)
+anyBtn.MouseLeave:Connect(function() anyHover = false end)
+local anyReady = false
+anyBtn.Activated:Connect(function() if anyReady then MPS:PromptProductPurchase(player, C.PRODUCT_ID) end end)
+
+-- u92: while the death card is up, free the mouse so it can be clicked (NightShop only does this for its own card,
+-- which is gone after a Second Shift has been used this night)
+RunService:BindToRenderStep("GFOfferCursor", Enum.RenderPriority.Last.Value + 51, function()
+	if (offer.Visible or offerPill.Visible) and player:GetAttribute("Spectating") == true
+		and not UIS:IsMouseButtonPressed(Enum.UserInputType.MouseButton2) then
+		UIS.MouseBehavior = Enum.MouseBehavior.Default
+		UIS.MouseIconEnabled = true
+	end
+end)
 
 --------------------------------------------------------------------------------------------------- 3. playing him
 local hud = Instance.new("Frame")
@@ -266,7 +312,7 @@ local tFinish = touchButton("FINISH", UDim2.new(1, -130, 1, -130))
 
 -- hiding the survivor HUD while he is played (put back exactly as it was afterwards)
 local KEEP = { GoldenFreddyHUD = true, Chat = true, BubbleChat = true, ScrapToast = true, NightEvents = true, OldCamera = true }
-local hiddenGuis: { [ScreenGui]: boolean } = {}
+local hiddenGuis = {}
 local function survivorHud(show: boolean)
 	local pg = player:FindFirstChildOfClass("PlayerGui")
 	if not pg then return end
@@ -597,11 +643,38 @@ while true do
 	local dead = player:GetAttribute("Spectating") == true
 	local playingNow = workspace:GetAttribute("RoundState") == "playing"
 	local noRevives = workspace:GetAttribute("Difficulty") == "nightmare"
-	local can = dead and playingNow and not noRevives and not player:GetAttribute("GoldenFreddy") and survivorsLeft()
+	-- u92: the card now shows on EVERY death in a live night (it used to stay hidden when nobody else was alive, so a
+	-- solo player never saw it). With nobody left to hunt it shows greyed out with the reason instead of taking Robux.
+	local isGF = player:GetAttribute("GoldenFreddy") == true
+	local studioTest = RunService:IsStudio() and workspace:GetAttribute("GF_StudioTest") == true
+	huntReady = survivorsLeft() or studioTest
+	local can = dead and playingNow and not noRevives and not isGF
 	offer.Visible = can and not offerDismissed
 	offerPill.Visible = can and offerDismissed
-	oBuy.Text = "R$" .. price
+	oBuy.Text = huntReady and ("R$" .. price) or "NOBODY LEFT TO HUNT"
+	oBuy.BackgroundColor3 = huntReady and GOLD or Color3.fromRGB(70, 60, 42)
+	oBuy.TextColor3 = huntReady and INK or BONE
+	oBuy.AutoButtonColor = huntReady
+	oDesc.Text = huntReady and "Return as an animatronic. Hunt the survivors." or "Needs a teammate still alive to hunt."
 	offerPill.Text = "GOLDEN FREDDY   R$" .. price
 	local pulse = 0.5 + 0.5 * math.sin(os.clock() * 3)
 	offerStroke.Color = GOLD:Lerp(Color3.fromRGB(255, 240, 180), pulse * 0.6)
+	-- u92: the anytime button (alive only; the death card covers the dead)
+	local ch = player.Character
+	local hum = ch and ch:FindFirstChildOfClass("Humanoid")
+	local alive = playingNow and not dead and not isGF and hum ~= nil and hum.Health > 0
+		and not player:GetAttribute("GF_Captive") and C.PRODUCT_ID ~= 0
+	anyBtn.Visible = alive
+	if alive then
+		local blocked = player:GetAttribute("Hiding") or (ch and ch:GetAttribute("Ragdolled"))
+		anyReady = huntReady and not blocked
+		if not huntReady then anySub.Text = "Needs a teammate alive"
+		elseif blocked then anySub.Text = "Not right now"
+		else anySub.Text = "Golden Freddy  \u{E002}" .. price end
+		anyBtn.BackgroundColor3 = (not anyReady and Color3.fromRGB(30, 28, 26)) or (anyHover and Color3.fromRGB(52, 38, 12)) or INK
+		anyStroke.Color = anyReady and GOLD:Lerp(Color3.fromRGB(255, 240, 180), pulse * 0.5) or Color3.fromRGB(95, 85, 70)
+		anyTitle.TextColor3 = anyReady and GOLD or Color3.fromRGB(150, 135, 110)
+	else
+		anyReady = false
+	end
 end
