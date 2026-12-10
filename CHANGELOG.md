@@ -2559,3 +2559,9 @@ u90 (10 Dec 2026, reesesbowls) Golden Freddy revive, Nights 1-3. A new 149 R$ de
   - No new errors in the output.
 - **Not tested:** a real purchase (Studio prompts are test purchases; not clicked), and a 2-player run where the button turns gold and the transform happens next to a teammate.
 - Saved in Team Create: Night 1 v339, Night 2 v289, Night 3 v156. Not published.
+
+### 2026-12-10 13:20 ET | Stark's Claude (Robux icons thread) | Icons on the new Robux items
+- Asked for (Stark): "add icons to the robux items, like a cupcake for the cupcake one etc."
+- Painted 4 cartoon pixel-art icons (`art/robux_icons/make_robux_icons.py`, 512x512): cupcake, Golden Freddy head, Freddy yelling (fake jumpscare teammates), Freddy over a crowd (jumpscare lobby).
+- Set through Open Cloud: game pass Cupcake Companion 2116830417 (icon PendingReview), developer products Revive as Golden Freddy 3742256451 (icon asset 104189881452075), Fake Jumpscare Teammates 3742291707 (86234898922438), Jumpscare Lobby 3742291736 (121122824560034). Method in `art/robux_icons/README.md`.
+- No scripts or places changed; in-game buy buttons untouched. Published: no change to any place.
