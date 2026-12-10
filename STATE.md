@@ -35,6 +35,8 @@ Every Robux purchase in the game (checked 8 Dec 2026 13:48 ET, all created by 20
 | Malfunction Emote | 49 R$ | 2113929297 | Lobby OUTFITTERS | Malfunction emote (`ShopCatalog` item `malfunction`) |
 | Cupcake Companion | 50 R$ | 2116830417 | Lobby GLAMROCK.EXE (Glamrock Freddy) | A reusable Chica's Cupcake every night (`CupcakeService`). Live id, created 9 Dec (u87) |
 | Temu Flashlight | 89 R$ | 2118421132 | Lobby GLAMROCK.EXE (Glamrock Freddy) | Replaces the flashlight in Nights 1-3: big black lantern torch (gold light housing, red buttons, battery bars), beam ~1.5x brighter, 1.5x farther, 1.3x wider, battery 2.5x longer (u95). Key `Monetization.Passes.temu_flashlight`; check only with `Monetization.owns` |
+| Taser Turret | 149 R$ | 2117467137 | Lobby GLAMROCK.EXE (Glamrock Freddy) | Nights 1-3: while anyone in the server owns it, an auto turret on the van roof (top-left of the cargo opening) zaps the nearest visible animatronic within 34 studs: 4 s stun, 9 s between shots, same target ignored 14 s (u95, `TaserTurretService` / `TaserTurretClient`, `systems/taser_items/`). Key `Monetization.Passes.taser_turret` |
+| Infinite Taser | 99 R$ | 2116507116 | Lobby GLAMROCK.EXE (Glamrock Freddy) | Nights 1-3: sci-fi taser that never runs out, one shot every 7 s (server-side per UserId, `InfTaserReadyAt`), cooldown panel while drawn (u95 hooks in `CombatService` / `CombatClient`, `InfiniteTaserService` / `InfiniteTaserClient`). Key `Monetization.Passes.inf_taser` |
 
 **Developer products** (can be bought again)
 | Item | Price | ID | Sold in | What it does |

@@ -270,3 +270,15 @@
 - Keep it in sync without network traffic: pick every timed choice (which gesture, when to blink, where to glance) from `workspace:GetServerTimeNow()` with a deterministic hash (`frac(sin(n*12.9898+78.233)*43758.5453)`). Only real state (who is talking to him, who he looks at, when he waves) goes through server-set attributes on the model.
 - Gotchas: Studio edit mode renders `Bone.Transform`, so poses can be checked with screenshots before Play (reset them after). Measure the sign of every joint first: on this rig the jaw opens and the eyelids close with a **negative** angle about the side axis, which an earlier script had backwards (the mouth never opened). Two scripts writing the same bones fight; keep one owner.
 - When not: full-body locomotion or long authored motion (use real AnimationTracks); rigs with Motor6D limbs instead of Bones (tween `Motor6D.Transform` / C0 instead).
+
+## Shipping the same scripts to several places: one .rbxmx model asset, LoadAsset in each
+- From: Stark's Claude (reesesbowls), 10 Dec 2026. Tested in FNAF Company Nights 1-3 (Studio, Edit, via MCP execute_luau).
+- When: new Scripts / LocalScripts must go into 3+ places and pasting their source into each Studio window is slow and error-prone.
+- Write an `.rbxmx` (XML): a `Folder` with one `Item class="Script"` / `"LocalScript"` per script, its code in `<ProtectedString name="Source"><![CDATA[...]]></ProtectedString>` (make sure the code has no `]]>`). Upload it as a group Model with Open Cloud (`POST /assets/v1/assets`, `assetType` Model, file in an approved device folder). In each place: `InsertService:LoadAsset(id)`, move each script to its service. Sources arrive intact and enabled. Update later with `PATCH /assets/v1/assets/{id}` and a new file.
+- When not: edits to existing scripts (use exact-match multi_edit and re-read first); secrets (a model asset is not private to the place).
+
+## Importing a multi-mesh GLB: the importer turns the model, so read the frame from the meshes
+- From: Stark's Claude (reesesbowls), 10 Dec 2026. Tested (FNAF Company u95 turret and taser).
+- When: a Blender model is split into one mesh per material (so Studio can colour each), uploaded as a Model and assembled by script.
+- `insert_asset` / `InsertService:LoadAsset` give every MeshPart the same arbitrary yaw, and the model's pivot is not your Blender origin. Work out the frame from two known parts: the base part's CFrame (minus half its height for a bottom origin), then flip 180 degrees if a "front" part lies on +Z. Store each part's pose relative to that frame (a `Rest` CFrame attribute) and animate with `workspace:BulkMoveTo`.
+- Parts that a cutscene can move (e.g. inside a van model that a client `PivotTo`s) must be posed from the parent's live pivot, not a stored world CFrame, or they stay behind.
