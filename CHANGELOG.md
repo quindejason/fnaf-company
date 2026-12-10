@@ -2477,3 +2477,29 @@ quindejason: "make night 2, 3 quotas, get rid of balloon boy in the tutorial, an
 - Backups: `ServerStorage.Backup_u88_PrankJumpscare` (ShopService in Lobby, NightProducts in each night).
 - Tested in Studio Play solo (Lobby, Night 2): receipt grant / duplicate / foreign id, scare visuals, button placement. Not tested: real purchase (needs publish), 2 clients, phones. Sources and details: `systems/prank_jumpscare/README.md`.
 - Saved: Lobby v432, Night 1 v331, Night 2 v280, Night 3 (see below). Published: no.
+
+## 2026-12-09 23:55 ET: u87 Glamrock Freddy shop + Chica's Cupcake companion (reesesbowls' Claude)
+- Lobby: Glamrock Freddy NPC shop. Workspace.Lobby.GlamrockShop (GlamrockFreddy model, stage, GLAMROCK GOODS sign, spotlight).
+  - Skinned mesh with 71 bones, Open Cloud model 83503701169530, at about (-42, 0, 36), facing the spawn.
+  - Prompt "Animatronic Items" (E) opens GLAMROCK.EXE, which sells "Chica's Cupcake":
+    - ONE USE, 1,000 credits via the CreditDebit ledger. The charge goes to DataStore CupcakeCharges_v1, refunded via CreditGrant if the save fails.
+    - CUPCAKE COMPANION PASS, 50 R$, game pass 2116830417.
+  - CupcakeShopClient gives Freddy procedural bone idle, head-look, wave, talk and blink.
+  - New: ServerScriptService.CupcakeShop, StarterPlayerScripts.CupcakeShopClient, LobbyRemotes.CupcakeShop.
+  - Monetization.Passes.cupcake = 2116830417. Backup: ServerStorage.Backup_u87_GlamrockCupcake.
+- Nights 1, 2, 3: the cupcake companion.
+  - New ServerScriptService.CupcakeService and StarterPlayerScripts.CupcakeClient (identical in every night).
+  - Hooks in quindejason's scripts:
+    - GameLoop: ScrapModel attribute on scrap, plus a new BindableFunction ServerStorage.CupcakeTakeScrap (the pick-up minus line of sight).
+    - CombatClient: "cupcake" slot with a 3D icon, left-click fires CupcakeRemotes.Release, local HeldItem attribute.
+    - Monetization: the pass id.
+  - Backups: ServerStorage.Backup_u87_Cupcake in each night (GameLoop, CombatClient, Monetization).
+  - Uses the rig thread's ReplicatedStorage.CupcakeCompanion and CupcakeAnimator.
+- Stark's rules (10 Dec):
+  - Range = the flat van-to-pizzeria-front-door distance, measured live (about 111 in Night 1, 113 in Night 2).
+  - Target = the middle item by distance, ceil(n/2) (1 of 2, 2 of 3, 2 of 4).
+  - Hops bigger and faster.
+- Tested in Studio playtests:
+  - Night 1: 19 items in range, it took #10, returned, and the loot landed in carry.
+  - Night 2: a full trip in 15 s, and the loot landed in carry.
+- Saved: Lobby v426, Night 1 v332, Night 2 v281 (Team Create). Night 3's CupcakeClient is pending.

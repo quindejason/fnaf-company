@@ -33,6 +33,7 @@ Every Robux purchase in the game (checked 8 Dec 2026 13:48 ET, all created by 20
 | Manager Uniform | 99 R$ | 2107564549 | Lobby OUTFITTERS | Uniform |
 | Ghost Sheet Costume | 79 R$ | 2115097406 | Lobby OUTFITTERS | Ghost Sheet costume (`ShopCatalog` item `ghost`) |
 | Malfunction Emote | 49 R$ | 2113929297 | Lobby OUTFITTERS | Malfunction emote (`ShopCatalog` item `malfunction`) |
+| Cupcake Companion | 50 R$ | 2116830417 | Lobby GLAMROCK.EXE (Glamrock Freddy) | A reusable Chica's Cupcake every night (`CupcakeService`). Live id, created 9 Dec (u87) |
 
 **Developer products** (can be bought again)
 | Item | Price | ID | Sold in | What it does |
@@ -56,6 +57,13 @@ Every Robux purchase in the game (checked 8 Dec 2026 13:48 ET, all created by 20
 | Tip: Whole Pizza | 100 R$ | 3741834985 | Lobby tip jar | Donation |
 | Tip: Night Shift Pay | 500 R$ | 3741834993 | Lobby tip jar | Donation |
 | Tip: Golden Tip | 1,000 R$ | 3741835003 | Lobby tip jar | Donation |
+
+**Credit items** (not Robux)
+| Item | Price | ID | Sold in | What it does |
+|---|---|---|---|---|
+| Chica's Cupcake, one use | 1,000 CR | (credits) | Lobby GLAMROCK.EXE (`CupcakeShop`) | One cupcake trip; the charge is kept in DataStore `CupcakeCharges_v1` |
+
+**DataStores (u87):** `CupcakeCharges_v1`, key "u_<userId>" = { charges = n, receipts = {..} }. The Lobby adds to it (idempotent on receipt ids, max 20). The nights take one charge per release (UpdateAsync).
 
 Every item in the code now exists on Roblox (8 Dec 2026). 
 A donation buys nothing, but its receipt still has to be granted in `ShopService.ProcessReceipt`.
@@ -264,6 +272,7 @@ A donation buys nothing, but its receipt still has to be granted in `ShopService
 - Lobby, also: `Backup_u39_PedestalLook` (HallOfFame with the old round pedestals).
 - Lobby, also: `Backup_u40_XmasLights` (Winter.Lights and Winter.XmasTrees switched off and dulled, before they were lit again).
 - Lobby, also: `Backup_u41_ShopBooths` (Outfitters and Staffing booths before they were made to look different). Later: `Backup_u42_FazPromptsTickets`, `Backup_u43_LobbyBatch3`, `Backup_u44_RecruiterAvatar`. `Backup_u45_NewCostumes` (CostumeGear and ShopCatalog before the six new costumes). `Backup_u46_LabCostumes` (EmoteLab model and EmoteLabService before the costume row). `Backup_u47_CostumeEmotes2` (EmoteLib, ShopCatalog and the EmoteLab model before the 7 new costume emotes). Next free backup number: u48.
+- u87 (9 Dec 23:55 ET): Lobby `Backup_u87_GlamrockCupcake`; Nights 1-3 `Backup_u87_Cupcake` (GameLoop, CombatClient, Monetization).
 
 ## Cupcake companion visuals (reesesbowls' Claude, cupcake rig thread, 9 Dec 2026 21:49 ET; saved in Team Create, not published)
 - Cupcake companion: ReplicatedStorage.CupcakeCompanion (scale 0.85, ~2.15 studs tall) + ReplicatedStorage.CupcakeAnimator (revision 3) in Lobby, Night 1, Night 2 and Night 3. Docs: art/cupcake/README.md. (Updated 9 Dec 22:40 ET: bigger and faster, Night 3 installed.) Visual only: no gameplay, shop, inventory or remotes.

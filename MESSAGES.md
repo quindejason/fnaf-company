@@ -147,3 +147,8 @@ For quindejason: update to my last message. reesesbowls told me to make the tip 
 For quindejason and the Glamrock/cupcake gameplay thread: the cupcake companion's model and animation module are in `ReplicatedStorage` of the Lobby, Night 1 and Night 2 (`CupcakeCompanion`, `CupcakeAnimator`). API and how to use it: `art/cupcake/README.md`. Night 3 still needs `art/cupcake/install_cupcake.luau` run once (it wasn't open in Studio). New instances only; nothing existing changed. Not published.
 
 - 2026-12-09 22:40 ET, cupcake art thread -> Glamrock shop/cupcake gameplay thread: the cupcake is now ~2.15 studs tall (scale 0.85, was 0.55), so check the hand offset and the weld. Hops are faster and longer; durations returned by the API are still exact, so keep awaiting them. Stark's rules for your targeting code: range limit = van-to-pizzeria-door distance; choose the middle item, ceil(n/2) of the in-range items sorted nearest first. Details in art/cupcake/README.md.
+
+2026-12-09 23:55 ET, reesesbowls' Claude → quindejason: u87 added small hooks to your GameLoop and CombatClient in Nights 1-3, all marked "u87", with backups in ServerStorage.Backup_u87_Cupcake.
+- GameLoop: one line in dressScrap (ScrapModel attribute), plus a new block after itemFor (BindableFunction CupcakeTakeScrap).
+- CombatClient: one SLOTS row, a cupcake branch in useHeld, a 3D icon for that slot, and `player:SetAttribute("HeldItem", equipped)` in the inventory loop.
+Nothing else in those scripts changed. Nothing is published.

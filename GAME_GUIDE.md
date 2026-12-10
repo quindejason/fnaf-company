@@ -75,3 +75,27 @@ Goal: qualify for Roblox's U.S. 18+ DevEx rate (higher payout on Robux spent by 
 - Never add R6 code to this game. `roblox/lessons.md` has R6 lessons from The Awakening (`lesson-r6-combat-u47`, `lesson-r6-motion-u48`): they do not apply here.
 - Status: set to R15 Only in Studio (quindejason, 9 Dec 2026 09:57 ET). Any new place must also be set to R15 Only.
 
+
+## Glamrock Goods and Chica's Cupcake (u87)
+**Lobby shop.** Glamrock Freddy stands on a stage under the GLAMROCK GOODS sign, left of the spawn. Press E ("Animatronic Items") to open GLAMROCK.EXE.
+- Server: ServerScriptService.CupcakeShop. RemoteFunction LobbyRemotes.CupcakeShop takes "buy_credit" or "buy_pass".
+  - buy_credit debits 1,000 credits with ServerStorage.CreditDebit (receipt "cupcake-<guid>"), then adds a charge to CupcakeCharges_v1. If that save fails, it refunds via CreditGrant ("refund-<receipt>"). In Studio, charges are session-only.
+  - buy_pass prompts game pass 2116830417.
+- Client: CupcakeShopClient draws the window and animates Freddy's bones every frame. His rest pose is baked in edit (arms down).
+
+**In a night.** The cupcake is an inventory item: Tool_cupcake = 1, CombatClient slot "cupcake".
+- You get one at night start if you own the pass (Pass_cupcake) or have charges (attribute CupcakeCharges).
+- Hold it (T cycles) and left-click (pad R2 / USE). CombatClient fires CupcakeRemotes.Release. CupcakeService then:
+  1. Picks the target: scrap within flat range of the van→front-door distance (workspace attribute CupcakeRange) and within 14 studs of your height. Sorted by distance, it takes item ceil(n/2). If that one has no path, it tries the next nearest to the middle, closer side first, with at most 5 path checks.
+  2. In charge mode it spends one charge (UpdateAsync) before release. No charge, no trip.
+  3. Paths there with PathfindingService and sends hop points (6 studs each) to all clients on CupcakeRemotes.Fx.
+  4. "Eats" the scrap: it is parked in ServerStorage.CupcakeHeldScrap while carried.
+  5. Re-paths to your CURRENT position every 7 hops (6.5 studs each) until within 5 studs, then does the final jump into your hand.
+  6. Hands the loot over via ServerStorage.CupcakeTakeScrap (GameLoop), using the normal pick-up rules. With full hands, or while carrying a body, it drops at your feet.
+  7. Pass: ready again at once. One-use: it vanishes after delivering. More charges give the next one.
+  8. If you die or leave, or the night ends, the loot drops where the cupcake is (or is removed if the night ended).
+- The server owns the timing: hopTime in CupcakeService mirrors CupcakeAnimator's hop durations. CupcakeClient only draws, running steps in order and skipping ahead if behind.
+- Fx messages: release, hops, collect, final, vanish.
+- Hand: others see it at your left hand. In first person it shows low-left while it's your held item (local attribute HeldItem). Hidden during CineCam, HideHeld, Hiding and WatchingTape.
+- Studio testing: workspace attribute DevCupcakeCharges = n gives test charges. Admin/owner passes (AdminPasses_v1) give the pass.
+- If you change hop timings in CupcakeAnimator, update hopTime in all three nights' CupcakeService.
