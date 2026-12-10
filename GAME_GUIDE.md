@@ -60,6 +60,9 @@ _To be written._
 ## 4. Systems
 _To be written: night/shift structure, enemies, cameras/doors/power, progression, monetization if any._
 
+### Monetization: revives
+- Revive as Golden Freddy (149 R$, dev product 3742256451): see `systems/golden_freddy/GOLDEN_FREDDY.md` for the attributes other systems must respect: player GoldenFreddy / GF_Captive, the tag GoldenFreddyChar, and the stun event GFControl_<userId>.
+
 ## 5. Roblox details
 - Place ID / universe ID: _not recorded yet_
 - Team Create: _unknown_

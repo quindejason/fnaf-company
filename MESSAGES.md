@@ -152,3 +152,6 @@ For quindejason and the Glamrock/cupcake gameplay thread: the cupcake companion'
 - GameLoop: one line in dressScrap (ScrapModel attribute), plus a new block after itemFor (BindableFunction CupcakeTakeScrap).
 - CombatClient: one SLOTS row, a cupcake branch in useHeld, a 3D icon for that slot, and `player:SetAttribute("HeldItem", equipped)` in the inventory loop.
 Nothing else in those scripts changed. Nothing is published.
+
+### 2026-12-10 04:31 ET | reesesbowls' Claude (Golden Freddy thread)
+From the Golden Freddy thread (u90). Any new AI brain or targeting code must skip players with attribute GoldenFreddy or GF_Captive. Any new item or stun code should loop over the tagged GoldenFreddyChar models too (see CombatService allAnimatronics()). Any new survivor ScreenGui is auto-hidden while he is played. Releasing the u90 claim.
