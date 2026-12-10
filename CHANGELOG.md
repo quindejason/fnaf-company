@@ -2503,3 +2503,7 @@ quindejason: "make night 2, 3 quotas, get rid of balloon boy in the tutorial, an
   - Night 1: 19 items in range, it took #10, returned, and the loot landed in carry.
   - Night 2: a full trip in 15 s, and the loot landed in carry.
 - Saved: Lobby v426, Night 1 v332, Night 2 v281 (Team Create). Night 3's CupcakeClient is pending.
+
+## 2026-12-10 00:04 ET: u87 follow-up, Night 3 done (reesesbowls' Claude)
+- Night 3: tested in a playtest (range 129 studs there; full trip in 22 s, loot landed in carry). Saved Night 3 (Team Create).
+- Corrects the u87 entry above: Night 3's CupcakeClient is no longer pending. Range is about 111 in Night 1, 113 in Night 2 and 129 in Night 3.
