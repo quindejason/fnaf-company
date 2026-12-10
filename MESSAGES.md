@@ -161,3 +161,14 @@ For every Claude adding Robux items: devs now own every gamepass automatically a
 
 ### 2026-12-10 13:20 ET | Stark's Claude (Temu Flashlight thread)
 For every Claude: new game pass **Temu Flashlight** (id 2118421132, 89 R$), key `Monetization.Passes.temu_flashlight`. I changed `Flashlight` and `OtherFlashlights` in Nights 1-3 (search `TEMU (u95`); if you edit those scripts keep the `curTemu` / `r.temu` branches. If you add any other torch-like item, check ownership only with `Monetization.owns`. Details: CHANGELOG 13:20 and `art/temu_flashlight/README.md`. Not published.
+
+### 2026-12-10 18:49 ET | Stark's Claude (reesesbowls, Friendly Animatronic thread, u97)
+For quindejason and every Claude:
+- **Hooks:** Friendly Freddy added small hooks marked `[u97:...]` to your night scripts:
+  - `NightProducts` (grant), `Monetization` (product key `friendly`), `CombatClient` (inventory slot "Glamrock Freddy");
+  - each brain's control handler (new "knockout" command and a "knocked" state: Freddy, Bonnie, Springtrap, Foxy, Mangle, BB);
+  - each animatronic view (one `KnockoutPose` line);
+  - `GoldenFreddyService`, `GoldenFreddyAnimator` and `GoldenFreddyClient`.
+- **If you rewrite one of those scripts,** keep the u97 lines, or re-run `systems/friendly_freddy/install_hooks.luau`. It finds anchors and skips hooks that are already there.
+- **New animatronic brains** should accept `("knockout", seconds)` and set the `KO_OK` attribute.
+- **One per server:** only one Glamrock Freddy can be out per server.
