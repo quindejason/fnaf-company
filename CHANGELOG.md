@@ -2649,3 +2649,32 @@ Stark asked: the cupcake should clearly jump straight back to your hand, you onl
 - Badges (created over Open Cloud POST /legacy-badges/v1/universes/<uid>/badges, expectedCost 0, icons from RobloxModels/badges_u99): night3 3201871636391263, goldenKill 2951343151945298, scrap1k 2562701177483523, scrap5k 2509887034997208, scrap10k 2747292231510447. Ids added to ReplicatedStorage.BadgeIds in Lobby, Night 2, Night 3 (Night 1 pending).
 - Night places: NightResults awards night3 badge; GoldenFreddyService bumps the GF player's GFKills attribute on a finish kill; new ServerScriptService.BadgeTracker adds NightDeposited increases to DataStore LifetimeScrap_v1 (u_<id>.total) and awards scrap tiers + goldenKill (no-ops in Studio). In Night 2 and 3; Night 1 pending.
 - Pending: badges nightmare, mvp, promoted (icons made, about 100 R$ each, ids still 0; Stark chose to wait for the free daily quota tomorrow).
+### 2026-12-10 18:49 ET | Stark's Claude (reesesbowls) | u97 Friendly Animatronic (Glamrock Freddy companion) | not published
+- **What:** developer product 3742605118 (80 R$, `Monetization.Products.friendly`), sold as "Friendly Animatronic" in the Lobby's GLAMROCK.EXE.
+  - One purchase gives one Glamrock Freddy action figure. Figures are saved (DataStore `FriendlyFigures_v1`) until used.
+  - Setting one down in Nights 1-3 grows a full-size friendly Glamrock Freddy. He follows you, never enters the van (waits by the ramp), and punches hostile animatronics (Golden Freddy included) on the head.
+- **How, Lobby:**
+  - New `ReplicatedStorage.GlamrockCatalog` (GLAMROCK.EXE multi-item list), `FriendlyFigures` script and `FriendlyFigureStore` module.
+  - One forward in `ShopService` ProcessReceipt.
+- **How, Nights 1-3:**
+  - New `FriendlyFreddyService`, `FriendlyFreddyClient`, `ReplicatedStorage.FriendlyFreddyAnimator`, `KnockoutPose`, the `FriendlyFreddy` rig and `FriendlyFreddyFigure`.
+  - `[u97:...]` hooks in `NightProducts`, `Monetization`, `CombatClient`, the brains, their views and Golden Freddy's scripts.
+  - Originals backed up in `ServerStorage.Backup_u97_FriendlyNight`.
+  - Full details: `systems/friendly_freddy/README.md`.
+- **Stark's changes on 10 Dec, evening (all three nights):**
+  - Knocked out for 5 s (was 2.5) and 10 s between his punches (was 7). Tested: 5.01 s and 5.03 s down; 11.4 s and 10.9 s between punches.
+  - A boxing bell (asset 6810760581, ding-ding-ding, about 1 s) as the enemy hits the floor. The current hit sound is kept.
+  - Survivors see him through walls: a gold Highlight (tested through the van wall) and a "Glamrock Freddy" tag over his head (a projected 2D label, because an AlwaysOnTop BillboardGui did not show in this game). Golden Freddy's player sees neither.
+  - Only one Glamrock Freddy per server. Tested: a second set-down is refused and the figure is kept.
+  - The Lobby Glamrock's idle moves (u98 GlamrockLife numbers, server-clock timed) when he stands still.
+  - He steps out of your way sooner and eases to a stop.
+  - Toasts and the inventory label say "Glamrock Freddy".
+- **Tested in Night 1 Play:**
+  - purchase grant, van refusal, set-down and growth, follow, waiting at the van;
+  - head punches (jab, hammer, uppercut poses), knockouts with dizzy stars;
+  - the new timings, bell, highlight and one-per-server toasts.
+- **Not tested in Play:**
+  - Night 2 and Night 3 animatronics; Golden Freddy as a target;
+  - two real players at once;
+  - the goodbye at the end of the night.
+- **Saved (not published):** Night 1 v346 then v349-350, Night 2 v298 then v301-303, Night 3 v169 then v172-174, Lobby v443-445.

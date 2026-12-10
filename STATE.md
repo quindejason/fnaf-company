@@ -283,6 +283,17 @@ A donation buys nothing, but its receipt still has to be granted in `ShopService
 - Lobby, also: `Backup_u41_ShopBooths` (Outfitters and Staffing booths before they were made to look different). Later: `Backup_u42_FazPromptsTickets`, `Backup_u43_LobbyBatch3`, `Backup_u44_RecruiterAvatar`. `Backup_u45_NewCostumes` (CostumeGear and ShopCatalog before the six new costumes). `Backup_u46_LabCostumes` (EmoteLab model and EmoteLabService before the costume row). `Backup_u47_CostumeEmotes2` (EmoteLib, ShopCatalog and the EmoteLab model before the 7 new costume emotes). Next free backup number: u48.
 - u87 (9 Dec 23:55 ET): Lobby `Backup_u87_GlamrockCupcake`; Nights 1-3 `Backup_u87_Cupcake` (GameLoop, CombatClient, Monetization).
 
+## Friendly Animatronic / Glamrock Freddy companion (u97, 10 Dec 2026 18:49 ET, reesesbowls' Claude; saved in Team Create, not published)
+- **Product:** 3742605118, 80 R$, Lobby GLAMROCK.EXE. One saved action figure per purchase; one is used per set-down in Nights 1-3.
+- **Rules:**
+  - Only one Glamrock Freddy per server.
+  - Knockout 5 s, at least 10 s between his punches.
+  - Boxing bell on each knockout.
+  - Gold highlight and "Glamrock Freddy" tag through walls for survivors only.
+  - Lobby Glamrock idle moves when he stands still.
+- **Code and details:** `systems/friendly_freddy/README.md`.
+- **Still to test in Play:** Night 2 and Night 3 animatronics, Golden Freddy as a target, two players at once.
+
 ## Cupcake companion trip (u94, 10 Dec 2026 12:35 ET, reesesbowls' Claude; saved in Team Create, not published)
 - How a trip plays now (Nights 1-3, `CupcakeService` + `CupcakeClient`, identical in all three): release from the hand, hops out along a path; the LAST hop lands on top of the scrap and the scrap vanishes on the spot (gold sparkle, no eating clip); a 0.2 s beat looking at its owner; straight-line hops back when nothing blocks the way (else a path, re-aimed every 7 hops); from 6-12 studs away one big jump into the hand (pink sparkle). The scrap reaches your carry slots only when it lands in your hand (server waits 1.35 s after the jump starts; the jump lands at 1.05 s).
 - First person: after the catch your cupcake stays in view for 1.6 s even if you hold something else, then tucks away.
