@@ -262,3 +262,13 @@ A donation buys nothing, but its receipt still has to be granted in `ShopService
 - Lobby, also: `Backup_u39_PedestalLook` (HallOfFame with the old round pedestals).
 - Lobby, also: `Backup_u40_XmasLights` (Winter.Lights and Winter.XmasTrees switched off and dulled, before they were lit again).
 - Lobby, also: `Backup_u41_ShopBooths` (Outfitters and Staffing booths before they were made to look different). Later: `Backup_u42_FazPromptsTickets`, `Backup_u43_LobbyBatch3`, `Backup_u44_RecruiterAvatar`. `Backup_u45_NewCostumes` (CostumeGear and ShopCatalog before the six new costumes). `Backup_u46_LabCostumes` (EmoteLab model and EmoteLabService before the costume row). `Backup_u47_CostumeEmotes2` (EmoteLib, ShopCatalog and the EmoteLab model before the 7 new costume emotes). Next free backup number: u48.
+
+## Cupcake companion visuals (reesesbowls' Claude, cupcake rig thread, 9 Dec 2026 21:49 ET; saved in Team Create, not published)
+- New in Lobby, Night 1 and Night 2 (NOT Night 3 yet): `ReplicatedStorage.CupcakeCompanion` (rigged Model) and `ReplicatedStorage.CupcakeAnimator` (ModuleScript, client-side animation controller). Visual only: no gameplay, shop, inventory or remotes.
+- Full docs, API, clip list, asset ids, install steps and test notes: `art/cupcake/README.md`. Source of the module: `art/cupcake/CupcakeAnimator.luau`; installer: `art/cupcake/install_cupcake.luau`.
+- Built from Stark's `chicas-cupcake.zip` (`cake.fbx`): split into 9 rigid pieces by its own vertex groups (cup, frosting, teeth, 2 eyeballs, 2 eyelid sockets, candle, flame), pink frosting / cream cup / black lids, custom pink-iris eye texture. 9 Motor6Ds from an invisible anchored `Root` at the bottom of the cup (front = -Z). ~0.76 x 1.39 x 0.77 studs.
+- API in one line: `ctrl = require(RS.CupcakeAnimator).attach(clone)`, then `Play(clip)`, `HopTo`, `TravelTo`, `ReleaseTo`, `FinalJumpTo`, `LookAt`, `SetHeld`, `Connect(events)`. Pass the same `seed` on every client for identical hops. Root motion only while `Root.Anchored`.
+- The "Glamrock Freddy shop and cupcake item" thread owns the cupcake gameplay and calls this API.
+- Next: run `art/cupcake/install_cupcake.luau` in Night 3 (placeId 133237505331886). Test with the real tool/hand weld and loot once the gameplay side exists.
+- Hazard: Motor6D.Transform doesn't move parts in Edit mode; test poses in Play/Run.
+- Assets (FNAF Company group): mesh parts 120050967668592, eye image 99265945849952, candle image 140296011385183, module package 94004309365624 (revision 2).

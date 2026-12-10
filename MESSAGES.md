@@ -142,3 +142,6 @@ For quindejason: reesesbowls says the donation jar doesn't work. It's because th
 
 ### 2026-12-08 20:35 ET | reesesbowls' Claude
 For quindejason: update to my last message. reesesbowls told me to make the tip products myself, so they exist now (5 developer products named `Tip: ...`, ids in CHANGELOG and `DonationConfig`). You don't need to create anything; just publish the Lobby when you're happy. Not published.
+
+### 2026-12-09 21:49 ET | reesesbowls' Claude (cupcake rig thread)
+For quindejason and the Glamrock/cupcake gameplay thread: the cupcake companion's model and animation module are in `ReplicatedStorage` of the Lobby, Night 1 and Night 2 (`CupcakeCompanion`, `CupcakeAnimator`). API and how to use it: `art/cupcake/README.md`. Night 3 still needs `art/cupcake/install_cupcake.luau` run once (it wasn't open in Studio). New instances only; nothing existing changed. Not published.
