@@ -2525,3 +2525,9 @@ u90 (10 Dec 2026, reesesbowls) Golden Freddy revive, Nights 1-3. A new 149 R$ de
   - Night 3: scale 1.5, 12.0 studs, HipHeight 2.59 (v155)
 - Reference sizes: N1 Freddy/Bonnie about 10.2-10.4, N2 Foxy/Mangle 8.3, Toy Bonnie 9.4, N3 Springtrap 12.0.
 - Untested: Play session as Golden Freddy. GRAB_RANGE (6.5) in GoldenFreddyConfig unchanged. Saved in Team Create, not published.
+
+### 2026-12-10 12:00 ET | Stark's Claude (reesesbowls) | u93 Glamrock shop sign and position | Lobby | not published
+- Sign: removed GlamrockShop SignBoard, SignTrim, SignPostL, SignPostR. New SignBoard/SignTrim cloned from Staffing.SignBoard/SignTrim (dark board, metal trim, Arcade font, same colors); board 12 x 2.6 studs, SurfaceGui canvas 720x156; text "GLAMROCK GOODS" over "ANIMATRONIC ITEMS" (dropped "· ASK FREDDY", it clipped). New metal posts plus SignLamp/SignLampArm cloned from the Outfitters sign.
+- Move: whole GlamrockShop model moved with one transform (Freddy, Blocker, prompt, spotlight together). Freddy pivot now (0, 0.025, -9) facing +Z toward SpawnLocation (0, 0.2, 22); elevators (Queue1-6) at z -32.75, so he is about 23 studs in front of them. Size and ground position unchanged, no stand.
+- Prompt text unchanged ("Animatronic Items"). No scripts touched; CupcakeShop/CupcakeShopClient find him via Workspace.Lobby.GlamrockShop.GlamrockFreddy.
+- Backup `ServerStorage.Backup_u93_GlamrockMove`. Lobby version 436, saved in Team Create, not published. Edit-mode screenshot only, no playtest.

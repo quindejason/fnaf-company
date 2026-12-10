@@ -205,6 +205,7 @@ A donation buys nothing, but its receipt still has to be granted in `ShopService
 - Redesign the lobby as a realistic, scary horror parking lot and change the lobby music to match. Look decided 4 Dec 2026 11:10: foggy night, mostly dark with flickering streetlights, abandoned cars, broken signs, pizzeria in the background, creepy drone plus a slow unsettling tune. See ART_DIRECTION.md.
 
 ## In progress / waiting
+- 10 Dec 12:00 ET (Lobby v436, not published): Lobby GlamrockShop is at (0, 0, -9) in front of the elevators, Staffing-style sign (u93).
 - Golden Freddy revive (u90): live in Studio on Nights 1-3, saved and not published. A 2-player grab/finish test is still to do. See `systems/golden_freddy/GOLDEN_FREDDY.md`.
 - 8 Dec 22:31 ET (reesesbowls; Lobby v413; not published): **Dev panel GIVE (u74):** F2 in the lobby gives anyone in the server credits, tickets, rank XP, taser charges, any game pass, any title / costume / emote / role, or EVERYTHING, for real (saved). Given passes live in `AdminPasses_v1`; the lobby and (since u75, 22:36 ET) the nights' MonetizationService switch them on at join.
 - 8 Dec 21:51 ET (reesesbowls; Lobby v412, Nights v315 / v266 / v117; not published): **4 earned titles (u73):** Beloved (any Robux purchase), Expert (clear on HARD/NIGHTMARE), Master (clear on NIGHTMARE), The All Seeing (1,000+ credits in one night). Two-colour gradients; worn titles now tint the lobby name-tag bar. `ServerStorage.GrantTitle` event in every place's TitleService.
