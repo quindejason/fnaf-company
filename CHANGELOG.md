@@ -2507,3 +2507,9 @@ quindejason: "make night 2, 3 quotas, get rid of balloon boy in the tutorial, an
 ## 2026-12-10 00:04 ET: u87 follow-up, Night 3 done (reesesbowls' Claude)
 - Night 3: tested in a playtest (range 129 studs there; full trip in 22 s, loot landed in carry). Saved Night 3 (Team Create).
 - Corrects the u87 entry above: Night 3's CupcakeClient is no longer pending. Range is about 111 in Night 1, 113 in Night 2 and 129 in Night 3.
+
+### 2026-12-10 00:07 ET | reesesbowls' Claude (fake jumpscare thread) | Night 3 | not published
+**u88 follow-up: fake jumpscare installed in Night 3.**
+- Night 3 now has the u88 fake jumpscare too. Saved Night 3 v152. Backup `ServerStorage.Backup_u88_PrankJumpscare`. The `NightProducts` hook sits at line 94, after the Golden Freddy edit.
+- The PrankReceipt hooks were checked in all four places.
+- Correction to the u88 entry above: "Night 3 (see below)" means Night 3 v152.
