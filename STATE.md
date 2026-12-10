@@ -34,6 +34,7 @@ Every Robux purchase in the game (checked 8 Dec 2026 13:48 ET, all created by 20
 | Ghost Sheet Costume | 79 R$ | 2115097406 | Lobby OUTFITTERS | Ghost Sheet costume (`ShopCatalog` item `ghost`) |
 | Malfunction Emote | 49 R$ | 2113929297 | Lobby OUTFITTERS | Malfunction emote (`ShopCatalog` item `malfunction`) |
 | Cupcake Companion | 50 R$ | 2116830417 | Lobby GLAMROCK.EXE (Glamrock Freddy) | A reusable Chica's Cupcake every night (`CupcakeService`). Live id, created 9 Dec (u87) |
+| Temu Flashlight | 89 R$ | 2118421132 | Lobby GLAMROCK.EXE (Glamrock Freddy) | Replaces the flashlight in Nights 1-3: big black lantern torch (gold light housing, red buttons, battery bars), beam ~1.5x brighter, 1.5x farther, 1.3x wider, battery 2.5x longer (u95). Key `Monetization.Passes.temu_flashlight`; check only with `Monetization.owns` |
 
 **Developer products** (can be bought again)
 | Item | Price | ID | Sold in | What it does |

@@ -68,6 +68,10 @@ end
 buildModel(isTemu())
 
 ]]
+-- Night 1/2/3 differ in a few lines: pick the variant that is present (found when applying on 10 Dec 2026)
+local function has(x) return fsrc:find(x, 1, true) ~= nil end
+local pctLine = has("	local pct = robbed and 0 or math.floor(battery * 100 + 0.5) / 100\n") and "	local pct = robbed and 0 or math.floor(battery * 100 + 0.5) / 100\n" or "	local pct = math.floor(battery * 100 + 0.5) / 100\n"   -- Night 2 has "robbed"
+local rangeOld = has("spot.Range = math.min(70, BASE_RANGE") and 70 or 80                        -- Night 2 caps at 70
 local fedits = {
 	{ "return BASE_CAPACITY * (1 + 0.25 * tier) * (1 + 0.04 * lvl)", "return BASE_CAPACITY * (1 + 0.25 * tier) * (1 + 0.04 * lvl) * (curTemu and TEMU_BATTERY or 1)" },
 	{ "	dt = math.min(dt, 0.1)\n", "	dt = math.min(dt, 0.1)\n	local wantTemu = isTemu(); if wantTemu ~= curTemu then buildModel(wantTemu) end   -- pass arrived / changed\n" },
@@ -75,8 +79,7 @@ local fedits = {
 	{ "local base = cam.CFrame * sway * grip0\n", "local base = cam.CFrame * sway * grip0 * (curTemu and TEMU_GRIP or CFrame.identity)\n" },
 	{ "	for _, g in ipairs(pieces) do", "	if body then for _, e in ipairs(extras) do e.part.CFrame = base * e.rel end end\n	for _, g in ipairs(pieces) do" },
 	{ "local muzzle = (base * CFrame.new(0, 0, -0.42)).Position", "local muzzle = (base * CFrame.new(0, 0, muzzleZ)).Position" },
-	{ "	local pct = math.floor(battery * 100 + 0.5) / 100\n", [[
-	local pct = math.floor(battery * 100 + 0.5) / 100
+	{ pctLine, pctLine .. [[
 	if curTemu then   -- Temu: five battery bars on top of the body
 		local litN, low = math.ceil(battery * 5 - 0.001), battery < 0.25
 		for i, c in pairs(cells) do
@@ -93,15 +96,25 @@ local fedits = {
 	end
 ]] },
 	{ "spot.Brightness = BASE_BRIGHTNESS * k * (tier >= 1 and 1.45 or 1) * beam", "spot.Brightness = BASE_BRIGHTNESS * k * (tier >= 1 and 1.45 or 1) * beam * (curTemu and TEMU_BRIGHT or 1)" },
-	{ "spot.Range = math.min(80, BASE_RANGE * (tier >= 1 and 1.3 or 1) * beam)", "spot.Range = math.min(curTemu and TEMU_RANGE_CAP or 80, BASE_RANGE * (tier >= 1 and 1.3 or 1) * beam * (curTemu and TEMU_RANGE or 1))" },
+	{ "spot.Range = math.min(" .. rangeOld .. ", BASE_RANGE * (tier >= 1 and 1.3 or 1) * beam)", "spot.Range = math.min(curTemu and TEMU_RANGE_CAP or " .. rangeOld .. ", BASE_RANGE * (tier >= 1 and 1.3 or 1) * beam * (curTemu and TEMU_RANGE or 1))" },
 	{ "spot.Angle = math.min(120, BASE_ANGLE * WIDE * (tier >= 1 and 1.25 or 1))", "spot.Angle = math.min(120, BASE_ANGLE * WIDE * (tier >= 1 and 1.25 or 1) * (curTemu and TEMU_ANGLE or 1))" },
-	{ "fill.Brightness = FILL * k\n", "fill.Brightness = FILL * k * (curTemu and TEMU_FILL or 1)\n	fill.Range = curTemu and 34 or 24\n" },
 }
+if has("fill.Brightness = FILL * k\n") then   -- Night 3
+	table.insert(fedits, { "fill.Brightness = FILL * k\n", "fill.Brightness = FILL * k * (curTemu and TEMU_FILL or 1)\n	fill.Range = curTemu and 34 or 24\n" })
+elseif has("fill.Brightness = (0.18 + 1.1 * ventK) * k\n") then   -- Night 2 (vent boost)
+	table.insert(fedits, { "fill.Brightness = (0.18 + 1.1 * ventK) * k\n", "fill.Brightness = (0.18 + 1.1 * ventK) * k * (curTemu and TEMU_FILL * 2 or 1)\n" })
+	table.insert(fedits, { "fill.Range = 16 - 4 * ventK\n", "fill.Range = (16 - 4 * ventK) + (curTemu and 14 or 0)\n" })
+else   -- Night 1
+	table.insert(fedits, { "fill.Brightness = 0.18 * k\n", "fill.Brightness = 0.18 * k * (curTemu and TEMU_FILL * 2 or 1)\n	fill.Range = curTemu and 30 or 16\n" })
+end
 -- first edit: replace the model block itself
 table.insert(fedits, 1, { oldBlock, newBlock })
 patch(fl, fedits, "TEMU (u95")
 
 local of = SPS:FindFirstChild("OtherFlashlights")
+local osrc = of.Source
+local rngOld = osrc:find("r.spot.Range = math.min(70,", 1, true) and 70 or 60      -- Night 2 caps at 70 and uses a 1.9 angle factor
+local angOld = osrc:find("BASE_A * 1.9 *", 1, true) and "1.9" or "1.5"
 local oedits = {
 	{ "local SCALE = 2.1 ", "local TEMU_SCALE, TEMU_B, TEMU_R, TEMU_A = 1.1, 1.5, 1.5, 1.3   -- TEMU (u95): Temu Flashlight owners, seen by teammates\nlocal Mon = require(RS:WaitForChild(\"Monetization\"))\nlocal templateTemu = RS:FindFirstChild(\"FlashlightTemplateTemu\")\nlocal SCALE = 2.1 " },
 	{ "local function build(plr)\n", "local function build(plr, temu)\n" },
@@ -136,8 +149,8 @@ local oedits = {
 	{ "(r.led:GetAttribute(\"Z\") or -0.131) * SCALE)", "(r.led:GetAttribute(\"Z\") or -0.131) * r.scale)" },
 	{ "				r.source.CFrame = grip * CFrame.new(0, 0, -0.85)\n", "				for _, e in ipairs(r.extras) do e.part.CFrame = grip * e.rel; if e.part.Name:sub(1, 5) == \"Small\" and e.part.Name:sub(1, 9) ~= \"SmallRing\" then e.part.Material = on and Enum.Material.Neon or Enum.Material.SmoothPlastic end end\n				r.source.CFrame = grip * CFrame.new(0, 0, r.muzzle)\n" },
 	{ "r.spot.Brightness = BASE_B * dim * (tier >= 1 and 1.45 or 1) * lvl", "r.spot.Brightness = BASE_B * dim * (tier >= 1 and 1.45 or 1) * lvl * (r.temu and TEMU_B or 1)" },
-	{ "r.spot.Range = math.min(60, BASE_R * (tier >= 1 and 1.3 or 1) * lvl)", "r.spot.Range = math.min(r.temu and 90 or 60, BASE_R * (tier >= 1 and 1.3 or 1) * lvl * (r.temu and TEMU_R or 1))" },
-	{ "r.spot.Angle = math.min(120, BASE_A * 1.5 * (tier >= 1 and 1.25 or 1))", "r.spot.Angle = math.min(120, BASE_A * 1.5 * (tier >= 1 and 1.25 or 1) * (r.temu and TEMU_A or 1))" },
+	{ "r.spot.Range = math.min(" .. rngOld .. ", BASE_R * (tier >= 1 and 1.3 or 1) * lvl)", "r.spot.Range = math.min(r.temu and 90 or " .. rngOld .. ", BASE_R * (tier >= 1 and 1.3 or 1) * lvl * (r.temu and TEMU_R or 1))" },
+	{ "r.spot.Angle = math.min(120, BASE_A * " .. angOld .. " * (tier >= 1 and 1.25 or 1))", "r.spot.Angle = math.min(120, BASE_A * " .. angOld .. " * (tier >= 1 and 1.25 or 1) * (r.temu and TEMU_A or 1))" },
 }
 patch(of, oedits, "TEMU (u95")
 
