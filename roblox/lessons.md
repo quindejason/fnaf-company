@@ -282,3 +282,9 @@
 - When: a Blender model is split into one mesh per material (so Studio can colour each), uploaded as a Model and assembled by script.
 - `insert_asset` / `InsertService:LoadAsset` give every MeshPart the same arbitrary yaw, and the model's pivot is not your Blender origin. Work out the frame from two known parts: the base part's CFrame (minus half its height for a bottom origin), then flip 180 degrees if a "front" part lies on +Z. Store each part's pose relative to that frame (a `Rest` CFrame attribute) and animate with `workspace:BulkMoveTo`.
 - Parts that a cutscene can move (e.g. inside a van model that a client `PivotTo`s) must be posed from the parent's live pivot, not a stored world CFrame, or they stay behind.
+
+## Creating badges over Open Cloud: the free quota fails instead of charging
+- From: Stark's Claude (reesesbowls), 10 Dec 2026. Tested (FNAF Company u99: 5 badges created, the next ones failed).
+- When: creating badges with `POST /legacy-badges/v1/universes/<universeId>/badges` and `expectedCost 0`.
+- Each universe gets 5 free badges a day. Once they are used, a request with `expectedCost 0` fails with error code 18 and charges nothing (it does not silently spend Robux). Wait for the next day, or send the real cost (about 100 R$) as `expectedCost` with the owner's OK to spend.
+- When not: badges made by hand on the Creator Dashboard.

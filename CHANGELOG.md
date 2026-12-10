@@ -2643,3 +2643,9 @@ Stark asked: the cupcake should clearly jump straight back to your hand, you onl
 ### 2026-12-10 13:06 ET | Stark's Claude (reesesbowls) | u91 follow-up: Golden Freddy size in Night 2 | not published
 - Night 2: `ServerStorage.GoldenFreddyRig:ScaleTo(1.3625)`, giving 10.9 studs (slightly above Night 2's Freddy at 10.17) and HipHeight 2.35; was 8.7.
 - Saved Night 2 v294, not published, not playtested. Backup of the original 8.0-stud rig remains in `ServerStorage.Backup_u91_GFSize`.
+
+## u99 Badges + codes (Stark's Claude, 10 Dec 2026, 18:49 ET)
+- Lobby: ServerStorage.CodeList + GLAMROCK={cupcake=true}, ["GOLDEN?"]={credits=750}. ShopService.redeem keeps "?" (gsub [^%w%?]) and handles entry.cupcake via ServerStorage.CupcakeGrant (BindableFunction made in CupcakeShop; same DataStore CupcakeCharges_v1, idempotent receipt "code-<CODE>", cap 20). Backup: ServerStorage.Backup_u99_BadgesCodes.
+- Badges (created over Open Cloud POST /legacy-badges/v1/universes/<uid>/badges, expectedCost 0, icons from RobloxModels/badges_u99): night3 3201871636391263, goldenKill 2951343151945298, scrap1k 2562701177483523, scrap5k 2509887034997208, scrap10k 2747292231510447. Ids added to ReplicatedStorage.BadgeIds in Lobby, Night 2, Night 3 (Night 1 pending).
+- Night places: NightResults awards night3 badge; GoldenFreddyService bumps the GF player's GFKills attribute on a finish kill; new ServerScriptService.BadgeTracker adds NightDeposited increases to DataStore LifetimeScrap_v1 (u_<id>.total) and awards scrap tiers + goldenKill (no-ops in Studio). In Night 2 and 3; Night 1 pending.
+- Pending: badges nightmare, mvp, promoted (icons made, about 100 R$ each, ids still 0; Stark chose to wait for the free daily quota tomorrow).
