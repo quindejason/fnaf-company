@@ -2612,3 +2612,16 @@ Stark asked: the cupcake should clearly jump straight back to your hand, you onl
 - **Not tested:** buying the pass for real; a second player seeing the Temu torch (OtherFlashlights was only read back, not watched); the battery bars over a full drain; phones; the shop card's 3D preview in the Lobby; dev menu "all passes" in a night (should work through `Passes`).
 - **Backups:** `ServerStorage.Backup_u95_TemuFlashlight` in Nights 1-3 (Flashlight, OtherFlashlights, Monetization before the change; the Lobby had no scripts changed).
 - Saved in Team Create (Lobby v441, Nights saved). Not published.
+
+### 2026-12-10 13:10 ET | Stark's Claude (Glamrock idle/talk thread) | u98 Glamrock Freddy moved next to Fazbear Outfitters, sign removed, idle + talking animation | Lobby | not published
+- Asked for (Stark): move Glamrock Freddy next to Fazbear Outfitters, fully remove the sign over his head, remove the mini Glamrock next to him, give him idle animations, and talking animations while someone has his shop menu open. Also shorter item descriptions in his shop.
+- **Moved:** `Workspace.Lobby.GlamrockShop` as one piece; Freddy's pivot (46, 0.025, 7.5) at the front-south corner of `Lobby.Outfitters`, facing the lot. Size and `GlamrockShopPrompt` unchanged. `Blocker` shrunk to his body. New invisible `KeyLight` (warm SpotLight) replaces the sign's spot rig.
+- **Removed:** SignBoard, SignTrim, SignPostL/R, SignLamp, SignLampArm, SpotPole, SpotRig.
+- **Mini Glamrock:** not in the saved place. It was a client-only test copy the Friendly Animatronic thread made during a Play session. `ReplicatedStorage.FriendlyFreddyFigure` (card preview) stays.
+- **Animation (new):** `ReplicatedStorage.GlamrockPoses` (pose numbers -> Bone.Transform), `StarterPlayerScripts.GlamrockLife` (idle: breathing, sway, weight shift, blinks, ear flicks, looks at the nearest player or around, random gestures every ~11 s, wave when someone walks up; talking: jaw in phrases, nods, 6 blended hand gestures, faces the newest customer), `ServerScriptService.GlamrockLifeServer` (RemoteEvent `LobbyRemotes.GlamrockTalk`; attributes Talkers / TalkTo / Focus / WaveAt / WaveT on GlamrockFreddy). Timing uses `workspace:GetServerTimeNow()`, so every player sees the same Freddy.
+- **CupcakeShopClient:** removed the old u87 local bone block (wrong jaw/eyelid signs, talking stopped after 1.5 s); `open()` / `close()` now fire `GlamrockTalk(true/false)` (marked u98). Nothing else in the shop changed.
+- **Descriptions:** already shortened by the Friendly Animatronic thread (Lobby v444, `GlamrockCatalog` desc = one short fun sentence; one-use / forever wording stays in the option rows). Not changed here.
+- Details, bone signs and sources: `systems/glamrock_life/`.
+- Tested: Studio Play solo (attributes, wave, talk on open, idle on close, screenshots). Not tested: two players, phones.
+- Backups: `ServerStorage.Backup_u98_GlamrockShop`, `ServerStorage.Backup_u98_CupcakeShopClient`. Saved in Team Create: Lobby v446 (move), v448 (animation). Not published.
+

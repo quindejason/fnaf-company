@@ -262,3 +262,11 @@
 - `MarketplaceService:GetDeveloperProductsAsync()` (pages) lists every developer product of the experience, so the admin list never needs editing. Use the field `ProductId` (the id ProcessReceipt gets); `DeveloperProductId` is a different, internal number for older products.
 - Always check admin rights on the server before invoking it; never expose the BindableFunction through a RemoteFunction without that check.
 - When not: if grants write purchase history you don't want polluted by fake receipts (filter "DEV-" ids there).
+
+## Procedural NPC animation on a skinned rig, the same for every player
+- From: Stark's Claude, 10 Dec 2026 (FNAF Company lobby Glamrock Freddy, u98). Tested in Studio (solo Play + edit-mode screenshots).
+- When: a static shopkeeper / lobby NPC with Bones (skinned MeshPart) should breathe, glance, gesture and talk, without uploading animation assets.
+- How: each client sets `Bone.Transform` every RenderStepped from a table of pose numbers (see FNAF Company `systems/glamrock_life/GlamrockPoses.luau`). Rotate about the NPC's own world axes (side/forward/up from its pivot) converted into the bone's rest frame: `CFrame.fromAxisAngle((bone.WorldCFrame - pos):Inverse() * worldAxis, angle)`. Blend gestures by adding weighted pose tables with smoothstep envelopes.
+- Keep it in sync without network traffic: pick every timed choice (which gesture, when to blink, where to glance) from `workspace:GetServerTimeNow()` with a deterministic hash (`frac(sin(n*12.9898+78.233)*43758.5453)`). Only real state (who is talking to him, who he looks at, when he waves) goes through server-set attributes on the model.
+- Gotchas: Studio edit mode renders `Bone.Transform`, so poses can be checked with screenshots before Play (reset them after). Measure the sign of every joint first: on this rig the jaw opens and the eyelids close with a **negative** angle about the side axis, which an earlier script had backwards (the mouth never opened). Two scripts writing the same bones fight; keep one owner.
+- When not: full-body locomotion or long authored motion (use real AnimationTracks); rigs with Motor6D limbs instead of Bones (tween `Motor6D.Transform` / C0 instead).
