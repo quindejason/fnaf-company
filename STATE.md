@@ -278,6 +278,13 @@ A donation buys nothing, but its receipt still has to be granted in `ShopService
 - Lobby, also: `Backup_u41_ShopBooths` (Outfitters and Staffing booths before they were made to look different). Later: `Backup_u42_FazPromptsTickets`, `Backup_u43_LobbyBatch3`, `Backup_u44_RecruiterAvatar`. `Backup_u45_NewCostumes` (CostumeGear and ShopCatalog before the six new costumes). `Backup_u46_LabCostumes` (EmoteLab model and EmoteLabService before the costume row). `Backup_u47_CostumeEmotes2` (EmoteLib, ShopCatalog and the EmoteLab model before the 7 new costume emotes). Next free backup number: u48.
 - u87 (9 Dec 23:55 ET): Lobby `Backup_u87_GlamrockCupcake`; Nights 1-3 `Backup_u87_Cupcake` (GameLoop, CombatClient, Monetization).
 
+## Cupcake companion trip (u94, 10 Dec 2026 12:35 ET, reesesbowls' Claude; saved in Team Create, not published)
+- How a trip plays now (Nights 1-3, `CupcakeService` + `CupcakeClient`, identical in all three): release from the hand, hops out along a path; the LAST hop lands on top of the scrap and the scrap vanishes on the spot (gold sparkle, no eating clip); a 0.2 s beat looking at its owner; straight-line hops back when nothing blocks the way (else a path, re-aimed every 7 hops); from 6-12 studs away one big jump into the hand (pink sparkle). The scrap reaches your carry slots only when it lands in your hand (server waits 1.35 s after the jump starts; the jump lands at 1.05 s).
+- First person: after the catch your cupcake stays in view for 1.6 s even if you hold something else, then tucks away.
+- Server timing uses the rig's real scale (K = Frosting width / 1.378 = 0.85) plus 0.02 s slack per hop, so clients never fall behind and skip hops.
+- New Fx messages: `hops` has a 6th arg (the item the last hop lands on), new `grabbed`; `collect` is now only sent when the item was already gone (search clip).
+- Backups `ServerStorage.Backup_u94_CupcakeHops` in Nights 1 and 2 (u87 originals; Night 3's u87 original is the same text, and in Night 3 place history before version 159).
+
 ## Cupcake companion visuals (reesesbowls' Claude, cupcake rig thread, 9 Dec 2026 21:49 ET; saved in Team Create, not published)
 - Cupcake companion: ReplicatedStorage.CupcakeCompanion (scale 0.85, ~2.15 studs tall) + ReplicatedStorage.CupcakeAnimator (revision 3) in Lobby, Night 1, Night 2 and Night 3. Docs: art/cupcake/README.md. (Updated 9 Dec 22:40 ET: bigger and faster, Night 3 installed.) Visual only: no gameplay, shop, inventory or remotes.
 - Gameplay rules Stark set (for the Glamrock shop/cupcake gameplay code, not the animator): range limit = distance from the van to the pizzeria door; target = the middle item by distance, index ceil(n/2) of the in-range items sorted nearest first (2 -> 1st, 3 -> 2nd, 4 -> 2nd).
