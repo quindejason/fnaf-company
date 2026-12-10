@@ -2531,3 +2531,31 @@ u90 (10 Dec 2026, reesesbowls) Golden Freddy revive, Nights 1-3. A new 149 R$ de
 - Move: whole GlamrockShop model moved with one transform (Freddy, Blocker, prompt, spotlight together). Freddy pivot now (0, 0.025, -9) facing +Z toward SpawnLocation (0, 0.2, 22); elevators (Queue1-6) at z -32.75, so he is about 23 studs in front of them. Size and ground position unchanged, no stand.
 - Prompt text unchanged ("Animatronic Items"). No scripts touched; CupcakeShop/CupcakeShopClient find him via Workspace.Lobby.GlamrockShop.GlamrockFreddy.
 - Backup `ServerStorage.Backup_u93_GlamrockMove`. Lobby version 436, saved in Team Create, not published. Edit-mode screenshot only, no playtest.
+
+### 2026-12-10 12:08 ET | reesesbowls' Claude (Golden Freddy button thread) | u92 Nights 1-3 | not published
+**u92: Golden Freddy revive card now shows on every death, plus a new "Become animatronic" button (149 R$, any time while alive).**
+- **Bug (reesesbowls: "the revive as animatronic button doesn't pop up when I die"):** `GoldenFreddyClient` only showed the death card when *another* player was still alive (`survivorsLeft()`). Solo, or when you were the last one down, it never appeared, while Second Shift did. It also counted teammates from the client's own copy of their characters, which can be streamed out when far away.
+- **Fix:**
+  - The card now shows on every death in a live night (not NIGHTMARE, not while already Golden Freddy).
+  - With nobody left to hunt, the button is greyed out ("NOBODY LEFT TO HUNT", "Needs a teammate still alive to hunt.") and does not prompt, so no Robux is taken for nothing.
+  - `GoldenFreddyService` publishes the survivor count as workspace attribute `GF_Survivors` (4 times a second). The client reads it instead of counting characters.
+  - New render step `GFOfferCursor` frees the mouse while the card is up. NightShop only did this for its own Second Shift card, which disappears once Second Shift was used that night.
+- **New "Become animatronic" button (label named by reesesbowls):**
+  - Right edge, 54 px above the fake-jumpscare button, same 180x46 size, gold style. Sub-line "Golden Freddy  R$149" (price read live).
+  - Shows while alive in a playing night. It is greyed out with a reason when nobody else is alive ("Needs a teammate alive") or while hiding / knocked down ("Not right now").
+  - In first person, hold ALT to click it, like the rest of the HUD.
+  - It uses the same developer product 3742256451 and the same `NightProducts` u90 grant; no new product.
+  - Server: `eligible()` now accepts alive players (not hiding, not `GF_Captive`, not `Ragdolled`). `start()` remembers whether the buyer was alive. After the character swap it destroys the old survivor body: Destroy fires no `Died`, so no ragdoll, no sellable body and no Spectating.
+  - A carried body is dropped by CombatService's GF_NoTools loop. Scrap slots clear on CharacterAdded, the same as a death.
+  - The toast reads "<name> has turned into GOLDEN FREDDY..." (alive) or "has come back as..." (dead).
+  - Still needs another survivor alive. Otherwise the purchase banks a `GoldenFreddyTokens` token, the u90 rule.
+  - When his run ends, he becomes a dead spectator until the next night, the same as the revive.
+- **Files:** `ServerScriptService.GoldenFreddyService` and `StarterPlayerScripts.GoldenFreddyClient`, every change marked `u92`, all three nights. `GoldenFreddyConfig`, `NightProducts` and every other script are unchanged. Sources: `systems/golden_freddy/`.
+  - Night 3's GoldenFreddyService was already 156 bytes different from Nights 1-2 before this change. The same 6 edits applied cleanly; the repo copy is Night 1/2's.
+- **Backups:** `ServerStorage.Backup_u92_GFButton` in each night (GoldenFreddyService, GoldenFreddyClient, GoldenFreddyConfig before the change).
+- **Tested (Studio Play, solo):**
+  - Nights 1-3: an alive player turns into Golden Freddy, the old body is gone and no second model is left, the play HUD shows and the button hides. Killing his humanoid returns the player to Spectating with the card showing "R$149" (with `GF_StudioTest` on).
+  - Night 1: solo death shows Second Shift plus the Golden Freddy card greyed "NOBODY LEFT TO HUNT", with the mouse free. The alive button shows "Needs a teammate alive" solo.
+  - No new errors in the output.
+- **Not tested:** a real purchase (Studio prompts are test purchases; not clicked), and a 2-player run where the button turns gold and the transform happens next to a teammate.
+- Saved in Team Create: Night 1 v339, Night 2 v289, Night 3 v156. Not published.

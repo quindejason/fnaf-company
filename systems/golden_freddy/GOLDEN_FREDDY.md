@@ -13,6 +13,20 @@ Saved in Team Create, not published.
   - Only he can press [F] FINISH. That plays a jumpscare, and the victim dies at 0.62 s.
 - The crew can rescue the victim. A taser, stun grenade or shovel works on him through CombatService. A stun makes him drop the victim.
 
+## u92 (10 Dec 2026): card on every death + "Become animatronic"
+
+- **Death card:** shows on every death in a live night (not NIGHTMARE).
+  - Before u92 it stayed hidden unless another player was alive, so solo players never saw it.
+  - With nobody left to hunt, its button is greyed out ("NOBODY LEFT TO HUNT") and does not prompt.
+  - The mouse is freed while it is up (render step `GFOfferCursor`).
+- **"Become animatronic" button** (label named by reesesbowls):
+  - Right edge, 54 px above the fake-jumpscare button, while alive in a playing night. Hold ALT to click in first person.
+  - It sells the same product 3742256451. The server turns the buyer into Golden Freddy where they stand and destroys the old survivor body, so there is no ragdoll, no body and no Spectating.
+  - It is greyed out when no other survivor is alive, or while hiding or knocked down.
+- **Survivor count:** the server publishes it as workspace attribute `GF_Survivors`. The client reads it rather than counting streamed characters.
+- **Purchase rule now:** dead or alive, a purchase starts him at once if someone else is alive to hunt. Otherwise it banks a token (unchanged).
+- **Backups:** `ServerStorage.Backup_u92_GFButton` in each night.
+
 ## Files (Studio, all three nights)
 
 | Instance | Role |
