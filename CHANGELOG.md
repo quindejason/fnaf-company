@@ -2460,3 +2460,10 @@ quindejason: "make night 2, 3 quotas, get rid of balloon boy in the tutorial, an
 - Living idle: breathing, saccades, blinks (some double), random beats (tilt, glance, look up, mischievous squint, servo tick, tiny bounce, look-around); calmer when held.
 - Tested in the Lobby in Play mode (all clips, travel/release/final-jump accuracy, events, screenshot strips, one recorded sequence). Not tested with the real tool/loot, two clients, phone, Night 3. Details in `art/cupcake/README.md`.
 - No existing script, tool, map or UI was changed. No backups needed (new instances only).
+
+### 2026-12-09 22:40 ET: Cupcake companion bigger and faster, installed in Night 3
+- Stark asked for a bigger, faster cupcake. Model scale 0.55 -> 0.85 (now ~1.17 x 2.15 x 1.19 studs; was ~0.76 x 1.39 x 0.77). Change is the last line of `art/cupcake/install_cupcake.luau`.
+- CupcakeAnimator module revision 3 (asset 94004309365624): new knobs `Anim.TIME_SCALE = 0.78` (hop wind-up, air time and settle x0.78; wind-up floor 0.09 s) and `Anim.HOP_LENGTH_SCALE = 1.3` (each TravelTo hop 30% longer). Arcs already scale with the model, so it also jumps higher.
+- Measured in the Lobby: 20 studs out in 6.2 s (~3.2 studs/s), back in 3.9 s (~5.1 studs/s), lands exactly on target.
+- Re-installed in Lobby (105872289367070), Night 1 (139034145196316), Night 2 (123299741456715) and installed for the first time in Night 3 (133237505331886). Each install checked game.PlaceId first. Saved in Team Create, not published.
+- API unchanged. Gameplay may need to adjust the hand offset/weld for the bigger model.

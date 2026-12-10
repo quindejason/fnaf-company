@@ -16,13 +16,13 @@ Assets (all owned by the FNAF Company group 965559933):
 | Mesh parts (FBX upload, Model) | 120050967668592 |
 | Eye texture (Image, pink iris) | 99265945849952 |
 | Candle texture (Image) | 140296011385183 |
-| CupcakeAnimator module package (Model holding the ModuleScript; re-upload a new version when the module changes) | 94004309365624 (revision 2 = current) |
+| CupcakeAnimator module package (Model holding the ModuleScript; re-upload a new version when the module changes) | 94004309365624 (revision 3 = current) |
 
-Sources: Stark's upload `chicas-cupcake.zip` (`cake.fbx` + textures). The FBX had an armature with 12 bones and all colours missing (grey). The Blender working copy split it into 9 rigid pieces by its own vertex groups (no remodelling): cup wrapper, frosting, two buck teeth (one "Mouth" piece), two eyeballs, two eyelid shells, candle stick, flame. Export: Blender scale x2, FBX `global_scale=0.01` (1 Blender unit = 1 stud), then `ScaleTo(0.55)` in Studio.
+Sources: Stark's upload `chicas-cupcake.zip` (`cake.fbx` + textures). The FBX had an armature with 12 bones and all colours missing (grey). The Blender working copy split it into 9 rigid pieces by its own vertex groups (no remodelling): cup wrapper, frosting, two buck teeth (one "Mouth" piece), two eyeballs, two eyelid shells, candle stick, flame. Export: Blender scale x2, FBX `global_scale=0.01` (1 Blender unit = 1 stud), then `ScaleTo(0.85)` in Studio (was 0.55 until 10 Dec 2026; Stark asked for a bigger cupcake).
 
 ## Rig
 ```
-CupcakeCompanion (Model, PrimaryPart = Root, scale 0.55, ~0.76 x 1.39 x 0.77 studs)
+CupcakeCompanion (Model, PrimaryPart = Root, scale 0.85, ~1.17 x 2.15 x 1.19 studs)
   Root            invisible anchored Part at the BOTTOM CENTRE of the cup; front = -Z (LookVector)
   Body (Model)
     CupcakeBase   paper cup          <- Root.BodyJoint (pivot: bottom centre)   lean, tilt, hop, squash
@@ -61,6 +61,7 @@ ctrl:Step(dt)    -- manual stepping (tests; disconnect ctrl.conn first)
 - **Same show for everyone:** pass the same `seed` (and the same start/target) on every client. All variation (hop height, timing, spins, pauses, glance side) comes from it.
 - **Durations** are returned so gameplay can wait, then call the next step. `TravelTo` returns the exact total of the plan.
 - **FinalJumpTo** with a function follows a moving hand during the flight, and after landing keeps the Root glued to that function until gameplay calls `ctrl:SetHeld(true)` (after welding it back), `ctrl:Stop()` or starts another move.
+- **Speed knobs** (module revision 3, Stark asked for faster hops): `Anim.TIME_SCALE = 0.78` multiplies every hop's wind-up, air time and settle (lower = faster; wind-up never below 0.09 s). `Anim.HOP_LENGTH_SCALE = 1.3` multiplies the length of each hop in `TravelTo` (fewer, longer hops). Hop arcs scale with the model (`k` = Frosting.Size.X / 1.378), so the bigger model also jumps higher. Measured in the Lobby: 20 studs out in 6.2 s (~3.2 studs/s incl. pauses and searches), 20 studs back in 3.9 s (~5.1 studs/s), landing error 0.000.
 - **Crossfades:** every switch blends from the exact current pose (0.06 to 0.2 s), so clips never snap or reset the pose.
 
 ### Clips (`Anim.Clips`)
@@ -97,6 +98,10 @@ ctrl:Step(dt)    -- manual stepping (tests; disconnect ctrl.conn first)
 4. Back: `TravelTo(wp, {seed, returning = true})` per waypoint toward the player.
 5. Near the player: `FinalJumpTo(function() return handCFrame end, {seed})`, then weld it to the hand and `SetHeld(true)`.
 
+Stark's target rules (10 Dec 2026, implemented by the gameplay thread, not by the animator):
+- **Range limit** = the distance from the van to the pizzeria's front door.
+- **Pick the middle item, not the closest:** sort the items in range by distance and take index `ceil(n/2)` (1 item -> 1, 2 -> 1, 3 -> 2, 4 -> 2, 5 -> 3). With an even count it takes the closer of the two middle items.
+
 ## Animation direction used
 - Anticipation before every major action: a tiny crouch, then a head tilt and/or a quick servo-fast glance, then the jump (long hops, release and final jump have the longest wind-up).
 - Animatronic touch: eye moves and small head ticks use a "servo" ease (fast, tiny overshoot, hard stop).
@@ -106,17 +111,17 @@ ctrl:Step(dt)    -- manual stepping (tests; disconnect ctrl.conn first)
 ## Installing / updating in a place
 `art/cupcake/install_cupcake.luau` rebuilds both instances from the assets above (run it in Studio's command bar or through the MCP, Edit mode; it replaces old copies). To change the animation: edit `art/cupcake/CupcakeAnimator.luau`, pack it into an .rbxmx (Folder > ModuleScript `CupcakeAnimator`), upload it as a new revision of asset 94004309365624 (Open Cloud `PATCH /assets/v1/assets/94004309365624`), then re-run the installer in every place. Or edit the ModuleScript in each place by hand.
 
-## Where it is installed (10 Dec 2026, saved in Team Create, not published)
+## Where it is installed (10 Dec 2026, revision 3 + scale 0.85 everywhere, saved in Team Create, not published)
 | Place | placeId | Status |
 |---|---|---|
 | Lobby | 105872289367070 | installed (Studio window is titled "[NIGHT 3]" but it is the Lobby) |
 | Night 1 | 139034145196316 | installed |
 | Night 2 | 123299741456715 | installed |
-| Night 3 | 133237505331886 | NOT yet: it was not open in Studio. Run the installer there. |
+| Night 3 | 133237505331886 | installed (10 Dec 2026, revision 3) |
 
 ## Tested
 - In the Lobby place (Studio, Play mode, client): every clip in `Anim.Clips` plays to the end with no errors; `TravelTo` 8 x 6 studs and back lands exactly on target; `ReleaseTo` from 3 studs up lands on target; `FinalJumpTo` a moving hand ends exactly on the hand (0.000 studs) and stays glued to it; events fire (Takeoff/Land per hop, Discover, Excited, Chomp, Gulp, Reattach, Startled).
 - Pose strips checked by screenshot: long hop (crouch, glance, lean, stretch, air, squash, rebound), discovery, collect, satisfied, startled, curious tilt, excited; eyelid angles calibrated by a sweep.
 - One full live sequence recorded (release from a moving hand, travel, discovery, collect of a test part, satisfied, return hops, final jump into the moving hand).
-- Not tested: with the real loot items or the real tool/hand weld (the gameplay thread's code), two clients side by side, a phone, Night 3.
+- Not tested: with the real loot items or the real tool/hand weld (the gameplay thread's code), two clients side by side, a phone.
 - Gotcha found: Motor6D.Transform does not move parts in Edit mode, so pose tests must run in Play (or Run) mode.

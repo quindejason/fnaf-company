@@ -65,7 +65,7 @@ local light = Instance.new("PointLight"); light.Name = "CandleLight"; light.Colo
 light.Brightness = 0.8; light.Range = 5; light.Shadows = false; light.Parent = f
 model.PrimaryPart = root
 srcRoot:Destroy()
-model:ScaleTo(0.55)
+model:ScaleTo(0.85) -- bigger (Stark, 10 Dec 2026); was 0.55
 model.Parent = RS
 local ok, A = pcall(require, mod)
 return "installed; module ok=" .. tostring(ok) .. " clips=" .. tostring(ok and #A.Clips) .. " size=" .. tostring(model:GetExtentsSize())

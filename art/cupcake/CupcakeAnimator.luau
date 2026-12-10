@@ -25,6 +25,9 @@ local TweenService = game:GetService("TweenService")
 
 local Anim = {}
 Anim.__index = Anim
+-- tuning knobs (Stark asked for a bigger, faster cupcake on 10 Dec 2026)
+Anim.TIME_SCALE = 0.78       -- multiplies hop wind-up, air time and settle (lower = faster)
+Anim.HOP_LENGTH_SCALE = 1.3  -- multiplies the length of each hop in TravelTo (fewer, longer hops)
 
 ------------------------------------------------------------------ easing
 local E = {}
@@ -535,6 +538,8 @@ local function hopParams(rng: Random, kind: string, dist: number, k: number)
 		p.land = rng:NextNumber(0.76, 0.82)
 	end
 	p.rollSide = if rng:NextNumber() < 0.5 then -1 else 1
+	-- speed pass (Stark, 10 Dec): quicker hops; the wind-up stays, just snappier
+	p.a = math.max(0.09, p.a * Anim.TIME_SCALE); p.T *= Anim.TIME_SCALE; p.settle *= Anim.TIME_SCALE
 	p.dur = p.a + p.T + p.settle
 	return p
 end
@@ -624,8 +629,8 @@ function Anim:TravelTo(target: Vector3, opts: any?)
 	local dir = if D > 1e-3 then flatD.Unit else Vector3.zero
 	local steps, total = {}, 0
 	local done = 0
-	local shortLen = function() return rng:NextNumber(2.0, 2.9) * k end
-	local longLen = function() return rng:NextNumber(4.6, 6.2) * k end
+	local shortLen = function() return rng:NextNumber(2.0, 2.9) * k * Anim.HOP_LENGTH_SCALE end
+	local longLen = function() return rng:NextNumber(4.6, 6.2) * k * Anim.HOP_LENGTH_SCALE end
 	local guard = 0
 	while D - done > 0.15 * k and guard < 200 do
 		guard += 1
