@@ -80,7 +80,7 @@ Goal: qualify for Roblox's U.S. 18+ DevEx rate (higher payout on Robux spent by 
 
 
 ## Glamrock Goods and Chica's Cupcake (u87)
-**Lobby shop.** Glamrock Freddy stands on a stage under the GLAMROCK GOODS sign, left of the spawn. Press E ("Animatronic Items") to open GLAMROCK.EXE.
+**Lobby shop.** Glamrock Freddy (about 10.17 studs tall, u91) stands on the ground, no stage, in front of the elevators at about (0, 0, -9), facing the spawn, under a Staffing-style GLAMROCK GOODS / ANIMATRONIC ITEMS sign (u93). Press E ("Animatronic Items") to open GLAMROCK.EXE.
 - Server: ServerScriptService.CupcakeShop. RemoteFunction LobbyRemotes.CupcakeShop takes "buy_credit" or "buy_pass".
   - buy_credit debits 1,000 credits with ServerStorage.CreditDebit (receipt "cupcake-<guid>"), then adds a charge to CupcakeCharges_v1. If that save fails, it refunds via CreditGrant ("refund-<receipt>"). In Studio, charges are session-only.
   - buy_pass prompts game pass 2116830417.
