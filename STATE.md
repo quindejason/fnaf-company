@@ -231,6 +231,7 @@ A donation buys nothing, but its receipt still has to be granted in `ShopService
 - **Not yet playtested:** see TODO.md, Partly done / blocked.
 
 ## Hazards / do-not-change
+- **Player characters: R15 only** (quindejason, 9 Dec 2026), so the game can qualify for Roblox's higher U.S. 18+ DevEx rate. Set Avatar Settings to R15 Only in all four places; players must never spawn as or switch to R6; animation packs on players must be R15. Custom player characters (e.g. playing as an animatronic) must meet Roblox's rig rules in GAME_GUIDE.md section 5. AI animatronics (NPCs) are not affected. Studio: **set to R15 Only** (quindejason, 9 Dec 2026 09:57 ET).
 - `workspace` attribute `DevTouchUI` (all places) forces the phone layout in Studio for testing. Never leave it set when saving or publishing, or PC players get the phone HUD.
 - Night phone buttons are placed by `ReplicatedStorage.TouchLayout` (one copy in each night place). A new phone button should get a slot there instead of its own position, or it will land on the others.
 - Credits go through the safe ledger. Don't grant or spend credits any other way.
