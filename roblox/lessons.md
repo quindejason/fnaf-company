@@ -254,3 +254,11 @@
 - The call is refused ("no permission to load asset") for everyone except the mesh's owner, so the owner sees the edit and nobody else does. Hard to spot, because the owner is usually the one testing.
 - Workaround with no upload: in Studio, as the owner, load the mesh, apply the edit, and bake the result into a ModuleScript (vertex position, UV, normal, triangles). At runtime build it with `AssetService:CreateEditableMesh({})` (no asset, so no permission check), then `CreateMeshPartAsync(Content.fromObject(em))` and `part:ApplyMesh(new)`, and put the old `TextureContent` back. Keep every vertex, even unused ones, so the mesh's bounds and `MeshSize` match the original and the part's scale doesn't change.
 - When not: big meshes (the data is about 75 bytes of text per vertex), or when you can re-upload the mesh under the group instead.
+
+## Free dev grants of developer products: reuse ProcessReceipt, list products live
+- From: Stark's Claude, 10 Dec 2026. Tested in FNAF Company Studio (solo Play).
+- When: admins / devs need to give themselves a developer product's effect without paying, in a place that has one ProcessReceipt.
+- `MarketplaceService.ProcessReceipt` is write-only (you can't read the callback back), so define it as a named local function, assign it, and also bind it to a server-only `ServerStorage` BindableFunction. The admin command builds a fake receipt (`PlayerId`, `ProductId`, a unique `PurchaseId` such as "DEV-" .. GUID, `CurrencySpent = 0`) and invokes that. The grant then runs the exact purchase code, forwards included; the idempotency table still works because the id is unique.
+- `MarketplaceService:GetDeveloperProductsAsync()` (pages) lists every developer product of the experience, so the admin list never needs editing. Use the field `ProductId` (the id ProcessReceipt gets); `DeveloperProductId` is a different, internal number for older products.
+- Always check admin rights on the server before invoking it; never expose the BindableFunction through a RemoteFunction without that check.
+- When not: if grants write purchase history you don't want polluted by fake receipts (filter "DEV-" ids there).

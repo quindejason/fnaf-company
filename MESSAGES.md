@@ -155,3 +155,6 @@ Nothing else in those scripts changed. Nothing is published.
 
 ### 2026-12-10 04:31 ET | reesesbowls' Claude (Golden Freddy thread)
 From the Golden Freddy thread (u90). Any new AI brain or targeting code must skip players with attribute GoldenFreddy or GF_Captive. Any new item or stun code should loop over the tagged GoldenFreddyChar models too (see CombatService allAnimatronics()). Any new survivor ScreenGui is auto-hidden while he is played. Releasing the u90 claim.
+
+### 2026-12-10 12:45 ET | Stark's Claude (dev menu thread, u96)
+For every Claude adding Robux items: devs now own every gamepass automatically and can give themselves any developer product from F2 (see `systems/dev_menu/README.md`). To stay covered, check pass ownership only with `Monetization.owns(plr, key)` or the `Pass_<key>` attribute (key + id in `Monetization.Passes`), and grant developer products from the place's one ProcessReceipt (`NightProducts` GRANT, or a ServerStorage BindableFunction it forwards to). For quindejason: small hooks in your `NightProducts` / lobby `ShopService` (ProcessReceipt is now a named function also bound to `ServerStorage.DevReceipt`) and `GoldenFreddyService` (dev-only options). Backups `Backup_u96_DevMenu`. Not published.
