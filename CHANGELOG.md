@@ -2627,3 +2627,7 @@ Stark asked: the cupcake should clearly jump straight back to your hand, you onl
 - Not tested: a real purchase, 2+ players, a live turret shot at a real animatronic in Nights 1-2, phones. The inventory slot still shows the yellow taser picture for Infinite Taser owners.
 - Shop blurbs: Stark wants one short fun line with no numbers; the catalog text (GlamrockCatalog, u97) follows that, the numbers above are only for Claudes.
 - Saved in Team Create: Night 1 v343, Night 2 v292, Night 3 v167, Lobby v445 (Monetization keys only; models were already there). Not published. Details and sources: `systems/taser_items/`.
+
+### 2026-12-10 13:06 ET | Stark's Claude (reesesbowls) | u91 follow-up: Golden Freddy size in Night 2 | not published
+- Night 2: `ServerStorage.GoldenFreddyRig:ScaleTo(1.3625)`, giving 10.9 studs (slightly above Night 2's Freddy at 10.17) and HipHeight 2.35; was 8.7.
+- Saved Night 2 v294, not published, not playtested. Backup of the original 8.0-stud rig remains in `ServerStorage.Backup_u91_GFSize`.
