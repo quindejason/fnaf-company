@@ -64,3 +64,14 @@ _To be written: night/shift structure, enemies, cameras/doors/power, progression
 - Place ID / universe ID: _not recorded yet_
 - Team Create: _unknown_
 
+### Avatar rule: R15 only, for the 18+ DevEx rate (quindejason, 9 Dec 2026)
+Goal: qualify for Roblox's U.S. 18+ DevEx rate (higher payout on Robux spent by age-verified U.S. adults; Roblox started it 8 Jun 2026). Source: create.roblox.com/docs/production/monetization/18-plus-devex-rate. reesesbowls (10 Dec 2026): "its very important that everything follows the devex 18+rate rules".
+- How: Game Settings > Avatar > set the avatar type to **R15 Only**, in Lobby, Night 1, Night 2 and Night 3. If a player can spawn as or switch to R6 at any point during active playtime, the game does not qualify. Mixed R15/R6 games do not qualify either.
+- Player characters must be one of these 100% of active playtime: a normal R15 avatar, a custom human-form character, or a custom non-human character.
+- Animation packs on player characters must be R15, not R6.
+- Custom human-form player characters need about 1 head, 2 arms, 2 legs; 12 limb parts or joints split evenly across limbs; a torso of at least 2 parts or joints; full bipedal motion with each joint moving separately (Roblox's FAQ also accepts 15 or more parts or joints). Custom non-human player characters are also allowed.
+- NPCs (the AI animatronics, shopkeepers, stand avatars, Emote Lab dummies) are not checked, so they can use any rig.
+- Only Robux from developer products, passes, subscriptions and private servers count, and everything must follow Roblox's Terms of Use and Community Standards. Roblox re-checks games in the background and removes eligibility if a game stops qualifying.
+- Never add R6 code to this game. `roblox/lessons.md` has R6 lessons from The Awakening (`lesson-r6-combat-u47`, `lesson-r6-motion-u48`): they do not apply here.
+- Status: set to R15 Only in Studio (quindejason, 9 Dec 2026 09:57 ET). Any new place must also be set to R15 Only.
+

@@ -2443,3 +2443,9 @@ quindejason: "make night 2, 3 quotas, get rid of balloon boy in the tutorial, an
 - `MonetizationService` (Nights 1-3), in `added`: before the real pass checks, reads `AdminPasses_v1` (`u<userId>` { passes = { key = true } }) and sets `Pass_<key>` for every Monetization pass key in it, so a given VIP / Bigger Backpack / beam / uniform works in the night and the saved beam / uniform re-equips. Skipped in Studio (the lobby never writes it there).
 - Backups: `ServerStorage.Backup_u75_AdminPassesNights` in each night. Tested: compiles in all three; Night 1 Play starts with no MonetizationService errors. The live path (a real given pass) needs the published game.
 - Published: no. Saved: Night 1 v316, Night 2 v267, Night 3 v122.
+
+### 2026-12-09 21:15 ET | reesesbowls' Claude | R15-only avatar rule copied in from the old folder
+- Asked for (reesesbowls): copy the R15 Only / 18+ DevEx notes into this repo; "its very important that everything follows the devex 18+rate rules".
+- Why: on 9 Dec (09:55 and 09:58 ET) quindejason's Claude recorded the R15-only rule and that quindejason set Avatar Settings to R15 Only, but wrote it to the old copy in bradyf81/the-awakening (`games/fnaf-company/`), not here. This repo is the main one; that folder has been stale since the 6 Dec move.
+- Changed: GAME_GUIDE.md section 5 has the rule, how to set it and the full player-character requirements from Roblox's 18+ DevEx page; STATE.md "Hazards / do-not-change" has the R15-only line. Docs only; Studio not opened. Not checked here: that all four places really show R15 Only.
+- Published: no.
