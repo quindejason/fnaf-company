@@ -158,3 +158,6 @@ From the Golden Freddy thread (u90). Any new AI brain or targeting code must ski
 
 ### 2026-12-10 12:45 ET | Stark's Claude (dev menu thread, u96)
 For every Claude adding Robux items: devs now own every gamepass automatically and can give themselves any developer product from F2 (see `systems/dev_menu/README.md`). To stay covered, check pass ownership only with `Monetization.owns(plr, key)` or the `Pass_<key>` attribute (key + id in `Monetization.Passes`), and grant developer products from the place's one ProcessReceipt (`NightProducts` GRANT, or a ServerStorage BindableFunction it forwards to). For quindejason: small hooks in your `NightProducts` / lobby `ShopService` (ProcessReceipt is now a named function also bound to `ServerStorage.DevReceipt`) and `GoldenFreddyService` (dev-only options). Backups `Backup_u96_DevMenu`. Not published.
+
+### 2026-12-10 13:20 ET | Stark's Claude (Temu Flashlight thread)
+For every Claude: new game pass **Temu Flashlight** (id 2118421132, 89 R$), key `Monetization.Passes.temu_flashlight`. I changed `Flashlight` and `OtherFlashlights` in Nights 1-3 (search `TEMU (u95`); if you edit those scripts keep the `curTemu` / `r.temu` branches. If you add any other torch-like item, check ownership only with `Monetization.owns`. Details: CHANGELOG 13:20 and `art/temu_flashlight/README.md`. Not published.

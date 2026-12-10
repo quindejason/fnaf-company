@@ -34,6 +34,9 @@ Every Robux purchase in the game (checked 8 Dec 2026 13:48 ET, all created by 20
 | Ghost Sheet Costume | 79 R$ | 2115097406 | Lobby OUTFITTERS | Ghost Sheet costume (`ShopCatalog` item `ghost`) |
 | Malfunction Emote | 49 R$ | 2113929297 | Lobby OUTFITTERS | Malfunction emote (`ShopCatalog` item `malfunction`) |
 | Cupcake Companion | 50 R$ | 2116830417 | Lobby GLAMROCK.EXE (Glamrock Freddy) | A reusable Chica's Cupcake every night (`CupcakeService`). Live id, created 9 Dec (u87) |
+| Temu Flashlight | 89 R$ | 2118421132 | Lobby GLAMROCK.EXE (Glamrock Freddy) | Replaces the flashlight in Nights 1-3: big black lantern torch (gold light housing, red buttons, battery bars), beam ~1.5x brighter, 1.5x farther, 1.3x wider, battery 2.5x longer (u95). Key `Monetization.Passes.temu_flashlight`; check only with `Monetization.owns` |
+| Taser Turret | 149 R$ | 2117467137 | Lobby GLAMROCK.EXE (Glamrock Freddy) | Nights 1-3: while anyone in the server owns it, an auto turret on the van roof (top-left of the cargo opening) zaps the nearest visible animatronic within 34 studs: 4 s stun, 9 s between shots, same target ignored 14 s (u95, `TaserTurretService` / `TaserTurretClient`, `systems/taser_items/`). Key `Monetization.Passes.taser_turret` |
+| Infinite Taser | 99 R$ | 2116507116 | Lobby GLAMROCK.EXE (Glamrock Freddy) | Nights 1-3: sci-fi taser that never runs out, one shot every 7 s (server-side per UserId, `InfTaserReadyAt`), cooldown panel while drawn (u95 hooks in `CombatService` / `CombatClient`, `InfiniteTaserService` / `InfiniteTaserClient`). Key `Monetization.Passes.inf_taser` |
 
 **Developer products** (can be bought again)
 | Item | Price | ID | Sold in | What it does |
@@ -205,7 +208,7 @@ A donation buys nothing, but its receipt still has to be granted in `ShopService
 - Redesign the lobby as a realistic, scary horror parking lot and change the lobby music to match. Look decided 4 Dec 2026 11:10: foggy night, mostly dark with flickering streetlights, abandoned cars, broken signs, pizzeria in the background, creepy drone plus a slow unsettling tune. See ART_DIRECTION.md.
 
 ## In progress / waiting
-- 10 Dec 12:00 ET (Lobby v436, not published): Lobby GlamrockShop is at (0, 0, -9) in front of the elevators, Staffing-style sign (u93).
+- 10 Dec 13:10 ET (Lobby v448, not published): Lobby GlamrockShop stands next to Fazbear Outfitters, Freddy pivot (46, 0, 7.5), no sign (u98). He has idle and talking animation (talks while anyone has GLAMROCK.EXE open), shared for all players: `GlamrockLife` / `GlamrockLifeServer` / `GlamrockPoses`, see `systems/glamrock_life/README.md`. Replaces the u93 position and sign.
 - Golden Freddy revive (u90): live in Studio on Nights 1-3, saved and not published. A 2-player grab/finish test is still to do. See `systems/golden_freddy/GOLDEN_FREDDY.md`.
 - Dev menu u96 (10 Dec, Stark; Lobby v437, Nights v341 / v291 / v162; not published): devs (DevTools `isDev`) own every gamepass automatically (every `Monetization.Passes` key; Lobby also keycard + Robux costumes / emotes), F2 can turn a dev into Golden Freddy in any night (solo too) and back, and F2 lists every developer product live and grants it free through the place's own ProcessReceipt (`ServerStorage.DevReceipt`). New passes / products are covered automatically. See `systems/dev_menu/README.md`.
 - Golden Freddy u92 (10 Dec): the death card shows on every death (greyed out when nobody is left to hunt); new "Become animatronic" button buys the same 149 R$ product while alive and turns you into him on the spot. Server publishes workspace `GF_Survivors`. Saved Nights 1-3 (v339 / v289 / v156), not published. A 2-player test of the alive button is still to do.
