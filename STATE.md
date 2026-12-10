@@ -15,7 +15,7 @@ Multiplayer FNAF-style game with four places: Lobby, Night 1, Night 2, Night 3. 
 - **Purple guitar (code GUITAR, 5 Dec 2026):** Lobby and Night 1 have `GuitarService` + `GuitarClient` + `ServerStorage.PurpleGuitar`. Blender mesh (asset 113196156581563). T swaps it in (lobby: with the torch; nights: shovel/taser/guitar cycle), no button; click swings and knocks other players back (no damage, never animatronics, not in elevators tagged `NoWhack`). Night 2 has it too (5 Dec 23:12 ET, version 184); Night 3 still needs it. Code BETA gives 500 CR.
 
 ## Roblox store items
-Every Robux purchase in the game (checked 8 Dec 2026 13:48 ET, all created by 20:53 ET: ids from the scripts, names and prices read live from Roblox). Passes belong to the group Animatronic Co. Ids live in `ReplicatedStorage.Monetization` (all four places, identical), `PlaceConfig.SHOP`, `RewardsConfig.PRODUCTS`, `ShopCatalog` and `DonationConfig`. One `ProcessReceipt` per place: lobby `ShopService` (forwards to Rewards, then Store), nights `NightProducts`.
+Every Robux purchase in the game (checked 8 Dec 2026 13:48 ET, all created by 20:53 ET: ids from the scripts, names and prices read live from Roblox). Passes belong to the group Animatronic Co. Ids live in `ReplicatedStorage.Monetization` (all four places, identical), `PlaceConfig.SHOP`, `RewardsConfig.PRODUCTS`, `ShopCatalog`, `DonationConfig` and `PrankConfig`. One `ProcessReceipt` per place: lobby `ShopService` (forwards to Rewards, then Store, then PrankReceipt), nights `NightProducts`.
 
 **Game passes** (bought once, kept forever)
 | Item | Price | ID | Sold in | What it does |
@@ -48,6 +48,8 @@ Every Robux purchase in the game (checked 8 Dec 2026 13:48 ET, all created by 20
 | Skip All Rewards | 99 R$ | 3740945674 | Lobby REWARDS.EXE | Unlock every playtime reward left today |
 | Team Revive (2 down) | 40 R$ | 3741838518 | Nights (NightShop) | Team revive when 2 are down |
 | Team Revive (3 down) | 55 R$ | 3741838526 | Nights (NightShop) | Team revive when 3 are down (4+ uses Team Revive 75 R$) |
+| Fake Jumpscare Teammates | 25 R$ | 3742291707 | Nights 1-3 (button, right edge) | Plays a fake Freddy jumpscare to everyone else in the night, dead/spectating too. Cosmetic |
+| Jumpscare Lobby | 49 R$ | 3742291736 | Lobby (button, right edge) | Plays a fake Freddy jumpscare to everyone else in the Lobby server. Cosmetic |
 | Role Reroll | 199 R$ | 3741838509 | Lobby role shop | New 3 roles now (1 free reroll a day) |
 | Tip: Spare Change | 5 R$ | 3741834937 | Lobby tip jar | Donation, buys nothing |
 | Tip: Pizza Slice | 25 R$ | 3741834979 | Lobby tip jar | Donation |

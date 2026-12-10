@@ -2467,3 +2467,13 @@ quindejason: "make night 2, 3 quotas, get rid of balloon boy in the tutorial, an
 - Measured in the Lobby: 20 studs out in 6.2 s (~3.2 studs/s), back in 3.9 s (~5.1 studs/s), lands exactly on target.
 - Re-installed in Lobby (105872289367070), Night 1 (139034145196316), Night 2 (123299741456715) and installed for the first time in Night 3 (133237505331886). Each install checked game.PlaceId first. Saved in Team Create, not published.
 - API unchanged. Gameplay may need to adjust the hand offset/weld for the bigger model.
+
+### 2026-12-09 23:59 ET | reesesbowls' Claude (fake jumpscare thread) | Lobby + Nights 1-3 | not published
+**Fake jumpscare products (u88)** (asked by Stark/reesesbowls: "Fake jumpscare teamates, 25 robux and Jumpscare lobby for 49 robux ... it should just play the freddy jumpscare to all of your teamates, even the dead ones ... it doesnt actually kill them").
+- Created 2 developer products on the universe via Open Cloud: **Fake Jumpscare Teammates** 25 R$ (id 3742291707, sold in Nights 1-3) and **Jumpscare Lobby** 49 R$ (id 3742291736, sold in the Lobby). Repeatable, cosmetic only.
+- New instances in every place: `ReplicatedStorage.PrankConfig` (ids/prices), `ReplicatedStorage.PrankFreddy` (anchored copy of Night 1's Freddy meshes, built with CreateMeshPartAsync), `ServerScriptService.PrankJumpscare` (makes RemoteEvent `ReplicatedStorage.PrankJumpscare` + BindableFunction `ServerStorage.PrankReceipt`), `StarterPlayerScripts.PrankJumpscareClient` (always-visible buy button on the right edge, greyed out when alone; the scare: Freddy's face full screen in a ViewportFrame with jaw snapping + FNAF 1 scream, then static, then "<buyer> pranked you! It was a FAKE jumpscare.").
+- Receipt hooks (only edits to existing scripts): Lobby `ShopService.ProcessReceipt` forwards unknown ids to `PrankReceipt` after StoreReceipt; Nights `NightProducts.ProcessReceipt` asks `PrankReceipt` when an id has no local grant. Idempotent per PurchaseId. The client can't trigger a scare; only a real receipt can.
+- Victims: everyone in the server except the buyer, including dead/spectating players. Never touches camera, character, health or round state. Waits for a real jumpscare to finish first.
+- Backups: `ServerStorage.Backup_u88_PrankJumpscare` (ShopService in Lobby, NightProducts in each night).
+- Tested in Studio Play solo (Lobby, Night 2): receipt grant / duplicate / foreign id, scare visuals, button placement. Not tested: real purchase (needs publish), 2 clients, phones. Sources and details: `systems/prank_jumpscare/README.md`.
+- Saved: Lobby v432, Night 1 v331, Night 2 v280, Night 3 (see below). Published: no.
