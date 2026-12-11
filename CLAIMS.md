@@ -120,3 +120,4 @@
 | 2026-12-11 00:53 | quindejason's Claude (u107 Glamrock layout) | Lobby: `GlamrockShop` as a whole (shift right, turn ~18 deg toward the leaderboards), `ShopSign` (smaller, same facing, no clipping), `Pedestal.Disco` (remove the mirror ball), `GlamrockPedestalFx` (no ball) | done 01:00 (Lobby, saved) |
 | 2026-12-11 00:56 | quindejason's Claude (u107b sign spot) | Lobby: `GlamrockShop.ShopSign` position only (out of the path to Fazbear Outfitters) | done 01:04 (Lobby, saved; also removed his TalkBubble) |
 | 2026-12-11 01:00 | quindejason's Claude (u107c sign in front) | Lobby: `GlamrockShop.ShopSign` only (small leaning sign in front of him, Outfitters wood/font) | done 01:08 (Lobby, saved) |
+| 2026-12-11 01:12 | quindejason's Claude (u108 revive splash) | Nights 1-3: `ReviveWindow` (big REVIVE? splash with SECOND SHIFT / REVIVE AS ANIMATRONIC and a 5 s drain bar on death, then the side REVIVE.EXE). Purchase code and prices untouched | in progress |
