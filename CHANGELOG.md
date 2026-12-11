@@ -2843,3 +2843,10 @@ Asked by quindejason: the sign must not clip into the pedestal; remove the ball 
   - Checks: no clipping (`GetPartsInPart`); none of 10 waist-height walking lines from the plaza to the Outfitters counter or the bench crosses it.
 - quindejason: "remove the come talk to me". The `TalkBubble` BillboardGui is deleted. `GlamrockPedestalFx` only looks it up with FindFirstChild, so nothing breaks. The old bubble is in `ServerStorage.Backup_u107_GlamrockShop`.
 - Screenshot: `progress/2026-12-11_u107b_sign_moved_no_bubble.jpg`. Nothing published.
+
+### 2026-12-11 01:08 ET | quindejason's Claude | u107c GLAMROCK GOODS sign back in front of him, small | Lobby | not published
+- quindejason: put the sign in front of him, built like the small leaning sign from right after the spotlight went in (u104), keeping the shop signs' wood and font, but not big.
+- `GlamrockShop.ShopSign` is now that small floor sign: a WoodPlanks board 5.2 x 1.6 (70,54,40) with a Wood trim (40,32,26), leaning back 12 degrees on two short CorrodedMetal legs, centre 1.75 studs up. Press Start 2P, TextScaled: cream "GLAMROCK GOODS" over gold "ITEMS · TALK TO FREDDY" (SurfaceGui LightInfluence 0.3, Brightness 1.2). No posts, no lamp.
+- It stands in front of him beside the step, on the side away from the Outfitters, facing the way he does (board at 32.1, 4.3).
+- Checks: no clipping (the first spot touched the step, so it moved out 1.2 studs); the lane straight in front of the step is free; none of the walking lines to the Outfitters counter cross it.
+- Screenshot: `progress/2026-12-11_u107c_sign_in_front.jpg`. Nothing published.
