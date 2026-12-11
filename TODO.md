@@ -26,6 +26,8 @@ Add a line under **Open**. Plain words are fine; no format needed. Helpful: wher
 
 
 ## Partly done / blocked
+- [ ] Golden Freddy revive only, mouse lock and clear controls, faster, nothing in his hands, keep holding the body until a key drops it, jumpscare volume like Freddy's; death screen in FAZ-OS style; Jumpscare Teammates moved to the terminal as a Freddy mask; Lobby FAZ-OS jumpscare button; Robux items always visible in the terminal (quindejason, 10 Dec 2026)
+  - 2026-12-10 20:10 ET, quindejason's Claude: done in Night 1 (v358) and Night 3 (v176), not published; see CHANGELOG u100. Still to do: Night 2 and the Lobby (Studio windows not reachable), a 2-player test (grab, kill, body, drop, mask scare), phones, sound by ear.
 - [ ] Lobby shop: role shop, costume shop and emote shop in one shop, opened with E at a shopkeeper; player on a blue grid on the left, shop menu with tabs and items on the right (quindejason, 5 Dec 2026)
   - 2026-12-05 19:03 ET, quindejason's Claude: built as FAZBEAR OUTFITTERS in the east strip (Lobby version 307, not published). Tested solo in Studio: buying, equipping, previews, outfit switching, G emote. Still to do: role perks in each night place; credit costumes in the nights; turn on `LIVE_SPEND` in ShopService once the nights apply a negative `pending`; create the Breakdown emote game pass; test live, with 2 players and on a phone. See CHANGELOG.
    - 2026-12-05 19:39 ET, quindejason's Claude: emotes are now our own (EmoteLib) plus a costume emote per costume; new costumes Welder, Hazmat Crew, Night Vision Kit, Ghost Sheet (Lobby version 311). Still to do: game passes for Malfunction (49 R$) and Ghost Sheet (79 R$); test with 2 players and on a phone; a phone emote button.

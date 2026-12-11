@@ -1,4 +1,4 @@
-# Current state (as of 6 Dec 2026, 08:18 ET)
+# Current state (as of 10 Dec 2026, 20:10 ET)
 
 ## Game
 Multiplayer FNAF-style game with four places: Lobby, Night 1, Night 2, Night 3. Players earn scrap toward a nightly quota, deposit it for credits (CR), and spend credits on items, perks and cosmetics.
@@ -52,9 +52,9 @@ Every Robux purchase in the game (checked 8 Dec 2026 13:48 ET, all created by 20
 | Skip All Rewards | 99 R$ | 3740945674 | Lobby REWARDS.EXE | Unlock every playtime reward left today |
 | Team Revive (2 down) | 40 R$ | 3741838518 | Nights (NightShop) | Team revive when 2 are down |
 | Team Revive (3 down) | 55 R$ | 3741838526 | Nights (NightShop) | Team revive when 3 are down (4+ uses Team Revive 75 R$) |
-| Revive as Golden Freddy | 149 R$ | 3742256451 | Nights 1-3 (death screen, under Second Shift; and the "Become animatronic" button while alive, u92) | Become a player-controlled Golden Freddy in the current night (u90; alive too since u92) |
-| Fake Jumpscare Teammates | 25 R$ | 3742291707 | Nights 1-3 (button, right edge) | Plays a fake Freddy jumpscare to everyone else in the night, dead/spectating too. Cosmetic |
-| Jumpscare Lobby | 49 R$ | 3742291736 | Lobby (button, right edge) | Plays a fake Freddy jumpscare to everyone else in the Lobby server. Cosmetic |
+| Revive as Golden Freddy | 149 R$ | 3742256451 | Nights 1-3: REVIVE.EXE on the death screen (u100; the "Become animatronic" button while alive is gone in Nights 1 and 3) | Come back as a player-controlled Golden Freddy in the current night (u90). Revive only since u100 (Nights 1 and 3; Night 2 still has the u92 alive button) |
+| Fake Jumpscare Teammates ("Jumpscare Teammates") | 25 R$ | 3742291707 | Nights 1 and 3: first card on every SUPPLY.EXE tab (u100). Night 2: still the right-edge button | u100: gives a saved Freddy mask (`Tool_freddymask`, DataStore `FreddyMasks_v1`); hold it and left click to scare everyone else in the night, dead too. Cosmetic |
+| Jumpscare Lobby | 49 R$ | 3742291736 | Lobby (button, right edge; u100 FAZ-OS version written but the Lobby is not updated yet) | Plays a fake Freddy jumpscare to everyone else in the Lobby server. Cosmetic |
 | Role Reroll | 199 R$ | 3741838509 | Lobby role shop | New 3 roles now (1 free reroll a day) |
 | Tip: Spare Change | 5 R$ | 3741834937 | Lobby tip jar | Donation, buys nothing |
 | Tip: Pizza Slice | 25 R$ | 3741834979 | Lobby tip jar | Donation |
@@ -282,6 +282,15 @@ A donation buys nothing, but its receipt still has to be granted in `ShopService
 - Lobby, also: `Backup_u40_XmasLights` (Winter.Lights and Winter.XmasTrees switched off and dulled, before they were lit again).
 - Lobby, also: `Backup_u41_ShopBooths` (Outfitters and Staffing booths before they were made to look different). Later: `Backup_u42_FazPromptsTickets`, `Backup_u43_LobbyBatch3`, `Backup_u44_RecruiterAvatar`. `Backup_u45_NewCostumes` (CostumeGear and ShopCatalog before the six new costumes). `Backup_u46_LabCostumes` (EmoteLab model and EmoteLabService before the costume row). `Backup_u47_CostumeEmotes2` (EmoteLib, ShopCatalog and the EmoteLab model before the 7 new costume emotes). Next free backup number: u48.
 - u87 (9 Dec 23:55 ET): Lobby `Backup_u87_GlamrockCupcake`; Nights 1-3 `Backup_u87_Cupcake` (GameLoop, CombatClient, Monetization).
+
+## Golden Freddy rework, death screen, Freddy mask (u100, 10 Dec 2026 20:10 ET, quindejason's Claude; Night 1 v358, Night 3 v176, saved in Team Create, not published)
+- **Golden Freddy:** revive only (no alive button); his own camera with the mouse locked (ALT frees it); nothing in his hands and no survivor lights; a dim light only he sees; FAZ-OS controls (GOLDEN.EXE key chips, a prompt under the crosshair, the HUNT.EXE help card, H to show it); walk 11 / sprint 22 for about 6.5 s; faster grab; after FINISH he keeps holding the limp body until G drops it; jumpscare as loud as Freddy's (0.5). Details: `systems/golden_freddy/GOLDEN_FREDDY.md` (u100).
+- **Death screen:** a small REVIVE.EXE on the right (Second Shift, Team Revive, Golden Freddy) replaces the two big cards in the middle of the screen. The spectate bar is SPECTATE.EXE and the F stamp sits beside it. Details: `systems/death_screen/README.md`.
+- **Freddy mask:** "Jumpscare Teammates" is bought at SUPPLY.EXE (the first card on every tab, because Robux items must always be visible) and gives a saved Freddy mask; left click with it = everyone else in the night is jumpscared. Lobby: FAZ-OS "JUMPSCARE LOBBY" button (written, Lobby not updated). Details: `systems/prank_jumpscare/README.md` (u100).
+- **Not done:** **Night 2 and the Lobby** (their Studio windows were not reachable). Night 1's new scripts are stored in DataStore `u100_transfer_tmp`, key `n1_scripts`, so they can be copied in one step; see MESSAGES 10 Dec 20:10 ET.
+- **Not tested:** two players (grab, kill, holding the body, the victim's view, the mask scaring someone), the held mask in first person, phones, real purchases.
+- **Backups:** `ServerStorage.Backup_u100_GFPrank` in Nights 1 and 3.
+- **Test leftover:** the tests granted 1 Freddy mask to VividSwordXD in `FreddyMasks_v1` (a dev receipt, no Robux).
 
 ## Friendly Animatronic / Glamrock Freddy companion (u97, 10 Dec 2026 18:49 ET, reesesbowls' Claude; saved in Team Create, not published)
 - **Product:** 3742605118, 80 R$, Lobby GLAMROCK.EXE. One saved action figure per purchase; one is used per set-down in Nights 1-3.

@@ -2678,3 +2678,21 @@ Stark asked: the cupcake should clearly jump straight back to your hand, you onl
   - two real players at once;
   - the goodbye at the end of the night.
 - **Saved (not published):** Night 1 v346 then v349-350, Night 2 v298 then v301-303, Night 3 v169 then v172-174, Lobby v443-445.
+
+### 2026-12-10 20:10 ET | quindejason's Claude | u100 Golden Freddy rework, death screen, Freddy mask | Night 1 v358, Night 3 v176 | not published
+quindejason asked for these changes.
+- **Golden Freddy, revive only.** The "Become animatronic" button while alive is removed (GoldenFreddyClient). GoldenFreddyService `eligible()` refuses living players unless the dev menu asks; a purchase while alive is a token, used on death.
+- **Golden Freddy camera.** quindejason: "it doesn't lock ur mouse and its very glitchy and you can't look around properly". After the revive, Spectate had left the camera Classic / Scriptable with a free cursor, and the old render step fed its own bob and shake back into the look direction. Now GoldenFreddyClient keeps the yaw and pitch itself (Scriptable camera, mouse locked every frame at Last+60, ALT frees it, right stick and touch drag). It also adds a dim light only he can see.
+- **Controls made clear (FAZ-OS):** GOLDEN.EXE stamina bar and key chips that light up when usable, a big prompt under the crosshair, a status pill, a crosshair dot, and the HUNT.EXE help card for about 12 s (H toggles it). Phones get FAZ-OS amber keys.
+- **Speed:** walk 7 -> 11, sprint 19 -> 22, sprint time 2.8 -> about 6.5 s, carrying 6 -> 10, turning 200/300 -> 360/420, grab range 6.5 -> 7.5, cone 0.35 -> 0.2, grab 1.3 -> 0.8 s (the animator's grab is scaled to it), cooldown 1.5 -> 1.0.
+- **Nothing in his hands:** camera viewmodels and their lights are hidden while he is played (the torch's is a Folder, which the old code missed). The taser's PointLight was still lit. CombatClient keeps empty hands and refuses clicks; OtherFlashlights shows no torch on him.
+- **Kill and body:** FINISH kills the victim, who spectates like after any death, but he keeps holding the limp, ragdolled body. It doesn't collide, its CarryPrompt is off and it stays owned by him. G / pad B / DROP lays it down as a normal carryable body; G also sets down a living victim unhurt. A stun, a knockout or the end of his run drops it too.
+- **Jumpscare volume:** the victim's was 0.9 and never cut; now 0.5, 2D, cut at 2.55 s, the same as `Audio`'s Freddy jumpscare. Everyone else hears 3D at 0.5 (was 0.6).
+- **Death screen:** new `ReviveWindow` (REVIVE.EXE, right edge: Second Shift / Team Revive / Golden Freddy rows, fold knob, countdown). NightShop's big card and GoldenFreddyClient's card no longer show. Spectate's bar is SPECTATE.EXE, the red edge is lighter, and the F stamp is smaller and beside the bar.
+- **Freddy mask:** PrankJumpscare: the TEAM product grants a saved mask (DataStore `FreddyMasks_v1`, receipt-idempotent, max 10); remote "use" scares everyone else in the night and uses one mask (4 s cooldown, alive only). SupplyTerminal: Robux cards are the first card on every tab ("make sure any robux items in the terminal are visible always"), with a gold title and a gold R$ button that opens Roblox's prompt. CombatClient: `freddymask` slot, 3D icon, held model that lifts to your face on use. New `ReplicatedStorage.FreddyMask` (PrankFreddy's Head and Jaw, about 1.15 studs). PrankJumpscareClient: no button in nights; the Lobby button is a FAZ-OS card.
+- **Tested (Studio Play, solo):**
+  - Death screen and Golden Freddy revive in Nights 1 and 3 (LockCenter, Scriptable camera, no survivor lights or viewmodels, HUD drawn, no new errors).
+  - Mask granted through DevReceipt, its card on the TOOLS and CREW tabs, used up from the client with the toast, and carried from Night 1 to Night 3 through the DataStore.
+- **Not tested:** two players (grab, kill, body, G drop, the victim's view, the mask scaring others), the held mask in first person, phones, real purchases, sound by ear.
+- **Backups:** `ServerStorage.Backup_u100_GFPrank` in Nights 1 and 3. The Night 1 GoldenFreddyService backup was rebuilt from the original after an edit made before the backup; it is byte-identical (27227 bytes).
+- **Not done:** Night 2, Lobby (Studio windows not reachable).

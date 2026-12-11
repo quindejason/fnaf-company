@@ -172,3 +172,17 @@ For quindejason and every Claude:
 - **If you rewrite one of those scripts,** keep the u97 lines, or re-run `systems/friendly_freddy/install_hooks.luau`. It finds anchors and skips hooks that are already there.
 - **New animatronic brains** should accept `("knockout", seconds)` and set the `KO_OK` attribute.
 - **One per server:** only one Glamrock Freddy can be out per server.
+
+### 2026-12-10 20:10 ET | quindejason's Claude (u100)
+For every Claude, and for whoever brings u100 to **Night 2 and the Lobby** (their Studio windows were not reachable tonight):
+- **Golden Freddy** is a revive only now: no "Become animatronic" button. His client owns the camera (Scriptable, mouse locked). If you add a script that frees the mouse or changes the camera, skip it while player attribute `GoldenFreddy` is set.
+- **After a kill he keeps holding the body.** It is the victim's old character with character attribute `GF_Body` = true on his rig, and its CarryPrompt is off until he drops it (G). Any body or ragdoll code should leave a body alone while its CarryPrompt is disabled.
+- **The death-screen offers live in `ReviveWindow`** (REVIVE.EXE). NightShop's SECOND SHIFT card and the Golden Freddy card are no longer shown. New dead-screen offers go in ReviveWindow.
+- **Robux items in SUPPLY.EXE** go in `robuxEntries()` (SupplyTerminal). quindejason wants them as the first card on every tab.
+- **"Jumpscare Teammates" now gives a Freddy mask** (`Tool_freddymask`, DataStore `FreddyMasks_v1`). The night's right-edge prank button is gone.
+- **Porting to Night 2:**
+  - These Night 2 scripts must be the same as Night 1's were before u100 (compare with Night 1's `ServerStorage.Backup_u100_GFPrank`): GoldenFreddyConfig, GoldenFreddyAnimator, GoldenFreddyClient, NightShop, Spectate, SupplyTerminal, PrankJumpscareClient, PrankJumpscare. If they are, copy Night 1's new sources. They are stored in DataStore `u100_transfer_tmp`, key `n1_scripts` (a table of name -> source, written from Night 1 in Edit mode), together with the new `ReviveWindow` LocalScript.
+  - GoldenFreddyService, CombatClient and OtherFlashlights differ between nights: apply the `u100` edits by hand (search "u100" in Night 1's copies).
+  - Build `ReplicatedStorage.FreddyMask` the way the u100 notes in `systems/prank_jumpscare/README.md` describe.
+  - Back up first, then delete the transfer key when done.
+- **Lobby:** replace `PrankJumpscareClient` and `PrankJumpscare` with the u100 versions (`systems/prank_jumpscare/`).

@@ -1,9 +1,11 @@
--- PrankJumpscareClient (client, Lobby + Nights 1-3). u88 (9 Dec 2026, reesesbowls).
--- 1) An always-visible buy button: in the Lobby "Jumpscare Lobby" (49 R$), in a night "Fake Jumpscare Teammates" (25 R$).
--- 2) The fake scare itself when someone else buys one: Freddy's face fills the screen, thrashing, with the FNAF 1 scream,
---    then TV static (same timing, grain and sound as FreddyJumpscare), then "<name> pranked you!". Purely visual: it never
---    touches the camera or the character, so it also works while dead/spectating. Freddy comes from ReplicatedStorage.PrankFreddy
---    (an anchored copy of Night 1's Freddy meshes) drawn in a ViewportFrame, so walls and darkness can't spoil the shot.
+-- PrankJumpscareClient (client, Lobby + Nights 1-3). u88 (9 Dec 2026, reesesbowls), u100 (10 Dec 2026, quindejason).
+-- 1) Lobby only: a FAZ-OS button on the right edge, "JUMPSCARE LOBBY" (49 R$): pay and everyone in the Lobby is scared.
+--    u100: nights have no button any more. "Jumpscare Teammates" is sold at the van's SUPPLY.EXE terminal and gives a
+--    Freddy mask; holding it and left clicking (CombatClient) scares the whole night.
+-- 2) The fake scare itself when someone else buys / uses one: Freddy's face fills the screen, thrashing, with the FNAF 1
+--    scream, then TV static (same timing, grain and sound as FreddyJumpscare), then "<name> pranked you!". Purely visual:
+--    it never touches the camera or the character, so it also works while dead/spectating. Freddy comes from
+--    ReplicatedStorage.PrankFreddy (an anchored copy of Night 1's Freddy meshes) drawn in a ViewportFrame.
 local Players = game:GetService("Players")
 local RS = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
@@ -15,44 +17,30 @@ local remote = RS:WaitForChild("PrankJumpscare")
 local rig = RS:WaitForChild("PrankFreddy")
 
 local IN_LOBBY = game.PlaceId == C.LOBBY_PLACE
-local PRODUCT = IN_LOBBY and C.LOBBY or C.TEAM
 local SCARE_TIME, STATIC_TIME, CAPTION_TIME = 0.95, 1.6, 2.6
 local GRAIN = "rbxassetid://129554375612576"
 local SCREAM = "rbxassetid://602163388"
 
--- ---------------------------------------------------------------- buy button
+local Faz = nil
+do
+	local m = RS:FindFirstChild("FazOS")
+	if m then local ok, mod = pcall(require, m); if ok then Faz = mod end end
+end
+
 local hud = Instance.new("ScreenGui")
 hud.Name = "PrankJumpscareHud"
 hud.ResetOnSpawn = false
 hud.DisplayOrder = 5
 hud.Parent = pgui
 
-local btn = Instance.new("TextButton")
-btn.Name = "Buy"
-btn.AnchorPoint = Vector2.new(1, 0.5)   -- right edge: the left side holds the lobby dock and the night item bar
-btn.Position = UDim2.new(1, -10, 0.5, C.BUTTON_Y or 0)
-btn.Size = UDim2.fromOffset(180, 46)
-btn.AutoButtonColor = false
-btn.BackgroundColor3 = Color3.fromRGB(22, 14, 14)
-btn.BackgroundTransparency = 0.15
-btn.Text = ""
-btn.Parent = hud
-Instance.new("UICorner", btn).CornerRadius = UDim.new(0, 8)
-local stroke = Instance.new("UIStroke")
-stroke.Color = Color3.fromRGB(200, 40, 40)
-stroke.Thickness = 2
-stroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
-stroke.Parent = btn
-
--- Freddy's head as the icon
-local icon = Instance.new("ViewportFrame")
-icon.BackgroundTransparency = 1
-icon.Size = UDim2.fromOffset(42, 42)
-icon.Position = UDim2.fromOffset(3, 2)
-icon.Ambient = Color3.fromRGB(220, 205, 190)
-icon.LightColor = Color3.fromRGB(255, 240, 220)
-icon.Parent = btn
-do
+-- Freddy's head in a little viewport (button icon)
+local function headIcon(parent: Instance, size: number): ViewportFrame
+	local icon = Instance.new("ViewportFrame")
+	icon.BackgroundTransparency = 1
+	icon.Size = UDim2.fromOffset(size, size)
+	icon.Ambient = Color3.fromRGB(220, 205, 190)
+	icon.LightColor = Color3.fromRGB(255, 240, 220)
+	icon.Parent = parent
 	local head = rig:WaitForChild("Head"):Clone()
 	head.Parent = icon
 	local jaw = rig:FindFirstChild("Jaw")
@@ -62,58 +50,74 @@ do
 	cam.CFrame = CFrame.lookAt(head.Position + head.CFrame.LookVector * 7 + Vector3.new(0, -0.5, 0), head.Position + Vector3.new(0, -0.6, 0))
 	cam.Parent = icon
 	icon.CurrentCamera = cam
+	return icon
 end
 
-local function label(text, y, size, color)
-	local l = Instance.new("TextLabel")
-	l.BackgroundTransparency = 1
-	l.Position = UDim2.fromOffset(48, y)
-	l.Size = UDim2.new(1, -52, 0, size + 2)
-	l.Font = Enum.Font.GothamBlack
-	l.TextSize = size
-	l.TextColor3 = color
-	l.TextXAlignment = Enum.TextXAlignment.Left
-	l.Text = text
-	l.Parent = btn
-	return l
-end
-label("FAKE JUMPSCARE", 6, 13, Color3.fromRGB(255, 70, 60))
-local sub = label((IN_LOBBY and "Whole lobby" or "Teammates") .. "  \u{E002}" .. (IN_LOBBY and C.LOBBY_PRICE or C.TEAM_PRICE), 24, 13, Color3.fromRGB(235, 225, 210))
-sub.Font = Enum.Font.GothamBold
-
-local SUB_TEXT = sub.Text
--- alone in the server there is nobody to scare: grey the button out instead of taking Robux for nothing
+-- ---------------------------------------------------------------- the Lobby button (FAZ-OS)
 local function alone() return #Players:GetPlayers() < 2 end
-local hover = false
-local function refresh()
-	local off = alone()
-	btn.BackgroundColor3 = off and Color3.fromRGB(30, 28, 28) or (hover and Color3.fromRGB(48, 18, 18) or Color3.fromRGB(22, 14, 14))
-	stroke.Color = off and Color3.fromRGB(90, 85, 85) or Color3.fromRGB(200, 40, 40)
-	sub.Text = off and "Nobody to scare" or SUB_TEXT
+if IN_LOBBY and C.LOBBY and C.LOBBY ~= 0 then
+	local price = C.LOBBY_PRICE
+	task.spawn(function()
+		local ok, info = pcall(MPS.GetProductInfo, MPS, C.LOBBY, Enum.InfoType.Product)
+		if ok and info and info.PriceInRobux then price = info.PriceInRobux end
+	end)
+	local btn: GuiButton
+	local title: TextLabel
+	local sub: TextLabel
+	local hover = false
+	if Faz then
+		local FC, FF = Faz.C, Faz.F
+		btn = Faz.new("ImageButton", { Name = "Buy", AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, -12, 0.5, C.BUTTON_Y or 0),
+			Size = UDim2.fromOffset(212, 58), BackgroundTransparency = 1, Image = Faz.ATLAS, ScaleType = Enum.ScaleType.Slice, SliceScale = 2,
+			ResampleMode = Enum.ResamplerMode.Pixelated, AutoButtonColor = false }, hud)
+		Faz.skin(btn, "box_card")
+		local well = Faz.art(btn, UDim2.fromOffset(6, 6), UDim2.fromOffset(46, 46), 2, "box_well", 2)
+		local ic = headIcon(well, 40); ic.AnchorPoint = Vector2.new(0.5, 0.5); ic.Position = UDim2.fromScale(0.5, 0.5); ic.ZIndex = 3
+		title = Faz.text({ Position = UDim2.fromOffset(60, 10), Size = UDim2.new(1, -66, 0, 14), Text = "JUMPSCARE LOBBY", FontFace = FF.PIX,
+			TextSize = 9, TextColor3 = FC.RED, ZIndex = 3 }, btn)
+		sub = Faz.text({ Position = UDim2.fromOffset(60, 30), Size = UDim2.new(1, -66, 0, 16), Text = "", FontFace = FF.MONO, TextSize = 12,
+			TextColor3 = FC.CREAM, ZIndex = 3 }, btn)
+		local function refresh()
+			local off = alone()
+			Faz.skin(btn, off and "box_dead" or (hover and "box_hover" or "box_card"))
+			title.TextColor3 = off and FC.PHOS_DIM or FC.RED
+			sub.Text = off and "Nobody to scare" or ("Scare everyone  R$" .. tostring(price))
+			sub.TextColor3 = off and FC.PHOS_DIM or FC.CREAM
+		end
+		btn.MouseEnter:Connect(function() hover = true; refresh() end)
+		btn.MouseLeave:Connect(function() hover = false; refresh() end)
+		Players.PlayerAdded:Connect(refresh)
+		Players.PlayerRemoving:Connect(function() task.defer(refresh) end)
+		task.spawn(function() while btn.Parent do refresh(); task.wait(2) end end)
+	else
+		-- (no FazOS module in this place: a plain dark button)
+		local b = Instance.new("TextButton")
+		b.Name = "Buy"; b.AnchorPoint = Vector2.new(1, 0.5); b.Position = UDim2.new(1, -10, 0.5, C.BUTTON_Y or 0)
+		b.Size = UDim2.fromOffset(200, 46); b.BackgroundColor3 = Color3.fromRGB(22, 14, 14); b.TextColor3 = Color3.fromRGB(255, 70, 60)
+		b.Font = Enum.Font.GothamBlack; b.TextSize = 14; b.Text = "JUMPSCARE LOBBY  R$" .. tostring(price); b.Parent = hud
+		Instance.new("UICorner", b).CornerRadius = UDim.new(0, 8)
+		btn = b
+	end
+	btn.Activated:Connect(function()
+		if alone() then return end
+		MPS:PromptProductPurchase(player, C.LOBBY)
+	end)
 end
-btn.MouseEnter:Connect(function() hover = true; refresh() end)
-btn.MouseLeave:Connect(function() hover = false; refresh() end)
-Players.PlayerAdded:Connect(refresh)
-Players.PlayerRemoving:Connect(function() task.defer(refresh) end)
-refresh()
-btn.Activated:Connect(function()
-	if alone() then return end
-	if PRODUCT and PRODUCT ~= 0 then MPS:PromptProductPurchase(player, PRODUCT) end
-end)
 
--- small toast under the button for the buyer
+-- small toast for the buyer / user (under the Lobby button, or high in the middle of the screen in a night)
 local toast = Instance.new("TextLabel")
-toast.AnchorPoint = Vector2.new(1, 0)
-toast.Position = UDim2.new(1, -10, 0.5, (C.BUTTON_Y or 0) + 28)
-toast.Size = UDim2.fromOffset(240, 22)
+toast.AnchorPoint = IN_LOBBY and Vector2.new(1, 0) or Vector2.new(0.5, 0)
+toast.Position = IN_LOBBY and UDim2.new(1, -12, 0.5, (C.BUTTON_Y or 0) + 34) or UDim2.new(0.5, 0, 0, 118)
+toast.Size = UDim2.fromOffset(IN_LOBBY and 260 or 520, 22)
 toast.BackgroundTransparency = 1
 toast.Font = Enum.Font.GothamBold
-toast.TextSize = 14
+toast.TextSize = 15
 toast.TextColor3 = Color3.fromRGB(255, 220, 120)
 toast.TextStrokeTransparency = 0.4
-toast.TextXAlignment = Enum.TextXAlignment.Right
+toast.TextXAlignment = IN_LOBBY and Enum.TextXAlignment.Right or Enum.TextXAlignment.Center
 toast.Text = ""
 toast.Parent = hud
+if Faz then toast.FontFace = Faz.F.MONO end
 local toastId = 0
 local function showToast(text)
 	toastId += 1
@@ -243,5 +247,7 @@ remote.OnClientEvent:Connect(function(kind, arg)
 		else
 			showToast("No one else is here to scare.")
 		end
+	elseif kind == "mask" then   -- u100: a Freddy mask bought at the terminal
+		showToast(string.format("FREDDY MASK added (%d). Hold it and left click to scare everyone.", tonumber(arg) or 1))
 	end
 end)
