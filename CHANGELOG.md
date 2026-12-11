@@ -2721,3 +2721,7 @@ quindejason asked: test on phones; make sure Golden Freddy has buttons for every
 - **Tested:** Studio device simulator (iPhone 17 Pro, iPhone 7, landscape) in Night 1 Play: survivor HUD, SUPPLY.EXE with the red panel, death screen, Golden Freddy. Night 3: the scripts copied, the terminal panel found, no new errors. `DevTouchUI` and `GF_StudioTest` removed and the simulator stopped before saving.
 - **Not tested:** a real phone; tapping the buttons (simulated input does not reach the game here); portrait (the game is landscape on phones).
 - The transfer key `u100_transfer_tmp` / `n1_scripts` now holds the u101 versions too (for Night 2).
+
+### 2026-12-10 20:45 ET | quindejason's Claude | u101 follow-up: the 5 new Robux icons are uploaded
+- With quindejason's approval of the upload folder, set through Open Cloud: game passes Infinite Taser 2116507116 (icon 78108488628241) and Taser Turret 2117467137 (108980383077639); developer products Friendly Animatronic 3742605118 (116363973735112), Skip Next Reward 3740945581 (116120636021723) and Skip All Rewards 3740945674 (71817937649280). All 38 Robux items now have their own art. Roblox may still be reviewing the new images (they can show as pending for a while). Nothing spent; names, prices and sale status unchanged.
+- Noticed, not changed: Skip Next Reward and Skip All Rewards have empty descriptions on Roblox.

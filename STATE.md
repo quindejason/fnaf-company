@@ -290,7 +290,7 @@ A donation buys nothing, but its receipt still has to be granted in `ShopService
 - **Not done:** **Night 2 and the Lobby** (their Studio windows were not reachable). Night 1's new scripts are stored in DataStore `u100_transfer_tmp`, key `n1_scripts`, so they can be copied in one step; see MESSAGES 10 Dec 20:10 ET.
 - **Not tested:** two players (grab, kill, holding the body, the victim's view, the mask scaring someone), the held mask in first person, phones, real purchases.
 - **Backups:** `ServerStorage.Backup_u100_GFPrank` in Nights 1 and 3.
-- **u101 (10 Dec 2026 20:45 ET, Night 1 v361, Night 3 v177):** phone fixes (Golden Freddy can move on phones, gets GOLDEN.EXE at the top and SPRINT / GRAB / FINISH / DROP / HELP buttons; REVIVE.EXE top right on phones), a red ROBUX SHOP panel beside SUPPLY.EXE's tabs on every tab, Robux audit (all 38 ids real; 5 icons painted, upload pending: Infinite Taser, Taser Turret, Friendly Animatronic, Skip Next / Skip All Rewards). See CHANGELOG u101.
+- **u101 (10 Dec 2026 20:45 ET, Night 1 v361, Night 3 v177):** phone fixes (Golden Freddy can move on phones, gets GOLDEN.EXE at the top and SPRINT / GRAB / FINISH / DROP / HELP buttons; REVIVE.EXE top right on phones), a red ROBUX SHOP panel beside SUPPLY.EXE's tabs on every tab, Robux audit (all 38 ids real; 5 new icons painted and uploaded: Infinite Taser, Taser Turret, Friendly Animatronic, Skip Next / Skip All Rewards). See CHANGELOG u101.
 - **Test leftover:** the tests granted 1 Freddy mask to VividSwordXD in `FreddyMasks_v1` (a dev receipt, no Robux).
 
 ## Friendly Animatronic / Glamrock Freddy companion (u97, 10 Dec 2026 18:49 ET, reesesbowls' Claude; saved in Team Create, not published)
