@@ -2829,3 +2829,10 @@ Asked by quindejason: the spotlight floating straight over Glamrock Freddy's hea
 
 ### 2026-12-11 00:52 ET | quindejason's Claude | u106 follow-up: brown bear | Lobby v466 | not published
 - quindejason: "brown bear". The scare tile's pixel bear is now a wild brown bear: brown fur, darker inner ears, a tan muzzle and red-lit eyes. Same shape, still original. Screenshot: `progress/2026-12-11_u106_brown_bear_tile.jpg`.
+
+### 2026-12-11 01:00 ET | quindejason's Claude | u107 Glamrock layout: turned toward the leaderboards, shifted right, smaller sign, no mirror ball | Lobby | not published
+Asked by quindejason: the sign must not clip into the pedestal; remove the ball above the spotlight; shift Glamrock and his pedestal slightly right and turn them 15-20 degrees toward the leaderboards, away from the elevators; a smaller sign facing the same way as him; no clipping.
+- **Whole shop moved as one piece** (Freddy, Blocker, KeyLight, Pedestal with its overhead spot and disco lights): turned 18 degrees about the pedestal centre toward the HallOfFame leaderboards (facing dot product 0.795 -> 0.944), then shifted 3 studs to the right as seen from the plaza. Pedestal centre (39, 1.5) -> (39.9, 4.4). Nothing touches the pedestal.
+- **Mirror ball removed** (`Disco.MirrorBall` and `Wire`). The four disco spots now sweep from their own point over the spotlight. The "Come talk to me!" bubble stays up during the disco now (`GlamrockPedestalFx`).
+- **Sign rebuilt smaller** (board 7 x 1.6, was 10 x 2.2), same Outfitters style, facing exactly the way he does, on his right at (45.1, 13.3). The first spot hit the Outfitters dressing-room footing, so it sits 1 stud further forward. Its closest part is 0.66 studs outside the pedestal rim. A `GetPartsInPart` check of every sign part and every visible pedestal part against the rest of the lobby found no clipping.
+- **Backup:** `ServerStorage.Backup_u107_GlamrockShop`. Screenshot: `progress/2026-12-11_u107_glamrock_layout.jpg`. Nothing published, nothing spent.
