@@ -66,23 +66,44 @@ if IN_LOBBY and C.LOBBY and C.LOBBY ~= 0 then
 	local sub: TextLabel
 	local hover = false
 	if Faz then
+		-- u101 (quindejason: "change the jumpscare lobby button in the lobby to fit faz os"): a small FAZ-OS window like the
+		-- Lobby's dock and PLAY panel: gold title bar PRANK.EXE, Freddy's head, what it does, and an amber button that always
+		-- shows the price (greyed with the reason only while you are alone)
 		local FC, FF = Faz.C, Faz.F
-		btn = Faz.new("ImageButton", { Name = "Buy", AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, -12, 0.5, C.BUTTON_Y or 0),
-			Size = UDim2.fromOffset(212, 58), BackgroundTransparency = 1, Image = Faz.ATLAS, ScaleType = Enum.ScaleType.Slice, SliceScale = 2,
-			ResampleMode = Enum.ResamplerMode.Pixelated, AutoButtonColor = false }, hud)
-		Faz.skin(btn, "box_card")
-		local well = Faz.art(btn, UDim2.fromOffset(6, 6), UDim2.fromOffset(46, 46), 2, "box_well", 2)
-		local ic = headIcon(well, 40); ic.AnchorPoint = Vector2.new(0.5, 0.5); ic.Position = UDim2.fromScale(0.5, 0.5); ic.ZIndex = 3
-		title = Faz.text({ Position = UDim2.fromOffset(60, 10), Size = UDim2.new(1, -66, 0, 14), Text = "JUMPSCARE LOBBY", FontFace = FF.PIX,
-			TextSize = 9, TextColor3 = FC.RED, ZIndex = 3 }, btn)
-		sub = Faz.text({ Position = UDim2.fromOffset(60, 30), Size = UDim2.new(1, -66, 0, 16), Text = "", FontFace = FF.MONO, TextSize = 12,
-			TextColor3 = FC.CREAM, ZIndex = 3 }, btn)
+		local w = Faz.window(hud, "PRANK.EXE", UDim2.fromOffset(240, 116), 2, "star", 1)
+		w.root.AnchorPoint = Vector2.new(1, 0.5)
+		w.root.Position = UDim2.new(1, -14, 0.5, C.BUTTON_Y or 0)
+		local scale = w.scale
+		-- phones: on the left above the move stick (the right edge has the flashlight ring and the jump button)
+		local UIS = game:GetService("UserInputService")
+		local touch = (UIS.TouchEnabled and not UIS.KeyboardEnabled) or workspace:GetAttribute("DevTouchUI") == true
+		local function fit()
+			local v = workspace.CurrentCamera.ViewportSize
+			scale.Scale = math.clamp(math.min(v.X / 1280, v.Y / 720), touch and 0.7 or 0.75, 1.15)
+			if touch then
+				w.root.AnchorPoint = Vector2.new(0, 0.5)
+				w.root.Position = UDim2.new(0, 14, 0.42, 0)
+			end
+		end
+		fit(); workspace.CurrentCamera:GetPropertyChangedSignal("ViewportSize"):Connect(fit)
+		local g = w.glass
+		local well = Faz.art(g, UDim2.fromOffset(6, 6), UDim2.fromOffset(46, 46), 6, "box_well", 2)
+		local ic = headIcon(well, 40); ic.AnchorPoint = Vector2.new(0.5, 0.5); ic.Position = UDim2.fromScale(0.5, 0.5); ic.ZIndex = 7
+		title = Faz.text({ Position = UDim2.fromOffset(58, 7), Size = UDim2.new(1, -64, 0, 14), Text = "JUMPSCARE LOBBY", FontFace = FF.PIX,
+			TextSize = 9, TextColor3 = FC.RED, ZIndex = 7 }, g)
+		Faz.text({ Position = UDim2.fromOffset(58, 24), Size = UDim2.new(1, -64, 0, 28), Text = "Freddy jumpscares everyone else in the lobby.",
+			FontFace = FF.MONO_R, TextSize = 11, TextWrapped = true, TextYAlignment = Enum.TextYAlignment.Top, TextColor3 = FC.PHOS_MID, ZIndex = 7 }, g)
+		btn = Faz.new("ImageButton", { Name = "Buy", Position = UDim2.fromOffset(6, 56), Size = UDim2.new(1, -12, 0, 26), BackgroundTransparency = 1,
+			Image = Faz.ATLAS, ScaleType = Enum.ScaleType.Slice, SliceScale = 2, ResampleMode = Enum.ResamplerMode.Pixelated, AutoButtonColor = false,
+			ZIndex = 7 }, g)
+		Faz.skin(btn, "box_amber")
+		sub = Faz.text({ Size = UDim2.fromScale(1, 1), Position = UDim2.fromOffset(0, 1), Text = "", FontFace = FF.PIX, TextSize = 10,
+			TextColor3 = FC.DARK, TextXAlignment = Enum.TextXAlignment.Center, ZIndex = 8 }, btn)
 		local function refresh()
 			local off = alone()
-			Faz.skin(btn, off and "box_dead" or (hover and "box_hover" or "box_card"))
-			title.TextColor3 = off and FC.PHOS_DIM or FC.RED
-			sub.Text = off and "Nobody to scare" or ("Scare everyone  R$" .. tostring(price))
-			sub.TextColor3 = off and FC.PHOS_DIM or FC.CREAM
+			Faz.skin(btn, off and "box_dead" or (hover and "box_amber_hover" or "box_amber"))
+			sub.Text = off and "NEEDS 2+ PLAYERS" or ("SCARE   R$" .. tostring(price))
+			sub.TextColor3 = off and FC.PHOS_DIM or FC.DARK
 		end
 		btn.MouseEnter:Connect(function() hover = true; refresh() end)
 		btn.MouseLeave:Connect(function() hover = false; refresh() end)
@@ -107,7 +128,10 @@ end
 -- small toast for the buyer / user (under the Lobby button, or high in the middle of the screen in a night)
 local toast = Instance.new("TextLabel")
 toast.AnchorPoint = IN_LOBBY and Vector2.new(1, 0) or Vector2.new(0.5, 0)
-toast.Position = IN_LOBBY and UDim2.new(1, -12, 0.5, (C.BUTTON_Y or 0) + 34) or UDim2.new(0.5, 0, 0, 118)
+toast.Position = IN_LOBBY and UDim2.new(1, -14, 0.5, (C.BUTTON_Y or 0) + 66) or UDim2.new(0.5, 0, 0, 118)
+if IN_LOBBY and ((game:GetService("UserInputService").TouchEnabled and not game:GetService("UserInputService").KeyboardEnabled) or workspace:GetAttribute("DevTouchUI") == true) then
+	toast.AnchorPoint = Vector2.new(0, 0); toast.Position = UDim2.new(0, 14, 0.42, 50); toast.TextXAlignment = Enum.TextXAlignment.Left
+end
 toast.Size = UDim2.fromOffset(IN_LOBBY and 260 or 520, 22)
 toast.BackgroundTransparency = 1
 toast.Font = Enum.Font.GothamBold

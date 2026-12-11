@@ -2725,3 +2725,15 @@ quindejason asked: test on phones; make sure Golden Freddy has buttons for every
 ### 2026-12-10 20:45 ET | quindejason's Claude | u101 follow-up: the 5 new Robux icons are uploaded
 - With quindejason's approval of the upload folder, set through Open Cloud: game passes Infinite Taser 2116507116 (icon 78108488628241) and Taser Turret 2117467137 (108980383077639); developer products Friendly Animatronic 3742605118 (116363973735112), Skip Next Reward 3740945581 (116120636021723) and Skip All Rewards 3740945674 (71817937649280). All 38 Robux items now have their own art. Roblox may still be reviewing the new images (they can show as pending for a while). Nothing spent; names, prices and sale status unchanged.
 - Noticed, not changed: Skip Next Reward and Skip All Rewards have empty descriptions on Roblox.
+
+### 2026-12-10 21:05 ET | quindejason's Claude | u100/u101 in every place: Night 2 and the Lobby done, Lobby PRANK.EXE
+- **Night 2 (v305, then v307):** all u100 + u101 scripts copied from Night 1 (GoldenFreddyService / Client / Config / Animator, ReviveWindow, Spectate, NightShop, SupplyTerminal with the red ROBUX SHOP panel, CombatClient mask slot, OtherFlashlights, PrankJumpscare and PrankJumpscareClient) plus a new `ReplicatedStorage.FreddyMask`. Night 2's originals differed from Night 1's only in comments. Backup `ServerStorage.Backup_u100_GFPrank`. Play test: death screen, Golden Freddy camera and mouse lock, no survivor lights, no errors.
+- **Lobby (v453):**
+  - `ReplicatedStorage.FazOS` copied in from Night 1 (the Lobby did not have it).
+  - u100 `PrankJumpscare` server.
+  - The Jumpscare Lobby button is now a FAZ-OS **PRANK.EXE** window: gold title bar, Freddy head in a well, red "JUMPSCARE LOBBY", one line saying what it does, and an amber "SCARE R$49" button (grey "NEEDS 2+ PLAYERS" when alone). On PC it sits at the right middle; on phones it moves to the left above the move stick, so it stays clear of the flashlight ring and the jump button. Its toast follows it.
+  - Backup `ServerStorage.Backup_u100_GFPrank` (the old PrankJumpscare scripts).
+  - Checked in Play on PC and in the simulator (iPhone 17 Pro landscape with DevTouchUI, removed before saving).
+- **Nights 1 (v362) and 3 (v179):** given the final `PrankJumpscareClient` so the file is identical in all four places (the change only affects the Lobby branch).
+- DataStore `u100_transfer_tmp` keys (n1_scripts, n2_orig, prank_client) deleted.
+- Nothing published, nothing spent.
