@@ -2811,3 +2811,18 @@ Asked by quindejason: make the animatronic shop a UI item; make the scare button
   - Not tested: buying the scare with 2 players; the hover tip by eye.
   - Screenshots: `progress/2026-12-11_u105_*`.
 - **Backup:** `ServerStorage.Backup_u105_LobbyUI` (LobbyComputer, CupcakeShopClient, PrankJumpscareClient, GlamrockPedestalFx, Pedestal). Nothing published, nothing spent.
+
+### 2026-12-11 00:50 ET | quindejason's Claude | u106 overhead spotlight, disco moments, red right-centre scare tile with a bear icon | Lobby | not published
+Asked by quindejason: the spotlight floating straight over Glamrock Freddy's head about 2 studs up, not mounted; disco lights every once in a while; the scare button red, centred on the right side; "just a bear icon" on it.
+- **Spotlight:** the u105 stand (`GlamrockShop.LightRig`) is gone. `Pedestal.OverheadSpot` is a floating can light (can, cap, rim and neon lens) straight over his head, with the lens 2 studs above his top (y 13.77). `StageLamp` sits in it pointing down: angle 78, range 18, brightness 6, shadows on. The fog cone runs down to the pedestal top. His "Come talk to me!" bubble moved up to sit just above the can.
+- **Disco** (`Pedestal.Disco` + `GlamrockPedestalFx`):
+  - Every 120 s on the server clock, for 18 s, everyone sees the same thing at once.
+  - A mirror ball appears above the can, spinning and throwing coloured glints. Four coloured spots (magenta, cyan, yellow, green) sweep circles round the lot and across him, and a colour wash lights the pedestal.
+  - The stage spot and its cone cycle colour on a 2-per-second beat. The rim bulbs flash rainbow. His bubble hides while the ball is out.
+  - For testing, the attribute `DiscoTest = true` on `GlamrockShop` forces it on; it's removed in the saved place.
+  - He doesn't dance. That would mean animating the character, which I don't do. His existing idle keeps running.
+- **Scare tile** (`PrankJumpscareClient`, Lobby branch):
+  - The FAZ-OS frame is tinted red, and the tile sits exactly halfway down the right edge on every device. On phones that's above the flashlight ring and the jump button. Its toast moved under it.
+  - The "!" became an original pixel bear head: pale, red-lit eyes, 14 x 13 cells of 3 px. A Freddy face was asked for first and declined, because it would be a copyrighted character.
+- **Tested in Studio Play with DiscoTest:** 5 disco lights on, the ball showing, the tile at the right centre with the bear. Screenshot: `progress/2026-12-11_u106_disco_and_bear_tile.jpg`. Not watched: the full 18 s cycle switching back by itself.
+- **Backup:** `ServerStorage.Backup_u106_GlamrockLights` (Pedestal, LightRig, GlamrockPedestalFx). Nothing published, nothing spent.
