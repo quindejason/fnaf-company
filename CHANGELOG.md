@@ -2766,3 +2766,18 @@ Asked by reesesbowls (eight items). Took over quindejason's Claude's two open u1
 
 ### 2026-12-11 00:27 ET | quindejason's Claude | correction to the u102 log
 - The DataStore key `u100_transfer_tmp` / `prank_client` was **not** deleted: Studio had been closed by then. It holds only an old copy of `PrankJumpscareClient`, so it's harmless; delete it next time a place is open.
+
+### 2026-12-11 00:32 ET | quindejason's Claude | u104 Glamrock Freddy on a pedestal | Lobby v461 | not published
+Asked by quindejason: put Glamrock Freddy on a pedestal, make him pop and draw players in.
+- **Pedestal** (`Workspace.Lobby.GlamrockShop.Pedestal`, new model, `ModelStreamingMode` Persistent): a worn diamond-plate drum 10 studs across and 1.6 high with a dark slate top, brass trim at the top edge and a dark metal foot ring, and a step at the front toward the plaza. Freddy, `Blocker` and `KeyLight` were raised 1.6 studs (attribute `u104_PedestalHeight`). His spot (39, 1.5) and facing are unchanged.
+- **Making him pop:**
+  - 24 warm marquee bulbs round the rim. New client script `StarterPlayerScripts.GlamrockPedestalFx` chases them (two of every three lit, stepping every 0.12 s) and gently pulses the stage spot. It looks the parts up each step, because the Lobby streams; the first version waited once and quit before the pedestal had streamed in.
+  - 3 low warm PointLights glow off the bulbs.
+  - A stage spot from above the front (SpotLight 5, 38°, shadows on) with a faint Beam light cone that shows in the fog.
+  - A violet rim spot from behind, so his outline separates from the dark trees.
+  - Slow dust motes drift in the light.
+- **Plaque:** a small leaning floor sign by the step in the Lobby sign style (dark board, metal trim, Press Start 2P): "GLAMROCK GOODS" in gold over "TALK TO FREDDY · ITEMS" in cream.
+- His prompt (13.1 studs, no line of sight needed) still reaches from the ground round the pedestal. The bubble moved up with his head.
+- **Note:** u91 had removed an earlier stage under him and u98 removed the sign over his head. This pedestal and the plaque are quindejason's new ask; nothing is over his head.
+- **Tested:** in Studio Play the bulbs chase (sampled 101101 → 011011 → 110110) and the spot breathes, with no errors. Screenshots in `progress/2026-12-11_u104_*`. Not seen in Play from close up: the new-player onboarding puts the test player straight into Elevator A.
+- **Backup:** `ServerStorage.Backup_u104_GlamrockShop`. The DataStore leftover `u100_transfer_tmp/prank_client` was deleted (see the 00:27 correction). Nothing published, nothing spent.
