@@ -2873,3 +2873,22 @@ All asked by quindejason tonight. Backups: `ServerStorage.Backup_u108_ReviveWind
 - **Van turret range** (`TaserTurretService` RANGE, was 34): set so the circle around the van covers half of each night's parking-lot asphalt. Night 1 84, Night 2 81, Night 3 84.
 - **Friendly Animatronic in SUPPLY.EXE's red ROBUX SHOP panel (Nights 1-3):** card "FRIENDLY ANIMATRONIC", held count from `Tool_friendly`, live price (80 R$), BUY prompts `Monetization.Products.friendly`. The receipt goes through NightProducts to FriendlyFreddyService as before. Icon: the FAZ-OS gold star.
 - Not tested: two players (a real revive purchase from the splash, a survivor walking through the van block while he's blocked), a real phone. Nothing published, nothing spent.
+
+### 2026-12-11 02:20 ET | quindejason's Claude | u109 (part 1) doorway tops non-solid, animatronics give up on unreachable targets | Night 1 v376, Night 2 v315, Night 3 v186 | not published
+Asked by quindejason: animatronics (and Golden Freddy) must fit out of the pizzeria doorways, and when a doorway is too low just make its top non-solid so they clip through it. They should chase people outside, give up after about 10 s when you hide in the van or anywhere they can't reach, and walk back into the pizzeria if they gave up outside, so they can't camp you.
+- **Doorway tops** (CanCollide off, marked with the attribute `u109_DoorHeader`):
+  - Picked by a scan: anchored wall slabs (2.5 studs thin or less) whose underside is 5.5-13 studs up, with open air under them down to the floor and a walkable gap there.
+  - Skipped: vents, office doors, the van, the parking lot, props, anti-climb guards and the Night 2 entrance canopy.
+  - The animatronics' sweeps use `RespectCanCollide`, so they pass these now too.
+  - Night 1: 10 (invisible collider walls and lintels at 10.4-11.0; its Golden Freddy is 10.2 tall). `SideEntranceGuard` (an invisible anti-climb frame) was caught by the scan and put back.
+  - Night 2: 5 (Wall, WestTop, EntryTop, WestS_DoorTop_u15, SideHall LintelCol at 10.0-10.5; Golden Freddy 10.9). The entrance canopy (Deck, Rim, Box, Fascia) was caught and put back.
+  - Night 3: 7 (N3Colliders walls and DoorFrames at 12.1-12.6; Golden Freddy and Springtrap 12.0).
+  - Backup: the attribute marks every changed part; set CanCollide back on those to undo.
+- **Chasing outside:** already in the brains (OutsideRule: they follow you out, give up after OUT_MAX or once the ramp is folded, then walk back in). Unchanged. quindejason chose to keep them able to follow you into the van.
+- **Give up on unreachable targets** (Nights 1 and 3: FreddyBrain, BonnieBrain, SpringtrapBrain; marked u109, 3 insertions each):
+  - A chase ends when the target has been in the van for 10 s, or has stayed within 6 studs of one spot for 10 s while he got no closer.
+  - He then leaves that player alone for 15 s, and as long as they stay in the van (`u109Off` in his sight check).
+  - If he gave up out on the lot he goes into `return` (back inside through the back door, the existing state); inside he goes back to patrol.
+  - Backup: `ServerStorage.Backup_u109_Brains`.
+  - Night 3 Play test: no errors; Springtrap ran his chase, catch, patrol and return states. A clean 10 s give-up wasn't seen: he reached the player in the van in 2 s, and the van turret stunned him in the first run.
+- **Not done yet:** Night 2's brains (BonnieBrain there is an older version; FoxyBrain, MangleBrain and BBBrain are built differently) don't have the give-up hook. Claim still open.
