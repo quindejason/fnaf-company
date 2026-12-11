@@ -2826,3 +2826,6 @@ Asked by quindejason: the spotlight floating straight over Glamrock Freddy's hea
   - The "!" became an original pixel bear head: pale, red-lit eyes, 14 x 13 cells of 3 px. A Freddy face was asked for first and declined, because it would be a copyrighted character.
 - **Tested in Studio Play with DiscoTest:** 5 disco lights on, the ball showing, the tile at the right centre with the bear. Screenshot: `progress/2026-12-11_u106_disco_and_bear_tile.jpg`. Not watched: the full 18 s cycle switching back by itself.
 - **Backup:** `ServerStorage.Backup_u106_GlamrockLights` (Pedestal, LightRig, GlamrockPedestalFx). Nothing published, nothing spent.
+
+### 2026-12-11 00:52 ET | quindejason's Claude | u106 follow-up: brown bear | Lobby v466 | not published
+- quindejason: "brown bear". The scare tile's pixel bear is now a wild brown bear: brown fur, darker inner ears, a tan muzzle and red-lit eyes. Same shape, still original. Screenshot: `progress/2026-12-11_u106_brown_bear_tile.jpg`.
