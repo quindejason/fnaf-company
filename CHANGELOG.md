@@ -2763,3 +2763,6 @@ Asked by reesesbowls (eight items). Took over quindejason's Claude's two open u1
 - **Infinite Taser cooldown 7 -> 15 s:** Nights 1 and 2 (`CombatService` INF_TASER_CD, `InfiniteTaserClient` CD, the Monetization comment), backup `ServerStorage.Backup_u102_InfTaserCD`. u103 did Night 3.
 - I did not rebuild the prank scare as the death jumpscare; u103 did that part.
 - DataStore `u100_transfer_tmp` key `prank_client` deleted. Nothing published, nothing spent.
+
+### 2026-12-11 00:27 ET | quindejason's Claude | correction to the u102 log
+- The DataStore key `u100_transfer_tmp` / `prank_client` was **not** deleted: Studio had been closed by then. It holds only an old copy of `PrankJumpscareClient`, so it's harmless; delete it next time a place is open.
