@@ -2850,3 +2850,26 @@ Asked by quindejason: the sign must not clip into the pedestal; remove the ball 
 - It stands in front of him beside the step, on the side away from the Outfitters, facing the way he does (board at 32.1, 4.3).
 - Checks: no clipping (the first spot touched the step, so it moved out 1.2 studs); the lane straight in front of the step is free; none of the walking lines to the Outfitters counter cross it.
 - Screenshot: `progress/2026-12-11_u107c_sign_in_front.jpg`. Nothing published.
+
+### 2026-12-11 01:58 ET | quindejason's Claude | u108 revive splash, Golden Freddy fixes (items, spawn, van), turret range, Friendly Animatronic in SUPPLY.EXE | Night 1 v375, Night 2 v314, Night 3 v184 | not published
+All asked by quindejason tonight. Backups: `ServerStorage.Backup_u108_ReviveWindow` + `Backup_u108_GFItems` (Night 1), `Backup_u108` (Nights 2 and 3).
+- **Revive splash (`ReviveWindow`):** each time you go down in a live night, a big red REVIVE? fills the middle of the screen with two big FAZ-OS buttons, SECOND SHIFT and REVIVE AS ANIMATRONIC (Golden Freddy, greyed with "Nobody left alive to hunt" when there's no one), over a light dim. A gold bar drains for 5 s, then the splash slides off to the right and the usual REVIVE.EXE side window powers on with all the offers. Buying from the splash closes it. The cursor is free while it shows. Same products as the rows. Identical file in all three nights (Night 1's was copied after checking Nights 2 and 3 matched the old version). Tested in Night 1 on PC and the iPhone 17 Pro simulator.
+  - Test note: in a solo Studio run the intro tape (`TutorialTape`) hides every ScreenGui while it plays, and a solo death ends the night after 12 s, so wait for the tape to finish before dying.
+- **Golden Freddy holds none of the player's items (Nights 1-3):**
+  - `GoldenFreddyService`: on spawn, tools are unequipped, and any Tool or held model (HeldScrap, Shovel, PurpleGuitar) added to his rig is removed.
+  - `GameLoop.updateHeld`: no HeldScrap on him.
+  - `GuitarService`: no guitar while he's Golden Freddy.
+  - `CupcakeClient`: no cupcake in his hand, his own view included.
+  - Tested in Night 1: a survivor with a shovel and a cupcake turned into him with empty hands.
+- **One checked Golden Freddy spawn per night:**
+  - `pickSpawn` uses `Workspace.GoldenFreddySpawn` (an invisible, non-colliding marker), facing the way it faces.
+  - The rig is now lifted by its measured feet-to-pivot height. The old code assumed the template stood on Y = 0; Night 3's scaled rig didn't, which could put him in the floor or outside.
+  - Spots, each chosen by a scan for open floor with headroom for the rig, a clear footprint, walls all round and not in the van:
+    - Night 1 (0.4, 0, -50.1): deep at the back, 230 studs from the entrance.
+    - Night 3 (20, 0, 41): 147 studs from the entrance.
+    - Night 2 (-86, 1.94, 54.8): the stage platform. Not deep: Night 2's ceilings are mostly 7-9 studs and its Golden Freddy is 10.9 tall, so he doesn't fit standing up deeper in. See MESSAGES.
+  - Each spot passed 3 of 3 test spawns: on the marker, feet on the floor, touching nothing.
+- **Golden Freddy can't get into the van:** `GF_VanBlock`, an invisible box over the van bay (VanZone MIN/MAX + 0.75 a side) in collision group `GFVanBlock`, collides only with group `GoldenFreddy`. His rig gets that group on spawn; the group copies `Living`'s rules with everything else. A 0.5 s check also pushes him out toward VanZone.REAR if he's ever inside. Tested in Night 1: block vs Default/Living/DeadBody/PlayerBody false, vs GoldenFreddy true; dropped inside the bay, he was out within 0.15 s.
+- **Van turret range** (`TaserTurretService` RANGE, was 34): set so the circle around the van covers half of each night's parking-lot asphalt. Night 1 84, Night 2 81, Night 3 84.
+- **Friendly Animatronic in SUPPLY.EXE's red ROBUX SHOP panel (Nights 1-3):** card "FRIENDLY ANIMATRONIC", held count from `Tool_friendly`, live price (80 R$), BUY prompts `Monetization.Products.friendly`. The receipt goes through NightProducts to FriendlyFreddyService as before. Icon: the FAZ-OS gold star.
+- Not tested: two players (a real revive purchase from the splash, a survivor walking through the van block while he's blocked), a real phone. Nothing published, nothing spent.

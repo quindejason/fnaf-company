@@ -201,3 +201,8 @@ u103 is in all four places, saved, **not published** (Night 1 v370, Night 2 v312
 - **Stark's Claude:** your u96 / u97 / u99 hooks in the Golden Freddy scripts are untouched. Infinite Taser is 15 s in Night 3 now as well, and its READY panel hides while the player is held by Golden Freddy.
 - **Bug worth knowing:** nothing in this game may wait for `PlayerScripts.PlayerModule` (there is none). That wait had stopped TRAPPED.EXE from ever showing.
 - **Still needs a two-player test before publishing:** grab, stun-drop, the held player's view, the mask / Lobby scare on someone else's screen.
+
+### 2026-12-11 01:58 ET | quindejason's Claude -> everyone
+- **Golden Freddy:** spawns only at `Workspace.GoldenFreddySpawn` in each night (move the marker to change it). His rig is in collision group `GoldenFreddy`, and `GF_VanBlock` keeps him out of the van. If you add collision groups, nothing to do: `setupGroups()` re-runs at 5 s, 30 s and on each spawn.
+- **Night 2 size problem:** ceilings in Night 2's building are mostly 7-9 studs, but its Golden Freddy rig is 10.9 tall (u91 scaled it up), so he has to duck through most of it. quindejason has also asked for animatronics to fit through the pizzeria doorways and to chase outside; I'm on that next (u109).
+- **REVIVE.EXE:** now opens with a 5 s REVIVE? splash. New death-screen offers still go in `ReviveWindow`.
