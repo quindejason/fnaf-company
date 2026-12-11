@@ -2781,3 +2781,33 @@ Asked by quindejason: put Glamrock Freddy on a pedestal, make him pop and draw p
 - **Note:** u91 had removed an earlier stage under him and u98 removed the sign over his head. This pedestal and the plaque are quindejason's new ask; nothing is over his head.
 - **Tested:** in Studio Play the bulbs chase (sampled 101101 → 011011 → 110110) and the spot breathes, with no errors. Screenshots in `progress/2026-12-11_u104_*`. Not seen in Play from close up: the new-player onboarding puts the test player straight into Elevator A.
 - **Backup:** `ServerStorage.Backup_u104_GlamrockShop`. The DataStore leftover `u100_transfer_tmp/prank_client` was deleted (see the 00:27 correction). Nothing published, nothing spent.
+
+### 2026-12-11 00:58 ET | quindejason's Claude | u105 GLAMROCK.EXE in the dock, compact scare button, Glamrock sign and spotlight | Lobby v464 | not published
+Asked by quindejason: make the animatronic shop a UI item; make the scare button smaller (an icon is fine); make the GLAMROCK GOODS sign match the other shops' signs; check that the spotlight is placed well and nothing blocks it.
+- **GLAMROCK.EXE in the FAZ-OS dock (`LobbyComputer`):**
+  - A 6th icon at the bottom: a red shopping bag with gold handles and a gold star. The dock is 504 tall on PC; on phones the top-right row is 736 wide.
+  - It fires the local BindableEvent `player.OpenGlamrockShop`, which `CupcakeShopClient` now creates. Any open LobbyComputer window closes first, and a second press closes the shop.
+  - Opened from the dock, the shop doesn't close when you're far from him and doesn't make him talk (`fromDock` in `CupcakeShopClient`). His prompt works as before.
+- **Scare button (`PrankJumpscareClient`, Lobby branch only):**
+  - The PRANK.EXE window became a 62x80 FAZ-OS tile: a red key with a white "!" and the price ("R$49") under it.
+  - On PC, hovering shows a tip to its left: "JUMPSCARE LOBBY / Scares everyone else in the lobby". While you're alone it greys out and reads "NEED 2+".
+  - Placement: PC right edge (scale 1, or 1.5 on big screens); phones left above the move stick (scale 1). The scare itself (u103) is untouched.
+- **Sign:**
+  - The u104 floor plaque is gone. The new `GlamrockShop.ShopSign` is built like FAZBEAR OUTFITTERS / STAFFING:
+    - a WoodPlanks board (70,54,40) 10 x 2.2 with a Wood trim;
+    - Press Start 2P, TextScaled: cream "GLAMROCK GOODS" over gold "ITEMS · TALK TO FREDDY";
+    - SurfaceGui LightInfluence 0.6 and Brightness 1.2, as on the others.
+  - It hangs between two CorrodedMetal I-beam posts with a top bar, and a lamp on an arm lights it.
+  - It stands beside the pedestal on the Outfitters side, facing the middle of the plaza. Nothing is over his head.
+- **Spotlight:**
+  - The stage spot was a floating light. It now sits in a can light on a real stand (`GlamrockShop.LightRig`: base plate, pole, arm, yoke, can, lens, barn doors), about 14 studs up at the front corner on the elevator side, aimed at his chest.
+  - Spot angle 62, range 22, shadows on. The fog cone was refitted.
+  - 15 rays from the lens to his head, chest, knees, feet and both arms are all clear. His invisible `Blocker` box was set to CastShadow false so it can't shade his legs.
+  - `StageLamp` kept its name, because `GlamrockPedestalFx` pulses it.
+- **Tested in Studio Play, PC and iPhone 17 Pro landscape (DevTouchUI, removed before saving):**
+  - the dock shows GLAMROCK.EXE and opens the shop from an elevator across the lot;
+  - the scare tile shows "NEED 2+" while alone;
+  - no new errors.
+  - Not tested: buying the scare with 2 players; the hover tip by eye.
+  - Screenshots: `progress/2026-12-11_u105_*`.
+- **Backup:** `ServerStorage.Backup_u105_LobbyUI` (LobbyComputer, CupcakeShopClient, PrankJumpscareClient, GlamrockPedestalFx, Pedestal). Nothing published, nothing spent.
