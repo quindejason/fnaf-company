@@ -187,7 +187,9 @@ local function label(parent: Instance, text: string, size: number, col: Color3, 
 	l.TextWrapped = true; l.Parent = parent
 	return l
 end
-local touchOnly = UIS.TouchEnabled and not UIS.KeyboardEnabled
+-- u101: phones are told apart the same way as the rest of the night HUD (TouchLayout; DevTouchUI forces it in Studio)
+local TL = require(RS:WaitForChild("TouchLayout"))
+local touchOnly = TL.touch
 local function keyName(k: Enum.KeyCode): string
 	local n = UIS:GetStringForKeyCode(k)
 	return (n ~= nil and n ~= "") and string.upper(n) or k.Name
@@ -196,12 +198,14 @@ local DROP_TXT = keyName(DROP_KEY)
 
 --------------------------------------------------------------------------------------------------- 3. playing him: HUD
 local hud = new("Frame", { Name = "GFPlayHUD", BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), Visible = false }, gui)
-local hudScale = new("UIScale", {}, hud)
+-- u101: each piece scales round its own anchor (a UIScale on this full-screen frame shrank everything into the top left)
+local hudS = 1
+local scaled: { UIScale } = {}
 local function rescale()
 	local v = camera.ViewportSize
-	hudScale.Scale = math.clamp(math.min(v.X / 1280, v.Y / 720), 0.7, 1.25)
+	hudS = math.clamp(math.min(v.X / 1280, v.Y / 720), 0.62, 1.25)
+	for _, u in ipairs(scaled) do u.Scale = hudS end
 end
-rescale(); camera:GetPropertyChangedSignal("ViewportSize"):Connect(rescale)
 
 -- crosshair: a small gold dot (the survivor HUD's white dot is hidden with the rest of their HUD)
 local dot = new("Frame", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(6, 6),
@@ -211,9 +215,11 @@ new("UIStroke", { Color = INK, Thickness = 1, Transparency = 0.3 }, dot)
 
 -- GOLDEN.EXE: stamina + one key chip per action, bottom centre
 local W, H = 600, 108
+if touchOnly then W, H = 380, 74 end   -- u101: phones get the stamina bar and the hint; the actions are buttons
 local win = Faz.window(hud, "GOLDEN.EXE", UDim2.fromOffset(W, H), 2, "star", 1)
 win.root.AnchorPoint = Vector2.new(0.5, 1)
 win.root.Position = UDim2.new(0.5, 0, 1, -14)
+table.insert(scaled, win.scale)
 local glass = win.glass
 local stamL = Faz.text({ Position = UDim2.fromOffset(10, 7), Size = UDim2.fromOffset(80, 12), Text = "STAMINA", FontFace = FF.PIX, TextSize = 8,
 	TextColor3 = FC.GOLD, ZIndex = 6 }, glass)
@@ -226,6 +232,11 @@ for i = 1, SEG do
 end
 local stamState = Faz.text({ Position = UDim2.fromOffset(84 + SEG * 11 + 10, 7), Size = UDim2.new(1, -(84 + SEG * 11 + 16), 0, 12), Text = "",
 	FontFace = FF.PIX, TextSize = 8, TextColor3 = FC.PHOS, ZIndex = 6 }, glass)
+if touchOnly then   -- u101: narrower bar on phones, its state on the hint line instead
+	for i = 1, SEG do segs[i].Size = UDim2.fromOffset(7, 12); segs[i].Position = UDim2.fromOffset((i - 1) * 9, 0) end
+	segRow.Size = UDim2.fromOffset(SEG * 9, 12)
+	stamState.Visible = false
+end
 local chipRow = new("Frame", { Position = UDim2.fromOffset(8, 28), Size = UDim2.new(1, -16, 0, 26), BackgroundTransparency = 1, ZIndex = 6 }, glass)
 new("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, Padding = UDim.new(0, 6), VerticalAlignment = Enum.VerticalAlignment.Center,
 	SortOrder = Enum.SortOrder.LayoutOrder }, chipRow)
@@ -263,7 +274,13 @@ local function setChip(id: string, st: string)
 end
 local hint = Faz.text({ Position = UDim2.fromOffset(10, 62), Size = UDim2.new(1, -20, 0, 14), Text = "", FontFace = FF.MONO_R, TextSize = 12,
 	TextColor3 = FC.PHOS_MID, ZIndex = 6 }, glass)
-if touchOnly then win.root.Visible = false end
+if touchOnly then
+	chipRow.Visible = false
+	hint.Position = UDim2.fromOffset(10, 26); hint.TextWrapped = true; hint.Size = UDim2.new(1, -20, 0, 14)
+	-- top centre under Roblox's top bar: the bottom of a phone belongs to the move stick and the action buttons
+	win.root.AnchorPoint = Vector2.new(0.5, 0)
+	win.root.Position = UDim2.new(0.5, 0, 0, TL.topInset() + 4)
+end
 
 -- the big prompt under the crosshair: what you can do right now, with its key
 local promptBox = Faz.art(hud, UDim2.new(0.5, 0, 0.5, 46), UDim2.fromOffset(0, 40), 10, "box_amber", 2)
@@ -272,6 +289,7 @@ new("UIPadding", { PaddingLeft = UDim.new(0, 6), PaddingRight = UDim.new(0, 14) 
 new("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, Padding = UDim.new(0, 10), VerticalAlignment = Enum.VerticalAlignment.Center,
 	SortOrder = Enum.SortOrder.LayoutOrder }, promptBox)
 local promptScale = new("UIScale", {}, promptBox)
+table.insert(scaled, promptScale)
 local pCap = Faz.art(promptBox, UDim2.new(), UDim2.fromOffset(0, 28), 11, "box_gold", 2)
 pCap.AutomaticSize = Enum.AutomaticSize.X; pCap.LayoutOrder = 1
 new("UIPadding", { PaddingLeft = UDim.new(0, 8), PaddingRight = UDim.new(0, 8) }, pCap)
@@ -286,15 +304,18 @@ local function setPrompt(key: string?, text: string?)
 	lastPrompt = id
 	promptBox.Visible = key ~= nil
 	if key then
-		pKey.Text = touchOnly and "TAP" or key; pText.Text = text or ""
-		promptScale.Scale = 1.15
-		TweenService:Create(promptScale, TweenInfo.new(0.18, Enum.EasingStyle.Back), { Scale = 1 }):Play()
+		pCap.Visible = not touchOnly   -- u101: on a phone the matching button lights up instead of a key cap
+		pKey.Text = key; pText.Text = text or ""
+		promptScale.Scale = hudS * 1.15
+		TweenService:Create(promptScale, TweenInfo.new(0.18, Enum.EasingStyle.Back), { Scale = hudS }):Play()
 	end
 end
 
 -- status line at the top: HOLDING / STUNNED / KNOCKED OUT / POWERING ON
 local statusBox = Faz.art(hud, UDim2.new(0.5, 0, 0, 64), UDim2.fromOffset(0, 30), 10, "box_card", 2)
 statusBox.AnchorPoint = Vector2.new(0.5, 0); statusBox.AutomaticSize = Enum.AutomaticSize.X; statusBox.Visible = false
+table.insert(scaled, new("UIScale", {}, statusBox))
+if touchOnly then statusBox.Position = UDim2.new(0.5, 0, 0, TL.topInset() + 58) end   -- u101: under GOLDEN.EXE
 new("UIPadding", { PaddingLeft = UDim.new(0, 14), PaddingRight = UDim.new(0, 14) }, statusBox)
 local statusT = Faz.text({ Size = UDim2.fromOffset(0, 30), AutomaticSize = Enum.AutomaticSize.X, Text = "", FontFace = FF.PIX, TextSize = 11,
 	TextColor3 = FC.GOLD_HI, TextXAlignment = Enum.TextXAlignment.Center, ZIndex = 11 }, statusBox)
@@ -308,7 +329,16 @@ end
 local helpGroup = new("CanvasGroup", { AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, 104), Size = UDim2.fromOffset(420, 168),
 	BackgroundTransparency = 1, GroupTransparency = 1, Visible = false, ZIndex = 20 }, hud)
 local helpWin = Faz.window(helpGroup, "HUNT.EXE", UDim2.fromScale(1, 1), 20, "play", 1)
-local HELP_LINES = {
+table.insert(scaled, new("UIScale", {}, helpGroup))
+if touchOnly then helpGroup.Position = UDim2.new(0.5, 0, 0, TL.topInset() + 92) end   -- u101
+rescale(); camera:GetPropertyChangedSignal("ViewportSize"):Connect(rescale)
+local HELP_LINES = touchOnly and {   -- u101: phones name the buttons, not keys
+	{ "1", "Find a survivor. SPRINT runs (the bar refills)." },
+	{ "2", "Tap GRAB when it lights up near them." },
+	{ "3", "Tap FINISH: jumpscare. They die and spectate." },
+	{ "4", "Tap DROP to put the body down." },
+	{ "!", "Tasers, grenades and shovels stun you: you drop them." },
+} or {
 	{ "1", "Find a survivor. Shift sprints (the bar refills)." },
 	{ "E", "GRAB them when the gold prompt shows." },
 	{ "F", "FINISH: jumpscare. They die and spectate." },
@@ -343,26 +373,41 @@ bigSub.ZIndex = 41; bigSub.TextTransparency = 1
 local tint = new("Frame", { Size = UDim2.fromScale(1, 1), BackgroundColor3 = Color3.fromRGB(120, 200, 255), BackgroundTransparency = 1,
 	ZIndex = 0 }, hud)
 
--- touch buttons (FAZ-OS amber keys around the jump button)
+-- touch buttons: FAZ-OS keys, one per action, placed by TouchLayout in the same arc round the jump button as the
+-- survivor buttons (u101: there was no HELP, and the old fixed spots sat on top of the jump button on small phones)
 local touchBtns = {}
-local function touchButton(text: string, pos: UDim2): ImageButton
-	local b = new("ImageButton", { AnchorPoint = Vector2.new(1, 1), Position = pos, Size = UDim2.fromOffset(84, 84), BackgroundTransparency = 1,
-		Image = Faz.ATLAS, ScaleType = Enum.ScaleType.Slice, SliceScale = 3, ResampleMode = Enum.ResamplerMode.Pixelated, AutoButtonColor = false,
+local touchState: { [ImageButton]: string } = {}
+local function touchButton(text: string, slot: string): ImageButton
+	local b = new("ImageButton", { Size = UDim2.fromOffset(84, 84), BackgroundTransparency = 1,
+		Image = Faz.ATLAS, ScaleType = Enum.ScaleType.Slice, SliceScale = 2, ResampleMode = Enum.ResamplerMode.Pixelated, AutoButtonColor = false,
 		Visible = false, ZIndex = 30 }, gui)
-	Faz.skin(b, "box_amber")
-	Faz.text({ Size = UDim2.fromScale(1, 1), Text = text, FontFace = FF.PIX, TextSize = 10, TextColor3 = FC.DARK,
-		TextXAlignment = Enum.TextXAlignment.Center, ZIndex = 31 }, b)
+	Faz.skin(b, "box_card")
+	local l = Faz.text({ Name = "L", Size = UDim2.fromScale(1, 1), Text = text, FontFace = FF.PIX, TextSize = 9, TextColor3 = FC.PHOS,
+		TextXAlignment = Enum.TextXAlignment.Center, TextScaled = true, ZIndex = 31 }, b)
+	new("UITextSizeConstraint", { MaxTextSize = 11, MinTextSize = 6 }, l)
+	new("UIPadding", { PaddingLeft = UDim.new(0, 6), PaddingRight = UDim.new(0, 6) }, b)
+	TL.place(b, slot)
 	table.insert(touchBtns, b)
 	return b
 end
-local tSprint = touchButton("SPRINT", UDim2.new(1, -130, 1, -40))
-local tGrab = touchButton("GRAB", UDim2.new(1, -40, 1, -130))
-local tFinish = touchButton("FINISH", UDim2.new(1, -130, 1, -130))
-local tDrop = touchButton("DROP", UDim2.new(1, -220, 1, -130))
+-- "ready" = do it now (amber), "on" = usable, "off" = not now (grey, still shown so the player learns where it is)
+local function touchSkin(b: ImageButton, st: string)
+	if touchState[b] == st then return end
+	touchState[b] = st
+	Faz.skin(b, st == "ready" and "box_amber" or (st == "down" and "box_amber_down" or (st == "off" and "box_dead" or "box_card")))
+	local l = b:FindFirstChild("L") :: TextLabel?
+	if l then l.TextColor3 = (st == "ready" or st == "down") and FC.DARK or (st == "off" and FC.PHOS_DIM or FC.PHOS) end
+end
+local tSprint = touchButton("SPRINT", "sprint")
+local tGrab = touchButton("GRAB", "use")
+local tFinish = touchButton("FINISH", "flashlight")
+local tDrop = touchButton("DROP", "switch")
+local tHelp = touchButton("HELP", "crouch")
 
 -- hiding the survivor HUD while he is played (put back exactly as it was afterwards)
+-- u101: TouchGui is Roblox's own move stick and jump button: hiding it left him unable to move on a phone
 local KEEP = { GoldenFreddyHUD = true, Chat = true, BubbleChat = true, ScrapToast = true, NightEvents = true, OldCamera = true,
-	PrankJumpscareGui = true }
+	PrankJumpscareGui = true, TouchGui = true }
 local hiddenGuis = {}
 local function survivorHud(show: boolean)
 	local pg = player:FindFirstChildOfClass("PlayerGui")
@@ -421,7 +466,7 @@ UIS.InputBegan:Connect(function(input, processed)
 	end
 	if input.UserInputType == Enum.UserInputType.Touch and not processed then
 		-- a drag on the right side of the screen turns the view (the left side is the move stick)
-		if input.Position.X > camera.ViewportSize.X * 0.4 and not lookTouch then lookTouch = input end
+		if input.Position.X > camera.ViewportSize.X * 0.45 and not lookTouch then lookTouch = input end
 	end
 	if processed then return end
 	if input.KeyCode == Enum.KeyCode.E or input.UserInputType == Enum.UserInputType.MouseButton1 or input.KeyCode == Enum.KeyCode.ButtonR2 then
@@ -454,6 +499,7 @@ tSprint.Activated:Connect(function() touchSprintOn = not touchSprintOn; sendSpri
 tGrab.Activated:Connect(doGrab)
 tFinish.Activated:Connect(doFinish)
 tDrop.Activated:Connect(doDrop)
+tHelp.Activated:Connect(function() if helpGroup.Visible and helpUntil > os.clock() then helpUntil = 0 else showHelp(12) end end)
 
 -- the nearest survivor he could grab right now (the server checks again)
 local sightParams = RaycastParams.new()
@@ -739,11 +785,15 @@ RunService:BindToRenderStep("GoldenFreddyCamera", Enum.RenderPriority.Camera.Val
 		task.delay(0.65, function() if os.clock() > helpUntil then helpGroup.Visible = false end end)
 	end
 	if touchOnly then
-		tSprint.Visible = true
-		tGrab.Visible = grabTarget ~= nil
-		tFinish.Visible = carrying ~= nil and not body and free
-		tDrop.Visible = carrying ~= nil and free
-		Faz.skin(tSprint, touchSprintOn and "box_amber_down" or "box_amber")
+		-- u101: every action always has its button on a phone; it lights up amber when it can be done right now
+		for _, b in ipairs(touchBtns) do b.Visible = true end
+		touchSkin(tSprint, touchSprintOn and "down" or ((free and not carrying and not low) and "on" or "off"))
+		touchSkin(tGrab, grabTarget and "ready" or ((free and not carrying) and "on" or "off"))
+		touchSkin(tFinish, (free and carrying and not body) and "ready" or "off")
+		touchSkin(tDrop, (free and carrying) and (body and "ready" or "on") or "off")
+		touchSkin(tHelp, helpGroup.Visible and "ready" or "on")
+		hint.Text = body and "Tap DROP to put the body down." or (carrying and "Tap FINISH, or DROP to let them go.")
+			or (grabTarget and "Tap GRAB now!") or ("Drag right side to look. " .. (low and "Winded." or (sprint and "Sprinting." or "Sprint ready.")))
 	end
 end)
 

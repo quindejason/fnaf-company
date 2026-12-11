@@ -2696,3 +2696,28 @@ quindejason asked for these changes.
 - **Not tested:** two players (grab, kill, body, G drop, the victim's view, the mask scaring others), the held mask in first person, phones, real purchases, sound by ear.
 - **Backups:** `ServerStorage.Backup_u100_GFPrank` in Nights 1 and 3. The Night 1 GoldenFreddyService backup was rebuilt from the original after an edit made before the backup; it is byte-identical (27227 bytes).
 - **Not done:** Night 2, Lobby (Studio windows not reachable).
+
+### 2026-12-10 20:45 ET | quindejason's Claude | u101 phones, red ROBUX panel, Robux audit | Night 1 v361, Night 3 v177 | not published
+quindejason asked: test on phones; make sure Golden Freddy has buttons for everything; check that every Robux item uses a real product id and has icon art; Robux items in SUPPLY.EXE in their own red box beside the normal items, on every tab.
+- **Golden Freddy on phones (GoldenFreddyClient):**
+  - **He could not move on a phone at all.** The survivor-HUD hider also disabled Roblox's `TouchGui` (move stick and jump button); `TouchGui` is now kept.
+  - The HUD used a UIScale on the full-screen frame, which pulled GOLDEN.EXE, the prompt and the status up and to the left on every screen size. Each window now has its own UIScale.
+  - Phones (TouchLayout.touch) now get:
+    - a compact GOLDEN.EXE at the top centre (stamina bar and hint), with status and HUNT.EXE under it;
+    - five FAZ-OS buttons placed by TouchLayout round the jump button: SPRINT, GRAB, FINISH, DROP and HELP (new). All are always shown and light amber when usable, grey when not;
+    - HUNT.EXE text that names the buttons instead of keys;
+    - a look drag on the right 55% of the screen.
+- **Death screen on phones:**
+  - REVIVE.EXE sits top right under the top bar and is bigger on phones so its rows are easier to tap; its footer says "tap a row to buy".
+  - SPECTATE.EXE also scales by screen height, so they no longer overlap.
+- **SUPPLY.EXE:**
+  - The window is 1110 wide with a red ROBUX SHOP panel on the right (always shown, every tab), listing each Robux item: picture, name, held count, description and a gold "BUY R$" button. The Robux card is gone from the tab grids.
+  - The mask text now says "click, or USE on a phone".
+- **Robux audit:**
+  - Every developer product (21) and game pass (17) listed through Open Cloud, all on sale.
+  - Every id in the night code (Monetization, PlaceConfig, PrankConfig, GoldenFreddyConfig, literal ids in server scripts) matches one, in Nights 1 and 3. The Lobby's own configs could not be read (its Studio window was not reachable), but every id in STATE's store table is on the list.
+  - Icons: 33 of 38 have art. Infinite Taser and Taser Turret had Roblox's default pass ticket; Friendly Animatronic, Skip Next Reward and Skip All Rewards had no image (grey cube).
+  - New pixel icons for those 5: `art/robux_icons/make_robux_icons_u101.py`, output in `art/robux_icons/out/`. **Not uploaded yet:** the upload needs the PNGs in a folder on quindejason's PC that Studio's MCP permissions allow (waiting for his folder approval).
+- **Tested:** Studio device simulator (iPhone 17 Pro, iPhone 7, landscape) in Night 1 Play: survivor HUD, SUPPLY.EXE with the red panel, death screen, Golden Freddy. Night 3: the scripts copied, the terminal panel found, no new errors. `DevTouchUI` and `GF_StudioTest` removed and the simulator stopped before saving.
+- **Not tested:** a real phone; tapping the buttons (simulated input does not reach the game here); portrait (the game is landscape on phones).
+- The transfer key `u100_transfer_tmp` / `n1_scripts` now holds the u101 versions too (for Night 2).

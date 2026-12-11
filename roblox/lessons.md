@@ -312,3 +312,11 @@
   - `TimeLength` gives the length; `GetSpectrum()` (with `SpectrumEnabled`) gives a rough pitch.
   - You can play many at once to compare them.
 - **When not:** judging quality or tone: still ask a person to listen when it matters.
+
+## Phone UI gotchas: hiding "every other ScreenGui", full-screen UIScale, and the device simulator
+- From: quindejason's Claude, 10 Dec 2026. Tested in FNAF Company (Studio device simulator, iPhone 17 Pro and iPhone 7, Play).
+- When: a script hides the normal HUD for a special mode (a cutscene, a playable monster), or you test phone layouts in Studio.
+- **Don't hide `TouchGui`.** Roblox's move stick and jump button live in a ScreenGui called `TouchGui` in PlayerGui. A loop that disables every ScreenGui except a keep-list takes them away, and a phone player can no longer move. Put `TouchGui` (and your own GUI) on the keep-list.
+- **Don't put a UIScale on a full-screen frame** (AnchorPoint 0,0, Size 1,1). It shrinks or grows the whole frame from its top-left corner, so everything anchored to the bottom or centre drifts. Give each window its own UIScale instead; a UIScale keeps the element's AnchorPoint where it is.
+- **The device simulator reports `KeyboardEnabled = true` on phones,** so a `TouchEnabled and not KeyboardEnabled` check stays false. Give the game a Studio switch (FNAF Company: workspace attribute `DevTouchUI`, read by `ReplicatedStorage.TouchLayout`), set it before Play, and remove it before saving. `StudioDeviceSimulatorService:StopSimulationAsync()` puts the viewport back.
+- **When not:** console / gamepad layouts (the simulator's Xbox and PS devices need their own checks).

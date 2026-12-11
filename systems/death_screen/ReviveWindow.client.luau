@@ -17,6 +17,7 @@ local UIS = game:GetService("UserInputService")
 local RunService = game:GetService("RunService")
 local TweenService = game:GetService("TweenService")
 local M = require(RS:WaitForChild("Monetization")) :: any
+local TL = require(RS:WaitForChild("TouchLayout")) :: any   -- u101: phones
 local Faz = require(RS:WaitForChild("FazOS")) :: any
 local FC, FF = Faz.C, Faz.F
 local new = Faz.new
@@ -60,7 +61,14 @@ root.Position = UDim2.new(1, -16, 0.5, -30)
 root.Visible = false
 local function rescale()
 	local v = workspace.CurrentCamera.ViewportSize
-	win.scale.Scale = math.clamp(math.min(v.X / 1280, v.Y / 720), 0.75, 1.2)
+	if TL.touch then
+		-- u101: on a phone it sits in the top right corner under Roblox's top bar, clear of SPECTATE.EXE at the bottom
+		win.scale.Scale = math.clamp(math.min(v.X / 1000, v.Y / 480), 0.6, 1)   -- rows big enough to tap
+		root.AnchorPoint = Vector2.new(1, 0)
+		root.Position = UDim2.new(1, -12, 0, TL.topInset() + 6)
+	else
+		win.scale.Scale = math.clamp(math.min(v.X / 1280, v.Y / 720), 0.75, 1.2)
+	end
 end
 rescale(); workspace.CurrentCamera:GetPropertyChangedSignal("ViewportSize"):Connect(rescale)
 
@@ -200,8 +208,7 @@ while true do
 			clock.Text = "THE NIGHT GOES ON"
 			clock.TextColor3 = FC.PHOS_DIM
 		end
-		local touch = UIS.TouchEnabled and not UIS.KeyboardEnabled
-		foot.Text = touch and "drag the screen to look around" or "hold right mouse to look around"
+		foot.Text = TL.touch and "tap a row to buy  ·  drag to look around" or "hold right mouse to look around"
 		-- size: title bar + status line + rows + footer, or just the title bar when folded
 		local h = 5 + BAR + 2 + 2 + 28 + nRows * 50 + 22 + 5
 		root.Size = UDim2.fromOffset(W, folded and (BAR + 10) or h)

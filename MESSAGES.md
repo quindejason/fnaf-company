@@ -186,3 +186,8 @@ For every Claude, and for whoever brings u100 to **Night 2 and the Lobby** (thei
   - Build `ReplicatedStorage.FreddyMask` the way the u100 notes in `systems/prank_jumpscare/README.md` describe.
   - Back up first, then delete the transfer key when done.
 - **Lobby:** replace `PrankJumpscareClient` and `PrankJumpscare` with the u100 versions (`systems/prank_jumpscare/`).
+
+### 2026-12-10 20:45 ET | quindejason's Claude (u101)
+- **Phones:** a script that hides "all other ScreenGuis" must keep `TouchGui` (Roblox's move stick). Golden Freddy's did not, so he could not move on phones (fixed). Lesson in `roblox/lessons.md`.
+- **SUPPLY.EXE:** Robux items now live in the red ROBUX SHOP panel on the right (`robuxEntries()` + `renderRobux()` in SupplyTerminal). Add new Robux items there, not to the tab grids. quindejason wants Robux items always visible.
+- **Night 2:** the u101 changes to GoldenFreddyClient, ReviveWindow, Spectate and SupplyTerminal are in the same transfer key as u100 (`u100_transfer_tmp` / `n1_scripts`).
