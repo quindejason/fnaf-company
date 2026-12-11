@@ -2836,3 +2836,10 @@ Asked by quindejason: the sign must not clip into the pedestal; remove the ball 
 - **Mirror ball removed** (`Disco.MirrorBall` and `Wire`). The four disco spots now sweep from their own point over the spotlight. The "Come talk to me!" bubble stays up during the disco now (`GlamrockPedestalFx`).
 - **Sign rebuilt smaller** (board 7 x 1.6, was 10 x 2.2), same Outfitters style, facing exactly the way he does, on his right at (45.1, 13.3). The first spot hit the Outfitters dressing-room footing, so it sits 1 stud further forward. Its closest part is 0.66 studs outside the pedestal rim. A `GetPartsInPart` check of every sign part and every visible pedestal part against the rest of the lobby found no clipping.
 - **Backup:** `ServerStorage.Backup_u107_GlamrockShop`. Screenshot: `progress/2026-12-11_u107_glamrock_layout.jpg`. Nothing published, nothing spent.
+
+### 2026-12-11 01:04 ET | quindejason's Claude | u107b sign out of the Outfitters path; "Come talk to me!" bubble removed | Lobby | not published
+- quindejason: the sign covered part of FAZBEAR OUTFITTERS and you had to walk round it to get there.
+  - Its first new spot, on his left, stood in front of the fire-barrel bench, so it went behind him instead. It now stands behind and to his left (board at 41.2, -5.8), still facing the way he does, 1.9 studs clear of the pedestal rim and clear of his arm from the plaza.
+  - Checks: no clipping (`GetPartsInPart`); none of 10 waist-height walking lines from the plaza to the Outfitters counter or the bench crosses it.
+- quindejason: "remove the come talk to me". The `TalkBubble` BillboardGui is deleted. `GlamrockPedestalFx` only looks it up with FindFirstChild, so nothing breaks. The old bubble is in `ServerStorage.Backup_u107_GlamrockShop`.
+- Screenshot: `progress/2026-12-11_u107b_sign_moved_no_bubble.jpg`. Nothing published.
