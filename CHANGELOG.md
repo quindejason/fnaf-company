@@ -2892,3 +2892,7 @@ Asked by quindejason: animatronics (and Golden Freddy) must fit out of the pizze
   - Backup: `ServerStorage.Backup_u109_Brains`.
   - Night 3 Play test: no errors; Springtrap ran his chase, catch, patrol and return states. A clean 10 s give-up wasn't seen: he reached the player in the van in 2 s, and the van turret stunned him in the first run.
 - **Not done yet:** Night 2's brains (BonnieBrain there is an older version; FoxyBrain, MangleBrain and BBBrain are built differently) don't have the give-up hook. Claim still open.
+
+## 2026-12-17 - Night 4 build (Brady's Claude)
+- Ported Night 3 systems into the Night 4 place (111983232059145); doors removed; scrap, hide spots and reachability regenerated.
+- Added Nightmare Fredbear, Chica, Foxy and the Freddles (see systems/night4_nightmares/README.md). Not published.

@@ -1,5 +1,7 @@
 # Current state (as of 10 Dec 2026, 20:10 ET)
 
+**Night 4 (17 Dec 2026):** Night 4 playable in Studio, unpublished, waiting on quindejason's OK to publish. See `systems/night4_nightmares/README.md`.
+
 ## Game
 Multiplayer FNAF-style game with four places: Lobby, Night 1, Night 2, Night 3. Players earn scrap toward a nightly quota, deposit it for credits (CR), and spend credits on items, perks and cosmetics.
 
