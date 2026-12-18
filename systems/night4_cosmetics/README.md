@@ -16,6 +16,8 @@ Source: Brady's handoff (17 Dec 2026), written up by Brady's Claude on 18 Dec 20
 
 **Launch pop-up (u117):** a FAZ-OS window, NIGHT4.EXE. Night 4 first: live CAM feed of Fredbear and Chica, three one-line hooks, a big PLAY NIGHT 4 button (walks you into an elevator with Night 4 picked). The pack is a smaller card; VIEW PACK opens SHOP.EXE > ITEMS (no direct Robux prompt, no countdown). Waits until nothing else is on screen; closes with X, CLOSE, Esc/B or a tap outside; phone buttons are 45 px+; afterwards a NEW · NIGHT 4 chip top right reopens it. Based on Roblox's contextual-purchase guidance (don't stack modals, lead with the content, no starter-pack prompt on first load).
 
+**Lobby shop (u118):** SHOP.EXE > ITEMS is the single Robux list. It opens with a FEATURED Night 4 Supporter Pack banner (pack icon, contents, "R$ 118 of items bought alone + pack-only lantern, title, 500 CR", buy button); the Night 4 rows below use the new icons. **Icons:** 6 x 512 px PNGs rendered from the in-game models (Brady's PC `RobloxGames/n4_robux/icons`), uploaded to Roblox. Passes/product still not created on the dashboard (Claude in Chrome was offline).
+
 Also in u116: Lantern and Xmas flashlight skins, Battery Pack, STYLE.EXE, a launch pop-up, and a Night 4 tutorial tape.
 
 ## Where the code is
