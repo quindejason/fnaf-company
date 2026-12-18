@@ -14,6 +14,8 @@ Source: Brady's handoff (17 Dec 2026), written up by Brady's Claude on 18 Dec 20
 | Xmas Tree flashlight skin | pass, `xmas_tree` | 49 | Flashlight skin. |
 | Freddle Treat | product, `freddle_treat` | 10 | A Freddle pops up by the buyer, eats a cupcake, waves and vanishes. |
 
+**Launch pop-up (u117):** a FAZ-OS window, NIGHT4.EXE. Night 4 first: live CAM feed of Fredbear and Chica, three one-line hooks, a big PLAY NIGHT 4 button (walks you into an elevator with Night 4 picked). The pack is a smaller card; VIEW PACK opens SHOP.EXE > ITEMS (no direct Robux prompt, no countdown). Waits until nothing else is on screen; closes with X, CLOSE, Esc/B or a tap outside; phone buttons are 45 px+; afterwards a NEW · NIGHT 4 chip top right reopens it. Based on Roblox's contextual-purchase guidance (don't stack modals, lead with the content, no starter-pack prompt on first load).
+
 Also in u116: Lantern and Xmas flashlight skins, Battery Pack, STYLE.EXE, a launch pop-up, and a Night 4 tutorial tape.
 
 ## Where the code is
@@ -32,7 +34,8 @@ A **2.5x light-brown Freddle** that wanders 5-9 studs from its owner, can be pic
 - **Texture:** SurfaceAppearances use `rbxassetid://97849623850870` with Color (235,205,175): the Freddle atlas lightened to warm brown (source `RobloxModels/N4/freddle_buddy/buddy_Color.png`). ColorMap can only be set in edit mode (client scripts lack Plugin capability), so it is set on the template. The pink "eyes" were a Bow part inside the head: deleted from the template, and the code destroys it too.
 - **Light:** PointLight on the Torso, colour (255,238,200), range 11, brightness 0.9, short random flicker every 2-8 s.
 - **Movement:** ignores camera and facing. Keeps a remembered walking direction (`b.fwd`), updated only while the owner moves. Every few seconds picks a spot around the owner (30% ahead, 35% beside, 35% behind; any angle when idle), steers there with smoothed velocity, stops short of walls. Shivers near an animatronic; within 18 studs of one it tucks behind its owner.
-- **Pick up:** owner-only ProximityPrompt (E, range 12). Held, it shrinks to 1.1x, sits low on the left of the first-person view and waves. Left click (or the prompt on touch) sets it down 3.5 studs ahead.
+- **Distance (u117):** never closer than 4.5 studs to its owner; it walks around you instead of into your legs.
+- **Pick up:** owner-only ProximityPrompt (range 12). u117: in the nights the key is B / d-pad down, because on E it hid the scrap "Pick up" prompts (Lobby: E). Held, it shrinks to 1.1x, sits low on the left of the first-person view and waves. Left click (or the prompt on touch) sets it down 3.5 studs ahead.
 - **Held state:** local attribute `BuddyInHand` makes CombatClient empty your hands and block item switching. `N4Remotes.Buddy` sets server attribute `BuddyHeld`, so others see it carried in front of your chest. Hiding or respawning drops it.
 - **Tested (Night 4, solo):** spinning the camera doesn't move it; visible ahead in first person; pick up and put down work. **Not tested:** two players, phone input.
 
