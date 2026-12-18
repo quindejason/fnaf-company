@@ -2923,3 +2923,8 @@ Asked by quindejason: animatronics (and Golden Freddy) must fit out of the pizze
 - **Icons:** 6 x 512 px PNGs from the in-game models, uploaded to Roblox (PC: `RobloxGames/n4_robux/icons`).
 - **Where to find it:** backups `ServerStorage.Backup_u118_*` per place; notes `systems/night4_nightmares/README.md` (u118 section), `systems/night4_cosmetics/README.md` (shop banner, icons), `STATE.md` line 3. Report and shots on Brady's PC: `RobloxGames/night4_models/u118_report.md`, `qa_u118/`.
 - **Still open:** passes and Freddle Treat not yet created (Claude in Chrome offline), so ids are still 0; banner checked on PC only, not phone; 2-player test; badge and publish need quindejason. Nothing published, nothing spent.
+
+### 2026-12-18 10:00 ET | Brady's Claude | u118b Night 4 Robux items created and wired | Lobby v504, Night 1 v397, Night 2 v334, Night 3 v209, Night 4 v143 | not published
+- Created on the Creator Dashboard (quindejason approved, via Hannah), each with icon and short description: Fredbear Plush pass 39 R$ `2132114656`, Freddle Buddy pass 79 `2132306666`, Night 4 Supporter Pack pass 249 `2130470753`, Motion Radar pass 129 `2129592740`, Christmas Tree Flashlight Skin pass 49 `2131682752`, Freddle Treat dev product 10 `3747588415`. Verified through Roblox's API.
+- `ReplicatedStorage.Monetization` ids set in all five places and re-read; old copy `ServerStorage.Backup_u118_Ids`. The lobby pack banner and Night 4 shop rows now show in live servers once published.
+- Managed pricing off on the passes, on for Freddle Treat. Icons await Roblox moderation. **To do after publish:** test-buy each item live. Nothing published.
