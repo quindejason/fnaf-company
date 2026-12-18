@@ -1,17 +1,17 @@
 # Night 4 nightmares (haunted house, place 111983232059145)
 
-**Status 17 Dec 2026 (u116, Night 4 place v124): playable solo in Studio with all four threats. NOT published; never had a real 2-player run.** Publishing needs quindejason's OK. Brady's target: publishable by **Sat 19 Dec 2026**.
+**Status 17 Dec 2026, 21:00 ET (u117, Night 4 place v136): playable solo in Studio with all four threats; u117 AI, map and exterior fixes in. NOT published; never had a real 2-player run.** Publishing needs quindejason's OK. Brady's target: publishable by **Sat 19 Dec 2026**.
 
 Source: Brady's handoff "Night 4 and cosmetics handoff" (17 Dec 2026), written up here by Brady's Claude on 18 Dec 2026. **The live state is in Studio (Team Create), not here: open the place and read the scripts there before changing anything.** Robux items for Night 4 (u116) are in [`../night4_cosmetics/README.md`](../night4_cosmetics/README.md).
 
-## Places and versions (17 Dec 2026, all saved, none published)
+## Places and versions (17 Dec 2026 after u117, all saved, none published)
 | Place | Place id | Saved version |
 |---|---|---|
-| Lobby | 105872289367070 | v491 |
-| Night 1 | 139034145196316 | v393 |
-| Night 2 | 123299741456715 | v331 |
-| Night 3 | 133237505331886 | v206 |
-| Night 4 (haunted house) | 111983232059145 | v124 |
+| Lobby | 105872289367070 | v498 |
+| Night 1 | 139034145196316 | v395 |
+| Night 2 | 123299741456715 | v332 |
+| Night 3 | 133237505331886 | v207 |
+| Night 4 (haunted house) | 111983232059145 | v136 |
 
 Universe 10775635031, group 965559933. Update tag: **u116** (controls were u115).
 
@@ -34,13 +34,20 @@ Animatronics: 16 rigid MeshParts + Motor6Ds each, built by `ServerStorage.N4Buil
 | Threat | Workspace model / script | Behaviour (u116 values) |
 |---|---|---|
 | Nightmare Fredbear | `workspace.Freddy` / `FreddyBrain` | Hunts by sound only, stays downstairs. Chase speed 12.6 x difficulty. |
-| Nightmare Chica | `workspace.Springtrap` / `SpringtrapBrain` + `ChicaRules` | Only targets players carrying 2+ scrap (`CarryCount`). Chases on sight at 8.4 x difficulty. Freezes while observed. 0.9 s grace before her first strike. Players with 2+ who see her drop everything (`ServerStorage.N4DropScrap`). |
-| Nightmare Foxy | `workspace.Foxy` / `FoxyBrain` + `ServerStorage.N4FoxyCorners` | Spawns in a dark corner; none near the entrance or in the first 45 s. Sits still (hidden while `Active=false`). 2 s of flashlight makes him vanish. 4.5 s of line of sight makes him charge at 21 x difficulty. Relocates after 40 s unseen. |
+| Nightmare Chica | `workspace.Springtrap` / `SpringtrapBrain` + `ChicaRules` | Only targets players carrying 2+ scrap (`CarryCount`). **u117:** detects by a line-of-sight ray from her eyes to the player's head or chest; chases anyone she sees carrying 2+ scrap (starts in 0.3-0.4 s) at 8.4 x difficulty, and stops within 0.1 s once they carry 1 or fewer, or after the usual lose-interest time out of sight/reach. Freezes while observed. 0.9 s grace before her first strike. Players with 2+ who see her drop everything (`ServerStorage.N4DropScrap`). |
+| Nightmare Foxy | `workspace.Foxy` / `FoxyBrain` + `ServerStorage.N4FoxyCorners` | **u117:** spawn spots are scored (dimmest, player in his line of sight, beside or behind the player, not in the beam), at least 20 studs away; none near the entrance or in the first 45 s. Sits still (hidden while `Active=false`). 1.5 s of flashlight makes him flicker away (same flicker as the tutorial). 10 s of line of sight makes him charge at 21 x difficulty. Relocates after 40 s unseen. |
 | Freddle swarm | `FreddleService` (server) + `FreddleView` (client), `ReplicatedStorage.N4FreddleTemplate` | Inside the house only. Fills in 50 s. Flashlight clears them in 0.4 s. They gnaw for 2-5 dps instead of killing. |
 
-These values replace the older ones in this file (Foxy 8 s / 20-35 s cooldown, Freddles 25 s / ~1 s).
+u117 values replace the u116 ones (Foxy 4.5 s stare / 2 s flashlight); these replace the older ones in this file (Foxy 8 s / 20-35 s cooldown, Freddles 25 s / ~1 s).
 
 Jumpscares: FreddyJumpscare variants (Fredbear slow loom, Chica lunge, Foxy pounce); Freddles in FreddleView. Audio cues: `FoxyCue`, `FreddleCue`.
+
+## u117 fixes (17 Dec 2026, evening)
+- **Stairs:** all animatronics path up and down (two starter steps added at the bottom, rail moved so it no longer clips); every stairs path test passed.
+- **Tutorial tape:** puppets no longer sink into the floor (feet within 0.02-0.26 studs over a full run; Fredbear was 2.3 under).
+- **Rooms:** the "thing stacked on the couch" was a floating blanket slab (moved to backup); 6 backwards props turned round (sofa, china cabinet, Den TV, wardrobe, bed headboard, playroom bookshelf); backyard stoops reach the ground (no air gap).
+- **Outside:** the big white object was two giant unused flashlight-skin showcase models (lantern, Xmas tree) floating over the backyard, moved to backup. Players can walk all the way round the house (gate in the back fence); hedges, invisible walls and ROAD CLOSED barricades stop the street (max jump 3.9 studs, can't clear the hedge). Van arrival film still works.
+- Backups: `ServerStorage.Backup_u117_*` in each place. Full report with 45 before/after shots on Brady's PC: `RobloxGames/night4_models/u117_report.md` and `qa_u117/`.
 
 ## Hide spots
 Same `HideSpots`, `HideClient` and `DoorSfx` as Night 2: hold E for 0.25 s on the Hide prompt. The 8 `Locker_*` were restyled as wooden wardrobes with louvred doors. `HideClient` `EYE_UP` = 6.3 for 1.3x players. Backup: `ServerStorage.Backup_u116_HideSpots`.
@@ -65,8 +72,9 @@ Build work runs on Brady's PC over Remote Control with the Roblox Studio MCP and
 - Standing rules: keep in-game text short; no full-screen takeover of Brady's PC; screenshot results and compare with the ask before reporting.
 
 ## Still to do before publishing
-1. Lobby `NIGHTS[4]` card and `PlaceConfig.NIGHT_PLACES[4]` in the Lobby and Nights 1-3.
-2. Night 4 badge; Scaredex models for the four threats.
+1. ~~Lobby Night 4 entry~~ (u117: NIGHT4.EXE's PLAY NIGHT 4 walks you into an elevator with Night 4 picked, tested). Confirm `PlaceConfig.NIGHT_PLACES[4]` in Nights 1-3.
+2. Night 4 badge (needs quindejason). ~~Scaredex~~ done u117 (lobby).
+2b. Known issue: the INFINITE TASER card draws over the Night 4 van film.
 3. A real 2-player run (Studio local server with 2 players at minimum), including the Freddle Buddy.
 4. u115 controller and phone controls on a real device; phone layout check in Night 4.
 5. Balance pass (loot spread, threat speeds, Freddle fill time).
