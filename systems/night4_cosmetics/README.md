@@ -1,22 +1,22 @@
 # Night 4 cosmetics and Robux items (u116)
 
-**Status 17 Dec 2026: coded and saved in all five places (Lobby v491, N1 v393, N2 v331, N3 v206, N4 v124). NOT published. Every pass and product id is still 0.** An id of 0 means Studio-only and free. Creating passes and products on Roblox needs quindejason.
+**Status 17 Dec 2026: coded and saved in all five places (Lobby v491, N1 v393, N2 v331, N3 v206, N4 v124). NOT published. Passes and product created 18 Dec 2026 (approved by quindejason, via Hannah) and their ids are wired into all five places (Lobby v504, N1 v397, N2 v334, N3 v209, N4 v143).**
 
 Source: Brady's handoff (17 Dec 2026), written up by Brady's Claude on 18 Dec 2026. Night 4 itself: [`../night4_nightmares/README.md`](../night4_nightmares/README.md).
 
 ## Items
-| Item | Kind, key | Planned R$ | What it does |
+| Item | Kind, key | R$ | What it does |
 |---|---|---|---|
-| Fredbear Plush | pass, `fredbear_plush` | 39 | Held plush. Tap to squeak (instant, spammable); hold to throw along a server-traced arc. Lands upright and can be picked up again. |
-| Freddle Buddy | pass, `freddle_buddy` | 79 | Pet Freddle that wanders near you, can be picked up, gives off a dim light (below). |
-| Night 4 Supporter Pack | pass, `n4_pack` | 249 | Bundle; also grants the Freddle Buddy. |
-| Motion Radar | pass, `motion_radar` | 129 | Held radar that pulses to show nearby threats (`MotionRadar` script). |
-| Xmas Tree flashlight skin | pass, `xmas_tree` | 49 | Flashlight skin. |
-| Freddle Treat | product, `freddle_treat` | 10 | A Freddle pops up by the buyer, eats a cupcake, waves and vanishes. |
+| Fredbear Plush | pass, `fredbear_plush` id 2132114656 | 39 | Held plush. Tap to squeak (instant, spammable); hold to throw along a server-traced arc. Lands upright and can be picked up again. |
+| Freddle Buddy | pass, `freddle_buddy` id 2132306666 | 79 | Pet Freddle that wanders near you, can be picked up, gives off a dim light (below). |
+| Night 4 Supporter Pack | pass, `n4_pack` id 2130470753 | 249 | Bundle; also grants the Freddle Buddy. |
+| Motion Radar | pass, `motion_radar` id 2129592740 | 129 | Held radar that pulses to show nearby threats (`MotionRadar` script). |
+| Xmas Tree flashlight skin | pass, `xmas_tree` id 2131682752 | 49 | Flashlight skin. |
+| Freddle Treat | product, `freddle_treat` id 3747588415 | 10 | A Freddle pops up by the buyer, eats a cupcake, waves and vanishes. |
 
 **Launch pop-up (u117):** a FAZ-OS window, NIGHT4.EXE. Night 4 first: live CAM feed of Fredbear and Chica, three one-line hooks, a big PLAY NIGHT 4 button (walks you into an elevator with Night 4 picked). The pack is a smaller card; VIEW PACK opens SHOP.EXE > ITEMS (no direct Robux prompt, no countdown). Waits until nothing else is on screen; closes with X, CLOSE, Esc/B or a tap outside; phone buttons are 45 px+; afterwards a NEW · NIGHT 4 chip top right reopens it. Based on Roblox's contextual-purchase guidance (don't stack modals, lead with the content, no starter-pack prompt on first load).
 
-**Lobby shop (u118):** SHOP.EXE > ITEMS is the single Robux list. It opens with a FEATURED Night 4 Supporter Pack banner (pack icon, contents, "R$ 118 of items bought alone + pack-only lantern, title, 500 CR", buy button); the Night 4 rows below use the new icons. **Icons:** 6 x 512 px PNGs rendered from the in-game models (Brady's PC `RobloxGames/n4_robux/icons`), uploaded to Roblox. Passes/product still not created on the dashboard (Claude in Chrome was offline).
+**Lobby shop (u118):** SHOP.EXE > ITEMS is the single Robux list. It opens with a FEATURED Night 4 Supporter Pack banner (pack icon, contents, "R$ 118 of items bought alone + pack-only lantern, title, 500 CR", buy button); the Night 4 rows below use the new icons. **Icons:** 6 x 512 px PNGs rendered from the in-game models (Brady's PC `RobloxGames/n4_robux/icons`), uploaded to Roblox. Dashboard: each item has its icon and a short description (pack = Freddle Buddy + Fredbear Plush + pack-only Haunted Lantern skin + title + 500 CR). Managed pricing off on the 5 passes (like the other passes), on for Freddle Treat. Old Monetization: `ServerStorage.Backup_u118_Ids`.
 
 Also in u116: Lantern and Xmas flashlight skins, Battery Pack, STYLE.EXE, a launch pop-up, and a Night 4 tutorial tape.
 
@@ -42,7 +42,7 @@ A **2.5x light-brown Freddle** that wanders 5-9 studs from its owner, can be pic
 - **Tested (Night 4, solo):** spinning the camera doesn't move it; visible ahead in first person; pick up and put down work. **Not tested:** two players, phone input.
 
 ## Still to do
-1. quindejason creates the 5 passes and 1 product at the planned prices; put the ids in `ReplicatedStorage.Monetization` in **all five places** and verify a marker string in each.
+1. ~~Create passes/product and wire ids~~ done 18 Dec. After publishing: test-buy each item in a live server; icons await Roblox moderation.
 2. Set `DevPassesOff` (or confirm `syncStudio` is Studio/dev-only) before the publish save.
 3. Two-player and phone test of the plush throw, Buddy (seen by others, carried, dropped on hide/respawn) and the Treat.
 4. Real purchase test once ids exist (Studio test purchases).
