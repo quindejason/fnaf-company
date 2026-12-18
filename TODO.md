@@ -10,6 +10,7 @@ Add a line under **Open**. Plain words are fine; no format needed. Helpful: wher
 
 ## Open
 <!-- add new items below this line -->
+- [ ] Night 4 publishable by Sat 19 Dec: Lobby Night 4 card + `PlaceConfig.NIGHT_PLACES[4]`, badge, Scaredex models, 2-player run, phone/controller check, balance pass; quindejason to create the u116 passes/product (ids in `ReplicatedStorage.Monetization`) and OK the publish (Brady, 17 Dec 2026). See `systems/night4_nightmares/README.md`.
 - [x] Freddy went after me when I made no noise (quindejason, 5 Dec 2026)
   - 2026-12-06 00:13 ET, quindejason's Claude: fixed in Night 1 (crouch-walk silent, charge needs walk-level noise, patrol only follows heard noise); see CHANGELOG. Two players untested. Nights 2 and 3 not checked.
 - [ ] Titles in the cosmetics shop and an Early Beta Tester title (quindejason, 5 Dec 2026)
