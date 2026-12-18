@@ -1,6 +1,6 @@
 # Current state (as of 10 Dec 2026, 20:10 ET)
 
-**Night 4 (17 Dec 2026):** Night 4 playable in Studio, unpublished, waiting on quindejason's OK to publish. See `systems/night4_nightmares/README.md`.
+**Night 4 + u116 cosmetics (17 Dec 2026, saved, NOT published):** Night 4 (haunted house) is playable solo in Studio with all four threats; u115 controller/phone controls in all nights; u116 Robux items (Fredbear Plush, Freddle Buddy, N4 Pack, Motion Radar, Xmas Tree skin, Freddle Treat, plus Lantern/Xmas skins, Battery Pack, STYLE.EXE, launch pop-up, N4 tape) coded in all five places with every id still 0. Versions: Lobby v491, Night 1 v393, Night 2 v331, Night 3 v206, Night 4 v124. Waiting on quindejason for pass/product ids and the publish OK; Lobby wiring, badge, 2-player and real-device tests still open. Target: publishable Sat 19 Dec. See `systems/night4_nightmares/README.md` and `systems/night4_cosmetics/README.md`.
 
 ## Game
 Multiplayer FNAF-style game with four places: Lobby, Night 1, Night 2, Night 3. Players earn scrap toward a nightly quota, deposit it for credits (CR), and spend credits on items, perks and cosmetics.
