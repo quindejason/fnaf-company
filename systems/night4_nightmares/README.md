@@ -1,17 +1,17 @@
 # Night 4 nightmares (haunted house, place 111983232059145)
 
-**Status 17 Dec 2026, 21:00 ET (u117, Night 4 place v136): playable solo in Studio with all four threats; u117 AI, map and exterior fixes in. NOT published; never had a real 2-player run.** Publishing needs quindejason's OK. Brady's target: publishable by **Sat 19 Dec 2026**.
+**Status 17 Dec 2026, 21:00 ET (u118, Night 4 place v142): playable solo in Studio with all four threats; u117 AI, map and exterior fixes in. NOT published; never had a real 2-player run.** Publishing needs quindejason's OK. Brady's target: publishable by **Sat 19 Dec 2026**.
 
 Source: Brady's handoff "Night 4 and cosmetics handoff" (17 Dec 2026), written up here by Brady's Claude on 18 Dec 2026. **The live state is in Studio (Team Create), not here: open the place and read the scripts there before changing anything.** Robux items for Night 4 (u116) are in [`../night4_cosmetics/README.md`](../night4_cosmetics/README.md).
 
-## Places and versions (17 Dec 2026 after u117, all saved, none published)
+## Places and versions (17 Dec 2026 after u118, all saved, none published)
 | Place | Place id | Saved version |
 |---|---|---|
-| Lobby | 105872289367070 | v498 |
-| Night 1 | 139034145196316 | v395 |
-| Night 2 | 123299741456715 | v332 |
-| Night 3 | 133237505331886 | v207 |
-| Night 4 (haunted house) | 111983232059145 | v136 |
+| Lobby | 105872289367070 | v503 |
+| Night 1 | 139034145196316 | v396 |
+| Night 2 | 123299741456715 | v333 |
+| Night 3 | 133237505331886 | v208 |
+| Night 4 (haunted house) | 111983232059145 | v142 |
 
 Universe 10775635031, group 965559933. Update tag: **u116** (controls were u115).
 
@@ -49,6 +49,12 @@ Jumpscares: FreddyJumpscare variants (Fredbear slow loom, Chica lunge, Foxy poun
 - **Outside:** the big white object was two giant unused flashlight-skin showcase models (lantern, Xmas tree) floating over the backyard, moved to backup. Players can walk all the way round the house (gate in the back fence); hedges, invisible walls and ROAD CLOSED barricades stop the street (max jump 3.9 studs, can't clear the hedge). Van arrival film still works.
 - Backups: `ServerStorage.Backup_u117_*` in each place. Full report with 45 before/after shots on Brady's PC: `RobloxGames/night4_models/u117_report.md` and `qa_u117/`.
 
+## u118 fixes (17 Dec 2026, late evening)
+- **Taser card over films (all 4 nights):** the van film hid the HUD once at its start, but the INFINITE TASER card re-enabled itself every frame. It now stays hidden during any film; the drive-off film now hides the HUD too and restores it after.
+- **Controls list (all 4 nights):** the bottom-left list was already in Night 4 (fades after 60 s, ALT shows it); the drop line only showed while carrying scrap. Every night now always shows "HOLD G  Drop everything"; hold G / hold X on a pad drops all scrap, phones get DROP ALL. Nights 1-3 had no drop-everything before (Night 2 test: 3 of 3 dropped).
+- **Kids' closet:** both buttons removed (backup); press E on the door (same short hold as hiding), from the room or inside. All 8 hide lockers re-tested. No other doors had buttons.
+- Report and screenshots on Brady's PC: `RobloxGames/night4_models/u118_report.md`, `qa_u118/`.
+
 ## Hide spots
 Same `HideSpots`, `HideClient` and `DoorSfx` as Night 2: hold E for 0.25 s on the Hide prompt. The 8 `Locker_*` were restyled as wooden wardrobes with louvred doors. `HideClient` `EYE_UP` = 6.3 for 1.3x players. Backup: `ServerStorage.Backup_u116_HideSpots`.
 
@@ -74,7 +80,7 @@ Build work runs on Brady's PC over Remote Control with the Roblox Studio MCP and
 ## Still to do before publishing
 1. ~~Lobby Night 4 entry~~ (u117: NIGHT4.EXE's PLAY NIGHT 4 walks you into an elevator with Night 4 picked, tested). Confirm `PlaceConfig.NIGHT_PLACES[4]` in Nights 1-3.
 2. Night 4 badge (needs quindejason). ~~Scaredex~~ done u117 (lobby).
-2b. Known issue: the INFINITE TASER card draws over the Night 4 van film.
+2b. ~~INFINITE TASER card over the van film~~ fixed u118.
 3. A real 2-player run (Studio local server with 2 players at minimum), including the Freddle Buddy.
 4. u115 controller and phone controls on a real device; phone layout check in Night 4.
 5. Balance pass (loot spread, threat speeds, Freddle fill time).
