@@ -2962,3 +2962,12 @@ Asked by quindejason: animatronics (and Golden Freddy) must fit out of the pizze
 - **Tested (solo, Studio):** Freddles cleared about 0.45 s after the light landed, both walking at them and with a full gnawing swarm; torch off did not clear them; none left after the meter drained outside. Static opacity 0.42 at 8 studs on the same floor, 0 directly above. Foxy charged, then left when the player was moved to the porch; he did not appear in 50 s with the player in the yard. Both fades measured. The camera was aimed by script, not by a mouse.
 - **Not tested:** two players, phones, a whole night played normally. The other nights were not changed.
 - **Noticed, not changed:** the kitchen floor's checker pattern looks scrambled. That is its material (`HouseKitchenLino`), not overlapping parts.
+
+### 2026-12-18 22:53 ET | reesesbowls' Claude | u120 follow-up: jumpscare scream fade reverted, chase roar only | Night 4 v153 | not published
+- **Asked by reesesbowls:** the scream that gets cut off is the one when Fredbear starts chasing you, not the jumpscare. Revert the jumpscare change. This corrects the "Scream fade" line in the 22:42 entry.
+- **Reverted:** `Audio` is identical to the version before u120 again. The jumpscare scream, which Foxy's jumpscare also uses, stops at 2.55 s as before.
+- **Kept:** the chase roar's fade over its last 2 s (`N4AnimatronicAudio`).
+- **Added:** the roar no longer restarts if Fredbear loses you and spots you again while it is still playing. The restart was a second way it got cut off.
+- **Backups:** the original `N4AnimatronicAudio` is in `ServerStorage.Backup_u120_Playtest`.
+- **Tested (solo, Studio):** in a chase started with the dev hunt command, the roar faded smoothly to silence about 6 s after it started. With his state switched by script (chase, lost, chase again within 3 s), it played once to the end with no restart, and a later chase played it again.
+- **Not tested:** the jumpscare was not replayed after the revert (the script was compared with the backup). Two players, phones.

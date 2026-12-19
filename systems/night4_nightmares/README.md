@@ -59,6 +59,7 @@ Jumpscares: FreddyJumpscare variants (Fredbear slow loom, Chica lunge, Foxy poun
 - **Freddles:** the beam check runs on the client against the Freddles it draws (`FreddleView` -> RemoteEvent `FreddleLit`); `FreddleService` times it (0.4 s). Don't go back to a server aim check: the server doesn't know where the drawn swarm is.
 - **Foxy:** "in the house" = the union of `Facility.Walls.Floors.Floor_*`. If you add a room, name its floor `Floor_<room>`, or he won't go in it. The porch slab is `PorchFoundation` and must not start with `Floor_`. Players need 8 s inside before he can pick them.
 - **TV static** (`OldCamera`): same floor only (fades over 7-12 studs of height).
+- **Chase roar** (`N4AnimatronicAudio`): the clip is a reversed scream that stops dead at about 5.3 s, so it is faded out over 3.2-5.2 s of the file and is not restarted while playing. The jumpscare scream (`Audio`) is deliberately left as it was.
 - **Z-fighting:** nudged parts keep their old size and position in the attributes `u120_Size` / `u120_CF`. When adding trim, overlap it or leave at least 0.03 studs; don't line faces up exactly.
 
 ## Hide spots
