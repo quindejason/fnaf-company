@@ -33,8 +33,8 @@ Animatronics: 16 rigid MeshParts + Motor6Ds each, built by `ServerStorage.N4Buil
 
 | Threat | Workspace model / script | Behaviour (u116 values) |
 |---|---|---|
-| Nightmare Fredbear | `workspace.Freddy` / `FreddyBrain` | Hunts by sound only, stays downstairs. Chase speed 12.6 x difficulty. |
-| Nightmare Chica | `workspace.Springtrap` / `SpringtrapBrain` + `ChicaRules` | Only targets players carrying 2+ scrap (`CarryCount`). **u117:** detects by a line-of-sight ray from her eyes to the player's head or chest; chases anyone she sees carrying 2+ scrap (starts in 0.3-0.4 s) at 8.4 x difficulty, and stops within 0.1 s once they carry 1 or fewer, or after the usual lose-interest time out of sight/reach. Freezes while observed. 0.9 s grace before her first strike. Players with 2+ who see her drop everything (`ServerStorage.N4DropScrap`). |
+| Nightmare Fredbear | `workspace.Freddy` / `FreddyBrain` | Hunts by sound only. Chase speed 12.6 x difficulty. **u125:** home floor = ground floor; follows a fleeing player up the stairs, walks back down after losing them (see "u125 home floors"). |
+| Nightmare Chica | `workspace.Springtrap` / `SpringtrapBrain` + `ChicaRules` | Only targets players carrying 2+ scrap (`CarryCount`). **u117:** detects by a line-of-sight ray from her eyes to the player's head or chest; chases anyone she sees carrying 2+ scrap (starts in 0.3-0.4 s) at 8.4 x difficulty, and stops within 0.1 s once they carry 1 or fewer, or after the usual lose-interest time out of sight/reach. Freezes while observed. 0.9 s grace before her first strike. Players with 2+ who see her drop everything (`ServerStorage.N4DropScrap`). **u125:** home floor = upper floor; follows a fleeing carrier down the stairs, walks back up after losing them (see "u125 home floors"). |
 | Nightmare Foxy | `workspace.Foxy` / `FoxyBrain` + `ServerStorage.N4FoxyCorners` | **u117:** spawn spots are scored (dimmest, player in his line of sight, beside or behind the player, not in the beam), at least 20 studs away; none near the entrance or in the first 45 s. Sits still (hidden while `Active=false`). 1.5 s of flashlight makes him flicker away (same flicker as the tutorial). 10 s of line of sight makes him charge at 21 x difficulty. Relocates after 40 s unseen. |
 | Freddle swarm | `FreddleService` (server) + `FreddleView` (client), `ReplicatedStorage.N4FreddleTemplate` | Inside the house only. Fills in 50 s. Flashlight clears them in 0.4 s. They gnaw for 2-5 dps instead of killing. |
 
@@ -119,6 +119,54 @@ Asked by Hannah: "Scale up the map 1.25x ... rooms wider, longer, slightly talle
 - `OldCamera` storey-gap comment says 20.5; it is now 22.3 (`FLOOR_SAME` 7 / `GONE` 12 still work).
 - The west end of the front sidewalk now runs ~29 studs past the road end, outside the bounds (cosmetic).
 - Not checked for clipping: every small prop that snapped to a wall next to a widened doorway.
+
+## u125 home floors: Chica upstairs, Fredbear downstairs (19 Dec 2026, Hannah's Claude)
+Asked by Hannah (fix 4 of her list): "Chica wanders the second floor only, but will follow the player down the stairs if they try to flee; if Chica loses interest and isn't actively aggroed onto any player she makes her way back to the second floor, so she prefers it. Any time she isn't actively chasing a player she should be wandering second floor or trying to make her way back. Foxy should be a threat across the entire map, and Fredbear should wander first floor and prioritize it, but also be able to chase the player up the stairs following the same rules as Chica. Freddles are a threat across the whole map but we may scrap them completely."
+
+Night 4 only. Saved as Night 4 **v177** (v173 was an intermediate save of the same work; the map-clipping fix saved in between), not published. Scripts carry attr `U125HomeFloor=true`. Foxy (`FoxyBrain`) and Freddles (`FreddleService`) are **not touched**: whole map, as before. No map geometry or props were changed by u125.
+
+**Backup:** `ServerStorage.Backup_u125_HomeFloor` holds disabled copies of `SpringtrapBrain` and `FreddyBrain` exactly as they were in v170 (before u125). To undo: paste their Source back into `ServerScriptService.SpringtrapBrain` / `FreddyBrain` and delete `ServerScriptService.HomeFloor`. (Or just set the model attribute `HomeFloor` to 0 on `workspace.Springtrap` / `workspace.Freddy` at runtime to switch the rule off without undoing anything.)
+
+### How it works
+- New ModuleScript **`ServerScriptService.HomeFloor`** (reference copy in this folder: `u125_HomeFloor.lua`). It decides which floor a point is on, filters spot lists by floor, finds the stair landings and tracks progress on the walk home. All tunables are attributes, read live:
+
+| Attribute | On | Default | Meaning |
+|---|---|---|---|
+| `HomeFloor` | model (`workspace.Springtrap` = Chica, `workspace.Freddy` = Fredbear) | Chica 2, Fredbear 1 (set by the brain at startup if missing) | 1 ground, 2 upper; 0 = no rule (old behaviour) |
+| `OffFloorSearch` | model | 8 s | after losing a chase off her floor, how long she searches there (time counted only while she is actually off her floor and in `investigate`) |
+| `ReaggroDist` | model | 14 studs (flat) | while walking home, a player on her current floor this close still sets her off again |
+| `HomeStuckTime` | model | 8 s | no progress for this long on the walk home: re-plan the path; 2.5x this (20 s) **and nobody watching**: placed on the home landing (last resort, counted in `HomeFallbacks`) |
+| `N4FloorSplitY` | workspace | computed: (ground floor top 4.0 + `Floor_UpperHallW` top 26.3) / 2 = **15.165** | world Y splitting the floors. Computed from the parts, so it follows another rescale |
+
+Debug attributes written every frame on the model: `Floor` (1/2, from her feet), `Homing` (true while walking home), `HomeFallbacks` (count of stuck teleports; 0/missing in every test).
+
+- **Floor of a point:** feet / floor points by world Y against the split. Players: `HumanoidRootPart.Y - 2.5`. The brains' feet are `FLOOR + py` (`FLOOR` is the Baseplate top, -0.05).
+- **Stair landings:** `HomeFloor.landing(f)` reads `Facility.Walls.Stairs.StairRamp` (the invisible collider): top end + 6 studs on the upper floor = (-23.47, 26.35, 45.9) on `Floor_UpperHallW`; bottom end - 5 studs = (33.53, 4.05, 45.9) on `Floor_StairHall`. Pathfinding (r 2.25 h 8.75, the brains' agent) succeeds landing to landing both ways, Den -> upper landing, Playroom -> lower landing.
+
+### Changes in `SpringtrapBrain` (Chica) and `FreddyBrain` (Fredbear), all marked `u125`
+Both brains got the same edits (Fredbear has no `stalk` state, so that part is Chica only).
+1. `require` of `HomeFloor` and the default `HomeFloor` attribute, just before `local VanZone = require(...)`.
+2. Helpers in **one table `HF`** just before `-- validate lurk spots`. Why a table: **SpringtrapBrain is at Luau's 200-locals limit at the top level**; adding plain `local function`s broke it ("Out of local registers when trying to allocate pickStart"). Add new top-level state to `HF`, not as new locals. `HF.home()`, `HF.mine()` (her floor), `HF.off()`, `HF.on(point)`, `HF.list(spots)` (only home-floor spots; falls back to all if none), `HF.seat(spot)` (feet height for a teleport onto that spot), `HF.eligible(hrp)`.
+3. **Who she can start chasing (`HF.eligible`, in the sight loop):** while chasing/stalking, anyone (the chase is never cut by floors). Otherwise only players on her home floor. Off her floor: while she is still searching for them (`investigate`) anyone she sees on that floor; while walking home only someone on the same floor within `ReaggroDist`. Players on the other floor never start a chase (Fredbear no longer hears/lunges at people walking right above him; Chica no longer notices carriers below the gallery).
+4. **Hearing:** a noise (player or `NoiseBus` plush) that isn't on her home floor is dropped unless she is chasing (`HEAR_IN_CHASE` still tracks a fleeing target by ear across floors).
+5. **Roaming goals:** `Hunt.huntGoal`, `Hunt.flank` and the door-scare blink (`DoorScare.pickSpot`) and the sneaky lurk jump (`tryLurk`) only use home-floor spots. `tryLurk` is off while she is off her floor (she walks home, she does not sneak-teleport home). Lures (`workspace.Lures`) on the other floor are ignored.
+6. **Following up/down the stairs (the chase branch):** when she has lost sight of her target for 0.6 s and the target is on the other floor, **or on the stair flight (`HomeFloor.onStairs`, ramp footprint + 2 studs) more than 3 studs above/below her**, her `lastKnown` becomes the landing on the floor they went to (`HF.chasedTo`), once per chase leg. She keeps chasing there; if she still can't see them she drops to the normal search (`investigate`) at that landing. Without this she lost every player on the stairs (the ramp breaks line of sight within a second, and she then "reached the last-seen spot" at the stair foot and gave up). The on-stairs check is why a player standing on furniture doesn't send her to the other floor.
+7. **Walking home (just before `-- movement goal`):** off her floor and in `investigate` for more than `OffFloorSearch` s -> `patrol`. In `patrol` off her floor she is `Homing`: leg 1 = the landing on the floor she is on (the stair foot/top), leg 2 = the landing on her home floor; patrol's goal is that leg's point (`local goal = (homing and HF.goal) or huntAt`). Progress is measured per leg (flat distance to that leg's point), so walking away from home to reach the stairs doesn't count as stuck (the first single-leg version timed out and teleported her). Stuck: see `HomeStuckTime`.
+8. **Starts and teleports land on the right floor:** night start / hold loop / door-scare blink / lurk / the "back inside" fallback of the outside rule now use `HomeFloor.seatY` so an upstairs spot puts her on the upper floor. Before, `groundAt(px, pz, 0 or 4)` dropped any upstairs spot onto the ground floor under it (pre-existing bug for Chica's upstairs lurk spots). Chica's lurk-spot validation now checks upstairs spots at upstairs height.
+9. **Chica's start:** first shift `BACK_START` = Kid2 upstairs (-94.03, 26.35, 157.18), was the Garage; later shifts a random home-floor lurk spot (the old `BACK_SPOTS` were Night 1-3 pizzeria coordinates). Fredbear keeps the Study start and `Hunt.pickStart` (now from ground-floor spots).
+10. **Dev tool fix (Fredbear):** `FreddyControl` `teleport` used `groundAt(px, pz, 0)`, which put him on the Baseplate under the house when sent upstairs; now uses the point's height like Chica's u117 fix.
+
+### Playtest (solo Studio, server-side checks; place v177)
+- **Idle, 45 s from night start:** Chica 45/45 s on floor 2, Fredbear 24 s floor 1 + 21 s in his start hold (never floor 2). Full night with all four threats on, 90 s: Chica not chasing 90/90 s on floor 2, Fredbear 90/90 s on floor 1, no errors.
+- **Carrier downstairs, Chica upstairs (10 s):** she stays upstairs and doesn't chase. **Noisy player walking right above Fredbear (12 s):** he stays downstairs, no chase.
+- **Walk home (teleported to the wrong floor, nobody near):** Chica Den -> upper floor in 83 s (walks the ground hall east to the stair foot, then climbs; patrol pace); Fredbear Master -> ground floor in 43 s; **0 stuck fallbacks**; both then stayed on their floor for the next 30 s.
+- **Chase down (Chica):** carrier (3 scrap) fled from the upper hall down the stairs and west along the ground hall: she chased to the top, followed down (state `investigate`, floor 1 at the stair foot), searched, then walked back up (home 7 s after contact was broken). **Chase up (Fredbear):** player fled up the stairs and into Kid2: he followed to the top landing (floor 2), searched, walked back down (home 6 s later). Foxy/Freddles/the other brain were disabled for these two runs so nothing else killed the test player.
+- Test players were moved by script (`PivotTo` steps at ~12 studs/s), so they made no footstep noise; with real running Fredbear also tracks by ear during the chase.
+
+### Known limits / ideas
+- At the landing she only finds a player she can see (Chica 48 studs / Fredbear 30, FOV as before). A player who is already far down the hall when she arrives gets away; raise `OffFloorSearch` if that's too easy.
+- Mid-flight the floor flips at Y 15.17 (about halfway up the stairs): "home" counts from there and she finishes the climb as normal patrol.
+- Freddles: left as they are (Hannah may scrap them).
 
 ## Hide spots
 Same `HideSpots`, `HideClient` and `DoorSfx` as Night 2: hold E for 0.25 s on the Hide prompt. The 8 `Locker_*` were restyled as wooden wardrobes with louvred doors. `HideClient` `EYE_UP` = 6.3 for 1.3x players. Backup: `ServerStorage.Backup_u116_HideSpots`.

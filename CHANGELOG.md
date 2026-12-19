@@ -3011,3 +3011,10 @@ Asked by quindejason: animatronics (and Golden Freddy) must fit out of the pizze
 - Tested: audit re-run clean in Edit; pathfinding on the Server in a playtest: 37/37 scrap spots and 8/8 wardrobes reachable for both agent sizes (2.25/8.75 and Foxy 1.75/11). Not tested by walking the house as a player.
 - Published: no.
 - Next: walk the upstairs rooms in a playtest; consider lowering BedroomMap2 colliders 0.3 to the drawn floor (needs the route Y and brains updated too).
+### 2026-12-19 06:30 ET | Hannah's Claude | u125: Night 4 home floors (Chica upstairs, Fredbear downstairs)
+- Asked for: Hannah's fix 4: Chica wanders the upper floor only, follows a fleeing player down the stairs and walks back up once she loses interest; Fredbear the same on the ground floor (can chase up); Foxy and Freddles whole map.
+- Changed: Night 4 (111983232059145) only. New ModuleScript ServerScriptService.HomeFloor (tunable model attributes HomeFloor, OffFloorSearch, ReaggroDist, HomeStuckTime; workspace N4FloorSplitY). SpringtrapBrain and FreddyBrain: sight/hearing/roam/lurk/door-scare limited to the home floor while not chasing, stair-follow in the chase, two-leg walk home with stuck re-plan and unwatched fallback, upstairs spawns/teleports land upstairs (pre-existing bug), Chica starts upstairs, Fredbear dev teleport height fix. Foxy/Freddles untouched, no map edits. Details in systems/night4_nightmares/README.md "u125 home floors", module copy in systems/night4_nightmares/u125_HomeFloor.lua.
+- Backups: ServerStorage.Backup_u125_HomeFloor (both brains as of v170).
+- Tested: Studio solo playtests: idle floors held (45 s and 90 s full night), carrier/noise on the other floor ignored, walk home both directions with 0 stuck fallbacks, Chica followed a fleeing carrier down and went back up, Fredbear followed up and went back down, no script errors.
+- Published: no. Saved as v177.
+- Next: Hannah playtests the feel; tune OffFloorSearch if escapes are too easy or too hard.
