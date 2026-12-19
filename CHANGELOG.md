@@ -3034,3 +3034,12 @@ Asked by quindejason: animatronics (and Golden Freddy) must fit out of the pizze
 - Tested: Studio playtest with stream radius forced to 64: before, 0 rig parts on the client; after, all rigs present and animated, Fredbear screenshotted roaming. Radar pulse marks Fredbear and Chica, not waiting Foxy.
 - Published: no. Saved v183.
 - Next: phone test of Night 4 (the case this bug hit hardest).
+
+### 2026-12-19 12:55 ET | Hannah's Claude | R15-only audit for the 18+ DevEx rate (all five places)
+- Asked for: Hannah: check the repo's standing avatar rule and Roblox's DevEx rule, find out whether the whole game is R15, and make every place match.
+- Standing rule found: GAME_GUIDE.md section 5 / STATE.md hazards: R15 only (quindejason, 9 Dec), so the game qualifies for the U.S. 18+ DevEx rate.
+- DevEx rule re-read (create.roblox.com/docs/production/monetization/18-plus-devex-rate): project avatar settings R15 Only, no R6 at any point in active playtime, R15 animation packs, custom characters must meet the human-form or non-human rules, NPCs not checked. Rate 0.0054. Nothing new since 9 Dec.
+- Result: the whole game already matches. The universe (10775635031) is `universeAvatarType: MorphToR15` (R15 Only) per Roblox's public games API, which covers the Lobby and Nights 1-4. No place has a StarterCharacter; every place runs `ServerScriptService.AvatarRules` (rebuilds any R6 as R15); Golden Freddy's player rig is R15 in Nights 1-4; all limb code uses R15 parts first, with R6 names only as unused fallbacks; Night 4 solo playtest spawned an R15 body with `AvatarReady`.
+- Changed: notes only (GAME_GUIDE.md section 5 audit block, STATE.md hazard line). No Studio changes, nothing saved or published.
+- Where to find it: GAME_GUIDE.md "Avatar rule: R15 only" (audit block with how to re-check), STATE.md "Player characters: R15 only".
+- Not tested: two players, a player whose own avatar is set to R6 on a live server (AvatarRules covers it, and the universe setting overrides it anyway).
