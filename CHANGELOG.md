@@ -3026,3 +3026,11 @@ Asked by quindejason: animatronics (and Golden Freddy) must fit out of the pizze
 - Tested: Studio playtest (solo): Space/JumpRequest does nothing; all 45 loot/hide spots and the van reachable without jumping; Buddy stays in the ring standing, walking, running, on the stairs; side-steps when walked at.
 - Published: no. Saved v181.
 - Next: port both to the Lobby and Nights 1-3 if Hannah wants it game-wide; two-player and phone test.
+
+### 2026-12-19 07:20 ET | Hannah's Claude | u127: invisible Nightmare Fredbear, Foxy T-posing on the radar
+- Asked for: Hannah (items 6 and 7 of her 19 Dec list): Nightmare Fredbear was invisible in a playtest; the radar scanner showed an animatronic T-posing at the back of the house (she guessed Foxy waiting to spawn).
+- Changed (Night 4 place 111983232059145 only): Freddy/Springtrap/Foxy rigs `ModelStreamingMode` Persistent (streaming dropped the client-animated bodies, which the server parks at the origin); `FreddyView` rebuilds an animator if a rig's parts are replaced, and parks inactive Foxy at y -2000; `MotionRadarClient` and `TaserTurretService` skip `Active == false` animatronics. It was Foxy. Notes: systems/night4_nightmares/README.md (u127).
+- Backups: `ServerStorage.Backup_u127_InvisibleRigs_Radar`.
+- Tested: Studio playtest with stream radius forced to 64: before, 0 rig parts on the client; after, all rigs present and animated, Fredbear screenshotted roaming. Radar pulse marks Fredbear and Chica, not waiting Foxy.
+- Published: no. Saved v183.
+- Next: phone test of Night 4 (the case this bug hit hardest).

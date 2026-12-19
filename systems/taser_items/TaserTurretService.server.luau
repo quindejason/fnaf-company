@@ -109,7 +109,14 @@ local function animatronics(): { any }
 	local fn = SS:FindFirstChild("AnimatronicList") :: BindableFunction?
 	if not fn then return {} end
 	local ok, list = pcall(function() return (fn :: BindableFunction):Invoke() end)
-	return (ok and type(list) == "table") and list or {}
+	if not (ok and type(list) == "table") then return {} end
+	-- u127 (19 Dec 2026): skip an animatronic that is not in play (Foxy waiting to spawn has Active == false and sits at
+	-- the world origin), so a turret never zaps an empty spot at the back of the house
+	local live = {}
+	for _, a in ipairs(list) do
+		if not (a.model and a.model:GetAttribute("Active") == false) then table.insert(live, a) end
+	end
+	return live
 end
 local function chestOf(m: Model): Vector3?
 	local x, z = m:GetAttribute("RootX") :: number?, m:GetAttribute("RootZ") :: number?
