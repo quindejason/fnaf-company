@@ -2991,3 +2991,15 @@ Asked by quindejason: animatronics (and Golden Freddy) must fit out of the pizze
 - **Tested (solo, Studio):** every item from both views (camera moved around one player); jumping/walking in first person never shows your own shovel, plush or item; Buddy hold; plush squeak; no script errors; Nights 1-3 patch applied cleanly and the server receives the selected item.
 - **Not tested:** a real second player, R6 avatars, phone/controller, Xmas torch and radar in first person.
 - **Where to find it:** Studio as above in Nights 1-4. On Hannah's PC, `Documents/RobloxGames/night4_models/`: `u122_report.md`, `u123_report.md` (exact script locations), `u123_rollout.lua` (patch for Nights 1-3), `qa_u123/` (32 before/after screenshots).
+
+### 2026-12-19 04:20 ET | Hannah's Claude | u124 Night 4 map 1.25x, wider doors, new stairs, loot outline | Night 4 v170 | not published
+- **Asked by Hannah:** scale the map up 1.25x so animatronics and players have more room (rooms wider, longer, slightly taller; not everything scaled), door frames big enough for the animatronics, bigger, gentler stairs with space in front, and a light outer outline on all loot (not filled).
+- **Map:** rooms 1.25x wide/long, 1.1x tall (upper floor now y 26.30); furniture and props keep their size and were moved to the same walls / furniture. Front of the house, porch, street and van unchanged. Method in `ServerStorage.N4ScaleTool`.
+- **Doors:** 17 interior doorways ~11.2 wide x ~16 tall (were 7.2 x 14.5). Door leaves and hinges remapped.
+- **Stairs:** rebuilt, 11.4 wide (was 9), 25.9 deg (was 32), ~10 studs clear at the bottom, full landing at the top.
+- **Loot:** `ScrapHighlight` now gives every item a thin soft-white outer outline, stronger near you or when you look right at it; gold kept for top-tier/golden loot. All 37 scrap spots re-seated on their furniture (some had been floating since u116).
+- **Data:** script coordinates remapped (TutorialTape, FreddyBrain, SpringtrapBrain upstairs Y 26.35, FrightFrontFx, VanZone, DoorScare, FreddleService), `N4FoxyCorners` 70, `MapReachable` 5,081 cells.
+- **Pre-existing bugs fixed:** kids' bifold closet door hinge was ~150 studs off; `HouseAmbientAudio` indoor boxes were in pre-shift coordinates.
+- **Tested (solo, Studio):** pathfinding all 153 room pairs for brain agent sizes (Fredbear/Springtrap/Chica r2.25 h8.75, Foxy r1.75 h11), night start, loot spawns, Chica/Fredbear hunt; dark-room loot screenshots.
+- **Not tested:** stairs walked by hand in play, 2 players, phone. Full height (12.5) agents fail in the upper hall / child bedroom because of the bedroom mesh ceiling (brains use 8.75).
+- **Backups:** `ServerStorage.Backup_u124_MapScale`. Details: `systems/night4_nightmares/README.md` "u124". Screenshots and report on Hannah's PC: `Documents/RobloxGames/night4_models/qa_u124/`, `u124_report.md`.

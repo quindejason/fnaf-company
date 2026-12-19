@@ -11,12 +11,12 @@ Source: Brady's handoff "Night 4 and cosmetics handoff" (17 Dec 2026), written u
 | Night 1 | 139034145196316 | v396 |
 | Night 2 | 123299741456715 | v333 |
 | Night 3 | 133237505331886 | v208 |
-| Night 4 (haunted house) | 111983232059145 | v142 |
+| Night 4 (haunted house) | 111983232059145 | v142 (v170 after u124) |
 
 Universe 10775635031, group 965559933. Update tag: **u116** (controls were u115).
 
 ## Map
-- House from the old Night 4 place, shifted (0, +4, +151), about **1.8x normal scale**. Van parked on the street at its Night 3 coordinates, so ArrivalCine, VanRamp and VanZone are unchanged.
+- House from the old Night 4 place, shifted (0, +4, +151), about **1.8x normal scale**, and since u124 rooms are a further **1.25x** wider/longer and 1.1x taller (see u124 below). Van parked on the street at its Night 3 coordinates, so ArrivalCine, VanRamp and VanZone are unchanged.
 - All house doors removed except the hiding wardrobes.
 - **37 scrap spots**, **8 wardrobes**, a van zone. Loot is sparse near the door and richer deeper in, measured by walking distance from `VanZone.DOOR_INSIDE`. Pieces worth 60+ get a gold highlight.
 - About 70 floating or clutter props moved to `ServerStorage.Backup_u116_MapCleanup`.
@@ -26,7 +26,7 @@ Universe 10775635031, group 965559933. Update tag: **u116** (controls were u115)
 
 ## Scale
 - Players are **1.3x** (`ServerScriptService.PlayerScale`).
-- Fredbear and Foxy are 12.5 studs tall, Chica 12, so they fit the 15.3-stud doorways. Freddles are 1.4x. Brain eye heights were scaled to match.
+- Fredbear and Foxy are 12.5 studs tall, Chica 12, so they fit the doorways (15.3 tall before u124; ~16 tall x 11.2 wide since u124). Freddles are 1.4x. Brain eye heights were scaled to match.
 
 ## Threats
 Animatronics: 16 rigid MeshParts + Motor6Ds each, built by `ServerStorage.N4Builder` from `ServerStorage.N4_Animatronics` (Brady's supplied models, converted from Sketchfab, uploaded by Studio import under group 965559933). Animated procedurally on the client: `ReplicatedStorage.N4Gait` (symmetric copy of SpringtrapGait) + SpringtrapStyle, run by `FreddyView.addN4`. **Claude does not author animations or jumpscare scenes for these characters.**
@@ -61,6 +61,64 @@ Jumpscares: FreddyJumpscare variants (Fredbear slow loom, Chica lunge, Foxy poun
 - **TV static** (`OldCamera`): same floor only (fades over 7-12 studs of height).
 - **Chase roar** (`N4AnimatronicAudio`): the clip is a reversed scream that stops dead at about 5.3 s, so it is faded out over 3.2-5.2 s of the file and is not restarted while playing. The jumpscare scream (`Audio`) is deliberately left as it was.
 - **Z-fighting:** nudged parts keep their old size and position in the attributes `u120_Size` / `u120_CF`. When adding trim, overlap it or leave at least 0.03 studs; don't line faces up exactly.
+
+## u124 map scale 1.25x (19 Dec 2026, Hannah's Claude; these replace older sizes above)
+Asked by Hannah: "Scale up the map 1.25x ... rooms wider, longer, slightly taller, door frames a good size for animatronics, stairs more comfortably usable, bigger with more space in front. Also all loot has a light outer outline." Night 4 only (no other place uses this map). Saved as Night 4 v170, not published. Workspace attributes `U124Scaled`, `U124Doors`.
+
+**Backup:** `ServerStorage.Backup_u124_MapScale` holds clones of `GameplayMarkers`, `BedroomMap2`, `House`, `Facility` (minus the Van), `MapReachable_before`, `N4FoxyCorners_before` and a `Scripts` folder with every script edited (FreddyBrain, SpringtrapBrain, FoxyBrain, FreddleService, DoorScare, GameLoop, ChicaRules, N4SpawnGuard, HideSpots, ClosetDoorServer, VanZone, ClosetDoorRig, HouseAmbientAudio, OldCamera, TutorialTape, FrightFrontFx, ScrapHighlight, FreddleView). To undo: delete the live folders and move the clones back (and the scripts' Source).
+
+### The mapping (`ServerStorage.N4ScaleTool`, ModuleScript, comments explain it)
+- Anchored at the front/east of the house so the porch, front door, street and van stay put. Continuous piecewise-linear map:
+  - x in [-77.6, 38.6] -> 38.6 + 1.25 (x - 38.6); west of -77.6 shifted -29.05 (the rooms past the old west wall keep their size and slide out).
+  - z in [69.4, 196.3] -> 196.3 + 1.25 (z - 196.3); north of 69.4 shifted -31.725.
+  - y: ground floor top y = 4 is fixed. 4..22 x1.1 (ground storey 18 -> 19.8), 22..24.5 shifted (floor slab keeps its thickness), 24.5..43 x1.1, above 43 shifted +3.65. Upper floor top 24.5 -> **26.30**. Ceiling 22 -> 23.80, 43 -> 46.65.
+- So rooms are 1.25x wider and longer and 1.1x taller. The whole house footprint grew west and north (back). The front wall, porch, street, van, ArrivalCine are unchanged.
+- **STRUCT parts** (walls, floors, ceilings, trims, roof, fence, hedges, bounds, door leaves, bedroom shell meshes): every dimension of 1.05+ studs is mapped end to end (corners stay joined); thin dimensions (wall thickness, trim depth) keep their size and move with their wall. Rotated parts are re-orthogonalised. 2,824 parts.
+- **RIGID units** (furniture, lamps, props, wardrobes, landscaping, neighbours' houses, gameplay markers): keep their size, move by one offset. Props sitting on another prop ride with it; props within 1.5 studs of a wall snap to the same wall; others take the mapped centre. Ceiling-mounted ones stay on the ceiling. Rugs scale 1.25 in X/Z. 467 units (62 riding on furniture, 25 bedroom mesh clusters).
+- **Not touched:** Van, TimeHub, HorrorSetup, Baseplate, animatronic rigs, Plush Freddy, spawns, the street/road band, the houses across the street.
+
+### Doors and door frames
+- All **17 interior doorways** (models named `Wall` in `GroundWalls`/`UpperWalls`) were widened 1.25 studs each side after the scale: clear opening about **11.2 wide x ~16 tall** (was 7.2 x 14.5 before u124). Fredbear (12.5 tall, ~4.5 wide) and Foxy clear them with room to spare. Exterior doors (`ExtWall`/`Siding`) not widened.
+- The linen closet and the kid 2 closet openings were put back to their scaled width (~9.6) so the existing door leaves still fill them.
+- `House.Doors` leaves were mapped as STRUCT and their `Hinge` attribute + WorldPivot remapped, so `HouseDoorServer` still swings them correctly. `UnderStairDoor` moved into the new under-stair wall (x -9.8..-1.87), `Locked=false`.
+- **Pre-existing bug fixed:** `BedroomMap2.ClosetDoor` (bifold) kept its hinge attributes `H`/`F0` from before the +151 z house shift, so it swung around a point ~150 studs away. Re-derived (old x, floor, z+151), then mapped. Rest1/Rest2, L1/L2 x1.25, CY 9.13. Rig.pose closed error 0.000. Attr `U124=true`.
+
+### Stairs (`Facility.Walls.Stairs`, attr `U124Stairs`, `U124Pitch` 25.9)
+- Rebuilt as one straight flight along the north wall: 20 risers of 1.115 studs, going 2.3, **pitch 25.9 deg (was 32)**, width **11.4 studs (was 9)**, from x 27.6 (bottom, y 4) to x -16.1 (top, y 26.3), z 40.16..51.55.
+- Treads, runners, nosings and risers are non-colliding visuals; one invisible `StairRamp` collider runs through the tread nose line, so players and pathfinding get a smooth slope.
+- About 10 studs of clear floor in front of the bottom step (to the east wall at x ~37.6) and a full-width landing at the top (the upper floor opening was cut back: `Floor_UpperHallW` and `UpperSlab` split, attr `U124Opening`).
+- Handrail at z 51.3 with one baluster per tread, newel post at the bottom, gallery guard/rail extended to the new opening edge. Stringers stop 0.3 studs past the bottom riser (no poking onto the floor). Under-stair closet wall with the door hole.
+- Kept from before: `GalleryGuard`, `GalleryPost` (moved to x -15.35), `GalleryRail`, `GalleryShoe`, `StairwellFascia`, gallery balusters (+6 new).
+
+### Scripts and data remapped (attr `U124Mapped` on each script)
+- Only Vector3 literals inside the old house box (x -80..40, z 66..200) were mapped: `TutorialTape` 26, `FreddyBrain` 29, `SpringtrapBrain` 31 (route Y 24.55 -> **26.35** upstairs, y 0 kept downstairs), `FrightFrontFx` 1, `VanZone` 2 (`DOOR_INSIDE/OUTSIDE`), `DoorScare` 1, `FreddleService` 2 (`HOUSE_MIN/MAX`).
+- **Pre-existing bug fixed:** `HouseAmbientAudio` HOUSE/NOTCH/HARD/CARPET boxes were still in the pre-shift coordinates, so indoor detection never matched. Converted (x, y+4, z+151) and then mapped.
+- `N4FoxyCorners` 81 -> 70 (3 were on the old stairs, 8 had no floor or no body clearance after the move).
+- `ServerStorage.MapReachable` regenerated: 5,081 cells (1.875 grid, both floors).
+- **Scrap spots:** each of the 37 `Facility.ScrapSpots` re-seated on the same furniture part it sat on before (matched through the backup clone), then every spot checked by raycast. Some spots were already floating before u124 (chairs/sofa/recliner were moved in u116 without their spots): sofa and recliner spots now sit on the cushions, coffee table spots on the coffee table; the Master and Kitchen "Chair" spots had no chair any more and now sit on the floor. All 37 now within 0.15 studs of their surface (attr `U124Fixed` on the folder).
+- Spot names say `Room_Furniture_n`, but furniture names repeat (two `Nightstand`s, five `Chair`s), so don't match spots to furniture by name.
+
+### Loot outline (`StarterPlayerScripts.ScrapHighlight`, `-- u124`)
+- Every piece of scrap (anything with attribute `Scrap` in `workspace.Scrap`, so spawned and dropped loot alike) wears a thin soft-white **outer** outline: `Highlight` FillTransparency 1, OutlineColor (255,245,225), DepthMode Occluded (never through walls).
+- OutlineTransparency ~0.72 from across a room, 0.4 within 16 studs or when the camera points within ~10 deg of it ("looking right at it"), 0.25 with the pick-up prompt up, 0.1 while holding E. Fades out between 60 and 70 studs. A slow tiny pulse.
+- Top-tier (`ValueOutline` from `GameLoop.dressScrap`, value >= TOP_VALUE) and "Golden" event loot keep a gold outline.
+- One Highlight per item, ~24 items per night: under Roblox's 31-Highlight limit, but adding many more always-on Highlights in Night 4 could push other Highlights (radar, Glamrock Freddy) out.
+- Before u124 it was gold, ~0.97-0.67 and invisible past 24 studs (u50 request by reesesbowls to make it faint). If it feels too strong, raise the 0.72 / 0.4 numbers at the top of the render loop.
+
+### Pathfinding check (Edit mode, 18 room centres, all 153 pairs incl. up/down stairs)
+- AgentRadius 2.25, height 8.75 (Fredbear/Springtrap/Chica brains): **153/153**. Radius 1.75, height 11 (Foxy): **153/153**.
+- Radius 2.25 with height 12.5 (true rig height): 121/153; the upper hall and child bedroom fail because of the low `BedroomMap2` mesh ceilings. The brains use 8.75, so this does not block them; left as is.
+- Before widening the doors, radius 2.25 split the house into two parts (Foyer/Living/Study/Porch vs the rest) at a 9-stud doorway near z 124.7.
+
+### Playtest (solo, Studio)
+- Night starts, loot spawns on furniture, Chica and Fredbear hunted and killed the test player (brains run, no new errors). Console only shows old warnings (archived sound asset 7194767686, `FrontSignFlicker` waiting for `ParkingLot.Facade`).
+- **Not tested:** walking the stairs by hand in play mode, 2 players, phone. The tutorial tape path was remapped but not watched end to end.
+
+### Known leftovers / for the clipping thread
+- `u120_CF` / `u120_Size` attributes (~850 parts) are now stale (pre-scale values). Don't use them to undo.
+- `OldCamera` storey-gap comment says 20.5; it is now 22.3 (`FLOOR_SAME` 7 / `GONE` 12 still work).
+- The west end of the front sidewalk now runs ~29 studs past the road end, outside the bounds (cosmetic).
+- Not checked for clipping: every small prop that snapped to a wall next to a widened doorway.
 
 ## Hide spots
 Same `HideSpots`, `HideClient` and `DoorSfx` as Night 2: hold E for 0.25 s on the Hide prompt. The 8 `Locker_*` were restyled as wooden wardrobes with louvred doors. `HideClient` `EYE_UP` = 6.3 for 1.3x players. Backup: `ServerStorage.Backup_u116_HideSpots`.

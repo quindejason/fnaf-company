@@ -333,3 +333,10 @@
   - Parts that only touch edge to edge can also leak: a textured wall corner sitting exactly on a trim seam shows as a dashed line. Overlap the trim by a few hundredths.
   - Raycasts against a MeshPart hit its collision shape, not the drawn mesh, so check mesh results by eye.
 - **When not:** moving parts (doors, ramps) whose scripts remember a CFrame: change the part next to them, or only the thickness.
+
+## Scaling a built map up without scaling the furniture (u124, Night 4)
+- **Use a continuous piecewise-linear map** per axis (anchor the side that must not move, e.g. the front door / van side), not a uniform scale about a centre: everything outside the scaled band just shifts, so the street, van and films keep working.
+- **Structural parts:** map both ends of every long dimension (corners stay joined); keep thin dimensions (wall thickness, trim depth). **Props:** move by one offset, never scale; props on furniture ride with it, props near a wall snap with the wall, ceiling fixtures stay on the ceiling.
+- **Then fix everything that remembers a position:** Vector3 literals in scripts (filter by the old bounding box), hinge/CFrame attributes on doors, route Y values, corner lists, reachability grids, spawn spots' `SurfaceY`. Search attributes too, not only scripts.
+- **Scrap spots:** re-seat them on the exact part they sat on (match backup clone and live part by child-index path; names repeat), then raycast-check all.
+- **Doorways:** check pathfinding with the brains' real AgentRadius between every pair of rooms after scaling; a 1.25x wider room still has 1.25x doorways that may be under 2 x radius + jambs.
