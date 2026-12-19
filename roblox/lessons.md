@@ -340,3 +340,15 @@
 - **Then fix everything that remembers a position:** Vector3 literals in scripts (filter by the old bounding box), hinge/CFrame attributes on doors, route Y values, corner lists, reachability grids, spawn spots' `SurfaceY`. Search attributes too, not only scripts.
 - **Scrap spots:** re-seat them on the exact part they sat on (match backup clone and live part by child-index path; names repeat), then raycast-check all.
 - **Doorways:** check pathfinding with the brains' real AgentRadius between every pair of rooms after scaling; a 1.25x wider room still has 1.25x doorways that may be under 2 x radius + jambs.
+
+## Finding and fixing clipping and floating props with an audit (u125)
+- From: Hannah's Claude, 19 Dec 2026. Tool and full method: `systems/map_qa/` (FNAF Company).
+- When: after building, importing, scaling or moving anything in a map; before saying a map change is done.
+- **How:** run `MapAudit` (z-fight, clip, float, sunk, pinch, unreach), auto-fix the safe kinds, hand-fix the rest, re-run until clean, then screenshot the worst offenders.
+- **Gotchas (each cost a false-positive flood on Night 4):**
+  - Give the audit the map's real hierarchy (which ancestor is "one prop"); size-based grouping splits trees and porches into parts that "clip".
+  - A coplanar face buried inside a third part can't flicker: test a point just outside the shared patch.
+  - Big hollow meshes (an imported room) have a bounding box that isn't their surface; never treat it as a wall or floor.
+  - Support rays must skip invisible colliders, and "sunk" must test whether the prop's lowest point is inside the support, or everything under a shelf looks sunk.
+  - PathfindingService returns NoPath in the Edit datamodel; run path checks on the Server during a playtest.
+  - A spot on furniture projected to the floor lands under the furniture (unreachable): test points around it.
