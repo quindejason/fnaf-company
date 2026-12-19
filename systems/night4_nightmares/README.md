@@ -55,6 +55,12 @@ Jumpscares: FreddyJumpscare variants (Fredbear slow loom, Chica lunge, Foxy poun
 - **Kids' closet:** both buttons removed (backup); press E on the door (same short hold as hiding), from the room or inside. All 8 hide lockers re-tested. No other doors had buttons.
 - Report and screenshots on Brady's PC: `RobloxGames/night4_models/u118_report.md`, `qa_u118/`.
 
+## u120 fixes (18 Dec 2026, reesesbowls' playtest; these replace the older values above)
+- **Freddles:** the beam check runs on the client against the Freddles it draws (`FreddleView` -> RemoteEvent `FreddleLit`); `FreddleService` times it (0.4 s). Don't go back to a server aim check: the server doesn't know where the drawn swarm is.
+- **Foxy:** "in the house" = the union of `Facility.Walls.Floors.Floor_*`. If you add a room, name its floor `Floor_<room>`, or he won't go in it. The porch slab is `PorchFoundation` and must not start with `Floor_`. Players need 8 s inside before he can pick them.
+- **TV static** (`OldCamera`): same floor only (fades over 7-12 studs of height).
+- **Z-fighting:** nudged parts keep their old size and position in the attributes `u120_Size` / `u120_CF`. When adding trim, overlap it or leave at least 0.03 studs; don't line faces up exactly.
+
 ## Hide spots
 Same `HideSpots`, `HideClient` and `DoorSfx` as Night 2: hold E for 0.25 s on the Hide prompt. The 8 `Locker_*` were restyled as wooden wardrobes with louvred doors. `HideClient` `EYE_UP` = 6.3 for 1.3x players. Backup: `ServerStorage.Backup_u116_HideSpots`.
 

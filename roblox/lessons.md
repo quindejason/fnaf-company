@@ -320,3 +320,16 @@
 - **Don't put a UIScale on a full-screen frame** (AnchorPoint 0,0, Size 1,1). It shrinks or grows the whole frame from its top-left corner, so everything anchored to the bottom or centre drifts. Give each window its own UIScale instead; a UIScale keeps the element's AnchorPoint where it is.
 - **The device simulator reports `KeyboardEnabled = true` on phones,** so a `TouchEnabled and not KeyboardEnabled` check stays false. Give the game a Studio switch (FNAF Company: workspace attribute `DevTouchUI`, read by `ReplicatedStorage.TouchLayout`), set it before Play, and remove it before saving. `StudioDeviceSimulatorService:StopSimulationAsync()` puts the viewport back.
 - **When not:** console / gamepad layouts (the simulator's Xbox and PS devices need their own checks).
+
+## Finding and fixing z-fighting with a script
+- From: reesesbowls' Claude, 18 Dec 2026. Tested in FNAF Company Night 4 (about 5,100 blocks).
+- When: surfaces flicker all over a map built from many blocks.
+- **How:**
+  - For each visible block, get its neighbours with `GetPartBoundsInBox`. Compare faces that point the same way and lie within about 0.02 studs of the same plane, and keep pairs whose rectangles overlap and are not covered by a third part.
+  - Skip pairs with the same colour and an untextured flat material: they can't visibly flicker.
+  - Keep the larger face still and grow the smaller part about 0.03 studs outward on that face only. Rescan until none are left, because a nudge can line up with another face.
+  - Save the old size and CFrame as attributes first.
+- **Gotchas:**
+  - Parts that only touch edge to edge can also leak: a textured wall corner sitting exactly on a trim seam shows as a dashed line. Overlap the trim by a few hundredths.
+  - Raycasts against a MeshPart hit its collision shape, not the drawn mesh, so check mesh results by eye.
+- **When not:** moving parts (doors, ramps) whose scripts remember a CFrame: change the part next to them, or only the thickness.

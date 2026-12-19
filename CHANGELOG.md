@@ -2940,3 +2940,25 @@ Asked by quindejason: animatronics (and Golden Freddy) must fit out of the pizze
 - **Tested (solo, Studio):** Lobby: front, side, back, walking both ways (it stays fixed to the arm), crouching, first person, setting it down, and the shoulder seat with the guitar attribute set by hand. Night 4: B picks it up, first person. No errors from `N4ItemsClient`. Nights 1-3 have exactly the same script as Night 4 but were not playtested.
 - **Not tested:** two players (how others see it), R6 avatars, the real guitar in hand, phones, emotes while carrying.
 - **Where to find it:** `StarterPlayerScripts.N4ItemsClient`, search "u119" (`seatCF`, `sit`, `holdArm`, `HELD_SCALE`, `VIEW_SCALE`, `LIFT_TIME`). Backup `ServerStorage.Backup_u119_BuddyHold` in each place. `N4Items` and `CombatClient` not changed.
+
+### 2026-12-18 22:42 ET | reesesbowls' Claude | u120 Night 4 playtest fixes: Freddles, z-fighting, static, Foxy, scream | Night 4 v152 | not published
+- **Asked by reesesbowls** after a playtest of Night 4: (1) Freddles don't go away with the flashlight on them, (2) z-clipping everywhere, (3) TV static when an animatronic is one floor above, (4) Foxy must never be outside the house (spawn camped), (5) Nightmare Fredbear's scream is cut off abruptly.
+- **Freddles** (`FreddleService`, `FreddleView`):
+  - Reproduced: walking at them with the light on them for about 4 s did not clear them.
+  - Cause: the server aim-checked one point at chest height where it thought the swarm was. The Freddles you see are on the floor and lag behind that point, and the point swung round behind you again whenever you moved.
+  - Now the client that draws your swarm reports (new RemoteEvent `FreddleLit`) when the torch's real cone is on the Freddles on screen, with walls and floors blocking it. The server still times it (0.4 s) and requires `FlashOn`. It can only clear your own swarm. The swarm holds its ground while you face it.
+  - Also: Freddles left over when the meter dropped without a clear (leaving the house, dying, a new night) now scurry off instead of standing there with no way to clear them.
+- **Z-fighting (map parts):**
+  - Scanned every visible block for same-facing faces in the same plane (within 0.022 studs) that overlap and can be seen, then grew the smaller part by about 0.03 studs so it sits proud. Repeated until the scan found none, apart from three small closet-door handle plates that were then thickened by hand.
+  - 970 parts changed in total (Facility walls, furniture and van, TimeHub, House, HideSpots, 6 bedroom posters). Largest growth 0.17 studs. Exact-duplicate fence posts were offset too.
+  - A second cause at every door and window: the wallpaper edge flickered through the seam between casing and jamb. All 309 casings are 0.06 larger in width and height, so they cover the seam.
+  - Undo: each changed part keeps its old values in the attributes `u120_Size` and `u120_CF`.
+- **TV static** (`OldCamera`): counts only animatronics on your floor. It fades out between 7 and 12 studs of height difference (storeys are 20.5 apart), so it still works on the stairs. Foxy no longer makes static while he is not out (`Active = false`).
+- **Foxy** (`FoxyBrain`):
+  - Cause: the u117 spot search used the porch slab as floor (11 porch positions passed it), and "in the house" only meant z < `WALL_Z`, so the porch and yard counted.
+  - Now the house is the union of the `Floor_*` parts. He only appears at least 2 studs inside it, only picks and chases people inside it, never takes a step out of it, and flickers away when his target gets out. A player must have been inside for 8 s before he can pick them.
+- **Scream fade:** the jumpscare scream was stopped at 2.55 s at nearly full loudness; it now fades from 1.9 to 4.4 s (`Audio`; Foxy's jumpscare uses the same sound). The roar at the start of Fredbear's chase is a reversed clip that stops dead; it now fades over its last 2 s (`N4AnimatronicAudio`).
+- **Backups:** `ServerStorage.Backup_u120_Playtest` (the 6 scripts, `N4FoxyCorners`, a README).
+- **Tested (solo, Studio):** Freddles cleared about 0.45 s after the light landed, both walking at them and with a full gnawing swarm; torch off did not clear them; none left after the meter drained outside. Static opacity 0.42 at 8 studs on the same floor, 0 directly above. Foxy charged, then left when the player was moved to the porch; he did not appear in 50 s with the player in the yard. Both fades measured. The camera was aimed by script, not by a mouse.
+- **Not tested:** two players, phones, a whole night played normally. The other nights were not changed.
+- **Noticed, not changed:** the kitchen floor's checker pattern looks scrambled. That is its material (`HouseKitchenLino`), not overlapping parts.
