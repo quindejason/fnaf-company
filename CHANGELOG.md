@@ -2928,3 +2928,15 @@ Asked by quindejason: animatronics (and Golden Freddy) must fit out of the pizze
 - Created on the Creator Dashboard (quindejason approved, via Hannah), each with icon and short description: Fredbear Plush pass 39 R$ `2132114656`, Freddle Buddy pass 79 `2132306666`, Night 4 Supporter Pack pass 249 `2130470753`, Motion Radar pass 129 `2129592740`, Christmas Tree Flashlight Skin pass 49 `2131682752`, Freddle Treat dev product 10 `3747588415`. Verified through Roblox's API.
 - `ReplicatedStorage.Monetization` ids set in all five places and re-read; old copy `ServerStorage.Backup_u118_Ids`. The lobby pack banner and Night 4 shop rows now show in live servers once published.
 - Managed pricing off on the passes, on for Freddle Treat. Icons await Roblox moderation. **To do after publish:** test-buy each item live. Nothing published.
+
+### 2026-12-18 21:12 ET | reesesbowls' Claude | u119 Freddle Buddy is carried properly | Lobby v509, Night 1 v400, Night 2 v337, Night 3 v212, Night 4 v147 | not published
+- **Asked by reesesbowls:** picking up the Buddy "should look normal and natural and cool".
+- **Cause:** from outside, the held Buddy was pinned to a fixed point in front of the chest (an offset from HumanoidRootPart), standing upright and facing its carrier. No arm held it, it overlapped the torch, and it jumped straight from 2.5x to 1.1x size.
+- **Carried on the left arm:** it sits on the carrier's left forearm, legs bent, one arm toward the carrier's shoulder, looking around slowly, and it waves with its free arm when picked up. The right hand stays free for the torch.
+- **The carrier's arm holds it:** every client poses the left shoulder, elbow and wrist of anyone carrying a Buddy, through joint `Transform` in `PreSimulation` (works with AnimationConstraint joints; C0 is never written).
+- **Pick up / set down:** a 0.38 s scoop with a small arc, size and pose blended, both ways.
+- **Size:** 1.35x in the arm, times the carrier's own size (Night 4 players are 1.3x). In your own first-person view it is 1x, sitting low on the left, so it does not block the view.
+- **Also:** its light is half as bright while held, its name tag is hidden while held, the Fredbear Plush in the left hand is hidden while that arm holds the Buddy, and with the guitar out the Buddy rides on the left shoulder.
+- **Tested (solo, Studio):** Lobby: front, side, back, walking both ways (it stays fixed to the arm), crouching, first person, setting it down, and the shoulder seat with the guitar attribute set by hand. Night 4: B picks it up, first person. No errors from `N4ItemsClient`. Nights 1-3 have exactly the same script as Night 4 but were not playtested.
+- **Not tested:** two players (how others see it), R6 avatars, the real guitar in hand, phones, emotes while carrying.
+- **Where to find it:** `StarterPlayerScripts.N4ItemsClient`, search "u119" (`seatCF`, `sit`, `holdArm`, `HELD_SCALE`, `VIEW_SCALE`, `LIFT_TIME`). Backup `ServerStorage.Backup_u119_BuddyHold` in each place. `N4Items` and `CombatClient` not changed.

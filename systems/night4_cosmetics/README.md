@@ -37,8 +37,8 @@ A **2.5x light-brown Freddle** that wanders 5-9 studs from its owner, can be pic
 - **Light:** PointLight on the Torso, colour (255,238,200), range 11, brightness 0.9, short random flicker every 2-8 s.
 - **Movement:** ignores camera and facing. Keeps a remembered walking direction (`b.fwd`), updated only while the owner moves. Every few seconds picks a spot around the owner (30% ahead, 35% beside, 35% behind; any angle when idle), steers there with smoothed velocity, stops short of walls. Shivers near an animatronic; within 18 studs of one it tucks behind its owner.
 - **Distance (u117):** never closer than 4.5 studs to its owner; it walks around you instead of into your legs.
-- **Pick up:** owner-only ProximityPrompt (range 12). u117: in the nights the key is B / d-pad down, because on E it hid the scrap "Pick up" prompts (Lobby: E). Held, it shrinks to 1.1x, sits low on the left of the first-person view and waves. Left click (or the prompt on touch) sets it down 3.5 studs ahead.
-- **Held state:** local attribute `BuddyInHand` makes CombatClient empty your hands and block item switching. `N4Remotes.Buddy` sets server attribute `BuddyHeld`, so others see it carried in front of your chest. Hiding or respawning drops it.
+- **Pick up:** owner-only ProximityPrompt (range 12). u117: in the nights the key is B / d-pad down, because on E it hid the scrap "Pick up" prompts (Lobby: E). Held (u119), it is scooped up over 0.38 s and waves; in first person it is 1x and sits low on the left of the view. Left click (or the prompt on touch) sets it down 3.5 studs ahead.
+- **Held state:** local attribute `BuddyInHand` makes CombatClient empty your hands and block item switching. `N4Remotes.Buddy` sets server attribute `BuddyHeld`, so others see it sitting on your left forearm with your arm holding it (u119: `seatCF`, `sit`, `holdArm`; 1.35x times the carrier's size; on the left shoulder while the guitar is out). Hiding or respawning drops it.
 - **Tested (Night 4, solo):** spinning the camera doesn't move it; visible ahead in first person; pick up and put down work. **Not tested:** two players, phone input.
 
 ## Still to do
