@@ -3018,3 +3018,11 @@ Asked by quindejason: animatronics (and Golden Freddy) must fit out of the pizze
 - Tested: Studio solo playtests: idle floors held (45 s and 90 s full night), carrier/noise on the other floor ignored, walk home both directions with 0 stuck fallbacks, Chica followed a fleeing carrier down and went back up, Fredbear followed up and went back down, no script errors.
 - Published: no. Saved as v177.
 - Next: Hannah playtests the feel; tune OffFloorSearch if escapes are too easy or too hard.
+
+### 2026-12-19 07:30 ET | Hannah's Claude | u126: Night 4 no jumping, Freddle Buddy roams in a ring
+- Asked for: Hannah (item 5 of her 19 Dec list): the Freddle Buddy gets its own pathing and only stays in a donut 8-24 studs round its owner, doing its own thing inside it, and doesn't jump when the player jumps; remove jumping completely (horror game).
+- Changed (Night 4 place 111983232059145 only): `StarterPlayer.CharacterJumpHeight/JumpPower` 0; new `StarterPlayerScripts.NoJump`; `ReplicatedStorage.TouchLayout` SPRINT moved onto the (now hidden) jump button spot; `N4ItemsClient` Buddy follower replaced by the ring AI (own pathfinding, own floor height, sit/look/wave/sniff, steps aside, runs back up/down stairs, flees from animatronics). Notes in systems/night4_nightmares/README.md and systems/night4_cosmetics/README.md (u126), code copies `u126_FreddleBuddyAI.lua`, `u126_NoJump.client.lua`.
+- Backups: `ServerStorage.Backup_u126_BuddyNoJump`.
+- Tested: Studio playtest (solo): Space/JumpRequest does nothing; all 45 loot/hide spots and the van reachable without jumping; Buddy stays in the ring standing, walking, running, on the stairs; side-steps when walked at.
+- Published: no. Saved v181.
+- Next: port both to the Lobby and Nights 1-3 if Hannah wants it game-wide; two-player and phone test.

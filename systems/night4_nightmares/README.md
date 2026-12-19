@@ -168,6 +168,22 @@ Both brains got the same edits (Fredbear has no `stalk` state, so that part is C
 - Mid-flight the floor flips at Y 15.17 (about halfway up the stairs): "home" counts from there and she finishes the climb as normal patrol.
 - Freddles: left as they are (Hannah may scrap them).
 
+## u126: no jumping in Night 4, Freddle Buddy roams on its own (19 Dec 2026, Hannah)
+Night 4 place saved **v181** (not published). Backup: `ServerStorage.Backup_u126_BuddyNoJump` (old `N4ItemsClient`, old `TouchLayout`, and the old StarterPlayer jump values as folder attributes: JumpPower 50, JumpHeight 7.2, UseJumpPower false).
+
+### Jumping removed (Night 4 only)
+Hannah: "remove jumping completely its a horror game, lmk if u think this is a bad idea". Verdict: good call (see "Why" below).
+- `StarterPlayer.CharacterJumpHeight = 0` and `CharacterJumpPower = 0` (UseJumpPower stays false).
+- New `StarterPlayerScripts.NoJump` (copy: [`u126_NoJump.client.lua`](u126_NoJump.client.lua)): on every character it disables `HumanoidStateType.Jumping`, forces JumpHeight/JumpPower back to 0 if anything raises them, and cancels `Humanoid.Jump`. Watches `ChildAdded` so a swapped Humanoid (Golden Freddy etc.) is covered too.
+- **Phones:** Roblox's `PlayerModule.ControlModule.TouchJump` (in this place it lives at `StarterPlayer.PlayerModule`) only shows the jump button when `JumpHeight > 0` and the Jumping state is enabled, so the button is gone (checked in its source in a playtest; not seen on a real phone). `ReplicatedStorage.TouchLayout` still uses the jump button's spot as the anchor for every phone button; **SPRINT moved onto that spot** (`sprint = { x = 0, y = 0, d = 1.9 }`, was `x = -2.35, y = 0.25, d = 1.6`), so the best thumb spot isn't left empty. Golden Freddy's buttons use `use/flashlight/switch/crouch`, unaffected.
+- Gamepad A / keyboard Space: do nothing. Playtest: 103 `JumpRequest`s fired while holding and tapping Space, root height change 0.01 studs, no Jumping state.
+- **Nothing in Night 4 needs a jump** (tested on the server with `PathfindingService`, agent radius 1.6 / height 5.5, `AgentCanJump = false`, from the street behind the van): all 37 scrap spots and all 8 wardrobes have a floor spot reachable without jumping (the only "jump-only" hit was a false positive: the test point landed on top of the garage lawnmower). Upstairs is reachable by the stairs. The van: walked down the ramp onto the street and back up into the cargo bay with `Humanoid:MoveTo` only (pathfinding can't solve the van ramp even with jumping, but a player walks it fine). The Lobby hedge/barricade note in u117 ("max jump 3.9 studs") now just has more margin.
+- Left alone: `Footsteps` still thumps on landing from a drop; `MuteCharacterSounds` still lists `Jumping`; `TouchLayout` comments still say "around the jump button" (it is the anchor).
+- **Why it's a good horror call:** no bunny-hopping to dodge animatronics or juke Foxy's charge, no hopping onto furniture to skip their paths, steadier first-person camera (no bob of a jump), and Brady's stairs/props never needed a jump. Downsides found: (1) players lose a "fidget" verb, so the Buddy, flashlight and whistle carry that instead; (2) only Night 4 has it: **Nights 1-3 and the Lobby still jump** (same `StarterPlayer` values there). If Hannah wants it game-wide, copy `NoJump` + the StarterPlayer values + the TouchLayout sprint slot to the other 4 places. (3) If a future map adds a ledge taller than ~2 studs on a player route, players will be stuck: run the no-jump reachability check above after map changes.
+
+### Freddle Buddy: its own life in a ring round you
+Hannah: "freddle buddy has his own pathing separate from the player, so he only tries to stay within a radius of the player ... he should also avoid a radius of areas TOO close to the player so its like a donut ... when the player jumps freddle shouldnt jump". Full write-up in [`../night4_cosmetics/README.md`](../night4_cosmetics/README.md#u126-the-buddy-lives-its-own-life-in-a-ring-night-4) and code in [`../night4_cosmetics/u126_FreddleBuddyAI.lua`](../night4_cosmetics/u126_FreddleBuddyAI.lua). **Only the Night 4 copy of `N4ItemsClient` has this; the Lobby and Nights 1-3 still run the u119 follower.**
+
 ## Hide spots
 Same `HideSpots`, `HideClient` and `DoorSfx` as Night 2: hold E for 0.25 s on the Hide prompt. The 8 `Locker_*` were restyled as wooden wardrobes with louvred doors. `HideClient` `EYE_UP` = 6.3 for 1.3x players. Backup: `ServerStorage.Backup_u116_HideSpots`.
 

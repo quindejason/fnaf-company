@@ -8,7 +8,7 @@ Source: Brady's handoff (17 Dec 2026), written up by Brady's Claude on 18 Dec 20
 | Item | Kind, key | R$ | What it does |
 |---|---|---|---|
 | Fredbear Plush | pass, `fredbear_plush` id 2132114656 | 39 | Held plush. Tap to squeak (instant, spammable); hold to throw along a server-traced arc. Lands upright and can be picked up again. |
-| Freddle Buddy | pass, `freddle_buddy` id 2132306666 | 79 | Pet Freddle that wanders near you, can be picked up, gives off a dim light (below). |
+| Freddle Buddy | pass, `freddle_buddy` id 2132306666 | 79 | Pet Freddle that wanders near you, can be picked up, gives off a dim light (below). u126 (Night 4 only): roams on its own in an 8-24 stud ring round you. |
 | Night 4 Supporter Pack | pass, `n4_pack` id 2130470753 | 249 | Bundle; also grants the Freddle Buddy. |
 | Motion Radar | pass, `motion_radar` id 2129592740 | 129 | Held radar that pulses to show nearby threats (`MotionRadar` script). |
 | Xmas Tree flashlight skin | pass, `xmas_tree` id 2131682752 | 49 | Flashlight skin. |
@@ -48,3 +48,34 @@ A **2.5x light-brown Freddle** that wanders 5-9 studs from its owner, can be pic
 2. Set `DevPassesOff` (or confirm `syncStudio` is Studio/dev-only) before the publish save.
 3. Two-player and phone test of the plush throw, Buddy (seen by others, carried, dropped on hide/respawn) and the Treat.
 4. Real purchase test once ids exist (Studio test purchases).
+
+## u126: the Buddy lives its own life in a ring (Night 4)
+19 Dec 2026, Hannah: "Make sure freddle buddy has his own pathing separate from the player, so he only tries to stay within a radius of the player, but otherwise he just kinda does his own thing as long as hes in the radius ... avoid a radius of areas TOO close to the player so its like a donut ... thats the only thing he relies on the player for. So when the player jumps freddle shouldnt jump". Night 4 place 111983232059145, saved **v181**, not published. Code: [`u126_FreddleBuddyAI.lua`](u126_FreddleBuddyAI.lua) (copied from Studio). Backup: `ServerStorage.Backup_u126_BuddyNoJump.N4ItemsClient` (disabled).
+
+**Only the Night 4 copy of `N4ItemsClient` was changed.** The "identical in all five places" rule above is broken on purpose until someone ports it: the Lobby and Nights 1-3 still have the u119 follower. To port: paste the u126 block over the old block (from `local KEEP = 4.5` to `local function watchBuddy`) and make the 5 small edits listed at the top of the .lua file. `BA.gather` looks in `workspace.Facility.ScrapSpots/HideSpots/Solids`; in places without those it just picks random floor spots.
+
+### What it does
+Before u126 the Buddy picked a spot 5-9 studs from you, at an angle round the way you walked, and its HEIGHT was your root's height (so it floated up when you jumped and used your height on stairs). Now:
+- **Own position, own floor.** Its height is a ray under its own feet (`BA.ground`, from 2.2 above to 5 below its last floor), smoothed. Your jumping or falling changes nothing for it; on stairs it climbs them itself.
+- **The ring** is the only link to you: between `INNER` (8) and `OUTER` (24) studs from your feet. Another floor counts as far (`eff = horizontal + 2 x height gap` once the gap is over 4).
+- **In the ring it does its own thing** (decides every 0.3 s): 65% of the time it walks to a new spot in the ring at least 5 studs away, half of those next to something interesting (`BA.gather`, refreshed every 20 s: scrap spots, wardrobes, furniture-sized children of each `Solids` room); otherwise, and when it gets there, an activity: `look` (turns round, 3-6 s), `wave` at you (2.2 s, at most every 25 s), `sit` on the floor facing you, legs out (5-10 s), `watch` you (1.5-4 s), or `inspect` the thing it walked to (head down sniffing, jaw going, 2.5-5 s).
+- **Walking** is by `PathfindingService` on the client (agent radius 1.5, height 4, no jump, no climb, waypoint spacing 3), so it goes round furniture and through doorways, never through walls. Wander paths longer than `min(2 x OUTER, 2.2 x straight + 8)` are refused (no trips round the whole house). A knee-height ray (1.7 studs) stops the smoothed movement from cutting into a wall; it slides along it instead.
+- **Too close** (inside INNER, or where you will be in 0.5 s): it picks a ring spot on its own side and trots there at max(12, your speed x 1.1). If you walk AT it, it goes mostly sideways out of your line so it isn't herded into a corner. Until that path arrives it backs off straight away at once (gets up if sitting). The u117 hard floor `KEEP` 4.5 still pushes it out frame by frame if there's room.
+- **Too far / other floor:** it runs back by path (stairs included) at max(19, your speed x 1.15) to the near side of the ring; if there's no ring spot (you're on the stairs) it paths to your feet and stops as soon as it's back in the ring.
+- **Pops back** only when very far (`SNAP` 70: respawn, a rift, after you hid) and out of your view (or over 112 away), or after 4 failed/stuck paths while you can't see it; it lands on an unseen ring spot behind you.
+- **Danger** (an animatronic or a Freddle within 18 studs of IT): runs to the ring spot furthest from the threat and cowers there facing it (the shiver from 40 studs is as before). It no longer hides behind you.
+- Hidden or spectating owner: it vanishes as before. Held: unchanged (u119); when set down it lands on the floor there, looks up at you, then wanders off.
+- Every client still runs every Buddy on its own (no server sync), so two players may see someone's Buddy in different spots of the ring. That was already true before; it never blocks anything (no collisions).
+
+### Tuning (no code change needed)
+Number attributes on `ReplicatedStorage.FreddleBuddy` override the defaults, live: `BuddyINNER` 8, `BuddyOUTER` 24, `BuddyKEEP` 4.5, `BuddyWALK` 7, `BuddyBRISK` 12, `BuddyRUN` 19, `BuddySNAP` 70. None are set now.
+For QA the Buddy model has an attribute `AI` = `mode/activity` (`idle/sit`, `wander/walk`, `space/walk`, `return/walk`, `flee/cower`, ...).
+
+### Tested (Studio playtest, Night 4, solo, DevGod)
+- Standing still 12 s: 11.6-17.0 studs away; did watch, wander, sit. Screenshot: sitting on the living-room rug facing the player, feet on the floor.
+- Walking with W then Shift+W while tapping Space: you never left the floor; the Buddy's height stayed on its own floor (5.0-5.4) the whole time.
+- Walking straight at it 4 times for 3 s each: closest 8.0 studs after the side-step change (before it: 4.0-4.1, and 1.0 once in a corner).
+- Walking up the stairs to the upper hall: it followed on foot (height 5.1 -> 11.1 -> 22.7 -> 27.3, no pops), then settled 11.5 studs away upstairs.
+- Near an animatronic on the ground floor it switched to `flee` and `cower`.
+- Not tested: two players, a real phone, the Lobby/Nights 1-3 (not changed).
+
