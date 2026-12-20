@@ -3052,3 +3052,10 @@ Asked by quindejason: animatronics (and Golden Freddy) must fit out of the pizze
 - Not tested: doorway charge, 2 players, phone, the tape end to end in a client, Nights 1-3.
 - Saved Night 4 v191/v192, not published.
 - Where to find it: Studio `ServerScriptService.FoxyBrain`, `StarterPlayer.StarterPlayerScripts.TutorialTape` (Night 4 scenes block, `u128` comments), backup `ServerStorage.Backup_u128_Foxy`; repo `systems/night4_nightmares/README.md` section "u128", code copy `systems/night4_nightmares/u128_Foxy_Walls.lua`.
+
+## 2026-12-19 19:55 ET: u128b Night 4 Foxy: findable spots only, render check (Hannah's Claude)
+- Asked by Hannah: double-check his whole model renders in the level, that he can't spawn inside walls, and that he only spawns where players can find him.
+- Audit of all 399 spawn spots (exact shape): 0 inside the map; 26 in sealed pockets (under-stairs closet, void past the upstairs east wall, linen cupboard) were removed with a load-time path check from the foyer, leaving 373. At spawn his chest and head must also be in plain view of the player he picks.
+- Render check: all 18 parts visible at spawn and on every frame of a full charge; no part inside a wall; screenshot from the player's eye.
+- Saved Night 4 v194, not published.
+- Where to find it: `ServerScriptService.FoxyBrain` (`u128b` comments; attributes `SpawnSpots`, `SpawnSealed`, `SpawnList` on `workspace.Foxy`); `systems/night4_nightmares/README.md` "u128b follow-up".
