@@ -25,3 +25,8 @@ Read the plan and this repo's notes; claimed Story Mode in `CLAIMS.md`; wrote th
 
 ### 2026-12-20 16:25 ET | Stark's Claude
 Stark chose the setup: Story is a **new place inside the live universe** (not a private copy). The place is not created yet. Still asked: has quindejason OK'd the rework, and does this job include the opening hook and new lobby.
+
+### 2026-12-20 16:27 ET | Stark's Claude
+- Stark: quindejason has OK'd the rework (plan Q25), and the rest is this thread's call.
+- Decision: the opening hook (first-join scene) and the new mode-select lobby are built **inside the Story place** first, as self-contained models, and moved into the Lobby only on launch day with quindejason's OK. The live Lobby stays untouched until then.
+- Started a Studio session on Stark's PC: create the Story place (R15 Only, StreamingEnabled, `ServerScriptService.StoryGate` kicks non-devs while `ReplicatedStorage.StoryFlags.STORY_OPEN` is false), then a read-only audit of Nights 1-4 (plan task P0-03). Results will be logged here.
