@@ -39,3 +39,10 @@ Stark chose the setup: Story is a **new place inside the live universe** (not a 
 - **Movement in Story:** Night 4's values, walk 14 / sprint 21 / crouch 5 (the newest tuning). Brains copied from Nights 1-3 get their chase speeds retuned per chapter through a config, the way N4Chase/N4Wander do it.
 - **Order:** Story core and Chapter 1 first; the opening hook and mode-select lobby come later, before launch (they only help once the Lobby is published, which waits for launch day).
 **Still to check:** avatar type R15 Only read in Game Settings (it is universe-wide; the GAME_GUIDE audit shows R15); StoryGate on a real server (needs a publish, quindejason's OK).
+
+### 2026-12-20 18:10 ET | Stark's Claude
+- Avatar type confirmed **R15 Only** (MorphToR15, public games API for universe 10775635031).
+- **All four night maps copied into the Story place**, `ServerStorage.StoryMaps.Night1..Night4`, each with `Deps/` (reach maps, MangleCeiling, MinimapGeometry, GarageDoorTrack, Lighting) and an `Attributes` note (workspace attributes, collision groups, lighting). Part counts match live exactly. No scripts, brains or animatronics copied (Night 2's `SignFlicker` stripped). Copied through a temporary DataStore (deleted after); the live places were opened read-only and never saved. Story v4.
+- **Night 3 copy cleaned** (Story copy only): z-fights 175 -> 0, floating 40 -> 17 (0 with all props queryable), sunk 24 -> 9, clips 976 -> 56; the rest are tagged intended overlaps. Backups `ServerStorage.Backup_Story_s1_N3MapQA`, `Backup_MapQA`. Story v7.
+- Full detail: `maps.md`. New general lessons in `roblox/lessons.md` (copying trees between places; MapAudit and CanQuery).
+- Not done: pathfinding checks (need a playtest); Nights 1, 2 and 4 copies not audited yet (they get audited when their chapter is built).
