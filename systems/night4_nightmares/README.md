@@ -352,3 +352,37 @@ Build work runs on Brady's PC over Remote Control with the Roblox Studio MCP and
 
 ## Backups (each place, ServerStorage)
 `Backup_u116_PlushArc`, `Backup_u116_Skins`, `Backup_u116_HideSpots`, `Backup_u116_MapCleanup` and others named `Backup_u116_*`.
+
+## u131 (19 Dec 2026, 21:25 ET): Night 4 in the Lobby, every night open from the first join
+
+Hannah: Night 4 selectable "just like the rest of the nights", every menu updated for the new night and animatronics, and "not locked by needing to do the other 3 nights first"; then "Make all nights accessible without having to do earlier nights first." Lobby v522, Night 3 v221, Night 4 v201, saved, not published. Backup `ServerStorage.Backup_u131_N4Lobby` (Lobby).
+
+### How night access works (read before touching unlocks)
+- One rule for UI and server: `ReplicatedStorage.NightAccess` (Lobby). `state(plr, n)` returns `cleared` / `open` / `locked` / `soon`; `canPick` = cleared or open; `canNightmare` also needs bit n-1 of `HardClears`.
+- `NightAccess.ALL_OPEN = true` (since u78, quindejason 9 Dec) makes every **released** night (`PlaceConfig.NIGHT_PLACES[n]` set) `open` for everyone. The server check is in `QueueService` (ShiftConfig handler: `playable(night) and NightAccess.canPick(plr, night)`), so a hacked client can't pick an unreleased night, and nothing else gates a night.
+- Verified 19 Dec on the server with a fresh player (NightsCleared 0, NightsTried 0, AllNights false): Nights 1-4 open, Night 5 soon.
+- To bring back in-order unlocks: set `ALL_OPEN = false`. Then the keycard goes back on sale and NIGHTS.EXE shows the old footer and GET MASTER KEYCARD button by themselves (all three read `ALL_OPEN`).
+
+### What changed
+| Where | Before | Now |
+|---|---|---|
+| NIGHTS.EXE footer + button (`LobbyComputer`) | "Nights unlock in order..." + GET MASTER KEYCARD | "Every released night is open to everyone from your very first visit..."; button hidden while `ALL_OPEN` |
+| SHOP.EXE > KEYCARD (`LobbyComputer` `refresh()`; `ShopService` buy "pass") | 199 R$ buy button for a pass that did nothing | [ NOT NEEDED ] + note; server refuses the prompt while `ALL_OPEN`; owners see [ OWNED ] |
+| REWARDS.EXE > MILESTONES (`MILES`) | "Night 2 opens", "Night 3 opens" | first night = CLEARED stamp; new "Clear Night 4: The Haunted House" (`NightsCleared >= 4`) |
+| First-visit shift toast (`QueueService`) | "...Walk out to stay in the lobby." | "...Every night is open: pick another in the menu, or walk out to stay." (u92 auto Night 1 kept: it's the onboarding funnel fix; the host can switch to Night 4 during the 8 s) |
+| SCAREDEX.EXE (`LobbyComputer` `DEX`, `DEX_SETS`; server `ScaredexService.NIGHT_SETS[4]`) | N4 = Fredbear, Chica, Foxy, FREDDLES (4/4) | Freddles card removed (they're no longer N4 enemies); N4 set 3/3, 700 CR. `ScaredexModels.freddles` left in place, unused |
+| ELEVATOR.EXE card (`PlaceConfig.NIGHTS[4].blurb`) | "Four nightmares share the dark..." | "A quiet two-storey house. Fredbear prowls downstairs, Chica hunts scrap carriers upstairs, Foxy waits in the dark." Also in the N3 and N4 copies (Lobby is the only reader; N1/N2 copies still have the old text, harmless) |
+| NIGHT4.EXE (`N4LaunchPopup` `HOOKS`, `NOTES`) | "Four nightmares", "...Foxy and the Freddles" | "Three nightmares"; notes list: open to everyone, Fredbear/Chica/Foxy, floors, outdoor chase (u129), bigger house (u124), loot outline, then the item lines |
+| NEW: NIGHT 4 chip (`N4LaunchPopup`) | not shown on a first visit | shown on a first visit too (still no auto pop-up then) |
+| Records board (`LobbyExtras`, `LeaderboardService`) | Night 1 only; boards for N1/N2 | cycles Nights 1-4 (`RECORD_NIGHTS`), footer names the night; `LeaderboardService.NIGHTS = {1,2,3,4}` |
+
+### Checked
+- Studio playtest, solo: picked Night 4 in Elevator A (key 4), card shows the haunted-house banner, NEW chip, Fredbear + Chica portraits and the new blurb; START gives the NIGHT 4 card and `[QueueService] (Studio) ELEVATOR A: NIGHT 4, public, would teleport 1 player(s) to place 111983232059145`. NIGHTS.EXE, SCAREDEX.EXE (CLAIM N4 +700 CR at 3/3) and WHAT'S NEW checked by screenshot. No console errors.
+- Night 3 `PlaceConfig.NIGHT_PLACES[4]` is set, so Night 3's NEXT NIGHT goes to Night 4.
+
+### Not done / open
+- Real teleport and a 2-player party (Studio can't teleport). Same code path as Nights 1-3.
+- Hall of Fame pedestals (`Lobby.HallOfFame.Spots`) are still Night 1/2 endless and fastest only; adding N3/N4 stands means new physical pedestals.
+- Night 4 badge (needs quindejason), then the milestone reward text can name it.
+- Only two portrait slots on the night card: Foxy is named in the blurb, not pictured.
+- Testing tip: MCP mouse clicks land in viewport pixels (Studio viewport was 1433x643 while screenshots are 1920 wide); the elevator keys 1-5 and `user_keyboard_input` are more reliable. `workspace.DevUpdatePopup = true` forces NIGHT4.EXE on join (remove after).
