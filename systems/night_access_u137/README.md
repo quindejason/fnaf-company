@@ -1,7 +1,7 @@
 # u137: Master Keycard removed for good, no locked nights anywhere (20 Dec 2026)
 
 **Asked by Hannah (20 Dec 2026, 04:50 ET):** "remove the master keycard gamepass permanently, since all nights are unlocked always now" and "fix any reference to nights being locked."
-Saved in Studio Team Create, **not published**: Lobby **v533**, Night 1 **v413**, Night 2 **v351**, Night 3 **v230**. Night 4: see "Night 4" below.
+Saved in Studio Team Create, **not published**: Lobby **v533**, Night 1 **v413**, Night 2 **v351**, Night 3 **v230**, Night 4 **v224**.
 Backups: `ServerStorage.Backup_u137_Keycard` in the Lobby, Night 1, Night 2 and Night 3 (copies of every script changed, disabled).
 
 ## The rule now
@@ -35,8 +35,8 @@ Backups: `ServerStorage.Backup_u137_Keycard` in the Lobby, Night 1, Night 2 and 
 ## Night places (Night 1, 2, 3)
 Comment-only or dead-data edits (nothing in a night place used the pass): `PlaceConfig` (same as the Lobby), `TitleService` comment, `GameLoop` comment ("lobby's unlocks" to "records, milestones, Scaredex"), `JourneyService` header ("that alone opens the next night" to "kept for stats and tips only"). `NightProgress_v1.tried` is still written; nothing gates on it.
 
-## Night 4
-The Chica/Fredbear thread (u138) had Night 4 open for hours, so it was not opened here. That thread agreed to delete `SHOP.ALL_NIGHTS_PASS` from Night 4's `PlaceConfig` while it works there. Still to do in Night 4 if it is missing: the same four edits as Nights 1-3 (all comments except the `PlaceConfig` line, which nothing reads). Nothing in Night 4 shows lock text to players (checked by grep in u131/u132).
+## Night 4 (v224)
+The u138 Chica/Fredbear thread replaced `SHOP.ALL_NIGHTS_PASS` in `PlaceConfig` with the u137 comment (v223). Then this thread made the same comment edits as Nights 1-3 (`PlaceConfig` header, `TitleService`, `GameLoop`, `JourneyService`), backup `ServerStorage.Backup_u137_Keycard`, saved v224. Grep clean.
 
 ## Left on purpose
 - `ServerStorage.OldScripts.LobbyHUD_v1` / `LobbyHUD_v2` (disabled old copies) still say LOCKED / MASTER KEYCARD. They never run; originals are not deleted (repo rule).

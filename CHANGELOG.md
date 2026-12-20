@@ -3159,3 +3159,6 @@ Asked by quindejason: animatronics (and Golden Freddy) must fit out of the pizze
 - **Tested:** Lobby playtest as a brand-new player: Nights 1-4 open, Night 5 soon, no lock or keycard text in any GUI or live script; screenshots of NIGHTS.EXE and SHOP.EXE; no console errors. Not tested: walking into an elevator and picking each night, real teleport, two players, phone.
 - Backups `ServerStorage.Backup_u137_Keycard` (Lobby, N1, N2, N3).
 - **Where to find it:** `systems/night_access_u137/README.md` (full table of every change) and `NightAccess.lua`; Studio Lobby `ReplicatedStorage.NightAccess`, `ReplicatedStorage.PlaceConfig`, `StarterPlayerScripts.LobbyComputer` / `LobbyHUD` / `DevPanel` / `N4LaunchPopup`, `ServerScriptService.ShopService` / `DevTools` / `QueueService` / `TitleService` / `MonetizationService`; `STATE.md` pass table.
+
+## u137 follow-up: Night 4 done (20 Dec 2026 14:40 ET, Hannah's Claude; saved, NOT published)
+- Night 4 v224: `PlaceConfig` keycard line removed (by the u138 thread, v223) plus the same comment edits as Nights 1-3 in `PlaceConfig`, `TitleService`, `GameLoop`, `JourneyService`. Backup `ServerStorage.Backup_u137_Keycard`. All five places are now keycard-free. Details: `systems/night_access_u137/README.md`.
