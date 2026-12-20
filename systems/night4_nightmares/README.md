@@ -518,3 +518,29 @@ Night 4 only. Saved as **Night 4 v223**, not published. Every change is marked `
 - Screenshots: the first-person camera wouldn't turn by script, so head behaviour was checked by numbers, not pictures.
 - Hard / Nightmare speeds (they scale with `Difficulty.speed()` as before).
 - Chica's chase (11.9 on NORMAL) is faster than before (8.85) but still slower than a player's walk (14). If she should be scarier, raise her `WanderSpeed` (every speed follows).
+
+## u139: Fredbear follows players outside (20 Dec 2026, Hannah's Claude)
+**Ask (Hannah):** "if it hears the player running out the door he should also run out of the door and continue pursing a sound until he doesnt hear it anymore and doesnt see anyone, and then he go back inside when he loses aggro."
+
+**Why he didn't before:** u129 made outside noise muffled for an animatronic inside the house beyond 14 studs (`N4Chase.muffled`), ignored (`N4Chase.ignoreNoise`), and a calm Fredbear could only start a chase on someone outside within 16 studs (`N4Chase.mayStart`). Once a player stepped through the door he went deaf to them. In a chase he gave up 3.5 s after last contact (`N4OutLoseTime`), and his sight is only an 8-stud cone, so he nearly always gave up at the porch. Hearing only kept the chase alive when the heard spot was within 14 studs of the target.
+
+**What changed (`FreddyBrain` only, all state in the `HF` table because the script is at the 200-local limit):**
+- `HF.trackPl / HF.trackUntil`, `HF.tracking(pl)`, `HF.track(pl, now)`: after `hear()`, a heard player (or the chase target he sees) becomes tracked for `N4FredTrackTime` s. Every sense refreshes it.
+- `hear()`: a tracked player is not muffled by `N4Chase.muffled`, and the hearing range for them is multiplied by `N4FredTrackHearMult`.
+- The main loop's `ignoreNoise` check and `HF.eligible`'s `mayStart` check are skipped for the tracked player.
+- Chase-by-ear: `heardPl == target` also counts (not only heard spot within 14 studs of them), so `lastSeen` stays fresh while he can hear them.
+- Outdoor give-up uses `N4FredOutLoseTime` / `N4FredOutChaseMax`. `HF.giveUpOutside` also clears tracking.
+- When he reaches the last heard spot outside and hears nothing, investigate ends after its 3.5 s look round, then patrol picks a floor-1 wander point (inside the house) or OutsideRule's `return` walks him to `VanZone.DOOR_INSIDE` past the street line (z > 197).
+
+**Tunables (workspace attributes):**
+| Attribute | Default | Meaning |
+|---|---|---|
+| N4FredTrackTime | 5 | s a heard/seen player stays "tracked" after the last sense |
+| N4FredTrackHearMult | 1.35 | hearing range multiplier for the tracked player |
+| N4FredOutLoseTime | 5 | s outside with no sight and no sound before he gives up |
+| N4FredOutChaseMax | 90 | s outside in one chase, safety cap |
+Chica still uses the shared `N4OutLoseTime` (3.5) / `N4OutChaseMax` (30).
+
+**Test harness used:** start a playtest, wait for `workspace.Night`, freeze Chica/Foxy (`Stalk=false`), `ServerStorage.FreddyControl:Fire('teleport', Vector3.new(10,4,118))`, then drive the player on the Server with `Humanoid:MoveTo` through (25.35,4,168) -> (25,3,193) (porch ramp) -> (25,1,210) -> (50,1,215) -> (80,1,215) -> (80,1,240). Fredbear's position = model attributes `RootX/RootY/RootZ` (the rig parts don't move on the server). Note the porch is raised: (25,184) is still on the porch; leave by the ramp at z~195. `DevGod` hides the player from his senses, so don't set it for hearing tests. Taser turrets near the street can stun him mid-test (state `stunned`).
+
+**Results:** see CHANGELOG u139. Untested: 2 players, hand playtest, true sprint noise.
