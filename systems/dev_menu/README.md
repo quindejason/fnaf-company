@@ -26,3 +26,56 @@ Who counts as a dev: each place's `ServerScriptService.DevTools` `isDev()` (plac
 ## Files changed (backups `ServerStorage.Backup_u96_DevMenu` in each place)
 - Nights 1-3: `DevTools`, `DevPanel`, `MonetizationService`, `NightProducts`, `GoldenFreddyService`. Applied with `install_u96_nights.luau` (exact-text patches, dry run first, skips a script that already has u96).
 - Lobby: `DevTools`, `DevPanel`, `MonetizationService`, `ShopService`.
+
+
+## 4. Night 4 admin menu (u134, 20 Dec 2026)
+Asked by Hannah (20 Dec 2026, 22:00 ET on the 19th): "update the admin menu so that it allows for admins to do everything regarding night 4 that it previously allowed for nights 1-3". Night 4 place 111983232059145, saved **v210**; Lobby **v525**. Not published. Backups: `ServerStorage.Backup_u134_AdminN4` in Night 4 (DevTools, DevPanel, FoxyBrain, HideSpots, SpringtrapBrain, all disabled) and in the Lobby (DevTools, DevPanel).
+
+### What was wrong
+Night 4's `ServerScriptService.DevTools` and `StarterPlayerScripts.DevPanel` were byte-identical copies of Night 1's (Night 3's too: same hash). So in Night 4 the F2 panel listed **Freddy and Bonnie**, teleported to **pizzeria rooms** (Office, Pirate Cove...) that are empty space next to the house, had no Foxy control (Night 4's `FoxyBrain` had no `FoxyControl`), and **Show colliders** errored (Night 4's `Facility.Walls` holds Models, so the loop set `Transparency` on a Model) and would have hidden every visible floor when switched off. Golden Freddy, dev products, passes, round, events, player tools, revive and invisibility already worked, because they go through shared services that exist in Night 4.
+
+### Inventory: Nights 1-3 panel vs Night 4 panel now
+| Section | Nights 1-3 (Night 1 copy) | Night 4 (u134) |
+|---|---|---|
+| Teleport | 11 pizzeria spots, hard-coded CFrames | every room, by floor ("1F Kitchen", "2F Master"...), built live from `Facility.Walls.Floors` `Floor_*` parts (biggest part per name, first clear 3x5.5x3 spot within 12 studs of its middle, inside the room) + "Yard (spawn)" (SafeSpawn) + "Scrap terminal". 25 buttons today. Server command `spots` returns the ordered list; the panel builds the buttons from it, so new or renamed rooms appear by themselves |
+| Player | God, Heal, +500 CR, Invisible, Infinite stamina, Infinite taser, Revive me / everyone, Fly, Noclip | same (all checked in Night 4) |
+| Robux items | All gamepasses, Become / Stop Golden Freddy, product list | same |
+| Other players | Go to / Revive per player | same |
+| Animatronics | Freeze all, Recharge taser; Freddy and Bonnie: Freeze, Send to stage, Bring behind me, Hunt me, Stun 6 s, Track | Freeze all, **Send all home**, Recharge taser; **Fredbear** (ground floor), **Chica** (upstairs), **Foxy**: Freeze, Send home (Foxy: Make him vanish), Bring behind me, Hunt me (Foxy: Charge me), Stun 6 s, Track; Foxy also **Appear (watching me)**. Freddles are archived (u132) and not listed |
+| Round / Events & modes / Testing | Restart, Win, +2 min; Double pay, Golden scrap, Power surge, Meet quota, Endless, HARD; +250 XP, Kill me | same (all checked in Night 4) |
+| View | Fullbright, Show colliders, X-ray scrap | same, Show colliders fixed (below) |
+| **Night 4 house** (new) | - | **Garage door open / close** (u133 door, loud, lures Fredbear), **Leave wardrobe**, **X-ray wardrobes** (Highlight on the 8 `Facility.HideSpots`) |
+
+Server checks are unchanged: every command still goes through `ReplicatedStorage.DevCommand` and DevTools' `isDev` (Studio, place creator, or group rank 254+), with the same 0.15 s rate limit. The panel still only builds for players the server marked `IsDev`.
+
+### How each Night 4 command works (DevTools, Night 4 copy)
+- `ANIMS = { fredbear = Freddy/FreddyControl, chica = Springtrap/SpringtrapControl, foxy = Foxy/FoxyControl }` (rig names are the old ones: `workspace.Freddy` is Fredbear, `workspace.Springtrap` is Chica). Commands are `<key>_<verb>`.
+- **Freeze**: model attribute `Stalk = false` (FreddyBrain / SpringtrapBrain already skip their whole Heartbeat on it; FoxyBrain now does too). DevTools also sets `Moving`/`Speed` to 0 so clients stop the walk cycle. `all_freeze` toggles all three.
+- **Send home**: `ctl:Fire("home")`. Fredbear: Study (ground floor). Chica: Playroom (upstairs). Foxy: flickers away, normal cooldown.
+- **Bring behind me**: `ctl:Fire("teleport", position 12 studs behind you, you)` (the brains ignore the 3rd argument; Foxy uses it as his mark).
+- **Hunt me**: `ctl:Fire("hunt", you)`. Foxy charges only inside the house, as in play.
+- **Stun**: `ctl:Fire("stun", 6)`.
+- **Foxy Appear**: `FoxyControl:Fire("appear", you)`; DevTools waits up to 2 s for `Foxy.Active` or `Foxy.DevNote` (the reason he could not, e.g. you are outside or every corner is lit).
+- **garage**: `ServerStorage.GarageDoorControl:Fire("open"|"close")` (made by u133 `GarageDoorService`), picked from the door's `GDTo` attribute. A press while the door is still moving is ignored by the door (busy): press again after 2.5 s.
+- **unhide**: `ServerStorage.HideControl:Fire("leave", you)` (new verb in `HideSpots`, calls `release(plr, true)`: out through the door like the leave key).
+- **Foxy startup**: `FoxyControl` is created after FoxyBrain's corner scan, ~10-20 s after Play. Before that, Foxy buttons answer "still starting up: try again".
+
+### Brain changes (small, marked u134)
+- `FoxyBrain`: `ServerStorage.FoxyControl` (BindableEvent) with `appear` / `teleport` / `hunt` / `home` / `stun`; `trySpawnInner(force)` and `trySpawn(force)` take an optional forced mark (dev only; normal play passes nothing); Heartbeat skips while `Stalk == false` (and stops a charge) or while dev-stunned; **a charge that reaches a player with `DevGod` flickers away instead of killing** (before u134 God mode did not protect from Foxy's catch, unlike Fredbear and Chica).
+- `SpringtrapBrain` (Chica) `home` handler: `groundAt(px, pz, 4)` put her on the ground floor UNDER her upstairs home (HOME.Y 26.35). Now `groundAt(px, pz, math.max(4, HOME.Y - FLOOR + 2))`, like the teleport handler. Checked: after Send home she reports `Floor = 2`, RootY 26.3.
+- `HideSpots`: `HideControl` accepts `"leave"`.
+- Not touched: `FreddyBrain`, `GarageDoorService`, `GarageDoorClient` (u133 thread).
+
+### DevPanel (Night 4 copy)
+- Window now starts 30% down the screen (under MAP.EXE) with height 68% of the screen, `UISizeConstraint` 330 x 220..560, so the status line is never cut off on a small window (it was at y 120 with a fixed 560 height and ran off a 643 px viewport).
+- Show colliders: walks `Facility.Walls`/`Solids` descendants, tints only parts with `Transparency >= 0.95` and `CanCollide` (151 in Night 4: walls red, solids cyan, 0.7), remembers each one's own colour and transparency and puts them back.
+
+### Lobby (u134)
+- SCAREDEX.EXE preview "Log all five" logged only Nights 1-2 animatronics. Now "Log all (N1-4)" logs all 9 ids (`freddy, bonnie, toybonnie, mangle, foxy, springtrap, nfredbear, nchica, nfoxy`, same as `ScaredexService` NIGHT_SETS); "Log one more" picks from the same 9. Everything else in the Lobby panel already covered Night 4: passes are data-driven (`Monetization.Passes` includes the 5 Night 4 passes), dev products are read live, and "Watch a night" lists whatever night `LiveNightBeacon` reports (Night 4 has one).
+
+### Tested (Studio, solo, 20 Dec 2026)
+Every server command above was called from the client and its result checked: teleports (2F Master y 29.5, 1F Kitchen y 7.2), Fredbear/Chica here, freeze (did not move while hunted), unfreeze, stun (`StunnedUntil` set), home (Chica upstairs after the fix), Foxy appear / vanish / behind me / freeze / stun / charge, Foxy charge with God mode (no kill after the fix), garage open then close (`GDTo` 1 then 0), unhide refusal, infinite stamina / invisible / infinite taser toggles, taser refill, heal, +500 CR, +250 XP, double / golden / surge events, +2 min, Endless, HARD, freeze all, send all home, passes toggle, product list (22 products), Become / Stop Golden Freddy, Kill me + Revive me. Panel screenshots: animatronics section, Foxy section, collider view (on and off restores). Lobby: "Log all (N1-4)" logged all 9.
+**Not tested:** a real (non-Studio) admin check in a live server, two players (Other players section, Foxy charging someone else), Leave wardrobe while actually hiding (only the "not hiding" refusal), Fly/Noclip/Fullbright/X-ray buttons by click in Night 4 (unchanged code), phones.
+
+### Still the Night 1 panel in Nights 2 and 3
+Nights 2 and 3 run the same Night 1 copy (Freddy + Bonnie only, pizzeria spots). Night 2's Toy Bonnie / Mangle / Foxy and Night 3's Springtrap have no animatronic buttons there. Not part of this ask; the u134 Night 4 version is a good template (data-driven ANIMS + `spots`).
