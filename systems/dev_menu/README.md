@@ -7,7 +7,7 @@ Who counts as a dev: each place's `ServerScriptService.DevTools` `isDev()` (plac
 ## 1. Devs own every gamepass (data-driven)
 - `ServerScriptService.MonetizationService` (all four places): `syncDevPasses(plr)` sets `Pass_<key> = true` for every key in `ReplicatedStorage.Monetization.Passes` (id not 0) when `IsDev` is true. It runs on join and whenever `IsDev` or `DevPassesOff` changes.
 - **A new gamepass needs nothing extra**: add its key + id to `Monetization.Passes` and check ownership with `M.owns(plr, key)` or the `Pass_<key>` attribute (never `UserOwnsGamePassAsync` directly). Taser Turret (`taser_turret`) and Infinite Taser (`inf_taser`) are covered this way.
-- Lobby only: `DevTools.devAllPasses` also gives the Master Keycard (`AdminPass_keycard` + `AllNights`) and every Robux OUTFITTERS costume / emote (`AdminPass_<id>`, refreshed through `StoreGrant`), from the existing `allPassKeys()` (u74). Session only: nothing is saved to `AdminPasses_v1`.
+- Lobby only: `DevTools.devAllPasses` also gives (u137, 20 Dec 2026: the Master Keycard grant and F2 button are gone, the pass is retired) every Robux OUTFITTERS costume / emote (`AdminPass_<id>`, refreshed through `StoreGrant`), from the existing `allPassKeys()` (u74). Session only: nothing is saved to `AdminPasses_v1`.
 - F2 "All gamepasses" toggle (`dev_passes`, attribute `DevPassesOff`): takes back only the passes given this way, re-checks real ownership (and `AdminPasses_v1` in nights), and unequips a beam / uniform / VIP tag the dev no longer owns. Lobby: Robux costumes / emotes stay unlocked until you rejoin.
 
 ## 2. Become Golden Freddy (Nights 1-3)

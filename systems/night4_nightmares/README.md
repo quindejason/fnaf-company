@@ -358,6 +358,7 @@ Build work runs on Brady's PC over Remote Control with the Roblox Studio MCP and
 Hannah: Night 4 selectable "just like the rest of the nights", every menu updated for the new night and animatronics, and "not locked by needing to do the other 3 nights first"; then "Make all nights accessible without having to do earlier nights first." Lobby v522, Night 3 v221, Night 4 v201, saved, not published. Backup `ServerStorage.Backup_u131_N4Lobby` (Lobby).
 
 ### How night access works (read before touching unlocks)
+> **Superseded by u137 (20 Dec 2026):** the keycard and the locked state are deleted for good; `NightAccess` no longer has an in-order rule and `ALL_OPEN = false` does nothing. Read `../night_access_u137/README.md`.
 - One rule for UI and server: `ReplicatedStorage.NightAccess` (Lobby). `state(plr, n)` returns `cleared` / `open` / `locked` / `soon`; `canPick` = cleared or open; `canNightmare` also needs bit n-1 of `HardClears`.
 - `NightAccess.ALL_OPEN = true` (since u78, quindejason 9 Dec) makes every **released** night (`PlaceConfig.NIGHT_PLACES[n]` set) `open` for everyone. The server check is in `QueueService` (ShiftConfig handler: `playable(night) and NightAccess.canPick(plr, night)`), so a hacked client can't pick an unreleased night, and nothing else gates a night.
 - Verified 19 Dec on the server with a fresh player (NightsCleared 0, NightsTried 0, AllNights false): Nights 1-4 open, Night 5 soon.
