@@ -63,3 +63,8 @@ Icons could not be uploaded through the Studio MCP (`open_cloud_invoke` file upl
 
 ## Files here
 `mon_patch.lua`, `ms_patch.lua`, `cc_patch.lua`, `ff_patch.lua` (run via `night_all.lua` in each night), `backup.lua`, `beams_page.lua` + `lc_patch.lua` (Lobby UI), icons.
+
+## 20 Dec 01:45 ET follow-up (Hannah: "make the necessary changes in Creator Dashboard", "make sure the descriptions are updated")
+- Icons uploaded through Creator Dashboard in Chrome: Color Switcher (icon asset 139268477428231), Permanent Glamrock Freddy (126837553050486). Both still go through Roblox moderation.
+- Descriptions updated (Open Cloud PATCH, all 204): VIP (now says "one free Chica's Cupcake use in every night you play"), Freddle Buddy and Christmas Tree skin ("Also included in the VIP bundle"), Infinite Taser (7 s -> 15 s, the real cooldown since u102/u103), Friendly Animatronic product (points to the permanent pass), Skip Next / Skip All Rewards (were empty), the 5 retired beam passes ("Retired. Owners automatically get the Flashlight Color Switcher for free.").
+- How the icons were uploaded (no file-upload tool in Claude in Chrome): the JPEG's base64 was passed into the page with the javascript tool in 4 KB chunks, each checked with a char-code sum against the local file (retyping long base64 drops characters), then put on the page's `input[type=file]` with a `DataTransfer` and a `change` event, then Save.
