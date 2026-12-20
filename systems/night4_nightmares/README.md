@@ -452,3 +452,69 @@ Asked by Hannah (19 Dec, 21:52 ET): *"Make the growl even lower pitched, additio
 - Vision cone: the table in section 2.
 - No errors from the new or changed scripts in the output.
 - **Not tested:** listening to the sound or the deeper growl (no audio here; values are measured and conservative); 2 players at once (the logic is server-authoritative and attribute-driven, so it should behave the same); phones (the prompt is a standard ProximityPrompt, so tap works); Chica hearing it while she chases someone downstairs.
+
+## u138 (20 Dec 2026, 15:30 ET): wandering, senses, chase speeds, head tracking, TASE IT across floors (Hannah's Claude)
+
+Asked by Hannah (20 Dec, 03:50 ET), full words: *"it says TASE IT, when the animatronic is above you and not necessarily near u but just near u on the upper floor. Also chica doesnt aggro fast enough, and fredbear and chica both need to wander more. Like fredbear was lowk standing in one place and i think maybe he was stuck in between a chair and the table, but once i drew his aggro he came. Also, i noticed their heads follow u, but they dont see u if ur not right in front of them. Their head should only follow you if they actually know ur there. Like fredbear should turn his head to wherever HE THINKS the player is based off sound, and if they come into his 8 stud cone of view which should extend from wherever his eyes are facing, he should follow them with his eyes then, but only if he can see or track their sound. Chica is same, she should only look at the player if she actually sees them, and needs more wandering. They need to wander faster too like faster walking and no running into objects, they need to navigate the map better and wander further and faster, cover more ground type so the player doesnt know where they will be ... Also chica since shes not blind, she should lowk see the player more often. Like it should be harder to sneak behind her, and both her and fredbear should look towards sound they hear and pursue it pretty fast like 1.5x their wandering speed, and if they aggro on a player by seeing them, they should pursue at 1.75x their wandering speed."*
+
+Night 4 only. Saved as **Night 4 v223**, not published. Every change is marked `u138` in the scripts.
+**Backup:** `ServerStorage.Backup_u138_Wander` (disabled copies of `FreddyBrain`, `SpringtrapBrain`, `CombatClient`, `HomeFloor`, `N4Chase` as they were at v211+). `FreddyView` was not backed up there: its previous version is in `ServerStorage.Backup_u127_InvisibleRigs_Radar.FreddyView` plus the four u138 edits listed below. To undo the AI: paste the backup Sources back and delete `ServerScriptService.N4Wander`.
+
+### What was wrong (measured before changing anything)
+1. **Patrol was a stop-go stalk cycle at a crawl.** `Gait.targets(tpatrol)` (ReplicatedStorage `FreddyStalk`) walks 3.6 s, freezes 1.6 s, creeps 1.8 s at half pace, pauses 1 s: moving at full pace ~45% of the time, and full pace `Gait.speedFor(5.7, 1)` is only **2.9 studs/s** (x2.1-2.2 `UNSEEN_BOOST` when nobody looks, so they crawled exactly when you watched them).
+2. **Roaming goals were the old pizzeria hunt planner** (`HuntPlanner.huntGoal` over ~10 room-centre spots per floor, re-picked every 14-22 s), so they hung round the same few spots.
+3. **The house floor is 4 studs above the baseplate**, but the brains still measured "on the floor" and furniture heights from the baseplate (Night 1-3 pizzeria). Results: (a) every house prop counted as "tall" (like a wall), so Fredbear could squeeze his core radius between the dining table legs and the chairs and wedge himself there (Hannah's "stuck between a chair and the table"); (b) the wall-push and the "last clear spot" breadcrumb (`lastFree`, used by the stuck watchdog) never ran in the house (`py < 0.5` is never true at py 4.05 / 26.35), so the watchdog sent them back to their start spot.
+4. **Heads locked on your camera** within 40 studs, or whenever the state was chase/investigate (even when investigating someone else): `FreddyView` `LOCK_IN` / `lockStates`. The server sight cone used the body heading, unrelated to the head.
+5. **TASE IT** checked flat (X/Z) distance only, so an animatronic on the other floor right above/below you lit it.
+
+### What changed
+- **New ModuleScript `ServerScriptService.N4Wander`** (reference copy `u138_N4Wander.lua`, header explains everything). One object per brain in `HF.W` (both brains are at Luau's 200-local limit; new state lives on `HF`).
+  - **Wander points:** at startup it samples open floor every 5 studs over every `Facility.Walls.Floors` slab, keeps points where the whole body fits (no solid within 2.6 studs at 3.8 and 6.5 studs up), groups them into 24x24-stud cells per floor (Night 4: 441 points / 44 cells downstairs, 908 / 54 upstairs). A pick = a point on its own floor 22+ studs away, in a cell not among its last `N4WanderMemory` (5) picks, weighted toward far cells times a random 0.35-1.65 factor; with chance `N4WanderHuntBias` (0.25) the cell nearest a sound it heard in the last 25 s. Each pick is checked with `PathfindingService` (r 2.25, h 8.75, no jump, every waypoint on the same floor) before use; failed points are banned 60 s.
+  - **On arrival:** 40% chance (`N4WanderPauseChance`) to stop 0.8-2.2 s and look round, else straight on to the next point.
+  - **Stuck:** no 2.5-stud movement and no 1-stud gain on the goal for `N4WanderStuckTime` (4) s: the point is banned 60 s and a new one is picked (model attr `WanderStuck` counts them).
+  - **Speeds** (studs/s, then x `Difficulty.speed()` as before; NORMAL is 0.85): walk W = model attr `WanderSpeed` (**Chica 8, Fredbear 9**); investigating a sound or walking to a lure `N4InvestMult` x W (**1.5**); chasing someone it SAW in the last 2 s `N4ChaseMult` x W (**1.75**); chasing only by ear 1.5 x W. `HF.spd(want)` turns a ground speed into the gait factor (bisection on `Gait.speedFor`, cached). Measured on NORMAL: Fredbear walk 7.65, investigate 11.5; Chica walk 6.8, chase 11.9 (player walk 14 / sprint 21). Fredbear's seen-chase is 13.4, the same as before (15.6 x 0.85); Chica's is faster than before (was 8.85).
+  - **Head and eyes:** `HF.W:head(...)` every frame. It looks at a player only while it really SEES them (chase target in sight, Chica's 0-1 scrap stare, or any player `canSee` passes, checked every 0.2 s): `LookUid` = that player's UserId, `LookMode` = `see`. Otherwise at where it THINKS someone is: the last-known spot in a chase (`track`), the sound it stopped for / is walking to, or a sound heard in the last `N4HeadHearHold` (4) s (`hear`). Otherwise an idle scan (slow left-right drift up to ~40 deg, a quick 35-70 deg glance every 3-7 s; `scan`). Published as model attrs `HeadYaw` (rad, relative to the body, clamped `N4HeadMaxDeg` 75), `HeadPitch`, `LookUid`, `LookMode`. **The sight cone uses heading + HeadYaw** in both brains, so vision really comes from where the eyes point (Fredbear's 8-stud cone included).
+  - Debug attrs on each model: `WanderGoal`, `WanderCells60` (distinct cells in the last 60 s), `WanderDist`, `WanderStuck`.
+- **Both brains (`FreddyBrain` = Fredbear, `SpringtrapBrain` = Chica):** patrol = steady walk to `HF.W:wander(...)` goals (homing to the home floor still wins); investigate/lure/return/chase speeds as above; `UNSEEN_BOOST` replaced by workspace `N4UnseenBoost` (1); patrol turn rate `N4TurnPatrol` 2.8 rad/s (was 1.8); the hearing stop-and-turn is `N4HearStopTime` 0.45 s (was 0.75); `HF.sawAt` = when it last really saw its target; furniture heights in `rebuildSolids()` measured from the floor the part stands on (ground 4.05 / upstairs 26.35 above the baseplate), so tables, chairs, beds are "low" (full body width, never squeezed between); wall push and `lastFree` work on both house floors (`py` ~4.05 or ~26.35).
+- **Chica's sight** (`canSee`, workspace attrs): `N4ChicaSeeDist` 70 (was 48) x Difficulty.sense(); full range within `N4ChicaSeeCoreDeg` 60 of her eye direction; out to `N4ChicaSeeHalfDeg` 90 for anyone within `N4ChicaSeePeriph` 40; all round within `N4ChicaSeeBehind` 12 (was 7); still needs line of sight (eyes to chest or head). Notice time `NOTICE` 0.15 s (was 0.3; reading it from an attribute in the main loop broke the compile, see lessons). The 2-scrap attack rule and the 0-1 scrap stare are unchanged.
+- **Fredbear's sight:** same 8-stud / 35-deg cone (u133), now centred on heading + HeadYaw. When he hears you his head snaps to the sound first, so the cone points there.
+- **`StarterPlayerScripts.FreddyView`** (client): Fredbear and Chica get `senseHead = true`. The head aims at your camera only while `LookUid` is your UserId (pupils swell only then); otherwise it turns by `HeadYaw`/`HeadPitch`. Foxy and the tape puppets are unchanged.
+- **`StarterPlayerScripts.CombatClient` TASE IT prompt:** shows only if the animatronic's feet are within `TasePromptDY` (6) studs of yours, the 3D distance to its chest is under 15, and the same shot line CombatService uses (from your root + 1.5 to its chest, a hit within 2.5 studs of it counts) is clear. The server taser rules are unchanged.
+- **`ReplicatedStorage.PlaceConfig`:** `SHOP.ALL_NIGHTS_PASS` (Master Keycard) line replaced by the u137 retirement comment, for the u137 thread (nothing in Night 4 read it).
+
+### Tunables (all live)
+| Attribute | On | Default | Meaning |
+|---|---|---|---|
+| `WanderSpeed` | model | Chica 8, Fredbear 9 | walk speed W, studs/s before difficulty |
+| `N4InvestMult` | workspace | 1.5 | sound / lure / ear-only chase speed = x W |
+| `N4ChaseMult` | workspace | 1.75 | chase speed after seeing the target = x W |
+| `N4WanderMemory` | workspace | 5 | recent cells it avoids |
+| `N4WanderHuntBias` | workspace | 0.25 | chance a pick goes to the cell of a sound heard in the last 25 s |
+| `N4WanderPauseChance` | workspace | 0.4 | chance to stop and look round on arrival |
+| `N4WanderStuckTime` | workspace | 4 | s without progress before a new goal |
+| `N4WanderMinDist` | workspace | 22 | minimum distance to the next goal |
+| `N4UnseenBoost` | workspace | 1 | speed x while nobody looks (old behaviour ~2.1) |
+| `N4TurnPatrol` | workspace | 2.8 | rad/s body turn while walking |
+| `N4HearStopTime` | workspace | 0.45 | s it stops and turns to a sound before going |
+| `N4HeadHearHold` | workspace | 4 | s the head keeps looking at a sound heard while walking |
+| `N4HeadRate`, `N4HeadMaxDeg` | workspace | 4.5, 75 | head turn rate, max head yaw |
+| `N4ChicaSeeDist`, `N4ChicaSeeCoreDeg`, `N4ChicaSeeHalfDeg`, `N4ChicaSeePeriph`, `N4ChicaSeeBehind` | workspace | 70, 60, 90, 40, 12 | Chica's sight (see above) |
+| `N4FredSeeDist`, `N4FredSeeHalfDeg` | workspace | 8, 35 | Fredbear's cone (u133) |
+| `TasePromptDY` | workspace | 6 | max feet height gap for TASE IT |
+
+### Tested (Studio playtest, solo, Foxy frozen, the test player parked or moved by script)
+- **Coverage, 115 s each, nobody near (v223 scripts):** Fredbear walked **820 studs** (avg 7.1/s), moving 99% of samples, **19** distinct 24-stud areas, **0 stuck**, never left the ground floor. Chica **719 studs** (6.3/s), moving 96%, **12** areas, **0 stuck**, never left the upper floor. Before: ~2.9 studs/s for ~45% of the time (Hannah's "barely walk"). An earlier run (before the furniture-height fix) had Fredbear stuck 6-9 times in 100 s at the dining table (-52,106), (-50,96); after it 0 in two runs.
+- **Chica sight (0 scrap, she only looks):** 9 studs behind = seen; 16 behind = not; 80 deg to the side at 25 = seen; 80 deg at 48 (no LOS) = not; 100 deg at 20 = not. In front at 20 = `LookUid` on her within 0.25 s; 20 studs behind and silent = `scan` the whole time.
+- **Chica chase (2 scrap, 28 studs in front):** chase started 0.22 s after appearing, head `see` on the player, speed rose to **11.9 = 1.75 x 8 x 0.85**.
+- **Fredbear hearing (player whistles 30 studs behind him):** within 0.35 s state `investigate`, head swung to 15 deg off the sound while his body was still 68 deg off, then he went to it at **11.5 = 1.5 x 9 x 0.85**.
+- **Client head vs server:** head direction within 2-12 deg of heading + HeadYaw (up to 35 during a quick glance, smoothing).
+- **TASE IT:** Fredbear 9 studs away on your floor with a clear line = shown; Fredbear directly under you on the upper floor = hidden.
+- MapAudit (`Night4Config`, Edit): dup/zfight/clip/float/sunk/pinch/unreach/nojump all 0, outside 214 (yard props, intended). No map parts were moved by u138.
+- Console: no errors from the changed scripts.
+
+### Not tested / open
+- Two players (who Chica stares at, two animatronics reacting to one sound).
+- A real hand playtest with real footsteps (tests moved the player by script; walking noise is unchanged from u130).
+- Screenshots: the first-person camera wouldn't turn by script, so head behaviour was checked by numbers, not pictures.
+- Hard / Nightmare speeds (they scale with `Difficulty.speed()` as before).
+- Chica's chase (11.9 on NORMAL) is faster than before (8.85) but still slower than a player's walk (14). If she should be scarier, raise her `WanderSpeed` (every speed follows).
