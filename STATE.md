@@ -338,3 +338,9 @@ A donation buys nothing, but its receipt still has to be granted in `ShopService
 - Next: test with the real tool/hand weld (check the offset for the bigger model) and loot once the gameplay side exists.
 - Hazard: Motor6D.Transform doesn't move parts in Edit mode; test poses in Play/Run.
 - Assets (FNAF Company group): mesh parts 120050967668592, eye image 99265945849952, candle image 140296011385183, module package 94004309365624 (revision 3).
+
+## Story Mode "Missing" (from 20 Dec 2026, Stark's Claude; in progress, nothing published)
+- New **Story place 99397693698781** in the universe (not the start place, unreachable until a teleport is added). Team Create v2, not published. `StoryGate` kicks non-devs (group rank < 254) while `ReplicatedStorage.StoryFlags.STORY_OPEN` is false.
+- The live Lobby and Nights 1-4 are untouched; Story work never ships with live updates. The Lobby gets a Story entrance only on launch day, with quindejason's OK.
+- Maps are copied into the Story place, not shared. Story movement uses Night 4's 14 / 21 / 5.
+- Everything (setup, audit of Nights 1-4, decisions, log): `systems/story_mode/README.md`. Plan: `bradyf81/the-awakening` `games/fnaf-company/plan/`.
