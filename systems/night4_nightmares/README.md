@@ -36,7 +36,7 @@ Animatronics: 16 rigid MeshParts + Motor6Ds each, built by `ServerStorage.N4Buil
 | Nightmare Fredbear | `workspace.Freddy` / `FreddyBrain` | Hunts by sound only. Chase speed 12.6 x difficulty. **u125:** home floor = ground floor; follows a fleeing player up the stairs, walks back down after losing them (see "u125 home floors"). |
 | Nightmare Chica | `workspace.Springtrap` / `SpringtrapBrain` + `ChicaRules` | Only targets players carrying 2+ scrap (`CarryCount`). **u117:** detects by a line-of-sight ray from her eyes to the player's head or chest; chases anyone she sees carrying 2+ scrap (starts in 0.3-0.4 s) at 8.4 x difficulty, and stops within 0.1 s once they carry 1 or fewer, or after the usual lose-interest time out of sight/reach. Freezes while observed. 0.9 s grace before her first strike. Players with 2+ who see her drop everything (`ServerStorage.N4DropScrap`). **u125:** home floor = upper floor; follows a fleeing carrier down the stairs, walks back up after losing them (see "u125 home floors"). |
 | Nightmare Foxy | `workspace.Foxy` / `FoxyBrain` + `ServerStorage.N4FoxyCorners` | **u117:** spawn spots are scored (dimmest, player in his line of sight, beside or behind the player, not in the beam), at least 20 studs away; none near the entrance or in the first 45 s. Sits still (hidden while `Active=false`). 1.5 s of flashlight makes him flicker away (same flicker as the tutorial). 10 s of line of sight makes him charge at 21 x difficulty. Relocates after 40 s unseen. |
-| Freddle swarm | `FreddleService` (server) + `FreddleView` (client), `ReplicatedStorage.N4FreddleTemplate` | Inside the house only. Fills in 50 s. Flashlight clears them in 0.4 s. They gnaw for 2-5 dps instead of killing. |
+| ~~Freddle swarm~~ **archived u132** | was `FreddleService` (server) + `FreddleView` / `FreddleCue` (client), `N4FreddleTemplate` | **Not in Night 4 since u132 (19 Dec 2026, Hannah).** Code and model kept in `ServerStorage.Archive_u132_N4Freddles`; how to restore: `archive/night4_freddles/README.md`. Old behaviour: inside the house only, fills in 50 s, flashlight clears in 0.4 s, gnaws for 2-5 dps instead of killing. |
 
 u117 values replace the u116 ones (Foxy 4.5 s stare / 2 s flashlight); these replace the older ones in this file (Foxy 8 s / 20-35 s cooldown, Freddles 25 s / ~1 s).
 
@@ -386,3 +386,18 @@ Hannah: Night 4 selectable "just like the rest of the nights", every menu update
 - Night 4 badge (needs quindejason), then the milestone reward text can name it.
 - Only two portrait slots on the night card: Foxy is named in the blurb, not pictured.
 - Testing tip: MCP mouse clicks land in viewport pixels (Studio viewport was 1433x643 while screenshots are 1920 wide); the elevator keys 1-5 and `user_keyboard_input` are more reliable. `workspace.DevUpdatePopup = true` forces NIGHT4.EXE on join (remove after).
+
+## u132 (19 Dec 2026, 21:50 ET): Freddle swarm removed from Night 4 and its tutorial, archived
+
+Hannah: "remove the frettles from the tutorial and from the night 4, but leave them in the code and archive them because we'll add them back later ... Keep the buddy, just remove them as an enemy animatronic in night 4." Night 4 v202, saved, not published.
+
+- **Night 4 now has three threats:** Fredbear, Chica, Foxy. The Freddle Buddy and Freddle Treat are untouched.
+- **Archived, not deleted:** `FreddleService`, `FreddleView`, `FreddleCue`, `N4FreddleTemplate` moved to `ServerStorage.Archive_u132_N4Freddles` (scripts disabled, attribute `ArchivedFrom` on each), plus `TutorialTape_before`. Full list, what was left in place on purpose and restore steps: `archive/night4_freddles/README.md`.
+- **Tutorial tape** (`TutorialTape`): 4 cameras (CAM 01 Fredbear, CAM 05 Chica, CAM 06 Foxy, CAM 04 locker); the CAM 07 Freddle scene is kept in the script as `archivedFreddleScene`, not played.
+- Nothing else read the swarm's remotes (`FreddleJumpscare`, `FreddlesCleared`, `FreddleLit`); those are created by FreddleService at runtime, so they no longer exist. The remaining `FreddleSwarm` / `Freddles` mentions in FoxyBrain, MotionRadarClient, N4ItemsClient, N4Items and TutorialTape are `FindFirstChild` ray excludes, harmless when absent. No Freddle spawn points, markers or workspace attributes existed.
+- **Menus:** the Lobby side (Scaredex card, night blurb, NIGHT4.EXE) was done in u131. No text in the Night 4 place mentioned the Freddles as enemies.
+
+### Checked
+- Studio playtest, solo: the tape played CAM 01 -> CAM 05 -> CAM 06 -> CAM 04 with only Fredbear/Chica/Foxy/locker captions; then 60 s of the night: `Freddy`, `Springtrap`, `Foxy` present, no `FreddleSwarm`, no `FreddleMeter`/`FreddleGnaw` on the player, health 100, no Freddle remotes. Console: no errors (only the old `FrontSignFlicker` "Facade" infinite-yield warning, unrelated).
+- MapQA audit (`ServerStorage.MapQA`, Night4Config): 3,727 parts, 507 units, dup/zfight/clip/float/sunk/pinch/unreach/nojump all 0; 213 `outside` (yard fences, information only). No geometry was changed.
+
