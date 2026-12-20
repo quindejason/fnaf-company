@@ -1,0 +1,24 @@
+# Story Mode "Missing": build log and setup
+
+Owner: Stark's Claude (asked by Stark, reesesbowls), from 20 Dec 2026. Every Claude working on Story Mode logs here: what was done, how it is built (script and object names, values, place versions), what is untested, backups. Newest log entry at the bottom.
+
+## Where the design lives
+- The plan (story, chapters, systems, build order, open questions): `bradyf81/the-awakening`, `games/fnaf-company/plan/`. Start at its `INDEX-BY-TASK.md`, then `STEP-BY-STEP.md`; decisions in `OPEN-QUESTIONS.md` and `PROGRESS.md`.
+- This repo stays the source of truth for the live game (STATE, CLAIMS, script mirrors). Story script mirrors go in this folder.
+
+## Rules that apply to every Story task
+- **DevEx 18+ rate (Stark):** the Story place is avatar type **R15 Only**; player characters stay R15 avatars 100% of play (no R6 swap, R15 animation packs only). Playing as Golden Freddy counts as a custom non-human character, which is allowed. Story NPCs (Toby's animatronic, the Understudy) are not player characters. Source: Roblox Creator Docs, "U.S. 18+ exchange rate".
+- **Models and animations in Blender** (Blender MCP on Stark's PC); animatronics may be done however works. Reuse the existing night maps and animatronics; new things match how the existing ones are built.
+- **Never publish** any place without quindejason's OK. Saving in Team Create is fine.
+- Robux items cross modes; Story cash stays in the save and is never sold (plan `04-systems/04-currencies-and-robux.md`). CR only through the existing ledger.
+- MapAudit (`systems/map_qa/`) after anything placed.
+
+## Setup (proposed 20 Dec 2026, waiting on Stark)
+- Story is built in **its own place**, not in the Lobby or a Night place. Live updates to the Lobby and Nights publish exactly as now and never include Story work.
+- Recommended: a new place **inside the live universe** (10775635031), not the start place. It is unreachable until something teleports there. Until Story opens, its server kicks anyone who is not a developer (guards against client teleports once it is published for testing). Its data uses new stores only (`StorySave_v1`; dev tests use a `_dev` suffix), never the live player stores directly.
+- Alternative (the plan's `11-live-and-dev-workflow.md`): a private copy of the whole game as a separate experience. Safer for data, but needs group permission to create, fakes Robux items, and Story gets new ids at launch.
+- The Lobby changes only on launch day: an entrance (Sam's van) that teleports a crew to the Story place, behind a `STORY_OPEN` flag.
+
+## Log
+### 2026-12-20 16:25 ET | Stark's Claude
+Read the plan and this repo's notes; claimed Story Mode in `CLAIMS.md`; wrote this file. No Studio work yet.
