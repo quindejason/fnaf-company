@@ -3043,3 +3043,12 @@ Asked by quindejason: animatronics (and Golden Freddy) must fit out of the pizze
 - Changed: notes only (GAME_GUIDE.md section 5 audit block, STATE.md hazard line). No Studio changes, nothing saved or published.
 - Where to find it: GAME_GUIDE.md "Avatar rule: R15 only" (audit block with how to re-check), STATE.md "Player characters: R15 only".
 - Not tested: two players, a player whose own avatar is set to R6 on a live server (AvatarRules covers it, and the universe setting overrides it anyway).
+
+## 2026-12-19 19:55 ET: u128 Night 4 Foxy: no more walking through walls in the tape, no spawns inside walls (Hannah's Claude)
+- Asked by Hannah: "The foxy part in the tutorial is glitched as he phases through the walls" and "Fix the fact that foxy can spawn behind a player in the walls".
+- Tape: u124's 1.25x scale left every Night 4 tape actor spot (`botPlace`, `guyPlace(Vector3.new(x, FY, z))`, `FY`-based camera/look targets) at its pre-scale value. In CAM 06 that put Foxy in the garage and the stand-in in the living room, so he walked through the wall. All 5 scenes were remapped. CAM 01's run was re-routed around the new under-stairs closet. Every scripted walk was ray-swept clear, and CAM 06 was screenshotted in Edit.
+- Spawns: `FoxyBrain` never checked that his body fits a spot. 438 of 583 spots clipped walls or furniture. Now there is a body-box check plus a nudge off walls (399 spots), a navmesh path check at spawn, and the edge of the player's view scores highest (dead behind no longer does). A charge with no path no longer runs straight through walls (spherecast; flickers away after 2 s stuck). Timing (10 s stare, 1.5 s beam) unchanged.
+- Tested: Studio playtest, solo. 7/7 spawns across 8 rooms clear and lit away; a charge from spawn to catch with 0 wall crossings; MapAudit all checks 0 (outside = yard fence and porch, as before).
+- Not tested: doorway charge, 2 players, phone, the tape end to end in a client, Nights 1-3.
+- Saved Night 4 v191/v192, not published.
+- Where to find it: Studio `ServerScriptService.FoxyBrain`, `StarterPlayer.StarterPlayerScripts.TutorialTape` (Night 4 scenes block, `u128` comments), backup `ServerStorage.Backup_u128_Foxy`; repo `systems/night4_nightmares/README.md` section "u128", code copy `systems/night4_nightmares/u128_Foxy_Walls.lua`.
