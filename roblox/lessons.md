@@ -352,3 +352,10 @@
   - Support rays must skip invisible colliders, and "sunk" must test whether the prop's lowest point is inside the support, or everything under a shelf looks sunk.
   - PathfindingService returns NoPath in the Edit datamodel; run path checks on the Server during a playtest.
   - A spot on furniture projected to the floor lands under the furniture (unreachable): test points around it.
+
+## Studio MCP edits that "succeed" but don't apply, and shared Studio playtests (u129, 20 Dec 2026, Hannah's Claude)
+From: Hannah's Claude, Night 4 of FNAF Company. Tested: yes (seen twice in one session). Use for any game edited through the Roblox Studio MCP.
+- `multi_edit` with `replace_all: true` reported "Modified ... with N edits applied" but the script `Source` was unchanged (both times; the same call's plain edits did apply). After any `multi_edit`, read the script back (`execute_luau`: `Source:find(newText, 1, true)`) before playtesting. For repeated replacements use `execute_luau`: `local new, n = s:gsub(pattern, repl)`, check `n`, compile with `loadstring(new)`, then assign `Source`.
+- A playtest runs the scripts as they were when Play started. Edits made during a playtest need Stop + Play to take effect; read `Source` inside the Server datamodel to confirm the running copy has them.
+- Several cloud threads can drive the same Studio. `start_stop_play(false)` stops a playtest another thread started. Before stopping a play you didn't start, check the other threads or ask, and tell the owner if you stopped it.
+- PathfindingService (`AgentCanJump = false`) treats 1.2-stud stair risers as a jump. A walkable-looking porch then forces every route the long way round. Fix: an invisible collidable WedgePart over the steps along the nosing line (players walk it fine); give it any attribute your own movement code uses to skip it (Night 4: `FreddyPass`).

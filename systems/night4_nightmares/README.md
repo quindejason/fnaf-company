@@ -222,6 +222,67 @@ Hannah: "The foxy part in the tutorial is glitched as he phases through the wall
 - Render check (client, playtest): at a garage spawn, all **18/18** parts were present and visible (`LocalTransparencyModifier` 0, `Persistent` streaming). He stood on the floor (parts y 4.3-15.1) within 4.8 studs of his root. A screenshot from the player's eye showed his whole body clear of the shelf and walls. Through a full charge (108 frames, spawn to catch in 11.8 s), 18/18 parts were visible every frame, with **0 frames** of any part inside a visible solid wall part.
 - Not re-checked in a client: the tutorial garage shot (u128 checked it staged in Edit).
 
+## u129: outdoor chase and sound hunting (20 Dec 2026, Hannah's Claude)
+Asked by Hannah (20 Dec, 19:07-19:19 ET): "Allow animatronics to be able to roam outside so they can catch the player. Also make them responsive to sound." Clarified: *"when it says roam outside, it's just if they have aggro on a player they can leave the building to chase them, but they should prefer being inside like I've said previously. So if they lose aggro they turn around and go back to their preferred roaming area."* And: *"have Chica, when it hears sound from nearby, but it doesn't have direct LOS of a player, hunt down the sound to get LOS of the player, and then once it can see the player, if they have less than 2 scrap, then it doesn't attack them. But if it has 2 or more scrap, it does attack them. But it should still try and find players based on the sound they make, to see if they have scrap."* And: *"make Fredbear more responsive to sound so we can hear it from a further distance away."*
+
+Night 4 only. Saved as Night 4 **v196**, not published. Foxy (`FoxyBrain`) and Freddles were not touched (Foxy stays inside-only by design, u120/u128). Scripts carry `u129` comments.
+
+**Backup:** `ServerStorage.Backup_u129_Chase` holds disabled copies of `SpringtrapBrain` and `FreddyBrain` as they were before u129 (v192). To undo: paste their Source back, delete `ServerScriptService.N4Chase` and `Facility.Solids.Porch.PorchRampNav`.
+
+### What was wrong before
+1. **Front porch steps broke their pathfinding.** The 1.2-stud porch risers count as a jump for `PathfindingService` with `AgentCanJump = false`, so every route from the house to the street went out the BACK door and round the whole house (porch to street: 468 studs instead of 16). A brain chasing someone out of the front door either lost them at the door or turned round and ran through the house.
+2. **Outdoor props were not solid to them.** `rebuildSolids()` only collected `workspace.Facility` parts, so trees, hedges, streetlights, mailboxes and road barricades (`workspace.House.Exterior`) would have been walked through.
+3. **"Outside" only meant the street** (`VanZone.isOutside` = z > 197). The yard and porch counted as inside, so a noise in the yard could draw a calm animatronic out, and nothing limited a yard chase.
+4. **Chica was deaf to anyone carrying 0-1 scrap.** `hear()` skipped `shielded(pl)`, which includes `chicaIgnores` (0-1 scrap), so she never went to check a sound unless it came from a carrier, the opposite of what Hannah asked.
+
+### What changed
+- **New ModuleScript `ServerScriptService.N4Chase`** (reference copy: `u129_N4Chase.lua`). `inHouse(p)` = over a `Facility.Walls.Floors.Floor_*` slab seen from above (porch, yard, street = outside). Rules `muffled`, `ignoreNoise`, `mayStart`. All tunables are **workspace attributes read live**:
+
+| Attribute | Default | Meaning |
+|---|---|---|
+| `N4OutChaseMax` | 30 s | a chase may run this long with the animatronic outside before it gives up |
+| `N4OutLoseTime` | 3.5 s | out of sight and earshot this long while outside: gives up (inside it is still the brain's LOSE_TIME 6 s) |
+| `N4OutCooldown` | 10 s | after giving up outside, players outside don't set it off again unless within `N4OutNear` |
+| `N4OutNear` | 10 studs | "right next to it" |
+| `N4OutStartDist` | 16 studs | a calm animatronic only STARTS a chase on someone outside this close (just out of the door) |
+| `N4OutDoorHear` | 14 studs | from inside, noise from outside only counts this close (unchanged value from u53) |
+| `N4ChicaCheckCool` | 12 s | after Chica has seen a noise maker carrying 0-1 scrap she ignores their noise this long, unless they pick up more |
+| model `HearMult` | Chica 1.6, Fredbear **3.2** (was 2.5) | hearing range multiplier |
+| model `HearOcclude` | Chica 0.4, Fredbear **0.5** (was 0.4) | range factor when a wall is in the way |
+
+- **`Facility.Solids.Porch.PorchRampNav`**: invisible (Transparency 1, CanCollide true, CanTouch false, no shadow) WedgePart 13.6 x 3.6 x 6.9 over the three porch steps, from the porch floor edge (z 196.3, y 3.6) to the path (z 203.2, y 0). Attributes `FreddyPass = true` (the brains ignore it for collision and ground, so they step the real steps) and `U129`; tags `MapQA_Ignore`, `MapQA_NoMove`. The navmesh now walks the front steps: porch to path 16 studs, Living to street 150 (was 468). Players walk the ramp line over the step nosings.
+- **Both brains** (`SpringtrapBrain` = Chica, `FreddyBrain` = Fredbear), same edits:
+  1. The `HF` helper table (u125) now sits just above `hear()` (both scripts are at Luau's 200-local limit; still add state to `HF`, never new top-level locals). New fields `C` (= N4Chase), `outT`, `outCool`, `alertUntil`, `alertAt`, and functions `HF.face`, `HF.alert`, `HF.giveUpOutside`.
+  2. `hear()`: range uses `HearMult` / `HearOcclude`; the wall-muffle line is `state ~= 'chase' and HF.C.muffled(...)` (house walls, not just the street line; **never muffled mid-chase**, so they keep tracking a target who ran out of the door).
+  3. A noise outside the house is dropped unless chasing (`HF.C.ignoreNoise`): a calm animatronic never walks out to look. Right by a doorway (14 studs) it still counts.
+  4. `HF.eligible`: a calm animatronic only starts a chase on someone outside within `N4OutStartDist` (or `N4OutNear` during the cooldown).
+  5. **Outdoor leash** (block just above "u125 home floor"): while chasing with its own position outside the house, `outT` counts up; past `N4OutChaseMax`, or `N4OutLoseTime` s since it last saw/heard the target, `HF.giveUpOutside`: state `investigate` on the spot (stands and looks round 3.5 s, the visible "turns around" moment), cooldown starts, then `patrol`, and the u125 homing walks it back in to its home floor (Chica up the stairs, Fredbear to his ground-floor rounds). Debug attributes on the model: `OutT`, `OutGiveUps`.
+  6. Outdoor props in `workspace.House.Exterior` (not the Roof) are added to the collision lists in `rebuildSolids()` by height (short/low/tall), and `House.Exterior.Hardscape` (path slabs) to the ground ray.
+  7. **The hearing tell:** going from patrol to investigate on a noise, `HF.alert` makes it stop dead for 0.75 s and turn to the sound (5 rad/s) before walking to it. Attribute `HeardAt` (server time) on the model, for a future client cue.
+- **Chica only:**
+  - `hear()` uses `HF.deafTo(pl)` instead of `shielded(pl)`: she hears everyone (except the usual ShieldUntil / DevGod / Golden Freddy shields) because she can't know who carries scrap until she sees them.
+  - **The scrap check:** while investigating a noise (or patrolling, within 22 studs), if she sees a player carrying 0-1 scrap she stops, stares at them for 1.6 s (turning to follow them), records them in `HF.checked` for `N4ChicaCheckCool` s, then scans 0.8 s and goes back to roaming. Their noise is ignored for that time unless their `CarryCount` goes up. Attribute `Inspected` = player name. 2+ scrap (or a body) = the normal u117 chase. If someone picks up a second piece while she stares at them, she chases at once.
+- **Fredbear:** `HEAR_MULT` 3.2 (was 2.5), occlusion 0.5 (was 0.4). Walking (noise ~0.54 at 11 studs/s): about 51 studs in the open (was ~40), 26 through walls (was ~16). Sprinting: ~125 open / ~62 through walls. The u125 floor rule still applies (he ignores noise from the other floor unless chasing).
+
+### Tested (Studio playtest, solo, the other brains and Foxy/Freddles disabled per test)
+- **Chica, 0 scrap, out of sight 16 studs behind her, walking:** heard (HeardAt), stopped and turned to the sound (heading 3.52 -> 1.40 rad, toward the player), saw them 0.5 s later, `Inspected`, then went back to patrol and left them alone.
+- **Same, then given 2 scrap while she stared:** chase started 0.43 s later.
+- **Chica outdoor chase:** 3-scrap carrier fled from the back hall out of the back door into the SW yard; she followed down the back steps into the yard (12 s outside), lost them when they slipped round the west side, gave up 3.5 s later (`OutGiveUps` 1), looked round, then walked back in through the back door and along the ground hall toward the stairs (`Homing` true). 454 position samples along her route: no overlap with any collidable part at body height (no phasing).
+- **Fredbear outdoor chase:** noisy player ran out of the FRONT door; he followed through the doorway, across the porch, down the steps (y 3.7 -> 2.5 -> 0) and onto the street to (42, 214), 7 s outside. There he was stunned (state `stunned`, most likely the van's taser turret; nobody fired a taser), and after it he walked back across the street, up the porch steps and in through the front door with no stuck fallback.
+- **Fredbear hearing:** a walking player 56 studs away in the kitchen was heard at 44 studs; a player 36 studs away behind walls was not (26-stud occluded range).
+- Console: no errors. MapAudit (`systems/map_qa`): dup/zfight/clip/float/sunk/pinch/unreach/nojump all 0, outside 213 (same as before; the ramp is tagged `MapQA_Ignore`).
+
+### Not tested / open
+- Two players (who Chica checks first, two brains outside at once: the old `OutsideRule` cap still lets only one onto the street, z > 197).
+- `N4OutChaseMax` (30 s) timing out a chase where the player keeps running and stays audible: the code path is the same as the lose-sight one, but no run lasted 30 s.
+- A real client run with real footsteps (test players were moved with server `Humanoid:MoveTo`, about 11 studs/s; noise scales with speed, so if walk speed is raised, every hearing range grows with it).
+- Screenshots: none of the AI moments were captured on screen (the tells are behaviour; checked by state and heading logs).
+- Hannah's "so we can hear it from a further distance away" was read as *Fredbear hears players from further away*. His own footsteps already carry 150 studs (`stepSound.RollOffMaxDistance`); say if you meant his sounds should carry further.
+
+### Lessons (also in roblox/lessons.md)
+- Studio MCP `multi_edit` with `replace_all: true` reported success but did not change the script, twice. Edits without `replace_all` applied. Verify every edit by reading `Source` back, and do repeated replacements with `execute_luau` + `string.gsub` + `loadstring` compile check.
+- Several cloud threads share one Studio. `start_stop_play` stops another thread's playtest; check `list_threads` / ask before stopping a play you didn't start.
+
 ## Hide spots
 Same `HideSpots`, `HideClient` and `DoorSfx` as Night 2: hold E for 0.25 s on the Hide prompt. The 8 `Locker_*` were restyled as wooden wardrobes with louvred doors. `HideClient` `EYE_UP` = 6.3 for 1.3x players. Backup: `ServerStorage.Backup_u116_HideSpots`.
 
