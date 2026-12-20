@@ -3135,3 +3135,8 @@ Asked by quindejason: animatronics (and Golden Freddy) must fit out of the pizze
 - Tested solo in Studio: Lobby (bundle, migration, codes, picker, equip validation) and Night 1 (VIP cupcake cycle, permanent Glamrock). Not tested: Nights 2-4 in play, two players, phone, live purchases, live DataStore migration.
 - **Needs Hannah/quindejason:** upload the two new pass icons (Open Cloud upload was refused); publish.
 - Where to find it: `systems/shop_u135/` (README + every patch script + icons); Studio `ReplicatedStorage.Monetization`, `ServerScriptService.MonetizationService`, `CupcakeService`, `FriendlyFigureStore`, `FriendlyFreddyService`, Lobby `ShopService`, `ServerStorage.CodeList`, `ReplicatedStorage.GlamrockCatalog`, `StarterPlayerScripts.LobbyComputer`, `DevPanel`, `N4LaunchPopup`.
+
+## u136: lantern inner light and tree star use the beam colour (20 Dec 2026 02:55 ET, Hannah's Claude; saved, NOT published)
+- The Haunted Lantern's inner light (glass, glow core, runes) and the Christmas tree's star now glow in your flashlight beam colour (Color Switcher colour or standard white), for you and for teammates, and go dark when the flashlight is off, put away, dead or during a film.
+- New `ReplicatedStorage.SkinGlow`; template parts tagged `BeamGlow`; `Flashlight` and `OtherFlashlights` call it. Nights 1-4 (N1 v410, N2 v347, N3 v224, N4 v215). Lobby unchanged (no held skins there). Backups `ServerStorage.Backup_u136_SkinGlow`.
+- Tested in Night 4 (red lantern, green star, on/off, third-person). Not tested: Nights 1-3 in play, two players, phone. Details: `systems/skin_glow_u136/README.md`.
