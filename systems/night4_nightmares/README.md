@@ -283,6 +283,41 @@ Night 4 only. Saved as Night 4 **v196**, not published. Foxy (`FoxyBrain`) and F
 - Studio MCP `multi_edit` with `replace_all: true` reported success but did not change the script, twice. Edits without `replace_all` applied. Verify every edit by reading `Source` back, and do repeated replacements with `execute_luau` + `string.gsub` + `loadstring` compile check.
 - Several cloud threads share one Studio. `start_stop_play` stops another thread's playtest; check `list_threads` / ask before stopping a play you didn't start.
 
+## u130: player feel (first blink, walk speed, no hands, death camera on the house, deeper Golden Freddy) (19 Dec 2026 21:15 ET, Hannah's Claude)
+
+Asked by Hannah (19 Dec, ~19:07 ET): *"The first blink the player encounters at the start of the night is too long try shortening it. ... I feel like players walk too slow. Get rid of player hands. Fix the spectator/death screen/grade screen to be displaying the main house instead of a distant part of the town. MAKE golden freddys growl scream a lower pitched so it sound deep."* Night 4 saved as **v200**; hands and Golden Freddy's scream also in Night 1 **v407**, Night 2 **v344**, Night 3 **v220**. Not published. Backups: `ServerStorage.Backup_u130_PlayerFeel` in each place (disabled copies of every script changed, as it was before). Scripts carry `u130` comments.
+
+### 1. First blink (the door-scare blink at night start)
+- What it is: the first time you look at an animatronic by the door, `DoorScare.fire` (server) sends `DoorScare` to your client; `StarterPlayerScripts.DoorScareFx` shuts your eyes (`ReplicatedStorage.Eyelids.hold("doorscare")`) and keeps them shut until it has seen the animatronic move away; the brain moves it `DoorScare.BLINK_SHUT` seconds after the scare.
+- Measured before (from the code; same Eyelids timing): close 0.13 s + held at least `MIN_SHUT` 0.5 s, up to `MAX_WAIT` 1.4 s while waiting for the move + open 0.28 s = **~0.9 s normally, up to ~1.8 s** with lag or when the second animatronic's move never arrived.
+- Now: `DoorScareFx` `MIN_SHUT, MAX_WAIT = 0.22, 0.6` (was 0.5, 1.4); `DoorScare.BLINK_SHUT = 0.14` (was 0.3; lids are fully shut at 0.13 s). The hide failsafe (model hidden on your screen until its move lands, cap 4 s) is unchanged, so you still never see it standing there when the eyes open.
+- Measured in a playtest (client, from the `Eyelids.Upper` frame): **0.50 s** for a normal scare (fire + Fredbear teleport at 0.14 s), **0.87 s** worst case (the move never arrives). The sting still plays in full, so it still reads as a scare, just not a long blackout.
+
+### 2. Walk speed and the hearing / chase re-tune
+- `StarterPlayerScripts.Movement` (Night 4 only): `WALK, SPRINT, CROUCH = 14, 21, 5` (was 11, 17, 5). Crouch stays below the 5.6 silent speed. Weight, Cardio, shop stats, Adrenaline still apply on top.
+- **Noise:** player noise is `clamp(speed / NOISE_FULL, 0, 1) ^ 1.4` with `NOISE_FULL = 21` (was `/ 17`) in `Movement` (HUD meter) and in `FreddyBrain` / `SpringtrapBrain` `noiseOf` (server, what they hear). A walk now makes 0.57 (was 0.54), a sprint 1.0 (same), so every hearing range is effectively unchanged: Fredbear hears a walker ~56 studs in the open (was ~53), 28 through walls. Without this, faster players would have been heard ~1.5x further.
+- **Chase speeds x1.24** so who outruns whom is unchanged: Fredbear `CHASE_SPEED = 21 * 0.6 * 1.24` (15.6 x Difficulty.speed: normal 13.3 vs walk 14, hard 19.5 vs sprint 21), Chica `21 * 0.4 * 1.24` (10.4; normal 8.9, slower than a walker, as before; her threat is sight + scrap weight), Foxy `CHARGE = 26` (was 21; still beats a sprint). Patrol/unseen speeds and the outdoor leash (u129) untouched.
+- **Freddle Buddy** keeps up: attributes on `ReplicatedStorage.FreddleBuddy` `BuddyBRISK = 15`, `BuddyRUN = 23` (defaults 12 / 19; its return mode already uses max(RUN, owner speed x 1.15)).
+- Map at the new speed: walk x1.27 against the u124 1.25x house, so by the numbers a room takes about as long to cross as before the scale-up (not timed in play). Nights 1-3 were NOT changed (their maps are normal size and their balance is tuned to 11 / 17); say if you want them faster too.
+
+### 3. Player hands removed (Nights 1-4)
+- `StarterPlayerScripts.ViewmodelHands` (u123) is **disabled** (`Enabled = false`, attribute `u130` says why). Re-enable it to bring the hands back; nothing else depends on it (Cupcake/FriendlyFreddy only tag their models for it).
+- Items now sit on their own at their viewmodel spots (taser lower left, lantern lower right, as in the screenshot shot during the test), the usual Roblox horror look. Third-person held items (`HeldItemsWorld`, others see them in your character's hand) are unchanged.
+
+### 4. Death / spectate / grade screen camera shows the house
+- Cause: with nobody left alive, `Spectate.startOrbit` circled the van on the street (z ~295), which faced across the road at the neighbours' houses, and the SHIFT FAILED / results screen sits over that same camera.
+- Now `Spectate` has `houseOrbit`: if `workspace` has attribute `SpecHouseCenter` (only Night 4 sets it), the camera does a slow establishing swing across the front of the house instead (sine swing, ~70 s per side to side, looks at the centre, big blocking parts pull it in; the house models `Facility`, `BedroomMap2`, `House` never block). Read live every frame, so they can be tuned in a playtest. Night 4 values (workspace attributes): `SpecHouseCenter = (-20, 14, 125)`, `SpecHouseRadius = 180`, `SpecHouseHeight = 38`, `SpecHouseYaw = 20` (degrees, toward the porch side, +X), `SpecHouseSweep = 35` (degrees each side). Spectating a living teammate still follows them as before. Fullbright while spectating is unchanged.
+- Checked with screenshots: whole house, roof, porch and front yard in frame at both ends of the swing and in the middle, with the SPECTATE.EXE bar and the F stamp under it, and the SHIFT FAILED screen over it. A higher camera (height 40+) shows an open-topped box over the middle of the house (the upstairs bedroom scene has no roof over it), so keep the height under ~40.
+
+### 5. Deeper Golden Freddy scream, and Fredbear's growl/roar
+- **Golden Freddy (player revive, Nights 1-4):** `ReplicatedStorage.GoldenFreddyConfig.SCREAM_DEEP = { SPEED = 0.82, OCTAVE = 0.8, LOW = 7, MID = 0, HIGH = -8 }`. `GoldenFreddyClient.deepen(sound)` sets PlaybackSpeed 0.82 and adds a `PitchShiftSoundEffect` (Octave 0.8) and an `EqualizerSoundEffect` (low +7, high -8 dB): about 0.66x pitch (~7 semitones lower), bass up, hiss down. Applied to the 2D scream (victim / him) and the 3D scream (everyone else). The cut is now `JUMPSCARE_CUT / SPEED` real seconds (3.1 s), so the same part of the clip plays.
+- **Nightmare Fredbear (Night 4; he is the golden one players may call "golden Freddy"):** `StarterPlayerScripts.N4AnimatronicAudio`: growl loop PlaybackSpeed 0.52 (was 0.62), chase roar 0.66 (was 0.85) + PitchShift 0.85 (about 0.56x = 10 semitones under the clip), volume 0.8 (was 0.7, low sounds read quieter), both with EQ low +6 / high -7. The u120 roar fade works on clip time, so it still ends smoothly (~1.3x longer). His jumpscare scream (`Audio`) is unchanged.
+- I could not listen from here (no audio in the cloud). Values are standard "deep monster" settings; if it's too muddy, raise `SPEED`/`OCTAVE` toward 0.9.
+
+### Tested (Studio, solo) / not tested
+- Tested: first blink timing (above); client WalkSpeed 14 walking; no hands with taser + lantern drawn (screenshot); death -> house swing + F stamp + SHIFT FAILED over the house (screenshots); MapAudit all checks 0 (only the usual `outside` yard fence/porch entries); no console errors from the changed scripts.
+- Not tested: listening to the new sounds; a real Golden Freddy revive; a real chase at the new speeds end to end; 2 players (spectating a living friend); phones; Nights 1-3 in play (only the two edits, applied by exact text match and saved).
+
 ## Hide spots
 Same `HideSpots`, `HideClient` and `DoorSfx` as Night 2: hold E for 0.25 s on the Hide prompt. The 8 `Locker_*` were restyled as wooden wardrobes with louvred doors. `HideClient` `EYE_UP` = 6.3 for 1.3x players. Backup: `ServerStorage.Backup_u116_HideSpots`.
 
