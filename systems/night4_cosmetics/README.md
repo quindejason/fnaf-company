@@ -79,3 +79,6 @@ For QA the Buddy model has an attribute `AI` = `mode/activity` (`idle/sit`, `wan
 - Near an animatronic on the ground floor it switched to `flee` and `cower`.
 - Not tested: two players, a real phone, the Lobby/Nights 1-3 (not changed).
 
+
+## u135 (20 Dec 2026): VIP bundle
+VIP (2107282959, now 199 R$) also gives Freddle Buddy and the Christmas tree flashlight skin (plus the Color Switcher and a free cupcake per run) through `Monetization.Bundles.vip`. `Monetization.owns(plr, "freddle_buddy")` / `"xmas_tree"` is true for VIP owners. See `systems/shop_u135/README.md`.

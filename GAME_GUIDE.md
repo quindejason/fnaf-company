@@ -87,14 +87,16 @@ Goal: qualify for Roblox's U.S. 18+ DevEx rate (higher payout on Robux spent by 
 
 ## Glamrock Goods and Chica's Cupcake (u87)
 **Lobby shop.** Glamrock Freddy (about 10.17 studs tall, u91) stands on the ground next to Fazbear Outfitters, with no sign and no stage, and has idle and talking animations (u98; see `systems/glamrock_life/README.md` and STATE.md for his exact spot). Press E ("Animatronic Items") to open GLAMROCK.EXE.
-- GLAMROCK.EXE is a multi-item catalog (`ReplicatedStorage.GlamrockCatalog`, u97). Items: Chica's Cupcake (1,000 CR one use, or the 50 R$ Cupcake Companion pass), Friendly Animatronic (80 R$, developer product), Taser Turret (149 R$, game pass), Infinite Taser (99 R$, game pass), Temu Flashlight (89 R$, game pass). Ids are in STATE.md's store tables and `ReplicatedStorage.Monetization`.
+- GLAMROCK.EXE is a multi-item catalog (`ReplicatedStorage.GlamrockCatalog`, u97). Items: Chica's Cupcake (1,000 CR one use, or the 50 R$ Cupcake Companion pass), Friendly Animatronic (59 R$ developer product since u135, or the 199 R$ Permanent Glamrock Freddy pass 2130226617: one free set-down every night run), Taser Turret (149 R$, game pass), Infinite Taser (99 R$, game pass), Temu Flashlight (89 R$, game pass). Ids are in STATE.md's store tables and `ReplicatedStorage.Monetization`.
 - Server: ServerScriptService.CupcakeShop. RemoteFunction LobbyRemotes.CupcakeShop takes "buy_credit" or "buy_pass".
   - buy_credit debits 1,000 credits with ServerStorage.CreditDebit (receipt "cupcake-<guid>"), then adds a charge to CupcakeCharges_v1. If that save fails, it refunds via CreditGrant ("refund-<receipt>"). In Studio, charges are session-only.
   - buy_pass prompts game pass 2116830417.
 - Client: CupcakeShopClient draws the window and animates Freddy's bones every frame. His rest pose is baked in edit (arms down).
 
 **In a night.** The cupcake is an inventory item: Tool_cupcake = 1, CombatClient slot "cupcake".
-- You get one at night start if you own the pass (Pass_cupcake) or have charges (attribute CupcakeCharges).
+- You get one at night start if you own the pass (Pass_cupcake), own VIP (u135: mode `vip`, one free use per night run), or have charges (attribute CupcakeCharges). `modeOf` order: pass, then vip, then charge.
+- **u135 VIP cupcake:** `vipUsed[UserId]` is set when the cupcake is released and cleared when `RoundState` turns to `playing` from any other state, so each run re-grants exactly one (a boolean, never stacks; re-buying VIP mid-run doesn't refill it). Attribute `CupcakeVipFree` shows whether it is still unused. Like `charge`, the cupcake vanishes after its one trip.
+- **Credit cupcake check (u135, code read):** `spend()` takes the charge with UpdateAsync before the trip starts; at trip end mode `charge` vanishes and refreshes, so `Tool_cupcake` drops to 0 when no charges are left (one use per charge).
 - Hold it (T cycles) and left-click (pad R2 / USE). CombatClient fires CupcakeRemotes.Release. CupcakeService then:
   1. Picks the target: scrap within flat range of the van→front-door distance (workspace attribute CupcakeRange) and within 14 studs of your height. Sorted by distance, it takes item ceil(n/2). If that one has no path, it tries the next nearest to the middle, closer side first, with at most 5 path checks.
   2. In charge mode it spends one charge (UpdateAsync) before release. No charge, no trip.

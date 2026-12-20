@@ -90,3 +90,6 @@ Keep the Motor6Ds: skinning needs them. The rig faces -Z, with its pivot at the 
 - Golden Freddy as a target.
 - The goodbye at the end of the round.
 - In Night 2, Studio MCP Play got stuck once (Assistant plugin failed to load in Play), so Night 2 was set up in Edit only.
+
+## u135 (20 Dec 2026): 59 R$, permanent pass, code FRIENDLY
+Product 3742605118 is now 59 R$. New pass **Permanent Glamrock Freddy** 2130226617 (199 R$): one free set-down every night run (`Store.free`/`Store.total`, attribute `FriendlyFree`, spent before saved figures, reset on `RoundState` -> playing). Code FRIENDLY grants one saved figure through `ServerStorage.FriendlyReceipt`. Not in VIP. Details: `systems/shop_u135/README.md`.

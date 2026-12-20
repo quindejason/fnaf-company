@@ -23,13 +23,15 @@ Every Robux purchase in the game (checked 8 Dec 2026 13:48 ET, all created by 20
 | Item | Price | ID | Sold in | What it does |
 |---|---|---|---|---|
 | Master Keycard | 199 R$ | 2105531096 | Lobby SHOP.EXE | Pick any released night without clearing the ones before it |
-| VIP | 149 R$ | 2107282959 | Lobby SHOP.EXE | VIP perks (crown on the name tag) |
+| VIP (bundle, u135) | 199 R$ | 2107282959 | Lobby SHOP.EXE > PERKS ("VIP BUNDLE") | VIP perks (crown on the name tag) **plus** Flashlight Color Switcher, Freddle Buddy (permanent) and the Christmas tree flashlight skin (`Monetization.Bundles.vip`, mirrored by `MonetizationService.applyBundles`), and one free Chica's Cupcake use every night run (`CupcakeService` mode `vip`). Not Glamrock Freddy, not the Cupcake Companion pass |
+| Flashlight Color Switcher (u135) | 49 R$ | 2132008739 | Lobby SHOP.EXE [4] BEAMS + STYLE.EXE beam tab | Pick ANY beam colour with a picker (SV square, hue bar, 12 swatches), change any time. Saved as `"#rrggbb"` in the `Beam` attribute. Owners of any old beam pass get it automatically (`M.LegacyPasses`, DataStore `BeamSwitcherGrant_v1`). Icon not uploaded yet |
+| Permanent Glamrock Freddy (u135) | 199 R$ | 2130226617 | Lobby GLAMROCK.EXE (second option on the Friendly Animatronic item) | One free Glamrock Freddy set-down in every night run (`FriendlyFigureStore` free slot, spent before saved figures). Icon not uploaded yet |
 | Bigger Backpack | 149 R$ | 2108254432 | Lobby SHOP.EXE | +2 carry slots |
-| All Beams | 149 R$ | 2105740951 | Lobby SHOP.EXE | Every flashlight beam colour |
-| Red Beam | 49 R$ | 2108716328 | Lobby SHOP.EXE | Red flashlight beam |
-| Green Beam | 49 R$ | 2103970999 | Lobby SHOP.EXE | Green flashlight beam |
-| Purple Beam | 49 R$ | 2107624565 | Lobby SHOP.EXE | Purple flashlight beam |
-| Gold Beam | 49 R$ | 2108074474 | Lobby SHOP.EXE | Gold flashlight beam |
+| All Beams | 149 R$ | 2105740951 | **Retired u135: off sale** (`M.LegacyPasses`; owners get the Color Switcher) | Every flashlight beam colour |
+| Red Beam | 49 R$ | 2108716328 | **Retired u135: off sale** (`M.LegacyPasses`; owners get the Color Switcher) | Red flashlight beam |
+| Green Beam | 49 R$ | 2103970999 | **Retired u135: off sale** (`M.LegacyPasses`; owners get the Color Switcher) | Green flashlight beam |
+| Purple Beam | 49 R$ | 2107624565 | **Retired u135: off sale** (`M.LegacyPasses`; owners get the Color Switcher) | Purple flashlight beam |
+| Gold Beam | 49 R$ | 2108074474 | **Retired u135: off sale** (`M.LegacyPasses`; owners get the Color Switcher) | Gold flashlight beam |
 | Night Guard Uniform | 99 R$ | 2108866295 | Lobby OUTFITTERS | Uniform |
 | Technician Uniform | 99 R$ | 2108566372 | Lobby OUTFITTERS | Uniform |
 | Manager Uniform | 99 R$ | 2107564549 | Lobby OUTFITTERS | Uniform |
@@ -67,7 +69,11 @@ Every Robux purchase in the game (checked 8 Dec 2026 13:48 ET, all created by 20
 **Credit items** (not Robux)
 | Item | Price | ID | Sold in | What it does |
 |---|---|---|---|---|
-| Chica's Cupcake, one use | 1,000 CR | (credits) | Lobby GLAMROCK.EXE (`CupcakeShop`) | One cupcake trip; the charge is kept in DataStore `CupcakeCharges_v1` |
+| Chica's Cupcake, one use | 1,000 CR | (credits) | Lobby GLAMROCK.EXE (`CupcakeShop`) | One cupcake trip; the charge is kept in DataStore `CupcakeCharges_v1` and used up after one trip (u135 code check) |
+
+**Codes added u135 (Lobby `ServerStorage.CodeList`, one use per player):** `FRIENDLY` = one Glamrock Freddy action figure (via `ServerStorage.FriendlyReceipt`, fake receipt id `code-FRIENDLY-<userId>`); `NIGHT4` = 400 CR.
+
+**DataStore (u135):** `BeamSwitcherGrant_v1`, key "u_<userId>" = true once a legacy beam pass owner has been granted the Color Switcher.
 
 **DataStores (u87):** `CupcakeCharges_v1`, key "u_<userId>" = { charges = n, receipts = {..} }. The Lobby adds to it (idempotent on receipt ids, max 20). The nights take one charge per release (UpdateAsync).
 
@@ -304,7 +310,7 @@ A donation buys nothing, but its receipt still has to be granted in `ShopService
 - **Test leftover:** the tests granted 1 Freddy mask to VividSwordXD in `FreddyMasks_v1` (a dev receipt, no Robux).
 
 ## Friendly Animatronic / Glamrock Freddy companion (u97, 10 Dec 2026 18:49 ET, reesesbowls' Claude; saved in Team Create, not published)
-- **Product:** 3742605118, 80 R$, Lobby GLAMROCK.EXE. One saved action figure per purchase; one is used per set-down in Nights 1-3.
+- **Product:** 3742605118, 59 R$ (was 80, u135), Lobby GLAMROCK.EXE. Permanent pass 2130226617 (199 R$, u135) gives one free figure per night run. One saved action figure per purchase; one is used per set-down in Nights 1-3.
 - **Rules:**
   - Only one Glamrock Freddy per server.
   - Knockout 5 s, at least 10 s between his punches.
