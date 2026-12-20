@@ -13,7 +13,7 @@ Owner: Stark's Claude (asked by Stark, reesesbowls), from 20 Dec 2026. Every Cla
 - Robux items cross modes; Story cash stays in the save and is never sold (plan `04-systems/04-currencies-and-robux.md`). CR only through the existing ledger.
 - MapAudit (`systems/map_qa/`) after anything placed.
 
-## Setup (proposed 20 Dec 2026, waiting on Stark)
+## Setup (decided by Stark 20 Dec 2026: new place in the live universe)
 - Story is built in **its own place**, not in the Lobby or a Night place. Live updates to the Lobby and Nights publish exactly as now and never include Story work.
 - Recommended: a new place **inside the live universe** (10775635031), not the start place. It is unreachable until something teleports there. Until Story opens, its server kicks anyone who is not a developer (guards against client teleports once it is published for testing). Its data uses new stores only (`StorySave_v1`; dev tests use a `_dev` suffix), never the live player stores directly.
 - Alternative (the plan's `11-live-and-dev-workflow.md`): a private copy of the whole game as a separate experience. Safer for data, but needs group permission to create, fakes Robux items, and Story gets new ids at launch.
@@ -22,3 +22,6 @@ Owner: Stark's Claude (asked by Stark, reesesbowls), from 20 Dec 2026. Every Cla
 ## Log
 ### 2026-12-20 16:25 ET | Stark's Claude
 Read the plan and this repo's notes; claimed Story Mode in `CLAIMS.md`; wrote this file. No Studio work yet.
+
+### 2026-12-20 16:25 ET | Stark's Claude
+Stark chose the setup: Story is a **new place inside the live universe** (not a private copy). The place is not created yet. Still asked: has quindejason OK'd the rework, and does this job include the opening hook and new lobby.
