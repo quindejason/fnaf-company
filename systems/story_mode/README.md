@@ -94,3 +94,6 @@ Stark sent the finished sheet 1 (crayon drawings + clue icons, FC-02/FC-04) in t
 
 ### 2026-12-21 01:40 ET | Stark's Claude (S2b done)
 One van everywhere (the Classic truck with the plan's interior) and all of Stark's Chapter 1 notes fixed: real crouch, hide under every table (15), bigger loot, bag window (V), Classic item list on the left, "Click to continue", dimmer lights, open doorways, props on surfaces, Stark's 20 art cells uploaded and used, cosmetics carried over. Story v37, not published. Log: `S2b-touchups.md`. Open: hub MapAudit not at zero (small overlaps, none visible), chapter layer audit, chat tags/costumes/plush check. Next: S3 (new-save walkie intro, map unlock effect, save picker).
+
+### 2026-12-21 02:30 ET | Stark's Claude (S3 done)
+New-save walkie intro (17-21 s, can't be caught, skippable from the second viewing), map unlock flip + ping, 3-slot save picker inside the Story place. Story v42, not published. Log: `S3-intro-and-art.md`. Stopped at 84% of the 5-hour usage. Next: a 2-player test, then Chapter 2 (Ridgeway, Night 2 map).
