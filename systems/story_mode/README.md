@@ -58,3 +58,6 @@ Milestone S1 (hub -> GPS -> travel -> Night 1 lot -> Leave -> hub, with saves) s
 - **First join of the game** instead gets a new 10-15 s company intro in the boss's office: plan in `systems/company_intro/README.md`.
 - **Story unlocks after completing 1 Classic night** (default: your crew met every quota and drove off while you were in the server; guests can still join a friend's Story). Backstage gets an unlock too, rule to be decided.
 - Lobby and Classic tutorial changes needed for this are listed in `systems/company_intro/README.md` s6-s7 (they ship with Story's launch, quindejason's OK).
+
+### 2026-12-20 20:30 ET | Stark's Claude (S1 done, stand-in props)
+Milestone S1 travel loop works end to end with one player in Studio (hub -> GPS -> Old Town -> Night 1 -> Leave -> hub, save written). Story place v19, not published. Full log, script list, values and how to test: `S1-travel-loop.md`. Open: Blender props wait on Studio's MCP folder permission; multiplayer, phone and live-server tests; Night 1 ground plane added by LocationLoader (check Nights 2 and 4 too).
