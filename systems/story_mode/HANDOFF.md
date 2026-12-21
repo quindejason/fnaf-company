@@ -16,7 +16,7 @@ Read this page first, then `README.md` (the full dated log) and the milestone lo
 | Milestone logs | `setup.md` (place, gate), `audit/P0-03-audit.md` (Nights 1-4 audit), `maps.md` (map copies), `S1-travel-loop.md`, `S2-chapter1.md`, `S2b-touchups.md`, `S3-intro-and-art.md` |
 | Art prompt still to generate | `art/ch1-art-sheet-2-prompt.md` (wall papers + valuables icons) |
 | First-join boss intro plan | `systems/company_intro/README.md` (also the Lobby and tutorial changes and the unlock rules) |
-| Whole-rework index and decisions | `systems/REWORK_MASTER_PLAN.md` (PR #8, open) and `systems/monetization/MONETIZATION_PLAN.md` (PR #7, open) |
+| Whole-rework index and decisions | `systems/REWORK_MASTER_PLAN.md` (merged, PR #8) and `systems/monetization/MONETIZATION_PLAN.md` (merged, PR #7) |
 | The Story design (story, chapters, systems) | `bradyf81/the-awakening`, `games/fnaf-company/plan/` (**private**). Start at `INDEX-BY-TASK.md`. Chapters: `03-story/01-chapters.md`. Van hub, saves, Story economy: `04-systems/`. |
 | Stark's art sheet (20 cells) | Private plan repo `games/fnaf-company/art/story/FC-02-04/`. Already cut and uploaded: image ids in `S2b-touchups.md`. |
 | Blender sources, screenshots | Stark's PC, `RobloxModels/story_mode/` (`models/`, `audit/`, `s2/shots`, `s3/shots`) |

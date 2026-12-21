@@ -4,6 +4,7 @@ The plan lives in THIS repo (`quindejason/fnaf-company`, `plan/`). Live truth or
 
 | I am building... | Read |
 |---|---|
+| **Whole rework index, agreed decisions, release order** | `systems/REWORK_MASTER_PLAN.md`, money: `systems/monetization/MONETIZATION_PLAN.md` |
 | **Anything: what to do next, claims, how to log** | `STATUS.md`, `systems/story_mode/HANDOFF.md`, `CLAIMS.md`, then `STEP-BY-STEP.md` + `06-build-order.md` |
 | **Placing or changing anything in a map** | `systems/map_qa/` (MapAudit): run it and fix to zero before calling done |
 | **Lobby, mode select, what modes share** | `01-modes-and-lobby.md` |
