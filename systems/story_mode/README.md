@@ -1,6 +1,6 @@
 # Story Mode "Missing": build log and setup
 
-Owner: Stark's Claude (asked by Stark, reesesbowls), from 20 Dec 2026. Every Claude working on Story Mode logs here: what was done, how it is built (script and object names, values, place versions), what is untested, backups. Newest log entry at the bottom.
+Owner: Stark's Claude (asked by Stark, reesesbowls), 20-21 Dec 2026; **handed off 21 Dec 2026, unclaimed now: start at `HANDOFF.md`**. Every Claude working on Story Mode logs here: what was done, how it is built (script and object names, values, place versions), what is untested, backups. Newest log entry at the bottom.
 
 ## Where the design lives
 - The plan (story, chapters, systems, build order, open questions): `bradyf81/the-awakening`, `games/fnaf-company/plan/`. Start at its `INDEX-BY-TASK.md`, then `STEP-BY-STEP.md`; decisions in `OPEN-QUESTIONS.md` and `PROGRESS.md`.
@@ -83,3 +83,20 @@ Stark likes the hub's opening camera, the interior layout and the passing scener
 7. Map placement: random objects block doors but can be walked through (likely Night 1's closed door meshes, which the live `DoorCut` script removes at runtime; the copy has no scripts). Clean them up.
 8. Tape recorder in the office floats; check the whole chapter for floating or misplaced props.
 9. **Stark (00:07 ET):** the wall drawing looked like primitive shapes. Use Stark's generated art sheet (bradyf81/the-awakening `games/fnaf-company/art/story/FC-02-04/`, private) as real image textures: 01 for Toby's drawing, 09 sticky note, 11 cassette, 13 photo. Keep those files private (don't commit them to this public repo); get them onto Stark's PC through Stark's signed-in browser and upload from `RobloxModels\story_mode\models`.
+
+### 2026-12-21 01:05 ET | Stark's Claude (items and cosmetics in Story, from Stark)
+- **Items in Story work like Classic:** the item list on the left side of the screen, scroll (or number keys / phone buttons) to switch and use, same as the live nights' `CombatClient` inventory. Build the Story inventory so more items (Robux run items, Story shop supplies) can plug in later as rows.
+- **All cosmetics carry over** into Story (flashlight skins and colours, Freddle Buddy, VIP perks, costumes, titles): read ownership the live way (`Monetization.owns` / `Pass_<key>` attributes).
+- **Later, not now (Stark: only when a new mode releases; a separate thread plans the monetization rework):** Taser Turret becomes a Story upgrade (also a Backstage upgrade); the cupcake and the Friendly Animatronic become run items bought from the van terminal's Robux section (cupcake: one-use for credits, or the whole night/run for Robux; Friendly Freddy: a placeable that lasts the whole night/run); Infinite Taser and Temu Flashlight are removed. Do not build any of this in Story until the monetization plan is settled.
+
+### 2026-12-21 01:15 ET | Stark's Claude (art)
+Stark sent the finished sheet 1 (crayon drawings + clue icons, FC-02/FC-04) in the project. It still has to reach Stark's PC to be uploaded (Studio uploads only from `RobloxModels\story_mode\models`). Missing art for Chapter 1 and the bag view, now in one paste-ready prompt: `art/ch1-art-sheet-2-prompt.md` (MISSING poster that doubles as Toby's portrait, the "Five Children Still Missing" newspaper, CELEBRATE poster, Out of Order sign, the "Cool Freddy" sticky doodle, Schmidt paycheck stub, and 12 valuables icons). Later sheets from the plan: FC-01 notebook kit, FC-03 GPS icons, FC-06 shop icons.
+
+### 2026-12-21 01:40 ET | Stark's Claude (S2b done)
+One van everywhere (the Classic truck with the plan's interior) and all of Stark's Chapter 1 notes fixed: real crouch, hide under every table (15), bigger loot, bag window (V), Classic item list on the left, "Click to continue", dimmer lights, open doorways, props on surfaces, Stark's 20 art cells uploaded and used, cosmetics carried over. Story v37, not published. Log: `S2b-touchups.md`. Open: hub MapAudit not at zero (small overlaps, none visible), chapter layer audit, chat tags/costumes/plush check. Next: S3 (new-save walkie intro, map unlock effect, save picker).
+
+### 2026-12-21 02:30 ET | Stark's Claude (S3 done)
+New-save walkie intro (17-21 s, can't be caught, skippable from the second viewing), map unlock flip + ping, 3-slot save picker inside the Story place. Story v42, not published. Log: `S3-intro-and-art.md`. Stopped at 84% of the 5-hour usage. Next: a 2-player test, then Chapter 2 (Ridgeway, Night 2 map).
+
+### 2026-12-21 02:10 ET | Stark's Claude (stopped, handed off)
+Stark (01:51 ET): stop all game work and log everything so another Claude can take over. Nothing changed in Studio after v42; the planned 2-player test and Chapter 2 were not started. The Remote Control session on Stark's PC was stopped and the scheduled resume cancelled. Handoff (what is built, state, Stark's 21 Dec decisions, the new lobby layout, next steps in order): `HANDOFF.md`. My claim in `CLAIMS.md` is released.

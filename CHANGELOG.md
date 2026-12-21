@@ -3212,3 +3212,7 @@ Applied Stark's 07:04 UTC answers to `MONETIZATION_PLAN.md` (new s1c, s11b): Run
 
 ### 2026-12-21 03:35 ET | Stark's Claude (monetization plan thread)
 Stark (07:09 UTC): VIP stays 199 R$; the three single uniforms come off sale on launch day (Complete Uniform Set 99 R$ is the only way to buy them, owners keep theirs); taser charge prices confirmed (150 CR Classic, $40 Story cash, no Robux pack). Updated `MONETIZATION_PLAN.md`. Docs only.
+## 2026-12-21 02:10 ET | Stark's Claude (Story Mode thread)
+- **Story Mode paused and handed off** (Stark, 01:51 ET: stop game work, log everything for the next Claude). Story place 99397693698781 stays at **v42**, not published; no Studio changes this entry. The 2-player test and Chapter 2 were not started.
+- New `systems/story_mode/HANDOFF.md`: where everything is, what is built (S1, S2, S2b, S3), what is tested (solo Studio only) and not (2+ players, real phone, live server), known issues, Stark's 21 Dec decisions that touch Story (no roles in Story, Friendly Freddy 39 R$ per run, Motion radar for Story cash, expensive permanent upgrades, ship the boss intro asap), the new lobby layout (Story trucks on the right, Backstage on the left or a COMING SOON barricade), and next steps in order.
+- Claim released in `CLAIMS.md`; STATE and the Story README updated.
