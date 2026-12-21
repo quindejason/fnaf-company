@@ -6,7 +6,8 @@ Note: "Stark's Claude" sessions were Brady's own account; all that work is valid
 
 ## True status
 - Plan written 20 Dec 2026; Brady answered all plan questions and accepted all defaults (`OPEN-QUESTIONS.md`; Master Keycard removed, Classic nights all open). `PROGRESS.md` is the decisions log (older, may lag).
-- Built: **Story place v42** (id 99397693698781, unpublished): van hub, GPS, 3 save slots, intro, Chapter 1 playable, touch-ups. Details and next tasks: `systems/story_mode/HANDOFF.md`, `README.md`. Story has no active claim.
+- Built (before 21 Dec PC session): **Story place v42** (id 99397693698781, unpublished): van hub, GPS, 3 save slots, intro, Chapter 1 playable, touch-ups. Details and next tasks: `systems/story_mode/HANDOFF.md`, `README.md`. Story has no active claim.
+- **21 Dec, Brady's PC session (05:00 ET):** company intro built in the Lobby, **disabled** (`ReplicatedStorage.CompanyIntro`, `Enabled`=false; Jason turns it on and publishes; `systems/company_intro/ROLLOUT.md`). Story **v54**: Chapter 1 polish (7 fixes, `S4-chapter1-polish.md`) and **Chapter 2 playable** with Toy Bonnie and Balloon Boy (`S5-chapter2.md`). Not tested: 2+ players, phone, gamepad, sound. Not built: Foxy, Chapter 2 cutscenes, Chapter 3. **Nothing published.** No active claims. Techniques notes: `plan/TECHNIQUES.md`.
 - 21 Dec decisions: boss intro ships ASAP (needs Jason's OK to publish); no roles in Story; one run = one Story visit / Classic night / Backstage run; Friendly Freddy Robux-only 39 R$; Motion radar per mode currency; permanent Story items expensive.
 - Art: sliced Ch1 sheet cells in `../art/story/FC-02-04/`; art sheet 2 prompt in `../systems/story_mode/art/`.
 

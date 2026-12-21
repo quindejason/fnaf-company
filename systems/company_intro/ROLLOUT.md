@@ -1,0 +1,42 @@
+# Company intro ("The Boss's Office"): rollout
+
+A 14 s first-join cutscene in the Lobby. Kessler sends the new hire to the old pizzerias; text only; skip button from 2 s; tap advances a finished line; a small replay button appears afterwards.
+
+## Where it is
+One folder: `ReplicatedStorage.CompanyIntro` in the Lobby place (saved in Studio, **not published**).
+`Server` (RunContext Server), `Client` (RunContext Client), `AnimData`, `Signal` (the only remote), `Set` (the office and Kessler).
+No existing script was changed. Delete the folder to remove the feature.
+
+## Test in Studio
+1. `workspace:SetAttribute("DevIntro", true)` (command bar), then Play.
+2. Output shows `[Telemetry] event cutscene_started`, then `cutscene_skipped` or `cutscene_completed`.
+3. Set `DevIntro` back to nil.
+
+## To turn it on (Jason)
+1. On the `CompanyIntro` folder set attribute `Enabled` = true (it ships false).
+2. Optional A/B test: `ABPercent` = 50 shows it to half of new players; the rest are logged as `control`.
+3. Publish the Lobby.
+Turn it off again with `Enabled` = false and a publish.
+
+## What gets logged (Creator Dashboard > Analytics > Custom events; field 1 = intro or control)
+- `intro_cohort`: every first-time player.
+- `cutscene_started`, `cutscene_skipped` (value = seconds), `cutscene_completed` (value = seconds).
+- `cutscene_joined_run` (value = seconds since joining; field 2 = in_window or late, window = `RunWindowMinutes`, default 10).
+- `cutscene_left_no_run` (value = seconds; field 2 = during_scene or after): the bounce number.
+- `cutscene_replayed`, `cutscene_unsupported`.
+Compare joined_run / intro_cohort between `intro` and `control`.
+
+## Who sees it
+First-ever Lobby visit (the `FirstVisit` attribute from `LobbyGuideFlag`) and no record in DataStore `CompanyIntro_v1`. A player who leaves mid-scene sees it again.
+
+## Assets
+Uploaded to the game's group: model 117911897951088 (office + Kessler), model 82920900968638 (script package, only used to copy the scripts in).
+
+## Untested
+Sound mix (not heard), real phone and gamepad, 2+ players, a live server (DataStore flag, analytics, teleport detection for `cutscene_joined_run`), low-end graphics.
+
+## Differences from the plan (`README.md` s3)
+Lines shortened for reading time; the objective chip after the scene is symbols only; the player can tap ahead.
+
+## Rebuild
+`blender/build_set.py` (models), `blender/anim.py` (Kessler's poses to `src/AnimData.lua`), `export/pack.sh` (scripts).

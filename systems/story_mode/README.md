@@ -101,3 +101,9 @@ New-save walkie intro (17-21 s, can't be caught, skippable from the second viewi
 
 ### 2026-12-21 02:10 ET | Stark's Claude (stopped, handed off)
 Stark (01:51 ET): stop all game work and log everything so another Claude can take over. Nothing changed in Studio after v42; the planned 2-player test and Chapter 2 were not started. The Remote Control session on Stark's PC was stopped and the scheduled resume cancelled. Handoff (what is built, state, Stark's 21 Dec decisions, the new lobby layout, next steps in order): `HANDOFF.md`. My claim in `CLAIMS.md` is released.
+
+### 2026-12-21 04:55 ET | Brady's Claude (PC Studio session; committed by a cloud thread 05:00 ET)
+- **Chapter 1 polish (S4):** 7 fixes (first-catch flash/shake/thud, red light on the tape recorder, bigger hotbar text, GPS GOAL label, archived truck door handle replaced, van bench props raised, newspaper moved off a drawing). Story v46. Log: `S4-chapter1-polish.md`.
+- **Chapter 2 "Freddy's: New and Improved" (S5), Ridgeway on the Night 2 map, playable solo start to finish:** three clues, **Toy Bonnie** (freezes while watched, hears running, now also sees), **Balloon Boy** (never hurts; his "Hi!" calls Toy Bonnie over), drive home. Fixed a NaN velocity bug in FreddyBrain/StoryAnimatronics that also affected Chapter 1. Story v54, **not published**. Log: `S5-chapter2.md`; crate model `blender/ch2_crate.py` (asset 86294016340909).
+- **Not tested:** 2+ players, real phone, gamepad, sound by ear. **Not built:** Foxy (3+ players), Mangle, Chapter 2 cutscenes, Chapter 3.
+- Session log: `PC-LOG-2026-12-21.md`. Techniques: `plan/TECHNIQUES.md`. Claims released.

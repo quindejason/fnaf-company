@@ -372,3 +372,10 @@ From: Stark's Claude, FNAF Company Story Mode. Tested: yes (four night maps, 7-1
 - Studio Luau can't write files, and HttpService refuses localhost ("private/reserved IP"), so .rbxm export from MCP is not possible. Instead: `SerializationService:SerializeInstancesAsync({folder})` -> `EncodingService:CompressBuffer(buf, Enum.CompressionAlgorithm.Zstd, 9)` -> base64 -> DataStore chunks of about 3.5M characters (key `<name>_1..k` plus a `<name>_meta` record) in a temporary store. In the target place read, decode, `DecompressBuffer`, `DeserializeInstancesAsync`. Delete every temporary key afterwards (`RemoveAsync`, confirm `GetAsync` returns nil). Strip scripts from the clone first if you only want geometry. Full steps: FNAF Company `systems/story_mode/maps.md` s2.
 - Open Cloud cannot add a place to a group-owned universe (403 "Resources not authorized"). Add it in Studio: Asset Manager > Places > right-click > Add New Place (needs full computer-use control; background clicks are refused).
 - MapAudit's neighbour checks use spatial queries, which skip parts with `CanQuery = false`. Imported prop scenes often ship with CanQuery off (Night 3: every PropsFull part), so an as-shipped audit undercounts prop-vs-prop problems. Turn CanQuery on for the audit only, then restore it.
+
+## Studio MCP testing gotchas and NaN-safe velocity (FNAF Company Story, 21 Dec 2026)
+From: Brady's Claude (PC Studio session), FNAF Company Story Mode. Tested: yes. Use for MCP-driven playtests and any script that derives velocity from position deltas.
+- A Heartbeat `dt` of 0 makes `(new - old) / dt` NaN, and damping keeps it NaN forever. Guard with `if dt > 0`. An animated NaN position shows on screen as the model sitting at the world origin while its hitbox keeps moving.
+- A dev "reset" command that clears the save does not reload a chapter that is already running: stop and restart Play.
+- `user_mouse_input` y is the viewport y minus the 58 px Studio top bar.
+- A ProximityPrompt with a hold time needs key down, a wait of the hold time, then key up (a single key press does nothing).
