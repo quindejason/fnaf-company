@@ -9,7 +9,7 @@ This is the one page that ties the rework together. It links every sub-plan, sta
 ---
 
 ## s0 The rework in one paragraph
-FNAF Company keeps its Classic game (the four nights, called **Night Shift** in the new lobby) and adds two modes: **Story ("Missing")**, a co-op detective-horror campaign in four acts built in its own place, and **Backstage**, Harry's endless backrooms survival mode (not designed yet). New players get a 14 s **company intro** in their boss's office, then a lobby that points them at Night 1. Finishing one Classic night unlocks Story. On the day the first new mode launches, the lobby is rebuilt for three modes and the **shop is reworked**: cosmetics, revives and prank items stay everywhere; power items leave the store (owners keep them in Classic); the cupcake and Friendly Freddy become **run items** bought at the van terminal; the role shop goes and **every player picks 1 of 3 random roles at the start of each night and each Backstage run** (reroll 19 R$). Until that launch day the live game stays exactly as it is.
+FNAF Company keeps its Classic game (the four nights, called **Night Shift** in the new lobby) and adds two modes: **Story ("Missing")**, a co-op detective-horror campaign in four acts built in its own place, and **Backstage**, Harry's endless backrooms survival mode (not designed yet). New players get a 14 s **company intro** in their boss's office, then a lobby that points them at Night 1. Finishing one Classic night unlocks Story. On the day the first new mode launches, the lobby is rebuilt for three modes and the **shop is reworked**: cosmetics, revives and prank items stay everywhere; power items leave the store (owners keep them in Classic); the cupcake and Friendly Freddy become **run items** bought at the van terminal; Glamrock Freddy becomes the walk-up Robux shop; the role shop goes and **every player picks 1 of 3 random roles at the start of each night and each Backstage run** (reroll 19 R$). Until that launch day the live game stays exactly as it is.
 
 ## s1 Where everything lives (the sub-plans)
 | Topic | File | Repo | Status |
@@ -32,9 +32,9 @@ FNAF Company keeps its Classic game (the four nights, called **Night Shift** in 
 | Who | Owns | Needed for |
 |---|---|---|
 | **quindejason (Jason)** | The game. Approves the rework (given, plan Q25), every publish, every price, every Classic change. Holds the Creator Dashboard numbers, badges, notifications. | Launch day, prices (T-14 in PR #7 s11), Dashboard data (s9 Q30) |
-| **Stark (reesesbowls)** | Rework lead in this project: Story, lobby, intro, unlocks and monetization decisions (with Jason's OK to publish). | The questions in s9 |
-| **Brady (bradyf81) and his Claude** | Wrote the Story plan and the research. Story canon and chapter questions are his, already answered. | Told about the overrides in s4 (s9 Q1) |
-| **Harry** | Designs Backstage: name, rules, run money, unlock, how run items and revives plug in. The the-awakening repo lists the `reesesbowls` account as Harry (s9 Q2). | Backstage questions (s9 Q2) |
+| **Stark** (the project's display name on the `reesesbowls` account) | Rework lead in this project: Story, lobby, intro, unlocks and monetization decisions (with Jason's OK to publish). **On 21 Dec the person typing was Brady, on Harry's account**, so treat that day's decisions as Brady's. | s9c |
+| **Brady (bradyf81) and his Claude** | Wrote the Story plan and the research; made the 21 Dec decisions in this file (via Harry's account). Story canon and chapter questions are his. | — |
+| **Harry** (`reesesbowls`) | Designs Backstage (the backrooms mode): name, look of its lobby host area, rules, run money, how run items, roles and revives plug in (s4b, PR #7 s8, plan `02`). | His mode's questions |
 | **Story Mode thread** (Stark's Claude) | Story place 99397693698781: build, log, art. Probably also builds the company intro and new lobby inside the Story place first. | — |
 | **Monetization plan thread** (Stark's Claude) | `MONETIZATION_PLAN.md` (PR #7). Should apply the merged decisions in s4 once Stark answers s9. | — |
 | **Classic live updates** (Jason's and Hannah's Claudes) | Lobby and Nights 1-4 as today. Must not add new power passes before launch (they would be retired on day one). | Heads-up in `MESSAGES.md` |
@@ -69,29 +69,29 @@ Where two plans disagreed, the newer owner decision wins, and where nobody decid
 | C2 | First join | **Company intro (14 s, skippable from 2 s) → Lobby → objective "Hit your first quota: play Night 1".** No "Continue the story" card. | Stark 20 Dec (company intro README) overrides the plan's first-join hook and its lobby card (`plan/01` s2, `plan/03-story/04-opening-hook.md`, already noted in PR #55). |
 | C3 | Story intro | Sam's walkie scene plays on **new Story save**, in the Story place, before the first drive. | Stark 20 Dec. |
 | C4 | Story unlock | **After 1 completed Classic night** (crew met every quota and drove off while you were in the server, dead or alive). Existing players with any completed night are unlocked at once. Locked players can join a friend's Story as a guest. | Stark 20 Dec + company intro s8 defaults (Q23 confirms the defaults). |
-| C5 | Backstage unlock | **Default: complete 2 Classic nights or Story Chapter 1, whichever comes first; guests can always join.** Door shows "Coming soon" until the mode exists. | Was TBD. Two routes so neither mode becomes a wall; guests never locked out (co-play is a Roblox ranking signal). (Q22) |
-| C5b | Release order | **Launch day (L) = first new mode opens + lobby rework + monetization rework, all together.** Optional early update: the company intro alone, before L (Q3). | Stark 21 Dec ("game stays as is until then") overrides the plan's R1 (hook + lobby + store clean-up shipped before Story, `plan/06` Phase 1, `plan/16` s3a). The intro alone touches no shop and fixes the first-10-seconds drop, so it can go early if Stark wants. |
+| C5 | Backstage unlock | **2 Classic nights or Story Chapter 1, whichever comes first; guests can always join.** Until the mode exists its lobby area is barricaded (C29). | Answered yes 21 Dec. |
+| C5b | Release order | **Company intro ships ASAP** as its own update (Stark, 21 Dec). **Story launch = Chapters 1 and 2 + the new lobby + the monetization rework, together** (Stark's own proposal, 21 Dec); then a new chapter as each one is ready (target: every few days if chapters are built ahead, never longer than 2 weeks). **Story launches without Backstage**; the Backstage area is barricaded (C29). | Stark 21 Dec overrides the plan's R1 (hook + lobby shipped before Story). Why not wait for all of Act 1: about 35-45 Studio sessions of work (plan `06`), and players reward a steady release stack (`plan/12` s2b). **Keep one finished chapter in the bank** before launch so the cadence holds. |
 | C5c | Where it is built | Story in its own place in the live universe (99397693698781), dev-gated by `StoryGate`; maps copied, not Packages. New lobby and company intro built as self-contained models inside the Story place, moved into the Lobby on L. | Stark 20 Dec overrides the plan's private dev copy (`plan/11`); plan Q45 is answered by this. |
 
 ### Monetization (base: Stark's 21 Dec decisions in PR #7 s1)
 | # | Topic | Decision | Sources and how settled |
 |---|---|---|---|
 | C6 | Power items in new modes | **Retired on L (off sale, never deleted). Owners keep them in Classic only:** Temu Flashlight, Infinite Taser, Taser Turret pass, Cupcake Companion, Permanent Glamrock Freddy, Bigger Backpack, Motion Radar, the whole GLAMROCK.EXE shop, and the STAFFING role shop (roles themselves stay as a start-of-run pick, s4b). **Plus, recommended:** each legacy power-pass owner gets a **cosmetic "Founder" version in the new modes** (Temu flashlight *skin*, turret *paint* for the Story turret upgrade, a Glamrock Freddy plush or nametag), and a Founder title. | **Conflict:** Brady 20 Dec (plan Q27, `plan/04-systems/04` s3, `plan/13` s3) said every Robux item works in every mode with caps. Stark 21 Dec said power items are Classic only. **Stark's is newer and matches "pay to start, never pay to win" better** (pay-to-win is the top player complaint in the research, `plan/12` s2c). The Founder cosmetics keep Brady's other rule ("no purchase should feel wasted") without selling power. (Q1, Q16) |
-| C7 | Cupcake | **Run Cupcake 15 R$** (whole Classic night / Story visit / Backstage run). **Free path per mode:** one-use cupcake for **CR in Classic (250 CR, was 1,000)**, for **Story cash in Story ($35)**, for run money in Backstage (Harry). VIP keeps **1 free cupcake use per run in every mode**. | Stark's model + PR #7 s3c. **Conflict:** PR #7 prices the free path in CR everywhere; Brady's money rule says CR is only spent in Lobby and Classic. Using each mode's own money keeps both rules. 1,000 CR vs 15 R$ is upside down (PR #7 s7.1). (Q6, Q15) |
-| C8 | Friendly Freddy | **Run Friendly Freddy 39 R$** (place once per run, stays the run, one per server). **Free path:** one-use (one Classic night segment / one Story visit) for **600 CR / $80**. | Stark: Robux whole-run; PR #7 adds the credits one-use. A free path keeps it a helper, not a paywall. (Q6) |
-| C9 | Where run items are sold | **Only the van terminal's R$ section** (Classic SUPPLY.EXE red panel; Story hub CRT), never the lobby. The lobby SHOP.EXE sells passes, cosmetics, packs, CR packs and revive tokens. | Stark 21 Dec overrides the plan's VAN-OS "R$ tab only links to lobby cards" (`plan/09` s4/s7). |
-| C10 | Boards | **One "Pure run" flag** set by any Robux run item, any paid revive or any legacy power pass. Boards show Pure runs by default, toggle for all. | Merges Brady's "Pure run" (`plan/13` rule 4) and PR #7's "assisted" (s5, s8.6): same idea, one flag. (Q17) |
+| C7 | Cupcake | **Run Cupcake 15 R$** (whole Classic night / Story visit / Backstage run). **Free path:** one-use cupcake for **250 CR in Classic** (was 1,000) and **$35 Story cash in Story**; Backstage per Harry. VIP keeps **1 free cupcake use per run in every mode**. | Stark's model; answered 21 Dec ("yes to everything else"). 1,000 CR vs 15 R$ was upside down (PR #7 s7.1). |
+| C8 | Friendly Freddy | **Robux only: 39 R$ for one run in any mode** (one Classic night, one Story visit, one Backstage run); place once, stays the run, one per server. **No credit or cash version.** Free ways to get one: the existing `FRIENDLY` code, and **a free Friendly Freddy found somewhere in Story** (a hidden pickup, once per save, placement for the Story thread to choose). | Stark 21 Dec, overrides PR #7's credits one-use. |
+| C9 | Where things are sold | **Run items (cupcake, Friendly Freddy) only at the van terminal's R$ section** (Classic SUPPLY.EXE red panel; Story hub CRT): they belong to a run, so they can't be bought in the lobby. **Everything else Robux** (passes, cosmetics, packs, CR packs, Revive Pack) is in the lobby: in the FAZ-OS SHOP.EXE **and at Glamrock Freddy, who becomes the walk-up Robux shop** (C20). | Stark 21 Dec (run items at the van terminal; Glamrock holds the whole Robux shop). |
+| C10 | Boards | **Leaderboards get reworked to show what matters now** (Stark, 21 Dec; default board list in s4c). One **"Pure run" flag** (any Robux run item, paid revive or legacy power pass) on run boards; boards show Pure runs by default, toggle for all. | Merges Brady's "Pure run" (`plan/13` rule 4) and PR #7's "assisted"; answered yes 21 Dec. |
 | C11 | Revives | Keep **Second Shift 25, Team Revive 75/40/55, Golden Freddy revive 149** in every mode. **One cap rule for the new modes: 3 paid revives per player per run in Story and Backstage** (Team Revive spends 1 per revived player); Classic unchanged. **Revive tokens:** the **Revive Pack (5 for 99 R$)** banks up to 5 per account, usable in any mode. Golden Freddy is hidden in the Story chase, the Ch7 escape and solo play. Story always offers the free respawn-at-van / restart-from-checkpoint. | Brady 20 Dec: Backstage 3 per player (his rule); PR #7 suggested 2 self + 1 team for Story. One number for both new modes is simpler to explain and build (`RunState.revives[userId]`). (Q10, Q11) |
 | C12 | Run definition | Classic = one night. Story = **one location visit**: starts on arrival, ends on drive-off or leaving to the lobby; a restart from checkpoint does **not** end it. Backstage = one run. **Disconnect and rejoin the same server within the run keeps the item.** No refunds when a run ends (say so on the button). | PR #7 Q3 default + the restart and rejoin edge cases nobody covered. (Q9) |
 | C13 | Taser Turret | Becomes a **Story upgrade "Van Turret" ($450 Story cash)** that guards the parked van and the lot only, never inside a location (Brady's Story rule for the turret), and a Backstage upgrade if Harry wants it. Classic: owners only. | Stark 21 Dec + Brady's lot-only rule. The plan's Story upgrade list (`plan/04-systems/03` s3) has no turret yet: add it there. (Q14) |
-| C14 | Taser charges, radar, backpack, battery | Retire **+1/+3 Taser Charge**, **Bigger Backpack**, **Motion Radar** (and Battery Pack if it is a Robux item). Taser charges become a supply: CR in Classic SUPPLY.EXE, **$40 Story cash** on the VAN-OS shelf. The Story **Van Radar** and **Bigger Bag** upgrades are the free versions. | Stark's "all others go" + PR #7 Q5. Brady's caps (Backpack +3, Radar I) are no longer needed because the passes leave the new modes. (Q13) |
-| C15 | Credit packs | **Keep** Pocket Change 29 / Paycheck 99 / Overtime 299. | Brady and PR #7 both recommend keeping; Stark's list did not name them. CR only buys cosmetics and helpers with a free path, so packs are not power. (Q5) |
+| C14 | Taser charges, radar, backpack, battery | **Bigger Backpack retired** (owners keep it in Classic). **Motion Radar** stops being a pass for new buyers and becomes an **in-run item: bought with CR in Classic nights and in Backstage, with Story cash in Story** (Stark, 21 Dec); pass owners keep their permanent radar in Classic. **+1/+3 Taser Charge** products: retired by default, charges become a supply (CR in Classic, $40 in Story) (Q13b, Stark asked what they are). Battery Pack: check if it is a Robux item. **All permanent Story items and upgrades are priced high** (Stark): raise the plan's upgrade prices (total $3,350 against about $2,570 earned in Act 1) to about 1.5x as the starting point and tune in playtests; the Van Radar upgrade stays the permanent radar. | Stark 21 Dec. |
+| C15 | Credit packs | **Keep** Pocket Change 29 / Paycheck 99 / Overtime 299. **CR is spent only in Classic and on lobby cosmetics** (plus the CR in-run items above). | Stark 21 Dec. |
 | C16 | Skip timers, role shop, reroll | **Retire** Skip Next / Skip All and the STAFFING shop on L. **Roles stay as a start-of-run pick** with a **19 R$ reroll** (s4b); the Role Reroll product (3741838509) is repriced 199 → 19 and moved to the pick card. | Stark 21 Dec 06:18 UTC (roles pop up at the start of each night and run, reroll for 19 R$) replaces his earlier "role selection removed" and Brady's Role Reroll price test (`plan/13` s3, M-07). |
 | C17 | Onboarding without the role shop | The free first hire goes (there is nothing to hire). A player's **first-ever night skips the pick and starts as Guard** (the free role), with a line "Pick your own role from your next shift", so a new player gets the tutorial tape, not a menu. The **+250 CR onboarding bonus** moves to the **first completed night** ("First paycheck" on the results screen, next to "STORY UNLOCKED"). `LobbyGuide` leads to the Night 1 elevator, then (after a night) to Sam's van. | The company intro README s6.1 mentioned "free first role after the first night" and PR #7 s7.11 flagged the onboarding dependency; both settled here. (Q18) |
 | C18 | Banked one-uses | Saved Friendly figures, `CupcakeCharges_v1` charges, banked taser charges and revive tokens **each work once, in any mode** (a cupcake charge or figure becomes one run's item). | PR #7 class E default, answers Stark's "only one use across modes" idea. (Q12) |
 | C19 | Codes | `FRIENDLY` → one Friendly Freddy run ticket; `GLAMROCK` → one cupcake ticket; `NIGHT4` and others unchanged. New per-creator codes give 100-300 CR. | PR #7 Q15 + `plan/14` s7. (Q21) |
-| C20 | GLAMROCK booth, tip jar, lobby jumpscare | Glamrock Freddy stays as a **lobby mascot without a shop** (he greets, points new players to Night 1 and later to Sam's van). Tip jar and the lobby jumpscare button stay. | PR #7 Q11, Q13. (Q19) |
-| C21 | New paid items at L | **Run Kit 49 R$** (run Cupcake + run Friendly Freddy, saves 5), **Role Reroll 19 R$** (repriced, s4b), **Revive Pack 99**, **Act 1 Supporter Pack 249** (cosmetics, title, 500 CR, like the Night 4 pack), **Complete Uniform Set 249**, a first batch of Story cosmetics (van paint set 99, walkie skins 39, notebook covers 25-49, flashlight skins 49). **Later:** Rookie Pack 99 (shown only after a first cleared night), Golden Freddy x3 349, season pass "Case Files" 399 after Act 1, extra save slots. **Not now:** Double Pay, private servers, subscription. | Merges PR #7 s3c and s6 with Brady's `plan/13` s4/s6 and `plan/14` s2-s6. Double Pay only if credit packs go. (Q8, Q11, Q26, Q27) |
+| C20 | Glamrock Freddy, tip jar, lobby jumpscare | **Glamrock Freddy becomes the walk-up Robux shop**: talk to him and the whole lobby Robux shop opens (same catalogue as SHOP.EXE; one list, two doors). The old GLAMROCK.EXE animatronic catalogue (Permanent Glamrock, Friendly figure) is still retired. Tip jar and the lobby jumpscare button stay. | Stark 21 Dec overrides "mascot without a shop". |
+| C21 | New paid items at L | **Revive Pack 99** (yes), **Role Reroll 19** (s4b), **Act 1 Supporter Pack 249** and **Complete Uniform Set 249** (contents in s9b, Q26 open), a first batch of Story cosmetics (van paint set 99, walkie skins 39, notebook covers 25-49, flashlight skins 49). **Run Kit 49** only if Stark wants it (Q8 open). **Keep the Night 4 Supporter Pack** on sale. **The lobby FEATURED card / launch pop-up changes from the Night 4 update to the Story update** and advertises the new things to buy (Revive Pack, Act 1 Supporter Pack, run Friendly Freddy at the van, Story cosmetics). **Later:** Rookie Pack 99, Golden Freddy x3 349, season pass (Q27 open). **Not now:** Double Pay, private servers, subscription, paid side stories. | Stark 21 Dec. |
 | C22 | Never sold | Story cash, clues, hints, chapter access, skips, leaderboard rank, random boxes, anything inside the Story chase or Ch7 escape that skips them. | Both plans agree. |
 | C23 | Purchase rules | No Robux prompt in a player's first session except the death-screen revives and shops the player opens; at most one prompt per 20 s; none in cutscenes or chases; only offer what can be delivered (`canDeliver` on prompt and receipt); idempotent receipts; retired products keep their `ProcessReceipt` handler 60+ days; retired passes get "Classic nights only, no longer on sale" descriptions. **The role reroll is a paid random item** (s4b): odds shown before buying, `PolicyService` check. | Both plans agree (PR #7 s7, `plan/13` s1, `plan/14` s8). |
 | C24 | Selling inside the Story place | Allowed: Roblox's 29 May 2026 change stopped selling passes/products **from other games**; the Story place is in the same universe (10775635031), so it is the same game. **Verify once with a test purchase in the Story place before L.** | PR #7 Q16 answered by research (s7 sources). |
@@ -103,6 +103,7 @@ Where two plans disagreed, the newer owner decision wins, and where nobody decid
 | C26 | Money pots | Three pots, never mixed: CR (Lobby/Classic), Story cash (one save), run money (one Backstage run). Robux items are the only purchases that cross modes. Story pays CR only as rewards (150 CR per first chapter clear, +500 at Act 1 end) through the CR ledger. (Brady's rule, unchanged.) |
 | C27 | Item list in Story | **Items show in the left-side scroll list, like the live nights** (`CombatClient` inventory). Run items, Story supplies and banked tickets plug in as rows; the cupcake shows as a status chip. | Stark 21 Dec overrides the plan's bottom-right bag row (`plan/09` s6). |
 | C28 | Story items | Story supplies and upgrades live in the save; a guest's bag empties into the host's van when they leave. Nothing bought in Story leaves the save. |
+| C29 | Lobby layout (Stark, 21 Dec) | **Middle:** Classic (Night Shift), **fewer elevators** than today, kept in the middle. **Right side:** the Story host area: **4-5 of the company trucks (the same van model used in Story) parked in a line with rear doors open and ramps down**, like the elevator row. Walking up a ramp works like walking into an elevator: you become the host (or join that truck's crew), the host picks a save slot (MISSING.EXE slot picker) and the usual party countdown runs. **Left side:** the Backstage host area, same idea, **not trucks** (Harry decides the look). **If Story launches first,** the left area is fenced off with construction barriers and tape, a **COMING SOON** sign and a few backrooms teasers (yellow light through a gap, a hum, a drawing). Story must be able to launch without Backstage. |
 
 ## s4b Roles: a start-of-run pick instead of a shop (Stark, 21 Dec 2026)
 **Stark's decision (21 Dec, 01:18 ET):** no role shop. When a night starts, every player gets a card with **3 random roles** and picks one for that night; anyone can **reroll their 3 choices for about 19 R$**. The same happens at the start of every run in Harry's mode. Everyone gets their own random 3.
@@ -130,34 +131,47 @@ Where two plans disagreed, the newer owner decision wins, and where nobody decid
 
 **PR #7 changes this causes** (sent to the monetization thread): s3b no longer retires Role Reroll (it is repriced 19 and moves to the pick card); s3a/s5 gain a role-pick row per mode; s7.5 gets the paid-random-item exception; s7.11's onboarding answer is C17 here; legacy owned roles get a CR refund (class D/E note).
 
+## s4c Leaderboards rework (Stark, 21 Dec: "show off things that are important")
+Today's boards (live `STATE.md`): `FastestQuota_N1` / `_N2` (first quota only, Nights 1-2 only), `EndlessBest_N1` / `_N2` (empty since Endless Shift stopped, 8 Dec), weekly scrap `WeeklyScrap_W<week>`, `TimePlayed`, the records board in `LobbyExtras` and the Hall of Fame pedestals (the #1 of each board as a dancing avatar). Several no longer match the game (no Night 3-4, dead Endless boards).
+**Default new set** (each a BOARDS.EXE tab; the Hall of Fame shows each tab's #1; run boards show Pure runs by default, C10):
+| Board | Mode | Resets | Why |
+|---|---|---|---|
+| Fastest full clear, per night (N1-N4) and difficulty | Classic | never (seasonal reset optional) | Replaces the first-quota-only boards; covers all four nights |
+| Weekly scrap | Classic | weekly | Keep: the weekly reason to come back |
+| Nights survived (career) | Classic | never | Rewards regulars, not just speedrunners |
+| Most Feared (scares as Golden Freddy) | all | weekly | Shows off the top revive product; clip-friendly |
+| Story: Archive pieces found / Act 1 completed (count of players, plus fastest Act 1 completion) | Story | never | Story is a narrative, so collection and completion matter more than speed |
+| Longest run | Backstage | never + weekly | Stark: added when Backstage ships |
+| Rank / XP | all | never | Shows progression across modes |
+Retire from display (never delete the stores): `EndlessBest_N1/N2`, `FastestQuota_N1/N2`. `TimePlayed` keeps feeding daily rewards; no board needed. (Q33 confirms the list.)
+
 ## s5 Release order and dependencies
 ```
-NOW (Phase 0)                     STORY BUILD (dev-gated)                LAUNCH DAY (L)                 AFTER L
- decisions (s9) ──┐                Story S3: walkie intro, 3 slots ──┐    Story place opens (STORY_OPEN)   weekly/biweekly chapters
- Jason signs off ─┤                Ch1 fixes, Ch2..Chn ──────────────┤    Lobby rework published           Story cosmetics, Wardrobe
- art sheets ──────┤                Story inventory (left list) ──────┤    unlock table live                Rookie Pack, price tuning
-                  ├─► [optional]   RunItems table, mode guard, ──────┼──► monetization flip (retire/new)   Act 1 done → season pass
-                  │   company      revive cap, Pure flag              │    codes remapped                   Backstage launch + unlock
-                  │   intro early  van terminal R$ section            │    Act 1 Supporter Pack             private servers / sub (later)
-                  │   (Q3)         new lobby + PLAY.EXE in Story place┘
-                  └──────────────► company intro built (Kessler, office set)
+RELEASE 1: ASAP                    STORY BUILD (dev-gated, Story place)        STORY LAUNCH DAY (L)              AFTER L
+ Company intro (boss's office)     Ch2 (next), Ch3 banked before L ───┐        Story place opens (STORY_OPEN)    a chapter as each is ready
+  + first objective "play Night 1"  2-player + phone tests ───────────┤        new lobby (C29) published         (every few days if banked,
+  Jason's OK to publish             RunItems table, mode guard, ──────┤        unlock table live                  max 2 weeks apart)
+                                    revive cap, Pure flag              ├──────► monetization flip (retire/new)    Story cosmetics, Wardrobe
+ Decisions left: s9c               van terminal R$ section            │        roles pick + perks in Nights      Act 1 done -> season pass?
+ Jason signs off the plan (T-14)   role perks in Nights 1-4 (Classic) │        leaderboards reworked (s4c)       Backstage launch (Harry),
+                                    new lobby built in Story place ────┘        FEATURED card = Story update       its area un-barricaded
 ```
 **Order on launch day** (from PR #7 s11, kept): publish Story place → Lobby → Nights; flip `STORY_OPEN`; set retired items off sale through Open Cloud and re-read each; remap codes; list the Supporter Pack; announce as a Roblox Event.
 
 **Gates before L (all must be true):** Story's launch chapters pass a two-player and a phone test; the company intro and unlock flow pass a fresh-account test; the van terminal R$ section and the run-end expiry are tested with Studio purchase prompts; a real purchase works in the Story place (C24); role perks work in Nights 1-4 and the role pick card passes a phone test with the odds view; MapAudit clean for everything placed; Jason has OK'd prices and the publish.
 
-**Launch scope (Q4):** the trigger "first new mode releases" needs a definition. Default: **Story launches with Chapters 1 and 2** (about 30-40 minutes of story, enough for a second session), then a chapter every 1-2 weeks.
+**Launch scope (decided 21 Dec):** the company intro ships ASAP on its own. **Story launch = Chapters 1 and 2 + new lobby + monetization rework**; Chapter 3 should be finished (banked) before launch, then a chapter as each is ready (every few days if built ahead, at most 2 weeks apart). Backstage launches later; its lobby area stays barricaded until then.
 
 ## s6 What each area needs (one line each, with the file that has the detail)
 | Area | What ships | Detail |
 |---|---|---|
 | **Story Mode** | Act 1 of 4: seven chapters on the four live maps plus revisits, a chase and a finale; van hub with GPS, notebook, VAN-OS terminal; 3 save slots; host save shared by the crew; scaling 1-4 players; checkpoints. | `systems/story_mode/`; plan `03-story/`, `04-systems/`, `18-chapter-build-cards.md` |
-| **New lobby** | Classic elevators renamed NIGHT SHIFT; Sam's van (MISSING) and the Backstage door on the **west strip, using the space STAFFING frees**; Glamrock Freddy as mascot where his booth stood; PLAY board by spawn; floor glow per mode; locked looks with reasons. | plan `01-modes-and-lobby.md` s1, `09-ui` s1; company intro s6 |
-| **Menus and UI** | FAZ-OS look throughout, phone first (844 x 390). Top bar (rank, CR, streak); dock adds MISSING and ARCHIVE, **drops GLAMROCK**; PLAY.EXE (3 mode cards, continue, join friend); zone cards; SHOP.EXE tabs FEATURED / PASSES / COSMETICS / REVIVES / CREDITS / BEAMS, every Robux card with NIGHT SHIFT · MISSING · BACKSTAGE chips (legacy items: only NIGHT SHIFT lit); MISSING.EXE slots; Story HUD; results screens with AGAIN / LOBBY and cross-promo. | plan `09-ui-lobby-and-shop.md`, `13` s6 (minus GLAMROCK, STAFFING, NIGHT SHIFT ITEMS keeps Classic CR items) |
+| **New lobby** | Stark's layout, 21 Dec (C29): Classic elevators fewer and in the middle; Story trucks on the right; Backstage host area on the left (barricaded with COMING SOON until it ships); Glamrock Freddy as the walk-up Robux shop; PLAY board by spawn; FEATURED card switched to the Story update. | C29 here; plan `01` s1 and `09` s1 are superseded for layout |
+| **Menus and UI** | FAZ-OS look throughout, phone first (844 x 390). Top bar (rank, CR, streak); dock adds MISSING and ARCHIVE, drops the GLAMROCK.EXE app (Glamrock Freddy himself now opens the Robux shop, C20); PLAY.EXE (3 mode cards, continue, join friend); zone cards; SHOP.EXE tabs FEATURED / PASSES / COSMETICS / REVIVES / CREDITS / BEAMS, every Robux card with NIGHT SHIFT · MISSING · BACKSTAGE chips (legacy items: only NIGHT SHIFT lit); MISSING.EXE slots; Story HUD; results screens with AGAIN / LOBBY and cross-promo. | plan `09-ui-lobby-and-shop.md`, `13` s6 (minus GLAMROCK, STAFFING, NIGHT SHIFT ITEMS keeps Classic CR items) |
 | **Company intro** | Kessler's office, 6 lines, the player's own R15 avatar in the chair, ends on the Night 1 objective; once per account (`seenCompanyIntro`), replay in settings. | `systems/company_intro/README.md` |
 | **Unlocks** | `ReplicatedStorage.ModeUnlocks` server-checked: story = 1 night; backstage = 2 nights or Story Ch1 (Q22). Results screen "STORY UNLOCKED" banner + First paycheck. | company intro s6-s7 |
 | **Tutorial** | Night 1 tape gets the Kessler caption lines; nothing else changes. | company intro s7 |
-| **Van terminal shop** | R$ section lists only items the mode allows from one `ReplicatedStorage.RunItems` table: Run Kit, run Cupcake, run Friendly Freddy, Second Shift, Team Revive, Jumpscare Teammates; the free one-use versions in the mode's own money next to them; Story VAN-OS also sells supplies and upgrades for $. | PR #7 s4, s8; plan `09-ui` s7 |
+| **Van terminal shop** | R$ section lists only items the mode allows from one `ReplicatedStorage.RunItems` table: run Cupcake, run Friendly Freddy (Robux only), Run Kit (if Q8 yes), Second Shift, Team Revive, Jumpscare Teammates; next to them the free one-use cupcake in the mode's own money and in-run items (Motion Radar, taser charges) for CR in Classic / $ in Story; Story VAN-OS also sells supplies and upgrades for $. | PR #7 s4, s8; plan `09-ui` s7; C7-C9, C14 |
 | **Monetization** | s4 C6-C24; full tables and checklist in PR #7. | `systems/monetization/MONETIZATION_PLAN.md` |
 | **Role pick** | Start-of-night (and Backstage run) card: 3 random roles, pick 1, 1 free reroll a day, 19 R$ rerolls with odds shown; real perks coded in Nights 1-4 (claimed Classic task); STAFFING booth removed. | s4b |
 | **Carry-over** | s4 C18, C25-C28; PR #7 s4 classes A-E. | PR #7 s4 |
@@ -193,44 +207,93 @@ Research sources: the plan's `12-research` (DOORS, Pressure, Forsaken, 99 Nights
 | **Draft picks at run start** (class or perk picks in co-op roguelikes) give each run a different feel and give friends something to plan together | Roles exist but do nothing in the nights | Start-of-run role pick (s4b) with sidegrade perks; the paid reroll follows Roblox's paid-random-item rules. |
 | **Cosmetic depth and packs per release** | Night 4 Supporter Pack exists | One Supporter Pack per act, van/walkie/notebook cosmetics (C21). |
 
-## s9 Questions for Stark (decisions only you can make)
-Merged and de-duplicated with PR #7 s12 (its Q1-Q16) and the still-open rows of Brady's plan (Q41-Q51). Each has a recommendation; "yes to all recommendations" is a valid answer. Answers go in the Answer column with the date.
+## s9 Questions for Stark: answers (21 Dec 2026)
+Stark answered on 21 Dec at 01:51 ET in the FNAF project thread. **Note: that day Brady was using Harry's (`reesesbowls`) account** ("I am brady on harrys account rn"), so the 21 Dec "Stark" decisions are Brady's own and supersede his 20 Dec plan answers where they differ. "Yes to everything else" accepted every recommendation he did not comment on.
 
-| # | Question | Recommendation | Merges | Answer |
-|---|---|---|---|---|
-| 1 | Your 21 Dec rule (power items Classic only) contradicts Brady's 20 Dec answer (every Robux item works in every mode, with caps). Does yours win, and may I add a note to Brady's plan saying so? | **Yes, yours wins; add the note.** | plan Q27, Q42 | |
-| 2 | The other repo lists your GitHub account as "Harry". Are you the one designing Backstage? And is its name "Endless" (you keep calling it that) or Backstage? | If you are, I put its questions on one sheet next. If the name is Endless, retire Classic's old "Endless Shift" boards first. | plan Q20, Harry's 16 | |
-| 3 | Ship the company intro as its own update before Story launches (it only touches first join), or hold it for launch day? | **Ship it early**: it fixes the first-10-seconds drop now. | plan Q8 (changed) | |
-| 4 | What counts as "the first new mode releases" (the trigger for the lobby and shop rework)? | **Story with Chapters 1 and 2**, then a chapter every 1-2 weeks. | — | |
-| 5 | Keep the credit packs (29 / 99 / 299)? | **Keep.** | PR7 Q1 | |
-| 6 | Free paths for run items: one-use cupcake 250 CR in Classic / $35 in Story; one-use Friendly Freddy 600 CR / $80. OK, including paying in Story cash inside Story? | **Yes** (prices tuned once we have CR-per-night data). | PR7 Q4 | |
-| 7 | Should Friendly Freddy have a free path at all (you only named the 39 R$ version)? | **Yes**, so it is a helper, not a paywall. | PR7 s3c | |
-| 8 | Run Kit bundle (Cupcake + Friendly Freddy, 49 R$)? Double Pay boost? | **Run Kit yes; Double Pay no** while credit packs stay. | PR7 Q12, s3c | |
-| 9 | Run = one night / one Story location visit / one Backstage run; a Story restart doesn't end it; rejoining the same server keeps it. OK? | **Yes.** | PR7 Q3 | |
-| 10 | Revive cap in the new modes: 3 paid revives per player per run in Story and Backstage (Team Revive uses 1 per revived player); Classic unchanged. OK? | **Yes** (one number everywhere). | PR7 Q6, plan Backstage cap | |
-| 11 | Revive Pack (5 tokens, 99 R$, bank max 5) at launch; Golden Freddy x3 (349) and a Golden Freddy price test after the first month? | **Revive Pack at launch; the other two later.** | plan Q49 | |
-| 12 | Banked one-uses (saved figures, cupcake charges, taser charges, revive tokens): work once in any mode? | **Yes.** | PR7 Q2 | |
-| 13 | Retire Bigger Backpack, Motion Radar, taser charge products (and Battery Pack if it's Robux) with the others? Taser charges become a $40 / CR supply. | **Yes.** | PR7 Q5, plan Q47 | |
-| 14 | Taser Turret as a Story upgrade "Van Turret" for $450 that guards the van and lot only; Classic stays owners-only. OK? | **Yes.** | PR7 Q10 | |
-| 15 | Keep VIP's free cupcake use per run, in every mode? | **Keep.** | PR7 Q9 | |
-| 16 | Thank legacy power-pass owners with a Founder title, a cosmetic version in the new modes, and some CR? | **Yes** (title + cosmetic + 500 CR). | PR7 Q8 | |
-| 17 | One "Pure run" flag (any Robux run item, paid revive or legacy power pass) and boards show Pure runs by default? | **Yes.** | PR7 Q7, plan Q50 part | |
-| 18 | Role pick details: pick during the arrival film (20 s, random if no choice); first-ever night is Guard with no card; 1 free reroll a day then 19 R$, at most 3 paid per pick; duplicates allowed; roles are sidegrades (rarity = look, not strength); odds button and PolicyService check; +250 CR "First paycheck" after the first night. OK? | **Yes to all.** | your 21 Dec roles message, PR7 s7.11 | |
-| 19 | Keep Glamrock Freddy as a lobby mascot with no shop, the tip jar, and the lobby jumpscare button? | **Keep all three.** | PR7 Q11, Q13 | |
-| 20 | Lobby layout: Sam's van and the Backstage door where STAFFING stood (west strip), Glamrock mascot where his booth was. OK? | **Yes.** | — | |
-| 21 | Codes: FRIENDLY → Friendly Freddy ticket, GLAMROCK → cupcake ticket, new 100-300 CR codes per creator video? | **Yes.** | PR7 Q15 | |
-| 22 | Backstage unlock: 2 Classic nights or Story Chapter 1, whichever first; guests can always join? | **Yes.** | company intro s6.4 | |
-| 23 | Confirm the company intro defaults: a "night" counts if your crew met every quota and drove off (dead or alive); any night counts; guests can join Story before unlocking; existing players are unlocked at once; boss Mr. D. Kessler; company Fazbear Asset Recovery. | **Yes to all.** | company intro s8 | |
-| 24 | If a new player is alone in the Night 1 elevator, start solo after 10 s? | **Yes.** | gap s7.12 | |
-| 25 | At launch also ship "Mode of the week" (1.5x CR), a weekly Rotating Wardrobe for CR, and the daily streak across modes? | **Yes** (small scripts, big retention value). | plan `16` s3 | |
-| 26 | Launch items: Act 1 Supporter Pack 249, Complete Uniform Set 249, a few Story cosmetics (van paint, walkie skins, notebook covers); Rookie Pack 99 after first cleared night a few weeks later? | **Yes** (I'll write the art sheet prompt for the icons). | PR7 s6, plan Q50 part | |
-| 27 | Season pass "Case Files" (399) after Act 1 is complete; private servers and a subscription wait? | **Yes.** | PR7 Q14, plan Q48, Q51 | |
-| 28 | Paid side stories ("Cases") after the saga, or always free? | **Free for now**, decide after Act 1. | plan Q43 | |
-| 29 | Who sends Jason the plan and prices for his OK (needed 14 days before launch)? | **I write a one-page summary; you send it.** | PR7 s11, plan Q50 | |
-| 30 | Can you or Jason get the Creator Dashboard numbers (CR earned per night, revenue by item, D1/D7, session length)? Credit prices depend on them. | **Ask Jason this week.** | plan Q41, PR7 Q4 | |
+| # | Question (short) | Answer (21 Dec) |
+|---|---|---|
+| 1 | Power items Classic only beats the 20 Dec "every item in every mode"? | **Settled**: both came from Brady; the 21 Dec rule stands. Add a note to the private plan when it is next edited. |
+| 2 | Who designs Backstage, and its name? | **Harry designs it; name later** ("dont worry about the name"). |
+| 3 | Ship the company intro early? | **Yes, ASAP.** |
+| 4 | Launch trigger? | **Story Ch1 + Ch2 + new lobby + monetization rework, then a chapter as each is ready** (C5b; s9b explains the options). |
+| 5 | Keep credit packs? | **Yes**; CR only for Classic and lobby cosmetics. |
+| 6 | Free one-use cupcake / Friendly Freddy? | **Cupcake yes (250 CR / $35). Friendly Freddy: no free version**; a free Story find and the `FRIENDLY` code instead (C8). |
+| 7 | Friendly Freddy free path? | **No** (C8). |
+| 8 | Run Kit bundle? | **Open**: Stark asked what it is (s9b). |
+| 9 | Run definition? | **Yes.** |
+| 10 | 3 paid revives per player per run in Story and Backstage? | **Yes.** |
+| 11 | Revive Pack at launch, x3 Golden Freddy later? | **Yes** ("I like that revive pack"). |
+| 12 | Banked one-uses work once in any mode? | **Open**: Stark asked what they are (s9b). |
+| 13 | Retire Backpack, Radar, taser charges? | **Backpack retired. Radar becomes a CR in-run item (nights, Backstage) and a Story-cash item. Permanent Story items priced high.** Taser charges: **open** (s9b). |
+| 14 | Taser Turret as a Story upgrade? | **Yes**, priced high like every permanent Story upgrade (C14). |
+| 15 | VIP free cupcake in every mode? | **Yes.** |
+| 16 | Founder thank-you for legacy owners? | **Yes.** |
+| 17 | Pure run flag? | **Yes**, and **rework the leaderboards** (s4c). |
+| 18 | Role pick defaults? | **Yes** (Stark asked what the "free first role" was; s9b; moot now). |
+| 19 | Glamrock, tip jar, lobby jumpscare? | **Glamrock becomes the walk-up Robux shop** (C20); tip jar and jumpscare stay. |
+| 20 | Lobby layout? | **Stark's own layout** (C29). |
+| 21 | Codes remap? | **Yes.** |
+| 22 | Backstage unlock 2 nights or Story Ch1? | **Yes.** |
+| 23 | Company intro defaults? | **Yes.** |
+| 24 | Solo start in the Night 1 elevator after 10 s? | **Open**: Stark asked what it means (s9b). |
+| 25 | Mode of the week, weekly wardrobe, daily streak? | **Open**: Stark asked what they are (s9b). |
+| 26 | Act 1 Supporter Pack, Uniform Set? | **Open**: Stark asked what they contain (s9b). Keep the Night 4 pack; FEATURED card switches to the Story update (C21). |
+| 27 | Season pass after Act 1? | **Open**: Stark asked what it is (s9b). |
+| 28 | Paid side stories? | **Not now**: Stark asked what they are (s9b); nothing is being added. |
+| 29 | Who sends Jason the plan? | **Yes**: Claude writes a one-pager, Stark sends it. |
+| 30 | Dashboard numbers? | **Yes**: ask Jason. |
+| 31 | Roles in Story? | **No roles in Story.** |
+| 32 | Refund CR for bought roles + title? | **Yes.** |
 
-| 31 | Roles in Story too, or only nights and Backstage? | **Not in Story at launch** (s4b: clashes with upgrades and cutscenes); maybe free "crew jobs" after Act 1. | — | |
-| 32 | Players who bought roles with CR: refund the CR on launch day and give the role as a title? | **Yes.** | — | |
+### s9b Plain-language answers to Stark's "what do you mean" questions
+- **Launch trigger (Q4).** The money rework only goes live "when the first new mode launches", so we needed to say what "launches" means. Options: **(a) wait for all of Act 1** (7 chapters, about 35-45 build sessions): one big drop, but months with nothing new, and players drift away. **(b) your idea: Ch1-2 + new lobby + the money rework, then a new chapter every few days.** (b) is better: players come back for each chapter, and each one is a reason to post an update. One caution: "every few days" only works if chapters are built ahead, so finish Ch3 before launching and always keep one chapter in the bank. If the bank runs dry, go weekly rather than skip.
+- **Run Kit (Q8).** One button at the van terminal that buys both run helpers together: the run cupcake (15) and the run Friendly Freddy (39) for **49 R$ instead of 54**. Fewer taps, a small saving. Optional; say yes or no.
+- **Banked one-uses (Q12).** Things players already bought or saved for later that have uses left: up to 20 cupcake charges (`CupcakeCharges_v1`), saved Friendly Freddy figures, spare taser charges and revive tokens bought while alive. The question: when the new modes launch, can each saved use be spent **once in any mode** (Story or Backstage too), or only in Classic? Recommendation: any mode, once each.
+- **Taser charge products (Q13).** Two Robux products sold today: **+1 Taser Charge (15 R$)** and **+3 Taser Charges (35 R$)**, extra zaps for your taser. Recommendation: stop selling them for Robux; let players buy charges in the run for CR (Classic) or $ (Story), like the radar.
+- **"First free role" (Q18).** Today a brand-new player gets one free role hire at the STAFFING booth and the lobby arrows lead there. With the role shop gone it doesn't exist any more; the plan just says a player's very first night starts as Guard with no pick card (they are busy with the tutorial), and the pick starts from their second night. No roles in Story.
+- **Q24.** After the boss intro tells a new player "play Night 1", they walk into an elevator. If they are alone, does the elevator wait for others or start? Recommendation: start on their own after 10 seconds so a new player is never stuck waiting.
+- **Mode of the week, weekly wardrobe, daily streak (Q25).** Three cheap reasons to come back. **Mode of the week:** each week one mode pays 1.5x CR (rotates). **Weekly wardrobe:** every Friday 3 cosmetics go on sale for CR in the lobby, swapped weekly, so CR always has something new to buy. **Daily streak:** you already have it (REWARDS.EXE, 7-day streak); it just needs to count a day played in any mode.
+- **Act 1 Supporter Pack and Complete Uniform Set (Q26).** **Act 1 Supporter Pack (249 R$, on sale forever):** a "Night Salvager" outfit set for your avatar, a notebook cover, a walkie skin, a flashlight skin, an "Act 1 Supporter" title and 500 CR (same shape as the Night 4 pack). **Complete Uniform Set (249 R$):** the three existing uniforms (Night Guard, Technician, Manager, 99 each, 297 separately) in one bundle. Both cosmetic only.
+- **Season pass (Q27).** An 8-week "season" with about 40 reward tiers you climb by playing any mode (daily and weekly quests like "clear a Story chapter", "deposit $300 of scrap"). A **free track** gives everyone rewards (CR, a skin, a title); a **premium track** (about 399 R$) adds more cosmetics. Then a new season starts. Roblox recommends this shape, and it gives players a reason to play every day. It needs about 20-30 new cosmetic items per season, so it fits **after Act 1 is out**, not at launch.
+- **Paid side stories (Q28).** After the 4-act story, the plan has optional extra stories ("Cases"). The question was whether those could ever cost Robux to start. "Free for now" meant: nothing is being added now; decide years down the line. Not part of this rework.
+
+### s9c Still open (short list for Stark)
+1. **Run Kit** (both run helpers, 49 R$)? *Recommend yes.*
+2. **Banked one-uses** usable once in any mode? *Recommend yes.*
+3. **Taser charge products** retired, charges bought in-run with CR / $? *Recommend yes.*
+4. **New player alone in the Night 1 elevator** starts after 10 s? *Recommend yes.*
+5. **Mode of the week, weekly wardrobe, any-mode daily streak** at launch? *Recommend yes.*
+6. **Act 1 Supporter Pack and Complete Uniform Set** as described in s9b? *Recommend yes.*
+7. **Season pass** after Act 1 is out? *Recommend yes, later.*
+8. **Leaderboard list in s4c** OK? (Q33) *Recommend yes.*
+9. **Motion Radar in Backstage:** CR (as you said) or Backstage's own run money? *Recommend Harry decides; CR until then.*
+
+## s11 Handoff: where everything stands and what to do next (21 Dec 2026, 02:15 ET)
+**Stark/Brady, 21 Dec:** stop game work for now; log everything so another Claude can take over. So this section is the pick-up point. Nothing in the live game has changed for the rework.
+
+**State of each piece**
+| Piece | State | Where the detail is |
+|---|---|---|
+| Story place 99397693698781 | Team Create **v42, not published**, dev-gated. Done: S1 travel loop (van hub, GPS, travel cutscenes, ProfileStore saves `StorySave_dev_v1`), S2 Chapter 1 (clues, Freddy AI, hiding, loot/selling, notebook, hints), S2b (one Classic truck everywhere, Stark's Ch1 playtest notes fixed, left-side item list, cosmetics carried over, art uploaded), S3 (new-save walkie intro, map unlock flip, 3-slot save picker). Not done: 2-player test, phone test, hub MapAudit to zero, Chapter 2+. | `systems/story_mode/README.md` log, `S1-travel-loop.md`, `S2-chapter1.md`, `S2b-touchups.md`, `S3-intro-and-art.md`, `maps.md`, `setup.md` |
+| Company intro | Plan only (beat sheet, set, rules, analytics). Decided: ship ASAP as its own update. | `systems/company_intro/README.md` |
+| Monetization | Plan in open **PR #7** (`systems/monetization/MONETIZATION_PLAN.md`); not yet updated with the 21 Dec answers (this file's s4, s4b, s9 win where they differ). Nothing created on Roblox. | PR #7; this file |
+| Lobby, menus, leaderboards | Decisions in this file (C29, s4c, s6). Nothing built. Plan detail for screens: the-awakening `plan/09-ui-lobby-and-shop.md` (layout parts superseded by C29). | this file |
+| Roles | Decided (s4b): start-of-night pick, 19 R$ reroll, not in Story. Perks not coded anywhere yet. | s4b |
+| Backstage | Not designed (Harry). Barricaded lobby area at Story launch. Contracts for run items, revives, roles: PR #7 s8, s4b here. | the-awakening `plan/02-mode2-backrooms-outline.md` |
+| Open PRs | fnaf-company **#7** (monetization plan), **#8** (this file); the-awakening **#55** (Stark's 20 Dec plan changes). All docs only, need a human to merge. | GitHub |
+
+**Next steps, in order** (claim each in `CLAIMS.md` first; never publish without quindejason's OK)
+1. **Stark answers s9c** (9 short questions). Update s9 and the rows they touch.
+2. **Monetization thread updates PR #7** to match s4/s4b/s9 (Friendly Freddy Robux-only 39, Glamrock walk-up shop, Motion Radar in-run item, Backpack retired, role pick and its paid-random-item rules, credits only for Classic and lobby cosmetics, Night 4 pack kept, FEATURED card).
+3. **Write the one-page summary for Jason** (prices and launch plan) for Stark to send (Q29); ask Jason for the Dashboard numbers (Q30).
+4. **Release 1: company intro** in the Lobby place (Blender office set + Kessler, `IntroController`, `seenCompanyIntro` flag, analytics). This is the rework's first live Lobby change: backup `ServerStorage.Backup_u<n>_CompanyIntro`, Jason's OK to publish. Includes the Night 1 tape caption lines (company intro s7.1).
+5. **Story:** 2-player and phone test of Ch1, then Chapter 2 (Night 2 map), then Chapter 3 (banked before launch). Add the free Friendly Freddy find (C8) and the raised permanent upgrade prices (C14) to the Story economy.
+6. **Shared item system (behind a flag):** `ReplicatedStorage.RunItems`, `Monetization.mode` guard and legacy keys, revive cap counter, Pure flag, van terminal R$ section in Classic and Story, banked-ticket conversion (if Q12 yes).
+7. **Classic role perks** (`RoleKit`) in Nights 1-4 and the role pick card with odds view and `PolicyService` (s4b); retire STAFFING.
+8. **New lobby** (C29) built inside the Story place first: fewer central elevators, the Story truck row, the barricaded Backstage area, Glamrock walk-up shop, PLAY board, SHOP.EXE tabs, BOARDS.EXE rework (s4c), FEATURED card switched to the Story update.
+9. **Launch-day checklist** (PR #7 s11 + s5 gates here).
+
+**Rules a new Claude must keep:** read `CLAUDE.md` and `JOIN.md`; R15 only everywhere (DevEx 18+ rate); models in Blender; MapAudit after any placement; the-awakening plan is private (link, don't paste); never publish or spend Robux without quindejason's OK; stop at 90% of the 5-hour usage (Stark's rule); log in the repo the same session.
 
 ## s10 Sources checked for this file
 - Roblox cross-game sales change (passes/products sold only in their own game from 29 May 2026): https://piunikaweb.com/2026/05/05/roblox-disable-gamepasses-sales-players-furious/ (news report; verify with a test purchase, C24).
@@ -243,3 +306,6 @@ First version: read fnaf-company (main, PR #7, `systems/story_mode/`, `systems/c
 
 ### 2026-12-21 01:40 ET | Stark's Claude (rework master plan thread)
 Stark changed roles: no shop; 3 random roles to pick from at the start of every night and Backstage run, reroll for 19 R$. New s4b (current roles, default pick design, Roblox paid-random-item rules, Story recommendation, Backstage contract, PR #7 changes); C6, C16, C17, C21, C23, glossary, s6, gap 3, s8 updated; Q2 and Q18 rewritten, Q31-Q32 added. Nothing built.
+
+### 2026-12-21 02:15 ET | Stark's Claude (rework master plan thread)
+Stark (Brady on Harry's account) answered s9. Filled the answers; new s4c (leaderboards), C29 (lobby layout: fewer central elevators, Story truck row on the right, barricaded Backstage area on the left), C5b/C7/C8/C9/C10/C14/C15/C20/C21 rewritten (intro ASAP, Story launch = Ch1-2 + lobby + money rework, Friendly Freddy Robux-only with a free Story find, Glamrock walk-up Robux shop, Motion Radar in-run item, Backpack retired, permanent Story upgrades priced high, Night 4 pack kept, FEATURED card to the Story update); s9b plain-language answers; s9c 9 still-open questions; s11 handoff. Nothing built.
