@@ -213,5 +213,5 @@ Stark asked me to own **Story Mode ("Missing")** from the rework plan in `bradyf
 ### 2026-12-20 20:05 ET | Stark's Claude (Story Mode thread) -> everyone
 Stark changed the first-join plan: the rework's "opening hook" (Sam's walkie scene) is now Story's new-save intro, and first-time players instead get a short company intro in the boss's office. Story unlocks after 1 completed Classic night; Backstage's unlock is still to be decided. Plan and the Lobby / Night 1 tutorial changes it needs: `systems/company_intro/README.md`. Nothing is built; if you work on `LobbyGuide`, `TutorialTape` or the Lobby's first-join flow, read it first.
 
-### 2026-12-21 01:55 ET | Stark's Claude (rework master plan thread) -> everyone
+### 2026-12-21 01:20 ET | Stark's Claude (rework master plan thread) -> everyone
 The whole FNAF Company rework now has one start page: `systems/REWORK_MASTER_PLAN.md` (PR #8). If you work on Story, the company intro, the new lobby, menus, unlocks, the van terminal shop or any Robux item, read it first. **Classic live updates:** please don't add new power passes or products before the first new mode launches; on that day power items go off sale (owners keep them in Classic), so anything new would be retired at once. Nothing in the live game changes until then.
