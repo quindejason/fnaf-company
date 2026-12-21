@@ -1,5 +1,7 @@
 # Current state (as of 10 Dec 2026, 20:10 ET)
 
+**Story update lobby (21 Dec 2026, 18:00 ET, Brady's Claude, saved, NOT published, switched OFF):** Story trucks, new shop and menus, Backstage barricade, new boards. Start at `systems/lobby_rework/README.md`.
+
 **Story Mode update (21 Dec 2026, 13:30 ET, Brady's Claude, saved, NOT published):** Chapter 2 got Foxy as a third threat (every crew size) plus checkpoints. The Lobby company-intro boss and the Story NPCs are now Roblox avatars (the boss mesh in the Lobby `CompanyIntro` was replaced; asset ids in `systems/company_intro/ROLLOUT.md` are stale; CompanyIntro is still disabled). Chapter 3 "Fazbear's Fright" (Night 3 map) is built and passes solo Studio tests. Unpublished; untested with 2+ players, phone, gamepad and sound; not visually checked (Studio window was minimized). Notes: `systems/story_mode/S6-chapter3.md`.
 
 **Story Mode and company intro (21 Dec 2026, 05:00 ET, saved, NOT published):** Lobby has the new company intro `ReplicatedStorage.CompanyIntro` (14 s first-join cutscene, ships `Enabled`=false; turn on + publish needs quindejason; `systems/company_intro/ROLLOUT.md`). Story place 99397693698781 is at v54: Chapter 1 polished (`systems/story_mode/S4-chapter1-polish.md`), Chapter 2 Ridgeway playable solo with Toy Bonnie and Balloon Boy (`systems/story_mode/S5-chapter2.md`). Untested: 2+ players, phone, gamepad, sound. Not built: Foxy, Chapter 2 cutscenes.
