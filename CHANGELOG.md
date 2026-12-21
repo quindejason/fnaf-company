@@ -3268,3 +3268,9 @@ Asked by Brady. Lobby place only. Four Story trucks with save-case hosting, boar
 
 ## 2026-12-21 19:00 ET | Brady's Claude (lobby thread) | Lobby layout from Brady's sketch (saved, NOT published, switched off)
 Wider lot with angled wings: Story trucks on the right, a matching barricaded COMING SOON plot on the left (replaces the Backstage wall; no name shown, only teasers), Glamrock and Outfitters on the bottom arc. `FallSafety` now reads `LobbyHalfWidth` so the wings are playable. Backup `ServerStorage.Backup_u139_LobbyLayout`. Details: `systems/lobby_rework/README.md`.
+## 2026-12-21 18:00 ET | Brady's Claude (Story systems thread)
+- **Van:** working upgrade shop and sell app on the terminal (4 upgrades, Story cash), clear `$ SELL` box, door lever like Classic, and a proper interior for the Chapter 2 and 3 vans.
+- **Chapter 1 Freddy:** faster wander and pursuit, hears further, only standing still is silent, crouch-walking close to him gets you chased, sees about 3 studs.
+- **Chapter 2 Balloon Boy** hides in corners and runs between them; his cutout moved away from the entrance.
+- Gold outline on clues, loot moved toward the back, ambience and music from `audio-list.md`, lower look speed with a setting, save slot picked in the new lobby carries over (needs the lobby PR).
+- Story v71, saved, **not published**. Not tested: 2+ players, phone, gamepad, sound by ear, a real lobby teleport. Notes: `systems/story_mode/S9-systems-fixes.md`.
