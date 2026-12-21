@@ -2,7 +2,9 @@
 
 > **21 Dec 2026:** the boss is now a classic Roblox avatar built directly in the Lobby `CompanyIntro.Set` (scripts and poses updated in `src/` and `blender/anim.py`). The Kessler mesh asset ids below are out of date; re-export the set from the Lobby before any rollout to another place.
 
-A 14 s first-join cutscene in the Lobby. Kessler sends the new hire to the old pizzerias; text only; skip button from 2 s; tap advances a finished line; a small replay button appears afterwards.
+> **21 Dec 2026, 23:00 ET (Brady's Claude):** the scene was rewritten to about 26 s on Brady's ask (not rushed, not dragging, funny, makes you want to play). Beats: Kessler on the phone with his back turned, spins round ("You're late"), jabs the four map pins, leans in on "Every. Last. Scrap.", the van keys, flashlight and taser come out with labels, a DAYS WITHOUT INCIDENT: 0 cut, the old poster drops and the new hire jumps, a deadpan "come back, I need that van", then the van headlamp wakes and two eyes look in before the FNAF COMPANY card. Lines and timing are tables at the top of `Client` (`LINES`, `SHOTS`, `WARP` = scene time to AnimData time). In Studio only, the workspace attribute `IntroHold` (set on the client) freezes the scene at that second for screenshots. The ScreenGui is now named `CompanyIntro` (the new lobby's story pop-up waits on that name). Lobby music is silenced during the scene and restored; the old version left it muted afterwards. Backup of the earlier version: `ServerStorage.Backup_u140_BossCutscene`.
+
+A first-join cutscene in the Lobby. Kessler sends the new hire to the old pizzerias; text only; skip button from 2 s; tap advances a finished line; a small replay button appears afterwards.
 
 ## Where it is
 One folder: `ReplicatedStorage.CompanyIntro` in the Lobby place (saved in Studio, **not published**).

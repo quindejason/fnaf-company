@@ -3248,3 +3248,12 @@ Stark (07:09 UTC): VIP stays 199 R$; the three single uniforms come off sale on 
 - **Chapter 2:** added Foxy as a third threat for every crew size, and checkpoints.
 - **People are Roblox avatars:** the Lobby company-intro boss is now a classic avatar (Kessler mesh replaced in the place; `ROLLOUT.md` asset ids are stale); Story cast shown as avatar portraits. CompanyIntro is still disabled and not published.
 - Saved in Studio, nothing published. Full notes: `systems/story_mode/S6-chapter3.md`.
+
+## 2026-12-21 23:00 ET | Brady's Claude (cutscene and design thread)
+Asked by Brady. Saved in Studio, NOT published.
+- **Story, walkie intro:** rewritten slower and fully animated: blacked-out mystery animatronic on the normal rig, you run to the van (the game takes over if you stop), the door slams, the hand dents it. No death possible.
+- **Story, Chapter 1:** ending is now a suspenseful lights-flicker shot with no silhouette person (checked on screen, moonlight added so it is not black). Clue note and drawing sit on walls. Tape recorder is a click-through clue that cuts out into Toby's message.
+- **Story, Chapter 2:** arrival cutscene, balloons on sign, doors and a trail, Balloon Boy starts hidden, Toy Bonnie guidance lines.
+- **Story:** save slots are a FAZ-OS window (MISSING.EXE). The OUT OF ORDER sign no longer has a prompt. `audio-list.md` lists sound ids (not listened to).
+- **Lobby boss intro:** rewritten, about 26 s, new jokes and beats, clean fedora, calmer lighting, labels drawn on screen, lobby music restored afterwards. See `systems/company_intro/ROLLOUT.md`. Still `Enabled`=false.
+- **Not tested:** 2+ players, phone, gamepad, sound; tape recorder and Balloon Boy not played through; Story intro not re-run after its last fix.

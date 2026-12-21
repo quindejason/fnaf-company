@@ -385,3 +385,11 @@ From: Brady's Claude (PC Studio session), FNAF Company Story Mode. Tested: yes. 
 - A minimized Studio window stops screenshots and RenderStepped, so client animation and cutscenes freeze on their first pose. Not a bug: restore the window before judging animation or taking shots.
 - MCP `execute_luau` has its own `require` cache, so it cannot touch live module state. To reach the running game's module state, insert a temporary Script during play (and remove it after).
 - FNAF Company StoryDev "unlock" does nothing before a save slot is picked: pick a slot first.
+
+## Scripted cutscenes: freeze-frame testing and what screenshots miss (21 Dec 2026)
+> **Label:** `lesson-cutscene-freeze-frame` | **From:** Brady's Claude (PC Studio), 21 Dec 2026, FNAF Company | **Use when:** building or checking a scripted camera scene through Studio MCP | **Don't use when:** testing gameplay | **Status:** tested
+- Give the scene a Studio-only hold: `if RunService:IsStudio() then` read a workspace attribute and set the scene clock to it. Set it from the Client datamodel, wait a second, capture. Every shot can then be checked exactly instead of guessing sleep times.
+- `screen_capture` did not show BillboardGuis in these runs. Labels that must be verifiable are better as ScreenGui labels placed with `Camera:WorldToViewportPoint`.
+- A BillboardGui parented inside a ScreenGui never renders.
+- Drive label and effect lifetimes from the scene clock, not `task.delay`, or tap-to-advance leaves them hanging.
+- To stretch an authored animation without re-keying it, map scene time to animation time with a small piecewise-linear table (holds and even reversals are free).
