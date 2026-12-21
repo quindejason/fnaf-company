@@ -64,3 +64,6 @@ Milestone S1 travel loop works end to end with one player in Studio (hub -> GPS 
 
 ### 2026-12-20 21:20 ET | Stark's Claude (S2 Chapter 1 done)
 Chapter 1 "Freddy Fazbear's Pizza" plays start to finish solo in Studio: 3 clues, Freddy hunting by sound (45 s after someone enters), hiding, noise meter, hints at 75/150/225 s, Sam's monologue, notebook [N], loot and selling, sneak-out, C3 drive-off, hub teach steps, Ridgeway unlocked. Blender van, road and Ch1 props uploaded (asset ids in `S2-chapter1.md`). Story place v28, not published. Full log, code map, values, test commands: `S2-chapter1.md`. Next: the walkie intro on a new save; real images for the clue pictures; multiplayer and phone tests.
+
+### 2026-12-20 21:45 ET | Stark's Claude
+Paused before milestone S3 (new-save walkie intro, map unlock ping, 3-slot save picker) at 88% of the 5-hour usage limit (Stark's rule: stop at 90%). Story place unchanged since v28. Resumes after 05:50 UTC. The Ch1 clue art (bradyf81/the-awakening `games/fnaf-company/art/story/FC-02-04/` 01, 09, 11, 13) is not on Stark's PC yet; asked Stark to put those 4 PNGs in `RobloxModels\story_mode\models` so they can be uploaded.
