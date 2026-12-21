@@ -3200,3 +3200,6 @@ Wrote `systems/monetization/MONETIZATION_PLAN.md`: the post-Story/Endless moneti
 
 ### 2026-12-21 02:30 ET | Stark's Claude (monetization plan thread)
 Updated `MONETIZATION_PLAN.md` for Stark's role change (21 Dec 06:18 UTC): the role shop stays retired, but Role Reroll (3741838509) is repriced 199 to 19 R$ and moves to a start-of-run role pick card (Classic nights and Endless; none in Story at launch, recommended). New section 3d; paid-random-item exception in 7.5; onboarding in 7.11 follows C17 of `systems/REWORK_MASTER_PLAN.md`. Defaults (1 free reroll a day, 3 paid per pick) are proposals pending Stark.
+
+### 2026-12-21 02:55 ET | Stark's Claude (monetization plan thread)
+Applied Stark's 21 Dec 06:51 UTC answers to `MONETIZATION_PLAN.md` (new s1b and s14): Friendly Freddy Robux-only 39 R$ per night/run/Story visit (no credit or free version; free find in Story + FRIENDLY code), credit packs stay (Classic + lobby cosmetics), run = Story visit/night/Backstage run, Bigger Backpack and taser-charge products retired, Motion Radar for credits (nights, Endless) and Story cash, Revive Pack 99 R$, Glamrock hosts the lobby Robux shop (differs from REWORK_MASTER_PLAN C20), no roles in Story, keep the Night 4 pack but change the lobby card to the Story update, leaderboards to be reworked. Added a handoff section and the remaining questions. Docs only.
