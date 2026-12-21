@@ -7,7 +7,7 @@ Find your task, open only the listed files and sections. Check [`OPEN-QUESTIONS.
 | I am building... | Read | Also |
 |---|---|---|
 | **Anything (start here for build order)** | `STEP-BY-STEP.md` (standard loop + your task id) | `06-build-order.md` |
-| **Placing or changing anything in a map (required check)** | `../../../tools/map-qa/README.md` (run MapAudit, fix to clean) | `../tools/map-qa/README.md` (FNAF notes) |
+| **Placing or changing anything in a map (required check)** | `../systems/map_qa/README.md` (run MapAudit, fix to clean) | `../CLAIMS.md` |
 | **The lobby or mode select** | `01-modes-and-lobby.md` s1, s2 | `05-technical.md` s1 (places), s3 (teleports) |
 | **Shared rewards across modes** (CR, rank XP, cosmetics, badges) | `01-modes-and-lobby.md` s3 | `04-systems/03-economy.md` s5 |
 | **Any money or Robux item** (which currency, where it works, what each pass does in each mode) | `04-systems/04-currencies-and-robux.md` | `04-systems/03-economy.md` (Story cash) |
