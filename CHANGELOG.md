@@ -3263,3 +3263,8 @@ Correction: the entry above headed 23:00 ET was written at about 17:52 ET (the c
 
 ## 2026-12-21 18:06 ET | Brady's Claude (cutscene and design thread)
 Story place, saved, NOT published. Checked on screen: the walkie intro to its end card, the Chapter 2 door balloons, the tape recorder clue. Fixed: the drive cutscene dashboard offered [E] MAP (`CutscenePlayer` stages.C1 now shows EN ROUTE for the drive).
+## 2026-12-21 18:00 ET | Brady's Claude (lobby thread) | Story update lobby (saved, NOT published, switched off)
+Asked by Brady. Lobby place only. Four Story trucks with save-case hosting, boarded elevators A and F, Backstage barricade, PLAY board and PLAY.EXE, new SHOP.EXE (also opened by Glamrock Freddy), MISSING.EXE, Story update pop-up, new record boards, first-time trail. Switch `ReplicatedStorage.LobbyRework.Enabled` = false. Small edits to `QueueService` and `HallOfFameService` (no effect while off; backup `ServerStorage.Backup_u138_LobbyRework`). Full detail, decisions, untested list and launch checklist: `systems/lobby_rework/README.md`.
+
+## 2026-12-21 19:00 ET | Brady's Claude (lobby thread) | Lobby layout from Brady's sketch (saved, NOT published, switched off)
+Wider lot with angled wings: Story trucks on the right, a matching barricaded COMING SOON plot on the left (replaces the Backstage wall; no name shown, only teasers), Glamrock and Outfitters on the bottom arc. `FallSafety` now reads `LobbyHalfWidth` so the wings are playable. Backup `ServerStorage.Backup_u139_LobbyLayout`. Details: `systems/lobby_rework/README.md`.

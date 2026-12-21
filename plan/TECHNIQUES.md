@@ -39,3 +39,9 @@
 - Give each clue its own stand (desk, crate) so placement never depends on the map's furniture.
 - Upload a whole prop set as one GLB (objects spaced apart) and split it by name: one upload, one moderation wait.
   Imported as-is, a Blender prop's front (-Y) faces Roblox -Z and Blender +X lands at Roblox -X.
+
+## Lobby and shop UI (21 Dec 2026, lobby thread)
+- One clear hero offer; featuring everything features nothing. Show prices and "SOON"/"OWNED" on the button itself.
+- Phone first: buttons at least 44 px, one window scaled to the viewport, icon plus 1-3 words, mode icons on each item.
+- Horror lobby mood comes mostly from lighting: dark base, warm pools where players should walk, one unexplained light (a gap under a sealed door) for curiosity.
+- Play tests matter: a new client script can pass in Edit and fail at runtime (a ScreenGui has no ZIndex).
