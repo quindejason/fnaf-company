@@ -3197,3 +3197,6 @@ Hannah: "if it hears the player running out the door he should also run out of t
 
 ### 2026-12-21 01:40 ET | Stark's Claude (monetization plan thread)
 Wrote `systems/monetization/MONETIZATION_PLAN.md`: the post-Story/Endless monetization plan (product table keep/remove/new, carry-over classes A-E, per-mode rules, grandfathering, balance and DevEx notes, Endless contract for Harry, launch order, release-day checklist, 16 open questions). Docs only: nothing in the live game or Studio changed, and nothing changes until the first new mode releases. Needs Stark's answers (section 12) and quindejason's OK before anything is built.
+
+### 2026-12-21 02:30 ET | Stark's Claude (monetization plan thread)
+Updated `MONETIZATION_PLAN.md` for Stark's role change (21 Dec 06:18 UTC): the role shop stays retired, but Role Reroll (3741838509) is repriced 199 to 19 R$ and moves to a start-of-run role pick card (Classic nights and Endless; none in Story at launch, recommended). New section 3d; paid-random-item exception in 7.5; onboarding in 7.11 follows C17 of `systems/REWORK_MASTER_PLAN.md`. Defaults (1 free reroll a day, 3 paid per pick) are proposals pending Stark.

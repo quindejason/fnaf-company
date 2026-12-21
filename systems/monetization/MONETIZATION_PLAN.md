@@ -8,7 +8,7 @@ Today the game sells about 20 passes and 25 developer products, and a lot of the
 ## 1. Stark's decisions (the base, not re-litigated)
 1. **Timing:** every change below happens only on the release day of the first new mode (Story or Endless/Backstage, whichever ships first) together with the lobby rework. Until then the game stays exactly as it is.
 2. **Keep, in every mode:** all cosmetics (Freddle Buddy, flashlight colour and skins, VIP, etc.), revive (normal), revive as animatronic, Jumpscare Teammates, Jumpscare Lobby.
-3. **Remove from sale and from every shop:** every other pass and developer product, the whole animatronic shop (GLAMROCK.EXE), Infinite Taser, Temu Flashlight, the role selection shop. People who already own them keep them working in **Classic only**.
+3. **Remove from sale and from every shop:** every other pass and developer product, the whole animatronic shop (GLAMROCK.EXE), Infinite Taser, Temu Flashlight, the role selection shop (**updated 21 Dec 06:18 UTC by Stark: roles come back as a start-of-run pick card with a 19 R$ reroll, section 3d**). People who already own them keep them working in **Classic only**.
 4. **New model:**
    - Cupcake: a one-use item for credits, or a whole-night / whole-run version for about **15 R$**.
    - Friendly Animatronic (Glamrock Freddy): a placeable item that lasts a whole night / whole run for about **39 R$**.
@@ -57,7 +57,8 @@ Prices are today's prices unless stated. "All modes" means Classic, Story and En
 | Permanent Glamrock Freddy | 199 | Replaced by run Friendly Freddy | One free set-down per Classic night |
 | Friendly Animatronic (product) | 59 | Replaced by run item (39) | Saved figures still usable (see section 4) |
 | Glamrock shop / GLAMROCK.EXE | n/a | Stark: whole animatronic shop removed | n/a |
-| Role Reroll + the role shop (STAFFING) | 199 | Stark: remove role selection. Roles were text-only perks anyway | Owned roles stay cosmetic name-tag colours (RECOMMENDED) |
+| Role shop (STAFFING, roles bought with credits) | n/a | Stark: no role shop; roles are picked at the start of each run instead (section 3d) | Players who bought a role with CR get the CR refunded on launch day and keep the role as a title (see `systems/REWORK_MASTER_PLAN.md` s4b, Q32) |
+| Role Reroll (3741838509, was 199) | **now 19** | **Not retired.** Repriced and moved to the start-of-run role pick card (section 3d) | n/a |
 | Credit packs (Pocket Change / Paycheck / Overtime) | 29 / 99 / 299 | **OPEN Q1, the biggest money question** | see Q1 |
 | Skip Next / Skip All Rewards | 25 / 99 | Timer skips are unpopular on Roblox and Stark said all others go | Nothing to keep (consumed) |
 | +1 / +3 Taser Charge | 15 / 35 | Consumable power; **OPEN Q5** whether to fold into the in-run terminal | Banked charges: one use each (section 4) |
@@ -78,6 +79,16 @@ Prices are today's prices unless stated. "All modes" means Classic, Story and En
 | Mode "Supporter Packs", van and Story cosmetics | 99-249 | pass | Lobby shop | Section 6. |
 
 **Result:** the shop goes from about 45 listings to about 25 (12 cosmetics, 5 revive tiers, 2 prank items, 3-4 run items, plus the tip jar), with a clear reason for each.
+
+### 3d. Roles: a start-of-run pick card (Stark, 21 Dec 2026, 06:18 UTC; replaces "role selection removed")
+Stark's words: instead of a role shop, a card pops up when a night starts, each player gets their own random 3 roles and picks one; you can reroll your 3 for about 19 R$; the same at the start of every Endless run. The full design, with defaults, is `systems/REWORK_MASTER_PLAN.md` s4b (PR 8, written by another thread). Money side, in this plan's terms:
+- **Product:** the existing Role Reroll developer product (3741838509) repriced **199 to 19 R$**, sold only on the pick card, not in the lobby. Universe-wide, so one product serves every mode.
+- **Defaults (proposals, wait for Stark's answer to Q18 there):** 1 free reroll per player per day, then 19 R$, at most 3 paid rerolls per pick; a reroll bought as the window closes becomes a banked reroll for the next pick (receipts never lost); the first-ever night skips the card (Guard).
+- **Per mode:** Classic nights: yes. Endless/Backstage: yes (pick once at run start; Harry writes the per-mode perk table). **Story: no pick at launch (recommended, Q31 there),** because a visit starts with a cutscene and Story's save-wide upgrades already do what roles do.
+- **Class:** the reroll is a class B item (used once, works in any mode that has the card). Roles themselves are not owned any more.
+- **Rules (see 7.5):** odds view with exact percentages, `PolicyService` restriction check, sidegrade roles only, no first-session prompt, no prompt after the 20 s window.
+- **Money:** 19 R$ = about 13 earned R$ per reroll, roughly $0.05-0.07; it is a volume item, every night start is a chance to buy, like the cupcake.
+- **Risk:** it is a paid gamble. Cap paid rerolls per pick, keep roles balanced, and never let a role skip an objective.
 
 ## 4. Carry-over rules (answers Stark's "not sure how it should work")
 Every item belongs to exactly one class. The class decides everything.
@@ -101,6 +112,7 @@ Every item belongs to exactly one class. The class decides everything.
 - **After:** cosmetics and prank items as in 3a; revives on the death screen and terminal; the van terminal's red Robux section shows only: Run Kit, Cupcake (run), Friendly Freddy (run), Double Pay (if kept), Jumpscare Teammates, Second Shift, Team Revive. Credit section: one-use cupcake, one-use Friendly Freddy, in-run credit items.
 - Legacy owners (class D/E) see their old items work as before; a small "OWNED" tag in the terminal.
 - Night 4 pack and Night 4 cosmetics stay in the lobby shop.
+- **Role pick card at the start of every night** (3 random roles, 19 R$ reroll, free daily reroll; section 3d). Not on the first-ever night.
 
 ### Story "Missing"
 - **Free to play, free to enter.** Story is the acquisition and retention engine; do not paywall chapters (it splits crews).
@@ -109,10 +121,12 @@ Every item belongs to exactly one class. The class decides everything.
 - **Run = one location visit** (drive out to drive off). OPEN Q3: confirm versus "per chapter".
 - **Turret and other upgrades:** bought with Story cash or earned in-run; not Robux.
 - Banked tickets (class E) usable here once each.
+- **No role pick card at launch** (recommended; section 3d).
 
 ### Endless / Backstage (Harry designs; documented now, built later)
 - **Run = one Endless run.** Same terminal Robux section if his mode has the van; otherwise his equivalent.
 - Run items and the turret upgrade plug in as section 8 describes.
+- **Role pick card at run start,** same 3-role draw and 19 R$ reroll product, rerolls only before wave 1 (section 3d); Harry writes the Backstage perks.
 - **Leaderboards:** a paid helper changes the score. RECOMMENDED: runs that used a Robux run item are tagged "assisted" and are left off the ranked Endless board, or get their own board. This is cheap to do and avoids the "pay to top the leaderboard" complaint. (Today `EndlessBest_N1`/`N2` are Classic Endless boards.)
 - Revive caps the same as Story, plus a hard cap on revives per run so a run cannot be bought indefinitely.
 
@@ -134,13 +148,13 @@ Removing power removes the easy sales, so the plan relies on these, in this orde
 2. **Pay-to-win line.** Cupcake and Friendly Freddy are helpers, not auto-wins: capped to one Friendly Freddy per server (already true), one cupcake trip at a time (cooldown), and neither affects the objective (scrap quota). Every Robux helper has a credits path. No Robux item may skip objectives, give invulnerability, or give more than the free tier by more than a modest margin (research: about 20-30% boosts, not auto-win; free players earn everything).
 3. **Revive caps** (RECOMMENDED, tune in the first month): self revive 2 per player per run, Team Revive 1 per run, revive as Golden Freddy as today. Never sell unlimited revives.
 4. **Do not stack pressure.** The REVIVE? splash with a 5 s drain bar is a real mechanic (the window really closes), which is allowed, but keep copy neutral ("Revive?"), no countdown on any shop, no "BUY BEFORE IT'S GONE", no purchase pop-up during a chase, no pop-up stacking, and no Robux prompt in a first session or on a first death. Roblox's guidance asks for this for minors.
-5. **No paid random items.** The game has none (Freddle Treat is fixed, Scaredex is free). Keep it that way: paid random items need published odds and a `PolicyService` region check.
+5. **Paid random items: one exception, the role reroll.** Everything else we sell is fixed (Freddle Treat is fixed, Scaredex is free); keep it that way. A paid reroll of 3 random roles counts as a paid random item under Roblox's policy, so it needs (a) an **Odds** view before purchase listing all 11 roles with exact percentages for that draw (summing to 100%), and (b) a `PolicyService:GetPolicyInfoForPlayerAsync()` check: where `ArePaidRandomItemsRestricted` is true, hide the paid reroll and keep the free daily one. Roles must be sidegrades (rarity changes look and how unusual the perk is, not strength), otherwise paying to reroll toward a stronger role is pay-to-win. See section 3d.
 6. **DevEx 18+ rate.** Only passes, developer products, subscriptions and private servers count, all the Story and Endless places must stay **R15 Only**, and player characters must stay R15 or a qualifying custom character 100% of the time. Roblox keeps checking in the background. Nothing in this plan adds an avatar change. (Source in section 9, and `GAME_GUIDE.md` "Avatar rule".)
 7. **Robux that cannot be undone.** A purchased run item is consumed when the run ends; say so on the buy button; refunds only through Roblox's normal process. Do not charge for a run item if the run cannot start (guard: only prompt while `RoundState` is playing and the player is alive or in the van).
 8. **Old receipts keep arriving.** Retired developer products must keep their `ProcessReceipt` handler for at least 60 days after retirement. Roblox re-delivers an unprocessed receipt until it is granted, and a player may have bought just before the cut. Do not delete GRANT branches (`NightProducts`, lobby `ShopService`).
 9. **Retired passes must keep doing what their text says.** Their descriptions say things like "Nights 1-3" or "in the night". Rewrite each description to say "Classic nights only, no longer on sale" the week before release day, and never delete the pass (that would lose the owners).
 10. **Purchases only in-experience.** One third-party guide says that, since 29 May 2026, passes and products can only be sold inside the experience that uses them. The Story place is in the same universe (10775635031), so this is fine; **verify against Roblox's own docs before relying on it** (OPEN Q16).
-11. **Role removal breaks onboarding.** The new-player guide (`LobbyGuide`) leads to STAFFING while `FreeRole` is true and gives a +250 CR onboarding bonus there. Removing the role shop means the guide, the bonus and `StoreOwned_v1.freeRole` need a replacement (RECOMMENDED: give the 250 CR after the first completed night). This belongs in the lobby rework.
+11. **Role shop removal breaks onboarding: settled.** The new-player guide (`LobbyGuide`) used to lead to STAFFING and give +250 CR there. Decision C17 in `systems/REWORK_MASTER_PLAN.md`: the first-ever night is Guard with no pick, `LobbyGuide` leads to the Night 1 elevator, and the +250 CR "First paycheck" comes after the first completed night. `StoreOwned_v1.freeRole` is retired.
 12. **Codes that point at removed items:** `FRIENDLY` (one figure) and `GLAMROCK` (one cupcake) and the VIP free cupcake. Remap them to run tickets (class E) or credits.
 13. **Dev tools.** F2 `DevPanel` and `syncStudio` give dev accounts every pass. Keep that working for testing the removed passes (they still exist as legacy ids in `Monetization.LegacyPasses`, a pattern already used for the retired beam passes).
 
@@ -162,11 +176,11 @@ What I read (links at the end). **Third-party pages are marked; where they were 
 - **Subscriptions:** Robux subscription from 49 R$ a month, auto-renewing, benefits must run the whole term and cannot be revoked, no mutually exclusive tiers, Robux subscriptions pay 70%. Applied: one optional subscription in phase 3.
 - **Doors** (Doors wiki, fandom, partial): Doors sells Knob packs and a 99 R$ Boost that multiplies the earn rate (it does not touch survival); the wiki does not say whether Doors sells revives directly for Robux (it only mentions a Revive per UGC item), so I treat revive sales as my own recommendation, not a Doors fact. Pressure and Piggy: I could not get reliable store data, so I only rely on the pattern: **co-op horror sells cosmetics, packs, currency and boosts, plus a small number of revives**, and the strongest criticism players make is anything that lets a buyer skip the scare. Applied: sections 5-7.
 - **Third-party guides** (generalistprogrammer.com, pragma.vision; both partly promotional, numbers unsourced): passes for permanent perks and products for repeatables; "would the player pay for it again? then it is a product"; bundles with a small bonus; keep power boosts moderate and let free players earn everything; no prompts for brand-new players (first session / day 1) and a first prompt after real engagement; Premium Payouts are a meaningful share for retention-heavy games; do not sell loot boxes to kids. Applied: the Run Kit, caps, no first-session prompts, credits paths.
-- **Comparison with Stark's ask:** his model is already close to what the better horror games do (cosmetics + helpers per run + revives + no random items). The gaps I filled: credits/Robux price mismatch, banked consumables, leaderboard fairness, the role-shop onboarding dependency, receipts for retired products, a revenue path that is not power (van cosmetics, supporter packs, Double Pay, later private servers/subscription), and the question of what happens to the legacy owners.
+- **Comparison with Stark's ask:** his model is already close to what the better horror games do (cosmetics + helpers per run + revives + run helpers + revives; Stark's 21 Dec role-pick reroll is the one paid random item, with odds shown). The gaps I filled: credits/Robux price mismatch, banked consumables, leaderboard fairness, the role-shop onboarding dependency, receipts for retired products, a revenue path that is not power (van cosmetics, supporter packs, Double Pay, later private servers/subscription), and the question of what happens to the legacy owners.
 
 ## 10. Recommended launch order
 **Phase 0, now to release day (no live change):** this plan; decide the OPEN questions; build behind a flag; prepare the Creator Dashboard text and icons; create the new products (off sale) and test purchases in Studio; Dev menu can grant everything.
-**Phase 1, release day of the first new mode (needs quindejason's OK to publish):** flip the flag; new run items live in the van terminals of Classic and the new mode; retire the old passes/products (`isForSale=false`, descriptions rewritten, not deleted); GLAMROCK.EXE, STAFFING, Role Reroll, Skip timers and credit packs (per Q1) leave the lobby; cosmetics and revives unchanged. Launch the mode's **Supporter Pack** the same day.
+**Phase 1, release day of the first new mode (needs quindejason's OK to publish):** flip the flag; new run items live in the van terminals of Classic and the new mode; retire the old passes/products (`isForSale=false`, descriptions rewritten, not deleted); GLAMROCK.EXE, STAFFING, Skip timers and credit packs (per Q1) leave the lobby; cosmetics and revives unchanged. Launch the mode's **Supporter Pack** the same day.
 **Phase 2, weeks 2-6:** van and Story cosmetics, per-chapter torch skins, Double Pay, the first honest seasonal item; look at the first month of data (conversion, revives per run, credit spending) and tune the caps and credit prices.
 **Phase 3, weeks 6-12:** paid private servers for crews, one optional subscription, Endless run items and the Endless supporter pack once Harry's mode exists.
 
@@ -174,7 +188,7 @@ What I read (links at the end). **Third-party pages are marked; where they were 
 1. **T-14 days:** quindejason OKs the plan and prices; Stark answers section 12; confirm no new passes are created until then.
 2. **T-7 days:** rewrite descriptions on the retired passes and products ("Classic nights only; no longer on sale"); create the new products with icons (use the Open Cloud pattern in `systems/shop_u135/README.md`; icons upload through the dashboard); managed pricing on or off as for the other products.
 3. **T-3 days:** in Studio, add `Monetization.mode` guard and legacy-key check (`M.LegacyPasses` pattern); the `RunItems` table; terminal Robux section; the banked-ticket conversion (class E); Dev menu grants for testing; two-player and phone test of buying in the van; a test that the entitlement ends with the run; test with Studio purchase prompts; MapAudit not needed (no map change).
-4. **Release day:** publish in order: Story/Endless place first, then Lobby (with the rework), then Nights; flip `STORY_OPEN` or the mode flag; set `isForSale=false` on retired passes/products via Open Cloud and re-read each to confirm; remove GLAMROCK.EXE, STAFFING, reroll, skip timers, packs from the lobby shop; remap codes; put the Supporter Pack in the shop.
+4. **Release day:** publish in order: Story/Endless place first, then Lobby (with the rework), then Nights; flip `STORY_OPEN` or the mode flag; set `isForSale=false` on retired passes/products via Open Cloud and re-read each to confirm; remove GLAMROCK.EXE, STAFFING, skip timers, packs from the lobby shop (Role Reroll stays, repriced to 19 R$ on the pick card, odds view and `PolicyService` check in place first); remap codes; put the Supporter Pack in the shop.
 5. **Keep for 60+ days:** the `ProcessReceipt` handlers for retired products; the legacy ownership checks (forever, for Classic).
 6. **After:** watch revives per run, conversion of the Run Kit, credit balances and refund/complaint messages for a week; roll back by flipping the flag (retired items can be put back on sale from the dashboard, since nothing is deleted).
 7. **Docs the same day:** `STATE.md` store tables, `CHANGELOG.md`, this file's status line, the `Monetization.lua` mirror.
@@ -199,7 +213,7 @@ What I read (links at the end). **Third-party pages are marked; where they were 
 
 ### What you might be forgetting (my list)
 - Leaderboards and "assisted" runs (Q7).
-- The role shop's onboarding link and the +250 CR (section 7.11).
+- The role pick card needs real role perks: today they are text only and no night applies them, so a perk pass in Nights 1-4 must be built before launch (a Classic gameplay change; claim it and get quindejason's OK).
 - Receipts for retired developer products (7.8) and old descriptions (7.9).
 - Codes and the VIP perk that give removed items (7.12).
 - The Skip rewards products and REWARDS.EXE wording (retire with the shop).
