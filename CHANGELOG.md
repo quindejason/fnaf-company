@@ -3242,3 +3242,9 @@ Stark (07:09 UTC): VIP stays 199 R$; the three single uniforms come off sale on 
 - **Story Chapter 2 (Ridgeway, Night 2 map)** playable solo with Toy Bonnie and Balloon Boy (Story v54, not published). `systems/story_mode/S5-chapter2.md`.
 - Not tested: 2+ players, phone, gamepad, sound. Not built: Foxy, Chapter 2 cutscenes. Nothing published; live Night 2 place opened read-only, never saved.
 - New `plan/TECHNIQUES.md` (animation and modeling techniques, pipeline pitfalls); 2 lessons added to `roblox/lessons.md`.
+
+## 2026-12-21 13:30 ET | Brady's Claude (Story Mode thread)
+- **Story Chapter 3 "Fazbear's Fright" built** (Night 3 map, district `fairground`): Springtrap, three clues (reel-to-reel, the scripted walkie voice, Toby's cap), walkie-call sneak-out, six hide spots, crouch vents, loot and basement, ten new props. Solo Studio tests pass; **not checked visually** (Studio window was minimized).
+- **Chapter 2:** added Foxy as a third threat for every crew size, and checkpoints.
+- **People are Roblox avatars:** the Lobby company-intro boss is now a classic avatar (Kessler mesh replaced in the place; `ROLLOUT.md` asset ids are stale); Story cast shown as avatar portraits. CompanyIntro is still disabled and not published.
+- Saved in Studio, nothing published. Full notes: `systems/story_mode/S6-chapter3.md`.
