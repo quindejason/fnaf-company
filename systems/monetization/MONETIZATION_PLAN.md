@@ -38,7 +38,7 @@ Stark typed these on another account ("I am brady on harrys account rn"); the co
 3. **Taser charges are sold in every mode, as ammo.** The taser does not recharge by itself: in Classic and Story it works only if it holds charges; between Story runs it does not refill. **Every Classic run starts with one free charge.** Charges are bought in the run with the mode's money (credits in Classic, Story cash $40 in Story, per the master plan), not with Robux. **Endless may have no taser at all** (it may be a guns mode); Harry decides. OPEN: should a Robux charge pack stay? Stark said "selling charges in every mode" without naming the currency.
 4. **Mode of the Week: cancelled.** Do not build it.
 5. **Weekly wardrobe: yes.** A rotating credit-priced rack. **Credit cosmetics must never overlap Robux cosmetics (not the same items, not re-skins of them) and must be noticeably lesser** (plainer, no glow/animation, fewer colour options). Daily streak: fine as it is. Lone players get the solo-friendly treatment he liked.
-6. **Act 1 Supporter Pack 99 R$ and Complete Uniform Set 99 R$** (the master plan had 249 each). **VIP must be a lot better than both** and is the best bundle. Stark wrote "VIP ... since it's 249", but VIP costs 199 today (the Night 4 and the old Act 1 packs were 249): see question H in section 14. Ladder to build: Uniform Set 99 = Act 1 Pack 99 < Night 4 Pack (249, kept) < VIP (best, strictly more than the others).
+6. **Act 1 Supporter Pack 99 R$ and Complete Uniform Set 99 R$** (the master plan had 249 each). **VIP must be a lot better than both** and is the best bundle. Stark wrote "VIP ... since it's 249", but VIP costs 199 today (the Night 4 and the old Act 1 packs were 249): answered in section 14: VIP stays 199. Ladder to build: Uniform Set 99 = Act 1 Pack 99 < Night 4 Pack (249, kept) < VIP (best, strictly more than the others).
 7. **Season pass and paid side stories: later,** talk again then. Phase 3 only, no design now.
 8. **Whole-game scan before launch:** the checklist is section 11b.
 
@@ -63,7 +63,7 @@ Prices are today's prices unless stated. "All modes" means Classic, Story and En
 | Xmas Tree skin | 49 | pass | Lobby shop | Cosmetic. |
 | Night 4 Supporter Pack | 249 | pass | Lobby shop (FEATURED) | Cosmetic bundle (Buddy, Plush, pack-only lantern skin, title, 500 CR). The template for a per-mode "Supporter Pack" (section 6). |
 | Freddle Treat | 10 | product | Lobby shop | Cosmetic gag. Cheapest entry purchase we have, keep it. |
-| Night Guard / Technician / Manager Uniform | 99 each | pass | OUTFITTERS | Cosmetic. |
+| Night Guard / Technician / Manager Uniform | 99 each | pass | **Off sale on launch day (Stark 21 Dec 07:09 UTC)**; owners keep them (cosmetic, all modes) | Replaced by the 99 R$ Complete Uniform Set. |
 | Ghost Sheet, Malfunction Emote | 79 / 49 | pass | OUTFITTERS | Cosmetic. |
 | Second Shift (self revive) | 25 | product | Death screen (REVIVE.EXE) + terminal | Revive normal. Capped, see section 7. |
 | Team Revive (and the 2-down 40 / 3-down 55 tiers) | 75 / 40 / 55 | product | Death screen + terminal | **OPEN Q6:** Stark kept "revive normal" and "revive as animatronic". RECOMMENDED: Team Revive counts as revive normal and stays, once per run. |
@@ -282,9 +282,9 @@ Before release day, whoever implements this walks every item below and updates i
 - D. **Revive caps in Story and Endless:** master plan says 3 paid revives per player per run; I earlier recommended 2 self + 1 Team Revive. Which?
 - E. **"Assisted" runs off the ranked board** (Q7) and what the reworked leaderboards should show (needs an audit of the five boards).
 - F. **Owners' thank-you** (Q8), **VIP's free cupcake** (Q9), **Taser Turret in Classic for new players** (Q10), **private servers / subscription** later (Q14), **the 29 May 2026 "sold only inside the experience" rule** (Q16).
-- H. **VIP's price:** Stark wrote "VIP ... since it's 249", but VIP is 199 today and the Night 4 pack is 249. Reprice VIP to 249, or keep 199 and just make sure it is clearly the best value?
-- I. **Robux taser charge pack:** the master plan thread's default is no Robux charge products (retired) and a charge costs 150 CR in Classic and $40 in Story cash. Confirm, and confirm the prices.
-- J. **Single uniforms (3 x 99 R$):** with a 99 R$ Complete Uniform Set, do the single uniforms come off sale (master plan open question)?
+- H. ~~VIP's price~~ **Answered (Stark 21 Dec 07:09 UTC): VIP stays 199 R$**, and must be clearly the best bundle.
+- I. ~~Robux taser charge pack~~ **Answered:** no Robux charge pack. A charge costs 150 CR in Classic and $40 Story cash in Story, max 5 held; each Classic night starts with 1 free charge and a new Story save starts with 1.
+- J. ~~Single uniforms~~ **Answered:** the three single uniforms (99 R$ each) go off sale on launch day; owners keep them; the 99 R$ Complete Uniform Set is the only way to buy them.
 - G. **Story rollout cadence** (two chapters first, then a chapter every couple of days) is the Story thread's call; monetization stays on the first release day.
 
 ## 15. Sources

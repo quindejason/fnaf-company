@@ -3209,3 +3209,6 @@ Synced `MONETIZATION_PLAN.md` with the master plan thread's reading of Stark's a
 
 ### 2026-12-21 03:20 ET | Stark's Claude (monetization plan thread)
 Applied Stark's 07:04 UTC answers to `MONETIZATION_PLAN.md` (new s1c, s11b): Run Kit yes; everything owned today (retired passes, banked items) works in Classic only; taser charges sold in every mode as ammo (no auto-recharge, 1 free charge per Classic run, bought with credits / Story cash); Mode of the Week cancelled; weekly wardrobe with credit cosmetics that never overlap and are lesser than Robux ones; Act 1 Supporter Pack and Uniform Set 99 R$ with VIP clearly best; season pass and paid side stories later; whole-game scan checklist. Open: VIP price (199 vs 249), a Robux charge pack. Docs only.
+
+### 2026-12-21 03:35 ET | Stark's Claude (monetization plan thread)
+Stark (07:09 UTC): VIP stays 199 R$; the three single uniforms come off sale on launch day (Complete Uniform Set 99 R$ is the only way to buy them, owners keep theirs); taser charge prices confirmed (150 CR Classic, $40 Story cash, no Robux pack). Updated `MONETIZATION_PLAN.md`. Docs only.
