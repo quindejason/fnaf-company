@@ -82,3 +82,4 @@ Stark likes the hub's opening camera, the interior layout and the passing scener
 6. Lights a bit dimmer.
 7. Map placement: random objects block doors but can be walked through (likely Night 1's closed door meshes, which the live `DoorCut` script removes at runtime; the copy has no scripts). Clean them up.
 8. Tape recorder in the office floats; check the whole chapter for floating or misplaced props.
+9. **Stark (00:07 ET):** the wall drawing looked like primitive shapes. Use Stark's generated art sheet (bradyf81/the-awakening `games/fnaf-company/art/story/FC-02-04/`, private) as real image textures: 01 for Toby's drawing, 09 sticky note, 11 cassette, 13 photo. Keep those files private (don't commit them to this public repo); get them onto Stark's PC through Stark's signed-in browser and upload from `RobloxModels\story_mode\models`.
