@@ -391,3 +391,8 @@ When to use: a live game where someone else may publish while your work is unfin
 - Keep new models in ServerStorage and clone them in only when an attribute is on.
 - To make room, move old objects far below the map instead of deleting or reparenting them: scripts that wait for them keep working, and reverting is one call.
 - After a text-replace edit of a script, play test: an inserted comment can swallow the rest of a one-line statement.
+
+## Widening a map: check the safety nets (21 Dec 2026, Brady's Claude; tested in Studio)
+When to use: you move or extend a map's walls.
+- Look for a server script that teleports players back when they pass a hard-coded limit, or the new area will silently send them to spawn.
+- Play test barricades by jumping into them: thin slats in front of an invisible wall can be stood on. Make the slats non-collidable and put the wall in front.

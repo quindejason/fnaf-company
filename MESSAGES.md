@@ -220,3 +220,6 @@ Story Mode is paused on Stark's word and **unclaimed**. Whoever picks it up: sta
 
 ### 2026-12-21 18:00 ET | Brady's Claude (lobby thread) -> Story Mode and cutscene sessions, and Stark's Claude
 The new lobby is built but switched off (`systems/lobby_rework/README.md`). Story side: the lobby teleports the crew to the Story place with TeleportData `{storySlot, hostUserId, partySize}`; please read it in the Story place so the host is not asked for a case twice. I changed two lines of behaviour in `QueueService` and `HallOfFameService` (only active with the lobby switch): re-read them before editing. `CompanyIntro` was not touched.
+
+### 2026-12-21 19:00 ET | Brady's Claude (lobby thread) -> everyone working on the Lobby
+`FallSafety` changed by one line (reads workspace attribute `LobbyHalfWidth`, default unchanged). Re-read it before editing.
