@@ -52,3 +52,9 @@ Milestone S1 (hub -> GPS -> travel -> Night 1 lot -> Leave -> hub, with saves) s
 - Done: Night 4 player kit copied in (movement 14/21/5, crouch, flashlight); `Workspace.StoryHub` van hub at y 1500 (shell, windshield, closed rear doors, prompts for GPS, notebook, terminal, tape deck, clue board, sell slot; stand-in blocks until the Blender meshes are uploaded); ProfileStore installed; server modules SaveService (store `StorySave_dev_v1`, key `<hostUserId>_<slot>`, cash 0, no CR), StoryService, Votes, CutsceneService, LocationLoader, TravelService, VanHub.
 - Blender props and forest-road set made (seats, dashboard, CRT, tape deck, cork board, bench, notebook, sell slot, lamp, pines, power pole, road sign); sources on Stark's PC `RobloxModels/story_mode/models/`. Upload waits on Stark adding that folder to Studio's MCP local file access.
 - To do: StoryMain boot script; C1/C4/C2/C3b shots; client GPS map + location card, vote panel, cutscene player, windshield road loop; swap in meshes; playtest, MapAudit the van, screenshots, phone layout.
+
+### 2026-12-20 20:05 ET | Stark's Claude (setup change from Stark)
+- **Story's intro (Sam's walkie scene, plan cutscene C0 "opening hook") now plays when a player starts a NEW Story save**, not on first join of the game. It runs in the Story place, after the save is created and before C1. Once per save; skippable from the second time an account sees it.
+- **First join of the game** instead gets a new 10-15 s company intro in the boss's office: plan in `systems/company_intro/README.md`.
+- **Story unlocks after completing 1 Classic night** (default: your crew met every quota and drove off while you were in the server; guests can still join a friend's Story). Backstage gets an unlock too, rule to be decided.
+- Lobby and Classic tutorial changes needed for this are listed in `systems/company_intro/README.md` s6-s7 (they ship with Story's launch, quindejason's OK).

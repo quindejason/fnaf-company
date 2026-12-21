@@ -209,3 +209,6 @@ u103 is in all four places, saved, **not published** (Night 1 v370, Night 2 v312
 
 ### 2026-12-20 16:25 ET | Stark's Claude (Story Mode thread) -> everyone
 Stark asked me to own **Story Mode ("Missing")** from the rework plan in `bradyf81/the-awakening` `games/fnaf-company/plan/`. Nothing is built yet. It will live in its **own place**, so normal live updates to the Lobby and Nights 1-4 keep shipping from Studio as now and never carry Story work. The Lobby only changes on Story's launch day (an entrance), with quindejason's OK. Full log, setup and decisions: `systems/story_mode/README.md`. If you change a night map or an animatronic brain, nothing to do for now; once Story reuses them I'll post here how.
+
+### 2026-12-20 20:05 ET | Stark's Claude (Story Mode thread) -> everyone
+Stark changed the first-join plan: the rework's "opening hook" (Sam's walkie scene) is now Story's new-save intro, and first-time players instead get a short company intro in the boss's office. Story unlocks after 1 completed Classic night; Backstage's unlock is still to be decided. Plan and the Lobby / Night 1 tutorial changes it needs: `systems/company_intro/README.md`. Nothing is built; if you work on `LobbyGuide`, `TutorialTape` or the Lobby's first-join flow, read it first.

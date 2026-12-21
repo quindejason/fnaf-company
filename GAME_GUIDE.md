@@ -111,3 +111,9 @@ Goal: qualify for Roblox's U.S. 18+ DevEx rate (higher payout on Robux spent by 
 - Hand: others see it at your left hand. In first person it shows low-left while it's your held item (local attribute HeldItem). Hidden during CineCam, HideHeld, Hiding and WatchingTape.
 - Studio testing: workspace attribute DevCupcakeCharges = n gives test charges. Admin/owner passes (AdminPasses_v1) give the pass.
 - If you change hop timings in CupcakeAnimator, update hopTime in all three nights' CupcakeService.
+
+## Modes, unlocks and first join (Stark, 20 Dec 2026)
+- **Modes:** Classic ("Night Shift", Nights 1-4), **Story ("Missing")**, built in its own place 99397693698781 (`systems/story_mode/`), and Harry's **Backstage** (infinite backrooms, not started).
+- **First join:** a 10-15 s company intro in the boss's office (Mr. Kessler, Fazbear Asset Recovery) plays once per account, then the Lobby points to Night 1. Plan: `systems/company_intro/README.md`. Not built yet.
+- **Unlocks:** Classic nights are all open from the first join (u137). **Story unlocks after completing 1 Classic night.** Backstage will have an unlock too (rule to be decided).
+- **Story's own intro** (Sam's walkie scene) plays when a player starts a new Story save, not on first join.
