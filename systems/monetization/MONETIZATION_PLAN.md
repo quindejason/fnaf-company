@@ -283,7 +283,8 @@ Before release day, whoever implements this walks every item below and updates i
 - E. **"Assisted" runs off the ranked board** (Q7) and what the reworked leaderboards should show (needs an audit of the five boards).
 - F. **Owners' thank-you** (Q8), **VIP's free cupcake** (Q9), **Taser Turret in Classic for new players** (Q10), **private servers / subscription** later (Q14), **the 29 May 2026 "sold only inside the experience" rule** (Q16).
 - H. **VIP's price:** Stark wrote "VIP ... since it's 249", but VIP is 199 today and the Night 4 pack is 249. Reprice VIP to 249, or keep 199 and just make sure it is clearly the best value?
-- I. **Robux taser charge pack:** keep one (a small pack), or charges only for credits / Story cash?
+- I. **Robux taser charge pack:** the master plan thread's default is no Robux charge products (retired) and a charge costs 150 CR in Classic and $40 in Story cash. Confirm, and confirm the prices.
+- J. **Single uniforms (3 x 99 R$):** with a 99 R$ Complete Uniform Set, do the single uniforms come off sale (master plan open question)?
 - G. **Story rollout cadence** (two chapters first, then a chapter every couple of days) is the Story thread's call; monetization stays on the first release day.
 
 ## 15. Sources
