@@ -3,6 +3,7 @@
 Owner: Stark's Claude (asked by Stark, reesesbowls), from 20 Dec 2026. Every Claude working on Story Mode logs here: what was done, how it is built (script and object names, values, place versions), what is untested, backups. Newest log entry at the bottom.
 
 ## Where the design lives
+- **Whole-rework index and merged decisions (read first): `systems/REWORK_MASTER_PLAN.md`** (21 Dec 2026). It also settles naming (Story = "Missing", Harry's mode = "Backstage", never "Endless"), run definitions, revive caps and which Robux items work in Story.
 - The plan (story, chapters, systems, build order, open questions): `bradyf81/the-awakening`, `games/fnaf-company/plan/`. Start at its `INDEX-BY-TASK.md`, then `STEP-BY-STEP.md`; decisions in `OPEN-QUESTIONS.md` and `PROGRESS.md`.
 - This repo stays the source of truth for the live game (STATE, CLAIMS, script mirrors). Story script mirrors go in this folder.
 

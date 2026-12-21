@@ -340,6 +340,7 @@ A donation buys nothing, but its receipt still has to be granted in `ShopService
 - Assets (FNAF Company group): mesh parts 120050967668592, eye image 99265945849952, candle image 140296011385183, module package 94004309365624 (revision 3).
 
 ## Story Mode "Missing" (from 20 Dec 2026, Stark's Claude; in progress, nothing published)
+- **Whole rework (Story, new lobby, menus, company intro, unlocks, van terminal shop, monetization, carry-over): start at `systems/REWORK_MASTER_PLAN.md`** (21 Dec 2026, PR #8): one index, the agreed decision per topic, release order, gaps and the open questions for Stark. Until launch day of the first new mode the live game and shop stay as they are.
 - New **Story place 99397693698781** in the universe (not the start place, unreachable until a teleport is added). Team Create v2, not published. `StoryGate` kicks non-devs (group rank < 254) while `ReplicatedStorage.StoryFlags.STORY_OPEN` is false.
 - The live Lobby and Nights 1-4 are untouched; Story work never ships with live updates. The Lobby gets a Story entrance only on launch day, with quindejason's OK.
 - Maps are copied into the Story place, not shared. Story movement uses Night 4's 14 / 21 / 5.
