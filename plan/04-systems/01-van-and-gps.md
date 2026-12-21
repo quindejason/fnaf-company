@@ -1,5 +1,3 @@
-> **Moved from the private plan (21 Dec 2026).** Links to `03-story/`, `07-art...`, `08-lore...`, `09`-`10`, `12`-`18`, `OPEN-QUESTIONS.md` and `04-systems/03-04` point to files held back in the private repo `bradyf81/the-awakening` (`games/fnaf-company/plan/`) because this repo is public (story, art, prices). Brady can open them; story twists here are generalised.
-
 # The van hub and the GPS map
 
 > Proposal, 20 Dec 2026, from Brady's spec: arrive by van, play, return; the van closes, a drive-off cutscene, then first person inside the closed van with scenery out the front window; terminal, notebook and map inside; the map is a GPS grid of the town with location bubbles.

@@ -1,5 +1,3 @@
-> **Moved from the private plan (21 Dec 2026).** Links to `03-story/`, `07-art...`, `08-lore...`, `09`-`10`, `12`-`18`, `OPEN-QUESTIONS.md` and `04-systems/03-04` point to files held back in the private repo `bradyf81/the-awakening` (`games/fnaf-company/plan/`) because this repo is public (story, art, prices). Brady can open them; story twists here are generalised.
-
 # Keep updating the live game while the rework is built (live and dev workflow)
 
 > Brady, 20 Dec 2026: can we keep shipping updates to the live game (to hold player count) while the rework is built, without publishing unfinished lobby or Story work? **Yes.** This file is the recommended way, step by step. Written by Brady's Claude. **FNAF Company is Jason's game: every publish to the live game needs Jason's OK** (repo rule, `../../../CLAUDE.md` Rules).

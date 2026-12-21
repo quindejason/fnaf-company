@@ -1,5 +1,3 @@
-> **Moved from the private plan (21 Dec 2026).** Links to `03-story/`, `07-art...`, `08-lore...`, `09`-`10`, `12`-`18`, `OPEN-QUESTIONS.md` and `04-systems/03-04` point to files held back in the private repo `bradyf81/the-awakening` (`games/fnaf-company/plan/`) because this repo is public (story, art, prices). Brady can open them; story twists here are generalised.
-
 # Technical plan (Roblox)
 
 > Proposal, 20 Dec 2026. Check the live game before building: script names below are new and suggested; the existing scripts (AI, terminal, ledger, van) must be read in Studio first and reused.
@@ -63,8 +61,8 @@ All places R15 only (`../GAME_GUIDE.md` s5).
 | `ScalingService` | server | player-count multipliers (`04-systems/02-save-and-scaling.md` s5) |
 | `ChaseService` | server | the Ch6 Understudy path, hazards, bumps, retries |
 | `FinaleService` | server | Ch7 escape phases (fuses, lift, pizzeria, parking-lot ignition), phase checkpoints, Freddy and Bonnie switch-on (`03-story/07-act1-finale.md`) |
-| `FinaleBotBrain` | server | the finale animatronic: sound hunt, bursts, opens hide spots, vents, flashlight flinch, voice callouts; reused as the Act 2 roamer |
-| `WalkieLog` | client + server | records every walkie message per save; real / fake marks marks (`03-story/08-saga.md` s8) |
+| `TobyBotBrain` | server | Toby's animatronic: sound hunt, bursts, opens hide spots, vents, flashlight flinch, voice callouts; reused as the Act 2 roamer |
+| `WalkieLog` | client + server | records every walkie message per save; Toby / Not Toby marks (`03-story/08-saga.md` s8) |
 | `StoryShop` | server | VAN-OS shop items and upgrades (no vote; host lock option), the van's supply shelf |
 | `VoiceService` | client | voice lines: uploaded audio or text-to-speech fallback, effect chains, subtitles (`10-voices.md` s4) |
 | `PassBridge` | server, every place | one place that answers "what does this pass do in this mode" (`04-systems/04-currencies-and-robux.md` s3), reading the live `ReplicatedStorage.Monetization` |
@@ -81,7 +79,7 @@ All places R15 only (`../GAME_GUIDE.md` s5).
 - Turn each Night map into a **Package** (if it is not one already) so Classic and Story share one source: an edit to the Night 1 map updates both.
 - Story additions never go inside the package. Each location gets a sibling folder per **story layer**: `StoryLayers/<Location>/Base` (clue spots, notice tags, monologue zones, valuables spawn points, the Safe Room wall), `.../SafeRoom` (Ch5), `.../Wrecked` (Ch6 dressing, broken toys, the chase corridor). `LocationLoader` loads the package plus the layers the save's flags call for.
 - If a map lacks a room the story needs (Parts and Service, the Safe Room), build it in the story layer behind a door that is locked in Classic.
-- **After placing any story layer, run MapAudit** (`../../../tools/map-qa/README.md`) on the location's roots plus the layer, fix to zero, screenshot the worst offenders. Re-check every clue, valuable and hide spot that sits on a moved prop.
+- **After placing any story layer, run MapAudit** (`../systems/map_qa/README.md`) on the location's roots plus the layer, fix to zero, screenshot the worst offenders. Re-check every clue, valuable and hide spot that sits on a moved prop.
 
 ## s8 Performance
 - One location in the Workspace at a time; the hub set is small and stays loaded. `StreamingEnabled` on.

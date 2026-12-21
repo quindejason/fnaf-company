@@ -1,5 +1,3 @@
-> **Moved from the private plan (21 Dec 2026).** Links to `03-story/`, `07-art...`, `08-lore...`, `09`-`10`, `12`-`18`, `OPEN-QUESTIONS.md` and `04-systems/03-04` point to files held back in the private repo `bradyf81/the-awakening` (`games/fnaf-company/plan/`) because this repo is public (story, art, prices). Brady can open them; story twists here are generalised.
-
 # Save file, friends joining, scaling and checkpoints
 
 > Proposal, 20 Dec 2026, from Brady's spec: one story save per host; money shared by everyone in the session; friends play in the host's save; more players makes everything harder.

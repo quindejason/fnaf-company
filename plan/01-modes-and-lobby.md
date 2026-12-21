@@ -1,5 +1,3 @@
-> **Moved from the private plan (21 Dec 2026).** Links to `03-story/`, `07-art...`, `08-lore...`, `09`-`10`, `12`-`18`, `OPEN-QUESTIONS.md` and `04-systems/03-04` point to files held back in the private repo `bradyf81/the-awakening` (`games/fnaf-company/plan/`) because this repo is public (story, art, prices). Brady can open them; story twists here are generalised.
-
 # (A) Three modes, one lobby: how they fit together
 
 > Proposal, 20 Dec 2026. Goal from Brady: players have nothing keeping them around after Night 4 and many leave in the first 10 seconds. Two new modes plus a lobby that sends every player somewhere fun fast, and rewards that carry between modes.
@@ -60,4 +58,4 @@ Watch these funnel steps (`05-technical.md` s9) against today's numbers: join to
 **Dropped (Brady, 20 Dec 2026):** no early Classic feature updates (the Endless, Nightmare tier and prestige ideas are removed). Classic keeps getting Jason's normal live updates while the rework is built in a separate dev copy: `11-live-and-dev-workflow.md`.
 
 ## s5 Ownership note
-FNAF Company is owned by **quindejason** (Jason) per `../../../START-HERE.md`. Brady and Harry are co-developing this rework. Jason should see this plan; a message is in `../MESSAGES.md`. Never publish without the owner's permission.
+FNAF Company is owned by **quindejason** (Jason) per `../JOIN.md`. Brady and Harry are co-developing this rework. Jason should see this plan; a message is in `../MESSAGES.md`. Never publish without the owner's permission.

@@ -1,5 +1,3 @@
-> **Moved from the private plan (21 Dec 2026).** Links to `03-story/`, `07-art...`, `08-lore...`, `09`-`10`, `12`-`18`, `OPEN-QUESTIONS.md` and `04-systems/03-04` point to files held back in the private repo `bradyf81/the-awakening` (`games/fnaf-company/plan/`) because this repo is public (story, art, prices). Brady can open them; story twists here are generalised.
-
 # (B) Harry's mode: Backrooms survival (outline only)
 
 > Outline by Brady's Claude, 20 Dec 2026, from Brady's description. **Harry (`reesesbowls`) owns this mode and fleshes it out**; anything here is a starting point, not a decision. Harry: answer s4, then write the full design in `plan/mode2/` (same format as Story).
@@ -63,4 +61,4 @@ Harry has written no notes in either repo (checked 20 Dec 2026), so this ledger 
 16. (Q-H16) Do paid revives stop once the Core is destroyed? (Default: yes.)
 
 ## s5 Story tie-in (optional, a later act or a Case)
-Toby's drawings in Story show yellow hallways and "the place behind the walls". A later act (Act 3 wing) or a post-ending Case (`03-story/08-saga.md` s6) can tie Backstage to the Story (details held in the private plan).
+Toby's drawings in Story show yellow hallways and "the place behind the walls". A later act (Act 3 wing) or a post-ending Case (`03-story/08-saga.md` s6) can reveal that the Understudy hides parts in the backrooms, and one rare generated room in Backstage can hold a Story Archive tape. Harry decides if he wants this.

@@ -1,5 +1,3 @@
-> **Moved from the private plan (21 Dec 2026).** Links to `03-story/`, `07-art...`, `08-lore...`, `09`-`10`, `12`-`18`, `OPEN-QUESTIONS.md` and `04-systems/03-04` point to files held back in the private repo `bradyf81/the-awakening` (`games/fnaf-company/plan/`) because this repo is public (story, art, prices). Brady can open them; story twists here are generalised.
-
 # Build order (phases, task ids, sizes)
 
 > Proposal, 20 Dec 2026. Sizes: **S** = under one Claude Studio session, **M** = 1 to 2 sessions, **L** = 3 to 5, **XL** = 6+. Claim each task in `../CLAIMS.md` before starting (repo `CLAUDE.md`, Don't overlap). Ship in releases so the game gets better every week, instead of one huge drop.
@@ -67,10 +65,10 @@ Releasing chapters one at a time gives players a reason to come back each week (
 | P4-03 | **The Understudy** amalgam: Blender model from existing animatronic parts, rig, crawl, roar, lunge, stuck-in-door animations | L |
 | P4-04 | Chase corridor build + `ChaseService` (path, hazards, bumps, retries) | L |
 | P4-05 | C5, C6, C7, C8, C9 | M |
-| P4-06 | Act 1 rewards (badges, Faz-Talkie cosmetic, a finale cosmetic, CR through the ledger) | S |
+| P4-06 | Act 1 rewards (badges, Faz-Talkie cosmetic, Toby's cap, CR through the ledger) | S |
 | P4-07 | Ch7 story layers: the lit-up pizzeria ("Showtime" dressing: lights, streamers, crayon arrows, show bill), the Safe Room hatch, the **workshop** below (about 120 x 60 studs) and the service lift | M |
-| P4-08 | **the finale animatronic:** concept sheet FC-10, Blender model (kid-sized endoskeleton, clothes, copied face), rig and animations (idle sway, walk, burst run, crawl, flinch, bow, wave, catch) | L |
-| P4-09 | `FinaleBotBrain` + `FinaleService`: hunt by sound, bursts, opens hide spots, crawls vents, flashlight flinch, voice callouts; 3 phases with checkpoints (fuses and lift, pizzeria with Freddy and Bonnie, parking lot ignition hold) | L |
+| P4-08 | **Toby's animatronic:** concept sheet FC-10, Blender model (kid-sized endoskeleton, clothes, copied face), rig and animations (idle sway, walk, burst run, crawl, flinch, bow, wave, catch) | L |
+| P4-09 | `TobyBotBrain` + `FinaleService`: hunt by sound, bursts, opens hide spots, crawls vents, flashlight flinch, voice callouts; 3 phases with checkpoints (fuses and lift, pizzeria with Freddy and Bonnie, parking lot ignition hold) | L |
 | P4-10 | C11, C12, C13, C14 (Act 1 end, county zoom-out on the GPS); optional: swap in the self-recorded Toby lines (`10-voices.md` s5) | M |
 | P4-11 | Saga seeds: "over" on the real walkie lines, the Walkie log page, the E8 seed props (`03-story/03-easter-eggs.md` E8), `act` field in the save | S |
 
