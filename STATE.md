@@ -1,6 +1,6 @@
 # Current state (as of 10 Dec 2026, 20:10 ET)
 
-**Cutscene and design pass (21 Dec 2026, 23:00 ET, Brady's Claude, saved, NOT published):** the Lobby company intro was rewritten (about 26 s; `systems/company_intro/ROLLOUT.md`; still disabled) and Story got a new walkie intro, a new Chapter 1 ending, a Chapter 2 arrival cutscene, clue and balloon fixes and a FAZ-OS save-slot window. What is still untested: `systems/story_mode/PROGRESS-visuals.md`.
+**Cutscene and design pass (21 Dec 2026, 17:52 ET, Brady's Claude, saved, NOT published):** the Lobby company intro was rewritten (about 26 s; `systems/company_intro/ROLLOUT.md`; still disabled) and Story got a new walkie intro, a new Chapter 1 ending, a Chapter 2 arrival cutscene, clue and balloon fixes and a FAZ-OS save-slot window. What is still untested: `systems/story_mode/PROGRESS-visuals.md`.
 
 **Story Mode update (21 Dec 2026, 13:30 ET, Brady's Claude, saved, NOT published):** Chapter 2 got Foxy as a third threat (every crew size) plus checkpoints. The Lobby company-intro boss and the Story NPCs are now Roblox avatars (the boss mesh in the Lobby `CompanyIntro` was replaced; asset ids in `systems/company_intro/ROLLOUT.md` are stale; CompanyIntro is still disabled). Chapter 3 "Fazbear's Fright" (Night 3 map) is built and passes solo Studio tests. Unpublished; untested with 2+ players, phone, gamepad and sound; not visually checked (Studio window was minimized). Notes: `systems/story_mode/S6-chapter3.md`.
 

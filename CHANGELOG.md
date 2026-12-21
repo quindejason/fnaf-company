@@ -3257,3 +3257,6 @@ Asked by Brady. Saved in Studio, NOT published.
 - **Story:** save slots are a FAZ-OS window (MISSING.EXE). The OUT OF ORDER sign no longer has a prompt. `audio-list.md` lists sound ids (not listened to).
 - **Lobby boss intro:** rewritten, about 26 s, new jokes and beats, clean fedora, calmer lighting, labels drawn on screen, lobby music restored afterwards. See `systems/company_intro/ROLLOUT.md`. Still `Enabled`=false.
 - **Not tested:** 2+ players, phone, gamepad, sound; tape recorder and Balloon Boy not played through; Story intro not re-run after its last fix.
+
+## 2026-12-21 17:55 ET | Brady's Claude (cutscene and design thread)
+Correction: the entry above headed 23:00 ET was written at about 17:52 ET (the clock used was UTC).
