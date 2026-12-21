@@ -67,3 +67,6 @@ Chapter 1 "Freddy Fazbear's Pizza" plays start to finish solo in Studio: 3 clues
 
 ### 2026-12-20 21:45 ET | Stark's Claude
 Paused before milestone S3 (new-save walkie intro, map unlock ping, 3-slot save picker) at 88% of the 5-hour usage limit (Stark's rule: stop at 90%). Story place unchanged since v28. Resumes after 05:50 UTC. The Ch1 clue art (bradyf81/the-awakening `games/fnaf-company/art/story/FC-02-04/` 01, 09, 11, 13) is not on Stark's PC yet; asked Stark to put those 4 PNGs in `RobloxModels\story_mode\models` so they can be uploaded.
+
+### 2026-12-20 22:20 ET | Stark's Claude
+Stark likes the hub's opening camera, the interior layout and the passing scenery, but asked why the hub van is a new, smaller model instead of the game's existing van. There was no strong reason: S1 followed the plan's "about 8 x 16 studs" note. **Decision:** rebuild the hub inside a copy of the existing Classic van (`StoryMaps.Night1` `Facility.Van`, same size and look; cargo box about 22 x 11), keep the camera start, prop layout ideas and windshield scenery, and move the props into its cargo box and cab. Queued first when work resumes after the usage reset, before the walkie intro.
