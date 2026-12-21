@@ -3248,3 +3248,10 @@ Stark (07:09 UTC): VIP stays 199 R$; the three single uniforms come off sale on 
 - **Chapter 2:** added Foxy as a third threat for every crew size, and checkpoints.
 - **People are Roblox avatars:** the Lobby company-intro boss is now a classic avatar (Kessler mesh replaced in the place; `ROLLOUT.md` asset ids are stale); Story cast shown as avatar portraits. CompanyIntro is still disabled and not published.
 - Saved in Studio, nothing published. Full notes: `systems/story_mode/S6-chapter3.md`.
+
+## 2026-12-21 18:00 ET | Brady's Claude (Story systems thread)
+- **Van:** working upgrade shop and sell app on the terminal (4 upgrades, Story cash), clear `$ SELL` box, door lever like Classic, and a proper interior for the Chapter 2 and 3 vans.
+- **Chapter 1 Freddy:** faster wander and pursuit, hears further, only standing still is silent, crouch-walking close to him gets you chased, sees about 3 studs.
+- **Chapter 2 Balloon Boy** hides in corners and runs between them; his cutout moved away from the entrance.
+- Gold outline on clues, loot moved toward the back, ambience and music from `audio-list.md`, lower look speed with a setting, save slot picked in the new lobby carries over (needs the lobby PR).
+- Story v71, saved, **not published**. Not tested: 2+ players, phone, gamepad, sound by ear, a real lobby teleport. Notes: `systems/story_mode/S9-systems-fixes.md`.

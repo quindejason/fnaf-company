@@ -39,3 +39,20 @@
 - Give each clue its own stand (desk, crate) so placement never depends on the map's furniture.
 - Upload a whole prop set as one GLB (objects spaced apart) and split it by name: one upload, one moderation wait.
   Imported as-is, a Blender prop's front (-Y) faces Roblox -Z and Blender +X lands at Roblox -X.
+
+## Stealth AI (2026-12-21, Story systems fixes)
+- Detection feels unfair when it is instant. Several shapes (a narrow main cone plus a wide weak one) or a short reaction
+  time feel fairer; slower with distance, low light and crouching. Ours: `sight.react` seconds before a chase.
+- Give each sound a radius from how loud it is, send the guard to the last place he heard, and let the player see their own noise
+  (HUD meter). Meter and AI must share one rule for "silent", or the player feels cheated.
+- Let sound tell the player where the enemy is (steps, servo), so waiting and listening is a real choice.
+- A lurking character needs a chosen spot, not a path node: we scanned the map for floor points with a wall 2-3.5 studs away on two
+  sides and open space on the other two, checked each with pathfinding, then faced him along the longest open ray.
+- Sources: gamedeveloper.com "Bringing balance to stealth AI in Splinter Cell: Blacklist" and "Examining the essential building
+  blocks of stealth play"; GDC Vault 1020195 (Modeling AI Perception and Awareness); pcgamer.com "The audio of Alien: Isolation".
+  They give the principles; the numbers are ours, tuned in Studio.
+
+## Swinging doors and remotes (2026-12-21)
+- Doors parked flat against the outside of a van must swing 270 degrees outward to close; the short 90 degrees cuts through the wall.
+  Turn CanCollide off while they move so they never shove a player.
+- A shop opened by a prompt still needs a distance check on the server for its buy and sell remotes.
