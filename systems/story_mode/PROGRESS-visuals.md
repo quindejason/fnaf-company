@@ -15,9 +15,14 @@ Story place 99397693698781. Never publish. Work is in Studio (Edit, Team Create)
 - Lobby boss intro (ReplicatedStorage.CompanyIntro) rewritten, about 26 s, checked shot by shot and run start to finish with no errors. Details and test hooks: systems/company_intro/ROLLOUT.md. Still Enabled=false.
 - Dialogue and prompt sweep of Story: everything ties to the story or teaches a rule, except an OUT OF ORDER sign whose prompt was removed (the sign stays; ChapterService now skips the prompt for an extra with no line).
 
+## Checked later on 21 Dec
+- Walkie intro ran start to finish; its MISSING end card looks right.
+- Chapter 2 door balloons look right from the lot.
+- Tape recorder clue played through: all lines, the signal-lost cut, Toby's message.
+- Drive cutscene C1: the dashboard showed [E] MAP while it could not be pressed; it now reads EN ROUTE during the drive and restores afterwards.
+
 ## Left / untested
-- Intro title card of the Story walkie scene, and its post-fix run (van outline removed; not re-run). Ch2 door balloons nudged outward after the check.
-- Tape recorder lines, Balloon Boy walking out of the corner, clue directions: not played through.
+- Balloon Boy walking out, clue directions (the systems thread moved the Balloon Boy cutout and note to the arcade wall): not played through by this thread.
 - Boss intro: sound mix not heard, tap-to-advance and skip not re-tested on the new version, phone not checked.
 - 2+ players, phone, gamepad, sound: untested everywhere.
 - Ch2 van repair, loot, Freddy tuning, lever and terminal belong to the systems thread's notes.

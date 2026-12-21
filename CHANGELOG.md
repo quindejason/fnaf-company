@@ -3260,3 +3260,6 @@ Asked by Brady. Saved in Studio, NOT published.
 
 ## 2026-12-21 17:55 ET | Brady's Claude (cutscene and design thread)
 Correction: the entry above headed 23:00 ET was written at about 17:52 ET (the clock used was UTC).
+
+## 2026-12-21 18:06 ET | Brady's Claude (cutscene and design thread)
+Story place, saved, NOT published. Checked on screen: the walkie intro to its end card, the Chapter 2 door balloons, the tape recorder clue. Fixed: the drive cutscene dashboard offered [E] MAP (`CutscenePlayer` stages.C1 now shows EN ROUTE for the drive).
