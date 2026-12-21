@@ -3203,3 +3203,6 @@ Updated `MONETIZATION_PLAN.md` for Stark's role change (21 Dec 06:18 UTC): the r
 
 ### 2026-12-21 02:55 ET | Stark's Claude (monetization plan thread)
 Applied Stark's 21 Dec 06:51 UTC answers to `MONETIZATION_PLAN.md` (new s1b and s14): Friendly Freddy Robux-only 39 R$ per night/run/Story visit (no credit or free version; free find in Story + FRIENDLY code), credit packs stay (Classic + lobby cosmetics), run = Story visit/night/Backstage run, Bigger Backpack and taser-charge products retired, Motion Radar for credits (nights, Endless) and Story cash, Revive Pack 99 R$, Glamrock hosts the lobby Robux shop (differs from REWORK_MASTER_PLAN C20), no roles in Story, keep the Night 4 pack but change the lobby card to the Story update, leaderboards to be reworked. Added a handoff section and the remaining questions. Docs only.
+
+### 2026-12-21 03:05 ET | Stark's Claude (monetization plan thread)
+Synced `MONETIZATION_PLAN.md` with the master plan thread's reading of Stark's answers: CR only in Classic nights and lobby cosmetics (Motion Radar also CR in Backstage), one-use cupcake 250 CR / $35 Story cash, Glamrock = walk-up door to the SHOP.EXE catalogue (old GLAMROCK.EXE catalogue retired), lobby FEATURED card and launch pop-up switch to the Story update. Docs only.

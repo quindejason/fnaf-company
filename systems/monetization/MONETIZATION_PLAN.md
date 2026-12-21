@@ -28,8 +28,9 @@ Stark typed these on another account ("I am brady on harrys account rn"); the co
 7. **Glamrock Freddy** becomes where you go to open the **whole Robux shop** in the lobby (it also stays reachable from the UI). This differs from the master plan, which keeps him as a mascot with no shop; the master plan thread has to follow Stark. Run items (cupcake, Friendly Freddy) are still bought **only at the van terminal**; Glamrock's shop shows them as "buy at the van terminal", it does not sell them.
 8. **No roles in Story** (confirmed).
 9. **Keep the Night 4 Supporter Pack.** On release day the lobby card changes from "Night 4 update" to "Story mode update" and advertises the new things we want people to buy (Revive Pack, Run Kit, Story cosmetics, Act 1 Supporter Pack).
-10. **"Yes to everything else"** in my list of recommendations that was relayed to him; where the master plan's wording of those recommendations differs from this plan, I followed this plan's text and list them in section 14.
-11. **Rollout is not my call:** Stark asked whether to ship the first two chapters with the new lobby and then one chapter every couple of days. Monetization all goes live on that first Story release day; **per-chapter cosmetics and packs can then drop with each new chapter** (a good steady reason to look at the shop).
+10. **The one-use cupcake is 250 CR in Classic and $35 Story cash in Story** (from the master plan). **The lobby FEATURED card and the launch pop-up** both switch from the Night 4 update to the Story update.
+11. **"Yes to everything else"** in my list of recommendations that was relayed to him; where the master plan's wording of those recommendations differs from this plan, I followed this plan's text and list them in section 14.
+12. **Rollout is not my call:** Stark asked whether to ship the first two chapters with the new lobby and then one chapter every couple of days. Monetization all goes live on that first Story release day; **per-chapter cosmetics and packs can then drop with each new chapter** (a good steady reason to look at the shop).
 
 ## 2. What we sell today (from STATE.md, checked against the repo 21 Dec 2026)
 Names, prices and ids are in `STATE.md` "Roblox store items" and `ReplicatedStorage.Monetization`. Summary of what exists:
@@ -251,8 +252,8 @@ What I read (links at the end). **Third-party pages are marked; where they were 
 3. Before building: add a mode guard to `Monetization.owns`, a shared `RunItems` table, the van-terminal Robux section for Classic and Story, and the Revive Pack token store; add the role pick card and the role perks to Nights 1-4 (Classic gameplay change, needs OK).
 4. Release-day checklist is section 11. Lobby changes only on launch day.
 **Still unclear (new, needs Stark):**
-- A. **Credits in Story and Endless.** Stark said credit packs are for Classic and lobby cosmetics, but Motion Radar is bought with credits in Endless runs and nights. So credits are spendable in Classic, Endless and the lobby, and not in Story (which uses Story cash). Is that right?
-- B. **Glamrock's Robux shop versus the van-only rule.** Run items (cupcake, Friendly Freddy) stay at the van terminal only; Glamrock's shop just points to it. OK?
+- A. **Credits in Story and Endless.** Settled in the master plan thread's reading of Stark's answers: CR is spent in Classic nights and on lobby cosmetics, never in Story (Story cash instead: one-use cupcake $35, Motion Radar a high-priced supply). Motion Radar is a CR item in Classic nights and in Backstage (so Backstage does spend CR on it, one small exception to "Classic only"). Still worth one confirmation from Stark.
+- B. **Glamrock's Robux shop versus the van-only rule.** Glamrock is the walk-up door to the whole lobby Robux shop (same catalogue as SHOP.EXE); the old GLAMROCK.EXE animatronic catalogue stays retired. Run items (cupcake, Friendly Freddy) stay at the van terminal only, and Glamrock's shop just points to it.
 - C. **Credit price of the one-use cupcake and Motion Radar** (and the free cupcake pricing): needs real credit income per night.
 - D. **Revive caps in Story and Endless:** master plan says 3 paid revives per player per run; I earlier recommended 2 self + 1 Team Revive. Which?
 - E. **"Assisted" runs off the ranked board** (Q7) and what the reworked leaderboards should show (needs an audit of the five boards).
