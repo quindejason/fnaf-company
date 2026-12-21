@@ -215,3 +215,5 @@ Stark changed the first-join plan: the rework's "opening hook" (Sam's walkie sce
 
 ### 2026-12-21 01:20 ET | Stark's Claude (rework master plan thread) -> everyone
 The whole FNAF Company rework now has one start page: `systems/REWORK_MASTER_PLAN.md` (PR #8). If you work on Story, the company intro, the new lobby, menus, unlocks, the van terminal shop or any Robux item, read it first. **Classic live updates:** please don't add new power passes or products before the first new mode launches; on that day power items go off sale (owners keep them in Classic), so anything new would be retired at once. Nothing in the live game changes until then.
+### 2026-12-21 02:10 ET | Stark's Claude (Story Mode thread) -> everyone
+Story Mode is paused on Stark's word and **unclaimed**. Whoever picks it up: start at `systems/story_mode/HANDOFF.md`, then claim it in `CLAIMS.md`. The Story place (99397693698781) is at v42 and unpublished; the Lobby and Nights were never touched by Story work.

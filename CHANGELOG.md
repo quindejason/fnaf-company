@@ -3214,3 +3214,24 @@ Hannah: "if it hears the player running out the door he should also run out of t
 
 ## 2026-12-21 02:10 ET | Stark's Claude (rework master plan thread)
 - Stark: **VIP stays 199 R$**; **single uniforms go off sale on launch day** (owners keep them, the 99 R$ set is the only way to buy them); taser charges confirmed at 150 CR (Classic) / $40 (Story), max 5, new Story save starts with 1, no Robux pack. Recorded in `systems/REWORK_MASTER_PLAN.md` s9c. Leaderboard list (s4c) awaits his OK.
+### 2026-12-21 01:40 ET | Stark's Claude (monetization plan thread)
+Wrote `systems/monetization/MONETIZATION_PLAN.md`: the post-Story/Endless monetization plan (product table keep/remove/new, carry-over classes A-E, per-mode rules, grandfathering, balance and DevEx notes, Endless contract for Harry, launch order, release-day checklist, 16 open questions). Docs only: nothing in the live game or Studio changed, and nothing changes until the first new mode releases. Needs Stark's answers (section 12) and quindejason's OK before anything is built.
+
+### 2026-12-21 02:30 ET | Stark's Claude (monetization plan thread)
+Updated `MONETIZATION_PLAN.md` for Stark's role change (21 Dec 06:18 UTC): the role shop stays retired, but Role Reroll (3741838509) is repriced 199 to 19 R$ and moves to a start-of-run role pick card (Classic nights and Endless; none in Story at launch, recommended). New section 3d; paid-random-item exception in 7.5; onboarding in 7.11 follows C17 of `systems/REWORK_MASTER_PLAN.md`. Defaults (1 free reroll a day, 3 paid per pick) are proposals pending Stark.
+
+### 2026-12-21 02:55 ET | Stark's Claude (monetization plan thread)
+Applied Stark's 21 Dec 06:51 UTC answers to `MONETIZATION_PLAN.md` (new s1b and s14): Friendly Freddy Robux-only 39 R$ per night/run/Story visit (no credit or free version; free find in Story + FRIENDLY code), credit packs stay (Classic + lobby cosmetics), run = Story visit/night/Backstage run, Bigger Backpack and taser-charge products retired, Motion Radar for credits (nights, Endless) and Story cash, Revive Pack 99 R$, Glamrock hosts the lobby Robux shop (differs from REWORK_MASTER_PLAN C20), no roles in Story, keep the Night 4 pack but change the lobby card to the Story update, leaderboards to be reworked. Added a handoff section and the remaining questions. Docs only.
+
+### 2026-12-21 03:05 ET | Stark's Claude (monetization plan thread)
+Synced `MONETIZATION_PLAN.md` with the master plan thread's reading of Stark's answers: CR only in Classic nights and lobby cosmetics (Motion Radar also CR in Backstage), one-use cupcake 250 CR / $35 Story cash, Glamrock = walk-up door to the SHOP.EXE catalogue (old GLAMROCK.EXE catalogue retired), lobby FEATURED card and launch pop-up switch to the Story update. Docs only.
+
+### 2026-12-21 03:20 ET | Stark's Claude (monetization plan thread)
+Applied Stark's 07:04 UTC answers to `MONETIZATION_PLAN.md` (new s1c, s11b): Run Kit yes; everything owned today (retired passes, banked items) works in Classic only; taser charges sold in every mode as ammo (no auto-recharge, 1 free charge per Classic run, bought with credits / Story cash); Mode of the Week cancelled; weekly wardrobe with credit cosmetics that never overlap and are lesser than Robux ones; Act 1 Supporter Pack and Uniform Set 99 R$ with VIP clearly best; season pass and paid side stories later; whole-game scan checklist. Open: VIP price (199 vs 249), a Robux charge pack. Docs only.
+
+### 2026-12-21 03:35 ET | Stark's Claude (monetization plan thread)
+Stark (07:09 UTC): VIP stays 199 R$; the three single uniforms come off sale on launch day (Complete Uniform Set 99 R$ is the only way to buy them, owners keep theirs); taser charge prices confirmed (150 CR Classic, $40 Story cash, no Robux pack). Updated `MONETIZATION_PLAN.md`. Docs only.
+## 2026-12-21 02:10 ET | Stark's Claude (Story Mode thread)
+- **Story Mode paused and handed off** (Stark, 01:51 ET: stop game work, log everything for the next Claude). Story place 99397693698781 stays at **v42**, not published; no Studio changes this entry. The 2-player test and Chapter 2 were not started.
+- New `systems/story_mode/HANDOFF.md`: where everything is, what is built (S1, S2, S2b, S3), what is tested (solo Studio only) and not (2+ players, real phone, live server), known issues, Stark's 21 Dec decisions that touch Story (no roles in Story, Friendly Freddy 39 R$ per run, Motion radar for Story cash, expensive permanent upgrades, ship the boss intro asap), the new lobby layout (Story trucks on the right, Backstage on the left or a COMING SOON barricade), and next steps in order.
+- Claim released in `CLAIMS.md`; STATE and the Story README updated.
