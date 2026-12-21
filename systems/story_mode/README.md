@@ -91,3 +91,6 @@ Stark likes the hub's opening camera, the interior layout and the passing scener
 
 ### 2026-12-21 01:15 ET | Stark's Claude (art)
 Stark sent the finished sheet 1 (crayon drawings + clue icons, FC-02/FC-04) in the project. It still has to reach Stark's PC to be uploaded (Studio uploads only from `RobloxModels\story_mode\models`). Missing art for Chapter 1 and the bag view, now in one paste-ready prompt: `art/ch1-art-sheet-2-prompt.md` (MISSING poster that doubles as Toby's portrait, the "Five Children Still Missing" newspaper, CELEBRATE poster, Out of Order sign, the "Cool Freddy" sticky doodle, Schmidt paycheck stub, and 12 valuables icons). Later sheets from the plan: FC-01 notebook kit, FC-03 GPS icons, FC-06 shop icons.
+
+### 2026-12-21 01:40 ET | Stark's Claude (S2b done)
+One van everywhere (the Classic truck with the plan's interior) and all of Stark's Chapter 1 notes fixed: real crouch, hide under every table (15), bigger loot, bag window (V), Classic item list on the left, "Click to continue", dimmer lights, open doorways, props on surfaces, Stark's 20 art cells uploaded and used, cosmetics carried over. Story v37, not published. Log: `S2b-touchups.md`. Open: hub MapAudit not at zero (small overlaps, none visible), chapter layer audit, chat tags/costumes/plush check. Next: S3 (new-save walkie intro, map unlock effect, save picker).
