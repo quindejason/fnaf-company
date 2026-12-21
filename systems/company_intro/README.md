@@ -1,6 +1,6 @@
 # First-join company intro: "The Boss's Office" (plan)
 
-> **Read first:** `systems/REWORK_MASTER_PLAN.md` (21 Dec 2026) has the merged decisions for the whole rework. It changes one thing here: the role shop is retired on launch day, so s6.1's "free first role after the first night" is replaced by a +250 CR "First paycheck" on the first completed night (master plan C17, question 18).
+> **Read first:** `systems/REWORK_MASTER_PLAN.md` (21 Dec 2026) has the merged decisions for the whole rework. It changes one thing here: the STAFFING role shop is retired on launch day (roles become a pick at the start of each night, master plan s4b), so s6.1's "free first role after the first night" is replaced by: first-ever night as Guard with no pick, and a +250 CR "First paycheck" on the first completed night (master plan C17, question 18).
 
 Status: **plan only, nothing built** (20 Dec 2026, Stark's Claude, asked by Stark). Build it on top of this file; log what you build at the bottom.
 
@@ -55,7 +55,7 @@ Total spoken text: about 45 words. Every line is under 12 words.
 - **Voice (later):** the lines are written to be recorded; until then each line plays a low "mumble" blip pattern under the text.
 
 ## s6 Lobby changes needed (with Story's launch, quindejason's OK)
-1. **First join:** company intro (this file), then the Lobby. The existing first-visit guide arrows (`LobbyGuide` / `LobbyGuideFlag`) start **after** the intro and point to the Night 1 elevator first; ~~the free first role and its STAFFING arrows come after the first night~~ (superseded 21 Dec: STAFFING is retired on launch day; the guide points to the Night 1 elevator, then to Sam's van after a completed night; see `systems/REWORK_MASTER_PLAN.md` C17).
+1. **First join:** company intro (this file), then the Lobby. The existing first-visit guide arrows (`LobbyGuide` / `LobbyGuideFlag`) start **after** the intro and point to the Night 1 elevator first; ~~the free first role and its STAFFING arrows come after the first night~~ (superseded 21 Dec: STAFFING is retired on launch day and roles become a start-of-night pick; the guide points to the Night 1 elevator, then to Sam's van after a completed night; see `systems/REWORK_MASTER_PLAN.md` C17).
 2. **First objective chip:** "Hit your first quota: play Night 1" until the player completes a night.
 3. **Story entrance (Sam's van):** locked until the player has completed one Classic night. Locked look: van dark, sign "MISSING: finish 1 night shift to unlock", progress "0/1 nights". On unlock: a FAZ-OS notice "Story unlocked: MISSING", the van's lights come on, a one-time arrow to it.
 4. **Backstage door:** locked with "Coming soon" until Harry's mode exists; its unlock rule is **to be decided** (placeholder field in the unlock table).
