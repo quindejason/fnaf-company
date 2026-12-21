@@ -3235,3 +3235,10 @@ Stark (07:09 UTC): VIP stays 199 R$; the three single uniforms come off sale on 
 - **Story Mode paused and handed off** (Stark, 01:51 ET: stop game work, log everything for the next Claude). Story place 99397693698781 stays at **v42**, not published; no Studio changes this entry. The 2-player test and Chapter 2 were not started.
 - New `systems/story_mode/HANDOFF.md`: where everything is, what is built (S1, S2, S2b, S3), what is tested (solo Studio only) and not (2+ players, real phone, live server), known issues, Stark's 21 Dec decisions that touch Story (no roles in Story, Friendly Freddy 39 R$ per run, Motion radar for Story cash, expensive permanent upgrades, ship the boss intro asap), the new lobby layout (Story trucks on the right, Backstage on the left or a COMING SOON barricade), and next steps in order.
 - Claim released in `CLAIMS.md`; STATE and the Story README updated.
+
+## 2026-12-21 05:00 ET | Brady's Claude (PC Studio session, committed by a cloud thread)
+- **Company intro ("The Boss's Office")** built in the Lobby as `ReplicatedStorage.CompanyIntro`: 14 s first-join cutscene with Kessler in a Blender office set, skip from 2 s, replay button, analytics events, A/B switch. Ships **disabled** (`Enabled` = false); Jason turns it on and publishes. No existing script changed. Saved, **not published**. Rollout: `systems/company_intro/ROLLOUT.md`; sources in `systems/company_intro/{blender,src,export}`.
+- **Story Chapter 1 polish:** 7 fixes (Story v46). `systems/story_mode/S4-chapter1-polish.md`.
+- **Story Chapter 2 (Ridgeway, Night 2 map)** playable solo with Toy Bonnie and Balloon Boy (Story v54, not published). `systems/story_mode/S5-chapter2.md`.
+- Not tested: 2+ players, phone, gamepad, sound. Not built: Foxy, Chapter 2 cutscenes. Nothing published; live Night 2 place opened read-only, never saved.
+- New `plan/TECHNIQUES.md` (animation and modeling techniques, pipeline pitfalls); 2 lessons added to `roblox/lessons.md`.
