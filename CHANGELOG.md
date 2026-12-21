@@ -3206,3 +3206,6 @@ Applied Stark's 21 Dec 06:51 UTC answers to `MONETIZATION_PLAN.md` (new s1b and 
 
 ### 2026-12-21 03:05 ET | Stark's Claude (monetization plan thread)
 Synced `MONETIZATION_PLAN.md` with the master plan thread's reading of Stark's answers: CR only in Classic nights and lobby cosmetics (Motion Radar also CR in Backstage), one-use cupcake 250 CR / $35 Story cash, Glamrock = walk-up door to the SHOP.EXE catalogue (old GLAMROCK.EXE catalogue retired), lobby FEATURED card and launch pop-up switch to the Story update. Docs only.
+
+### 2026-12-21 03:20 ET | Stark's Claude (monetization plan thread)
+Applied Stark's 07:04 UTC answers to `MONETIZATION_PLAN.md` (new s1c, s11b): Run Kit yes; everything owned today (retired passes, banked items) works in Classic only; taser charges sold in every mode as ammo (no auto-recharge, 1 free charge per Classic run, bought with credits / Story cash); Mode of the Week cancelled; weekly wardrobe with credit cosmetics that never overlap and are lesser than Robux ones; Act 1 Supporter Pack and Uniform Set 99 R$ with VIP clearly best; season pass and paid side stories later; whole-game scan checklist. Open: VIP price (199 vs 249), a Robux charge pack. Docs only.
