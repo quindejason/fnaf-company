@@ -84,7 +84,7 @@ Copied read-only from Night 4, each tagged `StoryKitFrom`: Movement, CrouchPose,
 - Trees are faint through the windshield.
 - The parked van drives off in C3b with its rear doors open.
 
-## Blocked: Blender models
+## Blocked: Blender models (solved 2026-12-21: uploaded and in the van, see S2-chapter1.md)
 - Ready on Stark's PC in `RobloxModels/story_mode/models`: `build_s1_props.py`, `s1_props.blend`, `StoryVanHubProps.fbx` (seats, dashboard, CRT, bench and the other props) and `StoryRoadSet.fbx` (pines, pole, sign).
 - Studio lists the OneDrive folder as shared but refuses both files as "not inside a shared directory" (OneDrive being a cloud folder may be why; a guess).
 - To unblock: Studio > Assistant Settings > MCP Permissions > Local file access, add the `story_mode\models` folder itself (or the two .fbx files).

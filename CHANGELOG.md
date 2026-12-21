@@ -3191,3 +3191,6 @@ Hannah: "if it hears the player running out the door he should also run out of t
 ## 2026-12-20 20:05 ET | Stark's Claude (Story Mode thread)
 - **Plan: first-join company intro** (Stark): 14 s boss's-office cutscene (Mr. Kessler, Fazbear Asset Recovery), text only, silent player, hands over van, flashlight, taser; once per account, skip from 2 s; then the Lobby's first objective points to Night 1. Full beat sheet, set, build notes, analytics: `systems/company_intro/README.md`. Nothing built.
 - **Decided (Stark):** Story's walkie intro moves to new-save start; Story unlocks after 1 completed Classic night; Backstage unlock TBD. Lobby and Night 1 tutorial changes listed in the same file (s6-s7). GAME_GUIDE has a new "Modes, unlocks and first join" section; two TODO items added.
+
+## 2026-12-20 21:20 ET | Stark's Claude (Story Mode thread)
+- **Story place 99397693698781 (v19 -> v28, not published):** S1 travel loop (van hub, GPS map, travel cutscenes C1/C4/C2/C3b, ProfileStore saves in `StorySave_dev_v1`) and S2 Chapter 1 (clues, Freddy tutorial AI, hiding, loot/selling, notebook, monologue, hints, C3, hub teach). Logs: `systems/story_mode/S1-travel-loop.md`, `S2-chapter1.md`. Blender assets 128834681175123, 125378597316724, 106283685259428. Lobby and Nights untouched. Solo Studio tests only.

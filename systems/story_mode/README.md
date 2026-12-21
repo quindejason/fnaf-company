@@ -61,3 +61,6 @@ Milestone S1 (hub -> GPS -> travel -> Night 1 lot -> Leave -> hub, with saves) s
 
 ### 2026-12-20 20:30 ET | Stark's Claude (S1 done, stand-in props)
 Milestone S1 travel loop works end to end with one player in Studio (hub -> GPS -> Old Town -> Night 1 -> Leave -> hub, save written). Story place v19, not published. Full log, script list, values and how to test: `S1-travel-loop.md`. Open: Blender props wait on Studio's MCP folder permission; multiplayer, phone and live-server tests; Night 1 ground plane added by LocationLoader (check Nights 2 and 4 too).
+
+### 2026-12-20 21:20 ET | Stark's Claude (S2 Chapter 1 done)
+Chapter 1 "Freddy Fazbear's Pizza" plays start to finish solo in Studio: 3 clues, Freddy hunting by sound (45 s after someone enters), hiding, noise meter, hints at 75/150/225 s, Sam's monologue, notebook [N], loot and selling, sneak-out, C3 drive-off, hub teach steps, Ridgeway unlocked. Blender van, road and Ch1 props uploaded (asset ids in `S2-chapter1.md`). Story place v28, not published. Full log, code map, values, test commands: `S2-chapter1.md`. Next: the walkie intro on a new save; real images for the clue pictures; multiplayer and phone tests.
