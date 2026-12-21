@@ -1,0 +1,220 @@
+# FNAF Company: Monetization Plan (Classic + Story + Endless/Backstage)
+
+Written 21 Dec 2026 (ET) by Stark's Claude (monetization plan thread), asked by Stark (reesesbowls). **Plan only: nothing here is built, nothing in the live game or Studio was changed.** Stark's decisions are the base; everything marked **RECOMMENDED** or **OPEN** is a proposal that still needs Stark (and quindejason, who owns the game; Harry for Endless).
+
+## 0. The one-paragraph version
+Today the game sells about 20 passes and 25 developer products, and a lot of them are power (turret, infinite taser, Temu torch, Glamrock shop, role shop, credit packs, skip timers). When the first new mode (Story "Missing" or Harry's Endless/Backstage) releases with the lobby rework, we cut that down to a small shop built on three ideas: **(1) cosmetics and social items work everywhere and stay forever; (2) revives stay, with caps; (3) the "helper" items (Chica's cupcake, Friendly Freddy, later the turret) become run items: you buy them for one run at the van terminal and they never leak into other runs or modes.** Everything old that is removed from sale keeps working for the people who paid, in Classic only. Until the release day, **nothing changes.** Most Robux items also get a credit or in-run-currency way to earn them, so free players never feel gated.
+
+## 1. Stark's decisions (the base, not re-litigated)
+1. **Timing:** every change below happens only on the release day of the first new mode (Story or Endless/Backstage, whichever ships first) together with the lobby rework. Until then the game stays exactly as it is.
+2. **Keep, in every mode:** all cosmetics (Freddle Buddy, flashlight colour and skins, VIP, etc.), revive (normal), revive as animatronic, Jumpscare Teammates, Jumpscare Lobby.
+3. **Remove from sale and from every shop:** every other pass and developer product, the whole animatronic shop (GLAMROCK.EXE), Infinite Taser, Temu Flashlight, the role selection shop. People who already own them keep them working in **Classic only**.
+4. **New model:**
+   - Cupcake: a one-use item for credits, or a whole-night / whole-run version for about **15 R$**.
+   - Friendly Animatronic (Glamrock Freddy): a placeable item that lasts a whole night / whole run for about **39 R$**.
+   - Both are bought **only from the terminal in the van's Robux section**, never in the lobby, in Story, Endless and Classic nights.
+   - Taser Turret becomes an **in-run upgrade** in Story and Endless (Harry designs Endless; section 8 says how it plugs in).
+5. **Items must behave like the real game:** they sit in the left-side item list you scroll through, and flashlight skins and other cosmetics carry over to every mode.
+6. **Stark's open thought (his words, 21 Dec):** he is not sure whether one-use items should carry across modes or only work once in total. Section 4 proposes a rule that answers both.
+
+## 2. What we sell today (from STATE.md, checked against the repo 21 Dec 2026)
+Names, prices and ids are in `STATE.md` "Roblox store items" and `ReplicatedStorage.Monetization`. Summary of what exists:
+
+- **Passes (bought once):** VIP bundle 199, Flashlight Color Switcher 49, Permanent Glamrock Freddy 199, Bigger Backpack 149, Night Guard / Technician / Manager Uniform 99 each, Ghost Sheet 79, Malfunction Emote 49, Cupcake Companion 50, Temu Flashlight 89, Taser Turret 149, Infinite Taser 99, Fredbear Plush 39, Freddle Buddy 79, Night 4 Supporter Pack 249, Motion Radar 129, Xmas Tree skin 49. (Master Keycard and the five single-colour beam passes are already retired and off sale.)
+- **Developer products (repeatable):** credit packs Pocket Change 29 / Paycheck 99 / Overtime 299, Second Shift (self revive) 25, Team Revive 75 (2 down 40, 3 down 55), +1 Taser Charge 15, +3 Taser Charges 35, Skip Next / Skip All Rewards 25 / 99, Revive as Golden Freddy 149, Jumpscare Teammates 25, Jumpscare Lobby 49, Role Reroll 199, Friendly Animatronic 59, Freddle Treat 10, five tip-jar tips 5 to 1,000.
+- **Credit items:** Chica's Cupcake one use, 1,000 CR.
+- **Where they are sold today:** Lobby SHOP.EXE, Lobby GLAMROCK.EXE (Glamrock Freddy), OUTFITTERS, STAFFING (roles), REWARDS.EXE, the tip jar, the Lobby jumpscare button, and in the nights the red ROBUX SHOP panel in SUPPLY.EXE and the death-screen REVIVE.EXE.
+
+## 3. Product table: keep / remove / new
+Prices are today's prices unless stated. "All modes" means Classic, Story and Endless/Backstage.
+
+### 3a. KEEP (carry into all modes)
+| Item | Price | Type | Sold where (after) | Notes |
+|---|---|---|---|---|
+| VIP bundle | 199 | pass | Lobby shop (PERKS) | Crown + Color Switcher + Freddle Buddy + Xmas skin. **OPEN Q9:** it also includes one free cupcake use per run (a small power perk). RECOMMENDED: keep it, it is the same item anyone can buy for credits, and it is the best value anchor in the shop. |
+| Flashlight Color Switcher | 49 | pass | Lobby shop + STYLE.EXE | Cosmetic. Must work in Story (Sam's torch) and Endless. |
+| Freddle Buddy | 79 | pass | Lobby shop | Cosmetic pet; no inventory slot except while carried. |
+| Fredbear Plush | 39 | pass | Lobby shop | Toy item (squeak/throw), no gameplay effect. Keep. |
+| Xmas Tree skin | 49 | pass | Lobby shop | Cosmetic. |
+| Night 4 Supporter Pack | 249 | pass | Lobby shop (FEATURED) | Cosmetic bundle (Buddy, Plush, pack-only lantern skin, title, 500 CR). The template for a per-mode "Supporter Pack" (section 6). |
+| Freddle Treat | 10 | product | Lobby shop | Cosmetic gag. Cheapest entry purchase we have, keep it. |
+| Night Guard / Technician / Manager Uniform | 99 each | pass | OUTFITTERS | Cosmetic. |
+| Ghost Sheet, Malfunction Emote | 79 / 49 | pass | OUTFITTERS | Cosmetic. |
+| Second Shift (self revive) | 25 | product | Death screen (REVIVE.EXE) + terminal | Revive normal. Capped, see section 7. |
+| Team Revive (and the 2-down 40 / 3-down 55 tiers) | 75 / 40 / 55 | product | Death screen + terminal | **OPEN Q6:** Stark kept "revive normal" and "revive as animatronic". RECOMMENDED: Team Revive counts as revive normal and stays, once per run. |
+| Revive as Golden Freddy | 149 | product | Death screen | Revive as animatronic. Stays. |
+| Jumpscare Teammates | 25 | product | Terminal (first Robux card) | Cosmetic prank (Freddy mask). Stays. |
+| Jumpscare Lobby | 49 | product | Lobby button | Cosmetic prank. Stays. Lobby only. |
+| Tip jar | 5 / 25 / 100 / 500 / 1,000 | product | Lobby | Not in Stark's list. RECOMMENDED: keep (buys nothing, costs us nothing, good community goodwill). **OPEN Q11.** |
+
+### 3b. REMOVE from sale (grandfathered, Classic only)
+| Item | Price | Why | What owners keep |
+|---|---|---|---|
+| Cupcake Companion | 50 | Replaced by run cupcake | Reusable cupcake each Classic night |
+| Temu Flashlight | 89 | Power item, Stark: remove | Classic torch, Nights 1-4 |
+| Taser Turret | 149 | Becomes a Story/Endless in-run upgrade | Classic van turret |
+| Infinite Taser | 99 | Power item, Stark: remove | Classic infinite taser (15 s) |
+| Permanent Glamrock Freddy | 199 | Replaced by run Friendly Freddy | One free set-down per Classic night |
+| Friendly Animatronic (product) | 59 | Replaced by run item (39) | Saved figures still usable (see section 4) |
+| Glamrock shop / GLAMROCK.EXE | n/a | Stark: whole animatronic shop removed | n/a |
+| Role Reroll + the role shop (STAFFING) | 199 | Stark: remove role selection. Roles were text-only perks anyway | Owned roles stay cosmetic name-tag colours (RECOMMENDED) |
+| Credit packs (Pocket Change / Paycheck / Overtime) | 29 / 99 / 299 | **OPEN Q1, the biggest money question** | see Q1 |
+| Skip Next / Skip All Rewards | 25 / 99 | Timer skips are unpopular on Roblox and Stark said all others go | Nothing to keep (consumed) |
+| +1 / +3 Taser Charge | 15 / 35 | Consumable power; **OPEN Q5** whether to fold into the in-run terminal | Banked charges: one use each (section 4) |
+| Bigger Backpack | 149 | +2 carry slots is pure power, and Story has its own bag design | Keeps +2 slots in Classic |
+| Motion Radar | 129 | Held radar that shows threats: gameplay, not cosmetic. Not on Stark's keep list | Keeps working in Classic Night 4. RECOMMENDED: becomes a credit-priced in-run item (**OPEN Q5**) |
+| Battery Pack | ? | Added in u116; I could not tell from the notes if it is a Robux item | **OPEN Q5** |
+
+### 3c. NEW (all created only for the release day; nothing is created or listed now)
+| Item | Price | Type | Sold where | What it does |
+|---|---|---|---|---|
+| **Cupcake: one use** | credits (RECOMMENDED 250 CR, see Q4) | credit item | Van terminal, credits section | One cupcake trip this run. Existing code: `CupcakeCharges_v1` / `CupcakeService`. |
+| **Cupcake: whole run** | **15 R$** | developer product, run-scoped | Van terminal, Robux section | Cupcake is ready every time for the whole night / Endless run / Story location visit. Ends with the run. |
+| **Friendly Freddy: whole run** | **39 R$** | developer product, run-scoped | Van terminal, Robux section | Place Glamrock Freddy once per run (he stays for the whole run). One per server, as today. |
+| **Friendly Freddy: one use for credits** | RECOMMENDED credits (Q4) | credit item | Van terminal, credits section | Same item, shorter (one night segment or one Story location). Gives free players a way to the same help. |
+| **Run Kit (bundle)** | RECOMMENDED **49 R$** | developer product | Van terminal | Whole-run Cupcake + whole-run Friendly Freddy (separate 54). A small saving, fewer clicks, and a better revenue per buyer. Can be dropped if Stark wants only the two. |
+| **Taser Turret (upgrade)** | in-run currency | upgrade, not a product | Story and Endless upgrade menus | Not sold for Robux. In Classic: owners only (Q10). |
+| **Run boost "Double Pay" (OPTIONAL)** | RECOMMENDED 29-49 R$ | developer product | Van terminal | 2x credits for this run for the buyer only. No effect on survival. Doors sells the same kind of thing (Knob "Boost", 99 R$). Replaces the credit packs' job without selling power. Only if Q1 goes "remove credit packs". |
+| Mode "Supporter Packs", van and Story cosmetics | 99-249 | pass | Lobby shop | Section 6. |
+
+**Result:** the shop goes from about 45 listings to about 25 (12 cosmetics, 5 revive tiers, 2 prank items, 3-4 run items, plus the tip jar), with a clear reason for each.
+
+## 4. Carry-over rules (answers Stark's "not sure how it should work")
+Every item belongs to exactly one class. The class decides everything.
+
+| Class | Items | Rule |
+|---|---|---|
+| **A. Permanent cosmetic / social** | everything in 3a except revives and run items | Works in every mode, forever. Flashlight skins, beam colours, Buddy, plush, uniforms, titles, emotes carry over because they hook into the shared player kit (`Monetization.owns`, `Pass_<key>` attributes, `StyleService`/`CosmeticFx`). Story and Endless must read the same `Pass_<key>` attributes instead of copying a second list. |
+| **B. Revives and prank items** | revive normal, Team Revive, revive as animatronic, Jumpscare Teammates, Jumpscare Lobby | Bought for the moment they are used, consumed on use, work in every mode. A banked token (for example Second Shift bought while alive) works in whichever mode you are in, **one use**. |
+| **C. Run items** | whole-run Cupcake, whole-run Friendly Freddy, Run Kit, Double Pay, credit one-uses | **Belong to the run they were bought in.** They are not stocked, not carried to another run, and not shared between modes. If the run ends (quota, death of the whole crew, leave to hub or lobby), the entitlement ends, with no refund (state this plainly on the buy button). One purchase = one run. |
+| **D. Legacy owned** | Taser Turret, Infinite Taser, Temu, Cupcake Companion, Permanent Glamrock, Bigger Backpack, Motion Radar passes | **Classic only**, exactly as bought. Silently ignored in Story and Endless. They are not shown in any shop, but they show as "OWNED (Classic)" in the player's own locker/inventory so nobody thinks they were taken away. |
+| **E. Legacy banked one-uses** | saved Friendly Freddy figures (`FriendlyFigureStore`), cupcake charges (`CupcakeCharges_v1`, up to 20), taser charges, revive tokens | **RECOMMENDED: each banked unit works once, in any mode** (this is the "only one use across any of the modes" idea). Cupcake charges and figures convert into a one-run ticket of that item; taser charges and revive tokens are consumed as before. This is fair to people who paid for individual uses and costs us little. If Stark prefers Classic-only, say so (Q2). |
+
+**Why this answers the question:** permanent things are cosmetics and stay everywhere; helper items are purchased per run so no mode can be broken by a stockpile; old purchases honour exactly what they promised (the pass descriptions say "Nights 1-3" or "your torch in the night") and no more.
+
+**Left-side item list (Stark: "items work the same in Story as in the real game, they show on the left and you can scroll through"):** each run item registers a slot in the same inventory column as the shovel, taser and torch (existing: `CombatClient` inventory column, `Tool_<key>` items, the `Tool_cupcake` and `Tool_friendly` attributes). Story's HUD is owned by the Story thread; this plan only sets the requirement: **a run item, an upgrade item and a banked ticket all appear in the same scrollable item list, with the same icon, count and key hint as in Classic, and the Story HUD must not define its own copy.** The cupcake is not a slot today (it is a trip your companion makes); keep it that way and show it as a status chip next to the list. Friendly Freddy is a slot today ("Glamrock Freddy"); keep it.
+
+## 5. Per-mode monetization
+
+### Classic nights (Lobby, Nights 1-4)
+- **Before release day:** unchanged.
+- **After:** cosmetics and prank items as in 3a; revives on the death screen and terminal; the van terminal's red Robux section shows only: Run Kit, Cupcake (run), Friendly Freddy (run), Double Pay (if kept), Jumpscare Teammates, Second Shift, Team Revive. Credit section: one-use cupcake, one-use Friendly Freddy, in-run credit items.
+- Legacy owners (class D/E) see their old items work as before; a small "OWNED" tag in the terminal.
+- Night 4 pack and Night 4 cosmetics stay in the lobby shop.
+
+### Story "Missing"
+- **Free to play, free to enter.** Story is the acquisition and retention engine; do not paywall chapters (it splits crews).
+- **Never sold:** Story cash, clues, hints, chapter unlocks, map pins, skips. Story cash stays in the save and is not for sale (Story rules, `systems/story_mode/README.md`). Do not sell progress; the narrative and the sense of dread are the product.
+- **Sold:** all class A cosmetics; **Story/van cosmetics** (new, section 6); revives (**OPEN Q6:** how death and revive fit the narrative; RECOMMENDED: allowed, 2 paid self revives per player per location visit, 1 Team Revive); run items from the **hub van's CRT terminal Robux section** (the hub already has that terminal).
+- **Run = one location visit** (drive out to drive off). OPEN Q3: confirm versus "per chapter".
+- **Turret and other upgrades:** bought with Story cash or earned in-run; not Robux.
+- Banked tickets (class E) usable here once each.
+
+### Endless / Backstage (Harry designs; documented now, built later)
+- **Run = one Endless run.** Same terminal Robux section if his mode has the van; otherwise his equivalent.
+- Run items and the turret upgrade plug in as section 8 describes.
+- **Leaderboards:** a paid helper changes the score. RECOMMENDED: runs that used a Robux run item are tagged "assisted" and are left off the ranked Endless board, or get their own board. This is cheap to do and avoids the "pay to top the leaderboard" complaint. (Today `EndlessBest_N1`/`N2` are Classic Endless boards.)
+- Revive caps the same as Story, plus a hard cap on revives per run so a run cannot be bought indefinitely.
+
+## 6. Making the smaller shop earn: where the revenue comes from
+Removing power removes the easy sales, so the plan relies on these, in this order. The research for each is in section 9.
+1. **Cosmetic depth in Story and Endless, not only the lobby.** The van is the hub in Story: van paint and decals, a dash trinket, a CRT terminal theme, radio skins, a custom GPS pin. Flashlight and Sam's torch skins per chapter. Name-tag styles, titles, plush variants, jumpscare-mask variants. All class A, all carry everywhere.
+2. **One Supporter Pack per mode,** same shape as the Night 4 pack (cosmetics + a pack-only skin + a title + a credits grant), priced 199-249. It is a normal always-available bundle, not a fake "limited" one (Roblox's rules ban fake scarcity and restarting timers).
+3. **Revives** stay the highest-converting gameplay purchase, capped.
+4. **Run Kit** (and its two parts): impulse purchases at the moment a crew is about to start.
+5. **Double Pay** (optional, replaces credit packs).
+6. **Honest seasonal items,** with real end dates that really end (a Christmas-style item with a real date, for example the Xmas Tree skin).
+7. **Later (phase 3, section 10):** paid private servers for crews and one optional subscription ("Night Shift Staff", benefits cosmetic).
+8. **Passive:** Premium Payouts and Roblox Plus, no work required, improve with retention.
+
+**Rough value of the cheap run items (for expectations, not a forecast):** a Robux sale gives the game 70% (Roblox keeps 30%). A 15 R$ cupcake = 10.5 Robux earned = about $0.037 at the standard DevEx rate (0.0035) or $0.057 at the U.S. 18+ rate (0.0054). Per 1,000 sales: cupcake about $37-57, Friendly Freddy (39) about $96-148, Run Kit (49) about $120-185, VIP (199) about $490-750 each. So the 15 R$ cupcake exists for fun and reach; **revenue comes from VIP, packs, revives and the Run Kit.** This is why a bundle is recommended.
+
+## 7. Balance, fairness and risk notes
+1. **Credits versus Robux are upside-down today.** Credit packs give about 10.3 to 12 CR per R$ (29 R$ = 300 CR, 299 R$ = 3,600 CR). The old one-use cupcake costs 1,000 CR, about 90 R$ of credit value, while Stark's whole-run cupcake costs 15 R$. A player would never use credits. Either lower the credit one-use price (RECOMMENDED 250 CR for a one-use cupcake, about 20-25 R$ of value, so the Robux whole-run copy still sells as the convenience) or raise the Robux price. The right numbers need the real credit income per night, which this repo does not record (Q4).
+2. **Pay-to-win line.** Cupcake and Friendly Freddy are helpers, not auto-wins: capped to one Friendly Freddy per server (already true), one cupcake trip at a time (cooldown), and neither affects the objective (scrap quota). Every Robux helper has a credits path. No Robux item may skip objectives, give invulnerability, or give more than the free tier by more than a modest margin (research: about 20-30% boosts, not auto-win; free players earn everything).
+3. **Revive caps** (RECOMMENDED, tune in the first month): self revive 2 per player per run, Team Revive 1 per run, revive as Golden Freddy as today. Never sell unlimited revives.
+4. **Do not stack pressure.** The REVIVE? splash with a 5 s drain bar is a real mechanic (the window really closes), which is allowed, but keep copy neutral ("Revive?"), no countdown on any shop, no "BUY BEFORE IT'S GONE", no purchase pop-up during a chase, no pop-up stacking, and no Robux prompt in a first session or on a first death. Roblox's guidance asks for this for minors.
+5. **No paid random items.** The game has none (Freddle Treat is fixed, Scaredex is free). Keep it that way: paid random items need published odds and a `PolicyService` region check.
+6. **DevEx 18+ rate.** Only passes, developer products, subscriptions and private servers count, all the Story and Endless places must stay **R15 Only**, and player characters must stay R15 or a qualifying custom character 100% of the time. Roblox keeps checking in the background. Nothing in this plan adds an avatar change. (Source in section 9, and `GAME_GUIDE.md` "Avatar rule".)
+7. **Robux that cannot be undone.** A purchased run item is consumed when the run ends; say so on the buy button; refunds only through Roblox's normal process. Do not charge for a run item if the run cannot start (guard: only prompt while `RoundState` is playing and the player is alive or in the van).
+8. **Old receipts keep arriving.** Retired developer products must keep their `ProcessReceipt` handler for at least 60 days after retirement. Roblox re-delivers an unprocessed receipt until it is granted, and a player may have bought just before the cut. Do not delete GRANT branches (`NightProducts`, lobby `ShopService`).
+9. **Retired passes must keep doing what their text says.** Their descriptions say things like "Nights 1-3" or "in the night". Rewrite each description to say "Classic nights only, no longer on sale" the week before release day, and never delete the pass (that would lose the owners).
+10. **Purchases only in-experience.** One third-party guide says that, since 29 May 2026, passes and products can only be sold inside the experience that uses them. The Story place is in the same universe (10775635031), so this is fine; **verify against Roblox's own docs before relying on it** (OPEN Q16).
+11. **Role removal breaks onboarding.** The new-player guide (`LobbyGuide`) leads to STAFFING while `FreeRole` is true and gives a +250 CR onboarding bonus there. Removing the role shop means the guide, the bonus and `StoreOwned_v1.freeRole` need a replacement (RECOMMENDED: give the 250 CR after the first completed night). This belongs in the lobby rework.
+12. **Codes that point at removed items:** `FRIENDLY` (one figure) and `GLAMROCK` (one cupcake) and the VIP free cupcake. Remap them to run tickets (class E) or credits.
+13. **Dev tools.** F2 `DevPanel` and `syncStudio` give dev accounts every pass. Keep that working for testing the removed passes (they still exist as legacy ids in `Monetization.LegacyPasses`, a pattern already used for the retired beam passes).
+
+## 8. How this plugs into Endless (for Harry, later)
+Not built; this is the contract the item system should expose so his mode can host it.
+1. **One item definition table** (proposed `ReplicatedStorage.RunItems`, shared by all modes): per item `{ key, class, robuxProduct, creditPrice, maxPerRun, perServerCap, slot=true/false, needs = {van terminal | upgrade menu} }`. Classic, Story and Endless read it; none defines a private copy.
+2. **Run lifecycle events** that each mode must fire: `RunStarted(runId, mode)` and `RunEnded(runId, reason)`. Run items are granted on purchase, tied to `runId`, and cleared on `RunEnded`. Classic already has this in `RoundState` -> `playing` (the VIP cupcake and the free Glamrock figure reset there); Story fires it on location enter/leave; Endless fires it on run start/death.
+3. **A Robux terminal section** the mode can host: Story has the CRT in the van; Classic has SUPPLY.EXE's red panel (`robuxEntries()`); Endless needs one reachable place (between waves or on the run start screen). It only lists items from the table that the mode allows.
+4. **Ownership checks:** only `Monetization.owns(plr, key)` or `Pass_<key>`; legacy keys return false outside Classic (add a mode argument or a `Monetization.mode` guard).
+5. **Turret and other upgrades:** an upgrade is not a product. It is an entry in the mode's own upgrade list with an in-run price (Story cash, or Endless run currency). The turret code (`TaserTurretService`/`Client`, `systems/taser_items/`) is reused as is: the mode only decides who "owns" it for this run.
+6. **Leaderboard flag:** the mode sets an `Assisted` attribute on the player when a Robux run item is granted, and the board writer ignores flagged runs (section 5).
+7. **Questions for Harry:** is there a van and terminal? how do runs end? what is the in-run currency? are revives allowed and how many? are scores ranked?
+
+## 9. Research summary and how it was applied
+What I read (links at the end). **Third-party pages are marked; where they were promotional or unsourced I did not rely on their numbers.**
+- **Roblox's own monetization page:** passes (one-time permanent perks), developer products (repeatable), subscriptions, private servers, Roblox Plus, immersive ads, paid access, price optimization and managed pricing. Its guidance: be transparent about chance, timers and appointment mechanics that end fun early are unpopular, immediate visible effects sell to tourists and long-term benefits to locals, limited-time items work, a weekly-to-monthly themed update cadence is ideal, discounts must be genuine, scarcity and time limits must be real, no restarting countdowns, and avoid pushy wording with minors ("Open Shop" not "BUY BEFORE IT'S GONE"). Applied: sections 3, 6, 7.
+- **U.S. 18+ DevEx rate (0.0054 per earned Robux, from 8 Jun 2026):** only passes, developer products, subscriptions and private servers count; R15 characters 100% of the time; Roblox re-checks. Applied: section 7.6, and the plan adds nothing that touches the avatar.
+- **Paid random items:** require odds, region checks through `PolicyService` and alternatives. Applied: we have none, keep none.
+- **Subscriptions:** Robux subscription from 49 R$ a month, auto-renewing, benefits must run the whole term and cannot be revoked, no mutually exclusive tiers, Robux subscriptions pay 70%. Applied: one optional subscription in phase 3.
+- **Doors** (Doors wiki, fandom, partial): Doors sells Knob packs and a 99 R$ Boost that multiplies the earn rate (it does not touch survival); the wiki does not say whether Doors sells revives directly for Robux (it only mentions a Revive per UGC item), so I treat revive sales as my own recommendation, not a Doors fact. Pressure and Piggy: I could not get reliable store data, so I only rely on the pattern: **co-op horror sells cosmetics, packs, currency and boosts, plus a small number of revives**, and the strongest criticism players make is anything that lets a buyer skip the scare. Applied: sections 5-7.
+- **Third-party guides** (generalistprogrammer.com, pragma.vision; both partly promotional, numbers unsourced): passes for permanent perks and products for repeatables; "would the player pay for it again? then it is a product"; bundles with a small bonus; keep power boosts moderate and let free players earn everything; no prompts for brand-new players (first session / day 1) and a first prompt after real engagement; Premium Payouts are a meaningful share for retention-heavy games; do not sell loot boxes to kids. Applied: the Run Kit, caps, no first-session prompts, credits paths.
+- **Comparison with Stark's ask:** his model is already close to what the better horror games do (cosmetics + helpers per run + revives + no random items). The gaps I filled: credits/Robux price mismatch, banked consumables, leaderboard fairness, the role-shop onboarding dependency, receipts for retired products, a revenue path that is not power (van cosmetics, supporter packs, Double Pay, later private servers/subscription), and the question of what happens to the legacy owners.
+
+## 10. Recommended launch order
+**Phase 0, now to release day (no live change):** this plan; decide the OPEN questions; build behind a flag; prepare the Creator Dashboard text and icons; create the new products (off sale) and test purchases in Studio; Dev menu can grant everything.
+**Phase 1, release day of the first new mode (needs quindejason's OK to publish):** flip the flag; new run items live in the van terminals of Classic and the new mode; retire the old passes/products (`isForSale=false`, descriptions rewritten, not deleted); GLAMROCK.EXE, STAFFING, Role Reroll, Skip timers and credit packs (per Q1) leave the lobby; cosmetics and revives unchanged. Launch the mode's **Supporter Pack** the same day.
+**Phase 2, weeks 2-6:** van and Story cosmetics, per-chapter torch skins, Double Pay, the first honest seasonal item; look at the first month of data (conversion, revives per run, credit spending) and tune the caps and credit prices.
+**Phase 3, weeks 6-12:** paid private servers for crews, one optional subscription, Endless run items and the Endless supporter pack once Harry's mode exists.
+
+## 11. Release-day migration checklist
+1. **T-14 days:** quindejason OKs the plan and prices; Stark answers section 12; confirm no new passes are created until then.
+2. **T-7 days:** rewrite descriptions on the retired passes and products ("Classic nights only; no longer on sale"); create the new products with icons (use the Open Cloud pattern in `systems/shop_u135/README.md`; icons upload through the dashboard); managed pricing on or off as for the other products.
+3. **T-3 days:** in Studio, add `Monetization.mode` guard and legacy-key check (`M.LegacyPasses` pattern); the `RunItems` table; terminal Robux section; the banked-ticket conversion (class E); Dev menu grants for testing; two-player and phone test of buying in the van; a test that the entitlement ends with the run; test with Studio purchase prompts; MapAudit not needed (no map change).
+4. **Release day:** publish in order: Story/Endless place first, then Lobby (with the rework), then Nights; flip `STORY_OPEN` or the mode flag; set `isForSale=false` on retired passes/products via Open Cloud and re-read each to confirm; remove GLAMROCK.EXE, STAFFING, reroll, skip timers, packs from the lobby shop; remap codes; put the Supporter Pack in the shop.
+5. **Keep for 60+ days:** the `ProcessReceipt` handlers for retired products; the legacy ownership checks (forever, for Classic).
+6. **After:** watch revives per run, conversion of the Run Kit, credit balances and refund/complaint messages for a week; roll back by flipping the flag (retired items can be put back on sale from the dashboard, since nothing is deleted).
+7. **Docs the same day:** `STATE.md` store tables, `CHANGELOG.md`, this file's status line, the `Monetization.lua` mirror.
+
+## 12. Open questions for Stark (with a recommendation for each)
+1. **Credit packs (29 / 99 / 299):** keep or remove? They are the usual currency monetization (Doors sells Knob packs) and are not on your keep list. *RECOMMENDED: keep them,* because credits only buy cosmetics, titles and credit-priced helpers, and removing them removes a big part of income. If you prefer, replace them with Double Pay (optional).
+2. **Banked one-uses** (saved Friendly Freddy figures, cupcake charges, taser charges, revive tokens): work once in any mode (RECOMMENDED), or Classic only?
+3. **What is a "run" in Story:** one location visit (RECOMMENDED), one chapter, or one van session?
+4. **Credit prices** for the one-use cupcake and one-use Friendly Freddy. Today 1,000 CR vs your 15 R$ whole-run cupcake does not make sense (section 7.1). RECOMMENDED 250 CR and 600 CR, tuned with real credit income per night (I need that number from quindejason or the analytics).
+5. **Motion Radar (129), Bigger Backpack (149), Battery Pack (?), +taser charges:** these are power, not cosmetics. RECOMMENDED: retire them like the others (Classic owners keep them); the radar and taser charges can return as credit-priced in-run items.
+6. **Revives in Story:** do they fit the story, and how many (RECOMMENDED 2 self + 1 Team Revive per run)? Is Team Revive "revive normal" for you?
+7. **Leaderboards:** tag runs that used a Robux run item as "assisted" and keep them off the ranked board (RECOMMENDED)?
+8. **Owners of the retired passes** (Glamrock Permanent 199, Taser Turret 149, etc.): Classic only as you said, plus a small thank-you (a "Founder" title and some credits) so nobody feels cheated? (RECOMMENDED.)
+9. **VIP's free cupcake per run:** keep (RECOMMENDED) or move to credits only?
+10. **Taser Turret in Classic for new players:** owners only (RECOMMENDED), or a credit-priced rental?
+11. **Tip jar and the Glamrock Freddy NPC:** keep the tip jar and keep the NPC as a mascot with no shop?
+12. **Run Kit bundle at 49 R$** (RECOMMENDED) or only the two separate items at 15 and 39?
+13. **What to do with the lobby jumpscare button** in the new lobby (kept as a cosmetic, yes).
+14. **Private servers and a subscription** in phase 3: do you want either? (Crews playing Story benefit from private servers.)
+15. **Codes** (`FRIENDLY`, `GLAMROCK`, `NIGHT4`, `GOLDEN?`): remap or retire.
+16. **Verify** that Roblox does not forbid selling an item in one place that a pass was created for in another (the universe is the same, so it should be fine).
+
+### What you might be forgetting (my list)
+- Leaderboards and "assisted" runs (Q7).
+- The role shop's onboarding link and the +250 CR (section 7.11).
+- Receipts for retired developer products (7.8) and old descriptions (7.9).
+- Codes and the VIP perk that give removed items (7.12).
+- The Skip rewards products and REWARDS.EXE wording (retire with the shop).
+- The "RESTORE PURCHASES" idea: since old owners must still be recognized in Classic, keep the legacy checks and a visible OWNED tag.
+- Story cash must never be buyable and must not leak into the credits ledger.
+- Phone layout of the van terminal and Robux section (u136 mobile rules).
+- Funnel analytics for the new products (add events for view, prompt, purchase, run end) so the first month is measurable.
+- Group payouts: the game is group-owned (Animatronic Co.), so the revenue split and the 18+ rate are shown per rate in the group's payouts.
+- Tests: two players, a real phone and a live purchase were not done for the current shop either.
+
+## 13. Sources
+- Roblox monetization overview: https://create.roblox.com/docs/production/monetization
+- U.S. 18+ exchange rate: https://create.roblox.com/docs/production/monetization/18-plus-devex-rate and Roblox newsroom (April 2026): https://about.roblox.com/newsroom/2026/04/roblox-fuels-high-fidelity-games-over-18-players-increases-qualifying-devex-rate-42
+- Paid random items: https://create.roblox.com/docs/production/monetization/paid-random-items
+- Subscriptions: https://create.roblox.com/docs/production/monetization/subscriptions
+- Doors wiki (Knobs): https://doors-game.fandom.com/wiki/Knobs (partial table)
+- Third-party, treat numbers with care: https://generalistprogrammer.com/tutorials/roblox-game-monetization-complete-revenue-strategy-guide and https://pragma.vision/articles/65-roblox-monetization
+- Repo: `STATE.md` (store tables), `GAME_GUIDE.md` (avatar rule, Glamrock/cupcake), `systems/shop_u135/README.md`, `systems/night4_cosmetics/README.md`, `systems/friendly_freddy/`, `systems/taser_items/`, `systems/story_mode/README.md`.

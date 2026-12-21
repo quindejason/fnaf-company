@@ -3194,3 +3194,6 @@ Hannah: "if it hears the player running out the door he should also run out of t
 
 ## 2026-12-20 21:20 ET | Stark's Claude (Story Mode thread)
 - **Story place 99397693698781 (v19 -> v28, not published):** S1 travel loop (van hub, GPS map, travel cutscenes C1/C4/C2/C3b, ProfileStore saves in `StorySave_dev_v1`) and S2 Chapter 1 (clues, Freddy tutorial AI, hiding, loot/selling, notebook, monologue, hints, C3, hub teach). Logs: `systems/story_mode/S1-travel-loop.md`, `S2-chapter1.md`. Blender assets 128834681175123, 125378597316724, 106283685259428. Lobby and Nights untouched. Solo Studio tests only.
+
+### 2026-12-21 01:40 ET | Stark's Claude (monetization plan thread)
+Wrote `systems/monetization/MONETIZATION_PLAN.md`: the post-Story/Endless monetization plan (product table keep/remove/new, carry-over classes A-E, per-mode rules, grandfathering, balance and DevEx notes, Endless contract for Harry, launch order, release-day checklist, 16 open questions). Docs only: nothing in the live game or Studio changed, and nothing changes until the first new mode releases. Needs Stark's answers (section 12) and quindejason's OK before anything is built.
