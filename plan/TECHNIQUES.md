@@ -28,3 +28,14 @@
 - A slumped "switched off" animatronic needs dead eyes (dark, no glow, pupil lights removed) and a slightly greyed
   colour; glowing pupils make it read as alive.
 - Scare lighting depends on the body colour: the brightness that suits a brown bear blows out a glossy blue one.
+
+## Chapter 3 and the avatar pass (2026-12-21)
+- Charge animation: wind down first (the warning the player reads), then lean the torso well forward, pump the arms,
+  keep the head up. Do not blend over the wind-up. (gamedeveloper.com, 12 principles.)
+- Classic Roblox look on an R15 avatar: hide the dynamic head, add a 2x1x1 part with a Head SpecialMesh (scale 1.25)
+  and a face decal. Custom shirt and pants are 585x559 templates.
+- Props that read as detailed for little cost: bevel every edge, one focal object per prop (the reels, the red cap),
+  slightly crooked knobs and boards, grime at the base, lighter tops, one small light so the eye finds it in the dark.
+- Give each clue its own stand (desk, crate) so placement never depends on the map's furniture.
+- Upload a whole prop set as one GLB (objects spaced apart) and split it by name: one upload, one moderation wait.
+  Imported as-is, a Blender prop's front (-Y) faces Roblox -Z and Blender +X lands at Roblox -X.

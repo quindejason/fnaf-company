@@ -6,10 +6,13 @@ from mathutils import Vector, Quaternion, Matrix
 
 G = bpy.app.driver_namespace
 SRC = os.path.join(os.environ.get("FNAF_REPO", os.path.join(os.path.expanduser("~"), "Documents", "RobloxPC", "fnaf-company")), "systems", "company_intro", "src", "AnimData.lua")  # set FNAF_REPO to your clone
-JP = {k[2:]: Vector(v) for k, v in G["PIVOT"].items()}
+# Joints of the R15 boss avatar (Studio), in Blender coordinates (x, -z, y)
+JP = {"Root": Vector((0, 5.3, 2.53)), "Torso": Vector((0, 5.3, 2.761)), "Head": Vector((0, 5.3, 4.713)),
+      "UpperL": Vector((1.117, 5.3, 4.424)), "UpperR": Vector((-1.117, 5.3, 4.424)),
+      "LowerL": Vector((1.920, 5.105, 3.761)), "LowerR": Vector((-1.920, 5.105, 3.761))}
 PARENT = {"Root": None, "Torso": "Root", "Head": "Torso", "UpperL": "Torso", "UpperR": "Torso", "LowerL": "UpperL", "LowerR": "UpperR"}
 ORDER = list(PARENT)
-WRIST = {"L": Vector((1.45, 3.95, 3.45)), "R": Vector((-1.45, 3.95, 3.45))}
+WRIST = {"L": Vector((1.727, 4.257, 3.437)), "R": Vector((-1.727, 4.257, 3.437))}
 PARTS = {"K_Legs": "Root", "BossChair": "Root", **{"K_" + j: j for j in ORDER if j != "Root"}}
 
 Z = lambda d: Quaternion((0, 0, 1), math.radians(d))

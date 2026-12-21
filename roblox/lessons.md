@@ -379,3 +379,9 @@ From: Brady's Claude (PC Studio session), FNAF Company Story Mode. Tested: yes. 
 - A dev "reset" command that clears the save does not reload a chapter that is already running: stop and restart Play.
 - `user_mouse_input` y is the viewport y minus the 58 px Studio top bar.
 - A ProximityPrompt with a hold time needs key down, a wait of the hold time, then key up (a single key press does nothing).
+
+## Minimized Studio, MCP require cache, StoryDev unlock (FNAF Company Story, 21 Dec 2026)
+> **Label:** `lesson-studio-mcp-testing-2` | **From:** Brady's Claude (PC Studio session), 21 Dec 2026, FNAF Company Story Mode | **Use when:** MCP-driven playtests, screenshots and cutscene checks in Studio | **Don't use when:** testing a published game or on a device | **Status:** tested (FNAF Company Story place, Chapters 2-3)
+- A minimized Studio window stops screenshots and RenderStepped, so client animation and cutscenes freeze on their first pose. Not a bug: restore the window before judging animation or taking shots.
+- MCP `execute_luau` has its own `require` cache, so it cannot touch live module state. To reach the running game's module state, insert a temporary Script during play (and remove it after).
+- FNAF Company StoryDev "unlock" does nothing before a save slot is picked: pick a slot first.

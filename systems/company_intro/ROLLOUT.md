@@ -1,5 +1,7 @@
 # Company intro ("The Boss's Office"): rollout
 
+> **21 Dec 2026:** the boss is now a classic Roblox avatar built directly in the Lobby `CompanyIntro.Set` (scripts and poses updated in `src/` and `blender/anim.py`). The Kessler mesh asset ids below are out of date; re-export the set from the Lobby before any rollout to another place.
+
 A 14 s first-join cutscene in the Lobby. Kessler sends the new hire to the old pizzerias; text only; skip button from 2 s; tap advances a finished line; a small replay button appears afterwards.
 
 ## Where it is

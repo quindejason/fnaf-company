@@ -163,16 +163,14 @@ local function easeBack(a: number): number
 end
 
 local function makeRig(set: Model)
-	local jointOf = { K_Legs = "Root", BossChair = "Root" }
-	for _, j in Anim.Order do
-		if j ~= "Root" then (jointOf :: any)["K_" .. j] = j end
-	end
+	-- the boss is a Roblox avatar: every part (and the chair) says which joint it rides
 	local parts = {}
-	for name, j in jointOf :: { [string]: string } do
-		local p = set:FindFirstChild(name) :: BasePart?
-		if p then
-			local rel = ORIGIN:ToObjectSpace(p.CFrame)
-			table.insert(parts, { part = p, joint = j, offset = CFrame.new(-Anim.Pivot[j]) * rel })
+	for _, p in set:GetDescendants() do
+		local j = p:IsA("BasePart") and (p:GetAttribute("Joint") or (p.Name == "BossChair" and "Root"))
+		if j then
+			local part = p :: BasePart
+			local rel = ORIGIN:ToObjectSpace(part.CFrame)
+			table.insert(parts, { part = part, joint = j, offset = CFrame.new(-Anim.Pivot[j]) * rel })
 		end
 	end
 	return function(t: number)
@@ -194,6 +192,7 @@ local function makeRig(set: Model)
 		end
 		-- slow breathing so he is never a statue
 		J.Torso *= CFrame.new(0, math.sin(t * 2.4) * 0.015, 0)
+		J.Head *= CFrame.new(0, math.sin(t * 2.4) * 0.015, 0)
 		for _, e in parts do
 			e.part.CFrame = ORIGIN * J[e.joint] * e.offset
 		end
