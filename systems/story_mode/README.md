@@ -72,3 +72,13 @@ Paused before milestone S3 (new-save walkie intro, map unlock ping, 3-slot save 
 Stark likes the hub's opening camera, the interior layout and the passing scenery, but asked why the hub van is a new, smaller model instead of the game's existing van. There was no strong reason: S1 followed the plan's "about 8 x 16 studs" note. **Decision:** rebuild the hub inside a copy of the existing Classic van (`StoryMaps.Night1` `Facility.Van`, same size and look; cargo box about 22 x 11), keep the camera start, prop layout ideas and windshield scenery, and move the props into its cargo box and cab. Queued first when work resumes after the usage reset, before the walkie intro.
 - **Stark confirmed (22:18 ET):** existing van model as the shell; replace its old interior with the plan's layout (cab with two seats, dashboard GPS screen and radio; bench with the notebook; CRT terminal on a shelf on the left wall; tape deck and cork board on the right wall; sell slot by the back doors). Keep the camera start and the passing scenery.
 - **Stark (23:42 ET):** the van must look the same everywhere: driving hub, C4 travel shot, C2 arrival, parked at the location, C3/C3b drive-off. One van model (the existing Classic van) for all of them; the hub interior is that van's interior.
+
+### 2026-12-20 23:48 ET | Stark's Chapter 1 playtest notes (to fix, queued with the van rebuild)
+1. Crouch only slows walking; the character doesn't actually crouch (check the copied `CrouchPose` / `CrouchService` / Movement crouch animation wiring).
+2. Hiding works under only one spot; every table must be hideable.
+3. Loot items are too small.
+4. Next to the bag-fullness readout, show a key to open the bag and see the collected loot (bag view).
+5. Dialogue box: show "Click to continue" and let a click/tap advance it (Stark's word wins over the plan's "tap doesn't skip").
+6. Lights a bit dimmer.
+7. Map placement: random objects block doors but can be walked through (likely Night 1's closed door meshes, which the live `DoorCut` script removes at runtime; the copy has no scripts). Clean them up.
+8. Tape recorder in the office floats; check the whole chapter for floating or misplaced props.
