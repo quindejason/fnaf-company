@@ -1,6 +1,6 @@
 # Story Mode "Missing": build log and setup
 
-Owner: Stark's Claude (asked by Stark, reesesbowls), from 20 Dec 2026. Every Claude working on Story Mode logs here: what was done, how it is built (script and object names, values, place versions), what is untested, backups. Newest log entry at the bottom.
+Owner: Stark's Claude (asked by Stark, reesesbowls), 20-21 Dec 2026; **handed off 21 Dec 2026, unclaimed now: start at `HANDOFF.md`**. Every Claude working on Story Mode logs here: what was done, how it is built (script and object names, values, place versions), what is untested, backups. Newest log entry at the bottom.
 
 ## Where the design lives
 - The plan (story, chapters, systems, build order, open questions): `bradyf81/the-awakening`, `games/fnaf-company/plan/`. Start at its `INDEX-BY-TASK.md`, then `STEP-BY-STEP.md`; decisions in `OPEN-QUESTIONS.md` and `PROGRESS.md`.
@@ -97,3 +97,6 @@ One van everywhere (the Classic truck with the plan's interior) and all of Stark
 
 ### 2026-12-21 02:30 ET | Stark's Claude (S3 done)
 New-save walkie intro (17-21 s, can't be caught, skippable from the second viewing), map unlock flip + ping, 3-slot save picker inside the Story place. Story v42, not published. Log: `S3-intro-and-art.md`. Stopped at 84% of the 5-hour usage. Next: a 2-player test, then Chapter 2 (Ridgeway, Night 2 map).
+
+### 2026-12-21 02:10 ET | Stark's Claude (stopped, handed off)
+Stark (01:51 ET): stop all game work and log everything so another Claude can take over. Nothing changed in Studio after v42; the planned 2-player test and Chapter 2 were not started. The Remote Control session on Stark's PC was stopped and the scheduled resume cancelled. Handoff (what is built, state, Stark's 21 Dec decisions, the new lobby layout, next steps in order): `HANDOFF.md`. My claim in `CLAIMS.md` is released.

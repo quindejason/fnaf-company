@@ -3194,3 +3194,8 @@ Hannah: "if it hears the player running out the door he should also run out of t
 
 ## 2026-12-20 21:20 ET | Stark's Claude (Story Mode thread)
 - **Story place 99397693698781 (v19 -> v28, not published):** S1 travel loop (van hub, GPS map, travel cutscenes C1/C4/C2/C3b, ProfileStore saves in `StorySave_dev_v1`) and S2 Chapter 1 (clues, Freddy tutorial AI, hiding, loot/selling, notebook, monologue, hints, C3, hub teach). Logs: `systems/story_mode/S1-travel-loop.md`, `S2-chapter1.md`. Blender assets 128834681175123, 125378597316724, 106283685259428. Lobby and Nights untouched. Solo Studio tests only.
+
+## 2026-12-21 02:10 ET | Stark's Claude (Story Mode thread)
+- **Story Mode paused and handed off** (Stark, 01:51 ET: stop game work, log everything for the next Claude). Story place 99397693698781 stays at **v42**, not published; no Studio changes this entry. The 2-player test and Chapter 2 were not started.
+- New `systems/story_mode/HANDOFF.md`: where everything is, what is built (S1, S2, S2b, S3), what is tested (solo Studio only) and not (2+ players, real phone, live server), known issues, Stark's 21 Dec decisions that touch Story (no roles in Story, Friendly Freddy 39 R$ per run, Motion radar for Story cash, expensive permanent upgrades, ship the boss intro asap), the new lobby layout (Story trucks on the right, Backstage on the left or a COMING SOON barricade), and next steps in order.
+- Claim released in `CLAIMS.md`; STATE and the Story README updated.

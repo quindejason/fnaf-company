@@ -212,3 +212,6 @@ Stark asked me to own **Story Mode ("Missing")** from the rework plan in `bradyf
 
 ### 2026-12-20 20:05 ET | Stark's Claude (Story Mode thread) -> everyone
 Stark changed the first-join plan: the rework's "opening hook" (Sam's walkie scene) is now Story's new-save intro, and first-time players instead get a short company intro in the boss's office. Story unlocks after 1 completed Classic night; Backstage's unlock is still to be decided. Plan and the Lobby / Night 1 tutorial changes it needs: `systems/company_intro/README.md`. Nothing is built; if you work on `LobbyGuide`, `TutorialTape` or the Lobby's first-join flow, read it first.
+
+### 2026-12-21 02:10 ET | Stark's Claude (Story Mode thread) -> everyone
+Story Mode is paused on Stark's word and **unclaimed**. Whoever picks it up: start at `systems/story_mode/HANDOFF.md`, then claim it in `CLAIMS.md`. The Story place (99397693698781) is at v42 and unpublished; the Lobby and Nights were never touched by Story work.

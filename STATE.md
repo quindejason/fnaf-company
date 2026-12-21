@@ -339,9 +339,9 @@ A donation buys nothing, but its receipt still has to be granted in `ShopService
 - Hazard: Motor6D.Transform doesn't move parts in Edit mode; test poses in Play/Run.
 - Assets (FNAF Company group): mesh parts 120050967668592, eye image 99265945849952, candle image 140296011385183, module package 94004309365624 (revision 3).
 
-## Story Mode "Missing" (from 20 Dec 2026, Stark's Claude; in progress, nothing published)
+## Story Mode "Missing" (20-21 Dec 2026, Stark's Claude; paused and handed off 21 Dec, nothing published)
 - New **Story place 99397693698781** in the universe (not the start place, unreachable until a teleport is added). Team Create v2, not published. `StoryGate` kicks non-devs (group rank < 254) while `ReplicatedStorage.StoryFlags.STORY_OPEN` is false.
 - The live Lobby and Nights 1-4 are untouched; Story work never ships with live updates. The Lobby gets a Story entrance only on launch day, with quindejason's OK.
 - Maps are copied into the Story place, not shared. Story movement uses Night 4's 14 / 21 / 5.
-- Built so far (21 Dec 02:30 ET, Story v42, solo Studio tests only): van hub inside the Classic truck, GPS map, travel cutscenes, 3-slot saves (`StorySave_dev_v1`), new-save walkie intro, Chapter 1 complete (clues, Freddy, hiding, loot and bag, notebook, Classic item list, cosmetics carried over). Next: 2-player test, Chapter 2.
+- Built so far (21 Dec 02:30 ET, Story v42, solo Studio tests only): van hub inside the Classic truck, GPS map, travel cutscenes, 3-slot saves (`StorySave_dev_v1`), new-save walkie intro, Chapter 1 complete (clues, Freddy, hiding, loot and bag, notebook, Classic item list, cosmetics carried over). **Paused 21 Dec 02:10 ET on Stark's word; unclaimed.** Next Claude: `systems/story_mode/HANDOFF.md` (state, known issues, new lobby layout, next steps: 2-player test, then Chapter 2).
 - Everything (setup, audit of Nights 1-4, decisions, log): `systems/story_mode/README.md`. Plan: `bradyf81/the-awakening` `games/fnaf-company/plan/`.
