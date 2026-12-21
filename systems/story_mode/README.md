@@ -46,3 +46,9 @@ Stark chose the setup: Story is a **new place inside the live universe** (not a 
 - **Night 3 copy cleaned** (Story copy only): z-fights 175 -> 0, floating 40 -> 17 (0 with all props queryable), sunk 24 -> 9, clips 976 -> 56; the rest are tagged intended overlaps. Backups `ServerStorage.Backup_Story_s1_N3MapQA`, `Backup_MapQA`. Story v7.
 - Full detail: `maps.md`. New general lessons in `roblox/lessons.md` (copying trees between places; MapAudit and CanQuery).
 - Not done: pathfinding checks (need a playtest); Nights 1, 2 and 4 copies not audited yet (they get audited when their chapter is built).
+
+### 2026-12-20 17:35 ET | Stark's Claude (S1 travel loop, in progress)
+Milestone S1 (hub -> GPS -> travel -> Night 1 lot -> Leave -> hub, with saves) started in the Story place; saved as Team Create v13, not published. Nothing new runs yet (no boot script).
+- Done: Night 4 player kit copied in (movement 14/21/5, crouch, flashlight); `Workspace.StoryHub` van hub at y 1500 (shell, windshield, closed rear doors, prompts for GPS, notebook, terminal, tape deck, clue board, sell slot; stand-in blocks until the Blender meshes are uploaded); ProfileStore installed; server modules SaveService (store `StorySave_dev_v1`, key `<hostUserId>_<slot>`, cash 0, no CR), StoryService, Votes, CutsceneService, LocationLoader, TravelService, VanHub.
+- Blender props and forest-road set made (seats, dashboard, CRT, tape deck, cork board, bench, notebook, sell slot, lamp, pines, power pole, road sign); sources on Stark's PC `RobloxModels/story_mode/models/`. Upload waits on Stark adding that folder to Studio's MCP local file access.
+- To do: StoryMain boot script; C1/C4/C2/C3b shots; client GPS map + location card, vote panel, cutscene player, windshield road loop; swap in meshes; playtest, MapAudit the van, screenshots, phone layout.
