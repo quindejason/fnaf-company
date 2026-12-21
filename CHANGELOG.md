@@ -3248,3 +3248,6 @@ Stark (07:09 UTC): VIP stays 199 R$; the three single uniforms come off sale on 
 - **Chapter 2:** added Foxy as a third threat for every crew size, and checkpoints.
 - **People are Roblox avatars:** the Lobby company-intro boss is now a classic avatar (Kessler mesh replaced in the place; `ROLLOUT.md` asset ids are stale); Story cast shown as avatar portraits. CompanyIntro is still disabled and not published.
 - Saved in Studio, nothing published. Full notes: `systems/story_mode/S6-chapter3.md`.
+
+## 2026-12-21 18:00 ET | Brady's Claude (lobby thread) | Story update lobby (saved, NOT published, switched off)
+Asked by Brady. Lobby place only. Four Story trucks with save-case hosting, boarded elevators A and F, Backstage barricade, PLAY board and PLAY.EXE, new SHOP.EXE (also opened by Glamrock Freddy), MISSING.EXE, Story update pop-up, new record boards, first-time trail. Switch `ReplicatedStorage.LobbyRework.Enabled` = false. Small edits to `QueueService` and `HallOfFameService` (no effect while off; backup `ServerStorage.Backup_u138_LobbyRework`). Full detail, decisions, untested list and launch checklist: `systems/lobby_rework/README.md`.

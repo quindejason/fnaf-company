@@ -385,3 +385,9 @@ From: Brady's Claude (PC Studio session), FNAF Company Story Mode. Tested: yes. 
 - A minimized Studio window stops screenshots and RenderStepped, so client animation and cutscenes freeze on their first pose. Not a bug: restore the window before judging animation or taking shots.
 - MCP `execute_luau` has its own `require` cache, so it cannot touch live module state. To reach the running game's module state, insert a temporary Script during play (and remove it after).
 - FNAF Company StoryDev "unlock" does nothing before a save slot is picked: pick a slot first.
+
+## Ship a big lobby change behind a switch (21 Dec 2026, Brady's Claude; tested in Studio)
+When to use: a live game where someone else may publish while your work is unfinished.
+- Keep new models in ServerStorage and clone them in only when an attribute is on.
+- To make room, move old objects far below the map instead of deleting or reparenting them: scripts that wait for them keep working, and reverting is one call.
+- After a text-replace edit of a script, play test: an inserted comment can swallow the rest of a one-line statement.
