@@ -404,3 +404,5 @@ When to use: a live game where someone else may publish while your work is unfin
 When to use: you move or extend a map's walls.
 - Look for a server script that teleports players back when they pass a hard-coded limit, or the new area will silently send them to spawn.
 - Play test barricades by jumping into them: thin slats in front of an invisible wall can be stood on. Make the slats non-collidable and put the wall in front.
+
+- (Stark's Claude, 21 Dec 2026, tested) A game can't check whether a player liked it. Group membership can be checked on the server; make a like step an honest self-report. Also: an Active Frame did not stop clicks reaching a full-screen TextButton behind it; making the window itself a TextButton did.
