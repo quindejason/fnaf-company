@@ -3421,3 +3421,15 @@ Wider lot with angled wings: Story trucks on the right, a matching barricaded CO
 - **No existing script was changed.** The chapters thread places it in the van; the cutscene thread swaps it into the intro.
 - **Notes:** `systems/story_mode/S24-bear-walkie.md`; prop research in `plan/TECHNIQUES.md`; build files in `systems/story_mode/blender/bear_walkie/`; pictures in `progress/story_mode_walkie/`.
 - **Not checked:** phone, sound, 2+ players.
+
+## 22 Dec 2026, 14:45 ET - Story: intro redone from Brady's playtest, cutscenes tightened, Chapter 6 and 7 films (Brady's Claude, cutscene thread)
+Story place 99397693698781, saved v202 (Team Create). Not published. Details: `systems/story_mode/S23-act-cutscenes-and-intro-redo.md`.
+- **Intro, Brady's order:** the walkie comes to life at the van, you talk to Toby while walking to the door (nothing blocks you), "It's me", lamps burst, two eyes, one iron step, you run with the footsteps behind you, the doors slam, only then you look back: nobody at the window, three bangs dent the door deeper each time, "Sam... come find me.", MISSING. About 55 s.
+- The chaser is the Understudy, a black silhouette with glowing eyes.
+- **Mouse** stays locked to the centre in cutscenes and the chase. Skip: Enter, gamepad Y, or tap.
+- **Dent:** real dented metal in the door itself (three meshes, `Story.Kit.IntroDent`, uploaded to the group, free). No handprint, no hand close-up.
+- **Walkie:** the bear walkie is held in the intro and lit on the tape deck in the later calls.
+- **Less talk, shorter films:** C1 7.5 s, C2 8 s, C2F 13.4 s, C2R 15 s, C3 (lights on) 64 s to 8 s with no narration text, C3F 14 s, C14 19 s.
+- **Chapter 6 and 7 cutscenes** built (`Story.Client.ActCine`), made brighter for Realistic lighting; WALK CLOSER moved on phones.
+- Backups: `ServerStorage.Backup_s27_IntroRedo`, `Backup_s24_Cutscenes`.
+- **Checked:** intro watched in Play, one player, PC size, no script errors. **Not checked:** sound, phone, gamepad, 2+ players; C9 and the shortened films have not been watched since the changes.

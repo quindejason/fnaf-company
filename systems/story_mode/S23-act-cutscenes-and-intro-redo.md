@@ -48,16 +48,34 @@ Backup of the old version: `ServerStorage.Backup_s27_IntroRedo` (also holds the 
 Card (who you are) -> outside the van, walkie up -> three radio lines while you walk (W) to the doors -> "It's me",
 lamps burst in under a second -> quiet -> two eyes wake one after the other -> one iron step with a brief backlight on
 the black shape -> you whip round and run, clanks behind you closing in -> into the van, doors slam -> then you turn:
-rain on the windows, nobody -> three blows, a dent built from small wedges that gets deeper each time, lamp swinging ->
+rain on the windows, nobody -> three blows, the door dented inward and deeper each time, lamp swinging ->
 steps going away -> "Sam... come find me." -> MISSING. If the player stands still the game walks them to the doors, and it
 finishes the run for them (nobody can die in the intro).
 
-- The dent is `IntroProps.dent(session, centre, color, material)`, `:hit(n, now)`, `:step(now, jolt)`. No handprint.
+- The dent is `IntroProps.dent(session, centre, color)`, `:hit(n, now)`, `:step(now, jolt)`. No handprint. See "The dent".
 - Mouse lock is `FazHud.mouseLock(name, on)`; the skip button is no longer `Modal` (that freed the mouse). PC skips with
   Enter, gamepad with Y, phones tap the button.
 - The walkie's fake hand is gone.
-- **Still to do:** swap in the bear walkie once it exists (the intro, `ActCine` C14 and the parked-van call each build
-  their own walkie today).
+- The walkie is the toy bear: the intro holds it with `Story.BearWalkie.held` (`lift = 0.1` while cinema bars are on);
+  `ActCine` C14 and the parked-van call light the one standing on the tape deck (`StoryGadgets.toby(seconds)`) and
+  build none of their own.
+- After the first playthrough: the van's own lamps go out for the door scene, the figure is matte, and the chase camera
+  looks down the clear way first and up the ramp as you close on the van.
+
+### The dent (third version; the first two read as a patch of wedges)
+
+Three meshes, one per blow, in `Story.Kit.IntroDent` (`Stage1` to `Stage3`; assets 111191687162553, 123330084355072,
+122189171055460, owned by the group). Each is the whole left rear door below its window with the dent pressed into it, so
+there is no patch edge. When the doors slam, `IntroPlayer` cuts the door so that this panel **is** the lower door (flat
+until the first blow); both doors are set to SmoothPlastic so they match. A blow swaps the mesh and punches its depth in
+from where the last one left it. They were generated in Studio with `EditableMesh` (bowl, inner knuckle, shallow gutter,
+straight creases, uneven outline) and published with `CreatePlatformContentAsync`.
+
+**Gotcha:** meshes published that way are not recentred. Their origin is the point of impact, so each part is placed AT
+that point (not at the panel's middle), and `Size.X` scales about it. Picture: `progress/story_mode_intro/`.
+
+Fixed with it: `DENT_AT.X` is now the door's real inner face (28.58); the window seals and bar added at the slam had been
+floating 0.17 studs off the door.
 
 ### The other cutscenes, shortened
 
@@ -93,3 +111,10 @@ game design" and the Outlast 2 chase article, gamedev.net on pacing, "The Art of
 Set `DevStorySlot` (and `DevOpenChapters` = 7 for Act 1) as workspace attributes in Edit, press Play; clear them before
 saving. Intro: `DevStorySlot` = 2 and `DevStoryNew` = a new number. Server: `ServerStorage.StoryDev:Fire("intro", player)`.
 Only one thread runs Play at a time; say when you start and stop.
+
+**Saved:** Story v202, 22 Dec 14:40 ET (Team Create), not published.
+
+**Watched in Play (PC size, one player):** the whole intro, with a last run for the dent.
+**Not checked:** sound (nobody has heard it), a phone, gamepad, 2+ players. Not watched since they were shortened or
+changed: C1, C2, C2F, C2R, C3, C3F, C14 and the C9 call. C7, C12, C13 and C14 also still carry the unwatched fixes from
+section 1.

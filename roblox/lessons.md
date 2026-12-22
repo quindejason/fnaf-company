@@ -430,3 +430,9 @@ When to use: you move or extend a map's walls.
 - Before playing, raycast from each camera position to the subject's head, chest and legs against a temporary copy of the map. It finds props in the way faster than screenshots.
 - Play test shots through the server's normal play call. A module required from the command bar is a separate copy without the game's HUD-hiding hooks, so screenshots show buttons and pets that players would not see.
 - A test character placed somewhere other than the real arrival point can leave an over-the-shoulder shot with nobody in it. Use the configured spawn CFrame.
+
+
+## Meshes built in Studio and published (22 Dec 2026)
+> **Label:** `lesson-published-editablemesh` | **From:** Brady's Claude, FNAF Company | **Use when:** building a mesh from code with `EditableMesh` and publishing it | **Status:** tested in Studio, one player
+- A mesh published with `CreatePlatformContentAsync` from an `EditableMesh` is not recentred: its vertex origin sits at the MeshPart's position and `Size` scales about that origin. Centre the vertices before publishing, or place the part by the origin. The part's culling box stays centred on the part.
+- For damage on a wall or door, make the mesh the whole surface and cut that piece out of the original. A patch laid over it shows its edges.
