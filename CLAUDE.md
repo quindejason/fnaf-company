@@ -24,6 +24,7 @@ Claude Code runs `.claude/hooks/sync.sh` by itself:
 So a claim reaches the other person within one reply. Everything else (art, scripts, new files) is still committed on purpose. CHANGELOG, MESSAGES and CLAIMS merge by keeping both sides (`.gitattributes`). If a sync reports a conflict (usually STATE or TODO), resolve it keeping both people's lines, then push. Each person needs `git config user.name` and `user.email` set; a GitHub no-reply address is fine.
 
 ## Rules
+- **UI:** every UI follows FazOS, the look of the lobby's ELEVATOR.EXE (Stark, 21 Dec 2026). Read `systems/fazos/README.md` before making or changing any UI.
 - **Publishing:** never publish any FNAF Company place without quindejason's permission. Saving in Studio (Team Create) is fine.
 - **Spending and deleting:** spending Robux or money needs quindejason's permission. Never delete backups or originals. Before a risky change in Studio, copy what you change to ServerStorage as `Backup_u<n>_<what>`.
 - **Logs:** `CHANGELOG.md` and `MESSAGES.md` are append-only, newest at the bottom, US Eastern time. Correct a mistake with a new entry.

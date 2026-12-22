@@ -21,6 +21,7 @@ _Not decided for the whole game yet._
 _To be decided._
 
 ## UI
+- **Every UI follows FazOS** (Stark, 21 Dec 2026: "Make sure from now on Any UI you ever make follows FazOS"). The reference is ELEVATOR.EXE; colours, fonts, parts and where the code lives: `systems/fazos/README.md`.
 - **Menus are worn security-office computer screens** (quindejason, 5 Dec 2026, "Yes, build it"):
   - They follow FAZ-OS: grey bevelled window frames, a gold title bar, and a black CRT screen with green phosphor text, scanlines and a vignette.
   - Amber marks highlights and rewards. Monospace type. Each window opens with a `C:\FAZBEAR\...>` prompt line.
