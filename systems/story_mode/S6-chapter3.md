@@ -53,7 +53,7 @@ Code touched: `ChapterService` (kit, layer solids, scripted clue, first-sight li
   (RenderStepped) did not run. Props, poses, the boss, portraits and Springtrap's walk need a human look.
 - The full boss cutscene from start to end.
 - 2+ players, phone, gamepad, sound by ear, death by Springtrap on a full run, leaving by van to finish Chapter 3.
-- Cutscenes for Chapters 2 and 3 are not built (only the drive plays).
+- Chapter 3 now has an arrival and an ending cutscene (22 Dec 2026, saved v144; `S13-cutscene-quality.md`). Chapter 2 has an arrival (C2R); its ending still uses the plain drive-off.
 
 ## Needs Brady
 1. Open Studio with the window showing and walk Chapter 3 once (the test save already has the fairground unlocked).

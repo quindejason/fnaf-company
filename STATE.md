@@ -1,5 +1,7 @@
 # Current state (as of 10 Dec 2026, 20:10 ET)
-**Cutscenes to studio quality (22 Dec 2026, 09:35 ET, Brady's Claude, NOT published):** the boss intro is rebuilt (saved Lobby v580, `CompanyIntro`, still `Enabled`=false). The Story cutscenes are rebuilt and seen with one player; the latest fixes to `CutscenePlayer` and `IntroPlayer` go with the next Story save. Sound has not been heard by anyone; open checks are listed in `systems/story_mode/S13-cutscene-quality.md`.
+**Chapter 3 cutscenes (22 Dec 2026, 04:52 ET, Brady's Claude, saved in Story v144, NOT published):** Fazbear's Fright has an arrival (`C2F`) and an ending (`C3F`). Watched with one player on PC and phone size; sound, a real win and 2+ players not checked. `systems/story_mode/S13-cutscene-quality.md`.
+
+**Cutscenes to studio quality (22 Dec 2026, 04:35 ET, Brady's Claude, NOT published):** the boss intro is rebuilt (saved Lobby v580, `CompanyIntro`, still `Enabled`=false). The Story cutscenes are rebuilt and seen with one player; the latest fixes to `CutscenePlayer` and `IntroPlayer` go with the next Story save. Sound has not been heard by anyone; open checks are listed in `systems/story_mode/S13-cutscene-quality.md`.
 
 **Scrapped passes off sale, Story release card (22 Dec 2026, 03:50 ET, Brady's Claude, u151, saved in Lobby v575, NOT published):** the seven power passes are off sale on Roblox now and gone from every lobby shop; owners keep them. The new lobby's NEW_CASE.EXE is the finished Story release card. Until the Lobby is published, the live shops still show those seven, but Roblox won't sell them. Details: `systems/lobby_rework/README.md`, `systems/monetization/CONFLICTS_ACROSS_MODES.md`.
 

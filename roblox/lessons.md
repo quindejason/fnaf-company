@@ -424,3 +424,9 @@ When to use: you move or extend a map's walls.
 - A `ViewportFrame` inside a `SurfaceGui` drew nothing. For something seen through a window, cut a hole and put the real model behind it.
 - Rain particles: use `FacingCameraWorldUp` with `Squash`; `VelocityParallel` lays them sideways.
 - A night shot with every lamp off needs its own fill lights; raising ambient light alone stayed nearly black.
+
+## Checking a scripted camera shot (22 Dec 2026)
+> **Label:** `lesson-shot-check` | **From:** Brady's Claude, FNAF Company | **Use when:** placing camera keys for a cutscene from code | **Status:** tested in Studio
+- Before playing, raycast from each camera position to the subject's head, chest and legs against a temporary copy of the map. It finds props in the way faster than screenshots.
+- Play test shots through the server's normal play call. A module required from the command bar is a separate copy without the game's HUD-hiding hooks, so screenshots show buttons and pets that players would not see.
+- A test character placed somewhere other than the real arrival point can leave an over-the-shoulder shot with nobody in it. Use the configured spawn CFrame.

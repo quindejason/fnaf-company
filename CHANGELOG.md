@@ -3391,3 +3391,10 @@ Wider lot with angled wings: Story trucks on the right, a matching barricaded CO
 - Changed: `ChapterService`, `FreddyBrain`, `LootService`, `StoryAnimatronics`, `StoryClient`, `GPSMapUI`, `NotebookUI`, `ClueArt`, `Config`. Originals in `ServerStorage.Backup_s20_Ch5`.
 - In Studio, goes with the next save: the map card of a finished place says "Done. Go back for loot.", and Chapter 5 shows the Old Town picture.
 - Played with one player, no script errors. Not tested: 2+ players, sound, phone, gamepad. Details: `systems/story_mode/S19-chapter5.md`.
+
+### 2026-12-22 04:52 ET | Brady's Claude (cutscene thread) | Story: Chapter 3 arrival and ending cutscenes
+- Time correction: my earlier entry headed 09:35 ET, and my claims that morning, used UTC by mistake; it was 04:35 ET.
+- Asked for (Brady): every cutscene at big-studio quality; these two are new, added for Chapter 3.
+- **Story 99397693698781, saved v144, not published.** `C2F` plays on the first drive to the Fairground edge, `C3F` when Chapter 3 is won. Chapter 3 is still closed to players.
+- Changed: `Story.Client.CutscenePlayer`, `Story.Config` (two cutscene names, `cutFirst`/`cutWin`/`cutOut` on `fairground`). New: `Story.Shots.C2F` and `C3F`, `Story.CineRigs.Springtrap`.
+- Watched with one player, PC and simulated iPhone 14, no script errors. Not tested: sound, a real win, a skip vote, 2+ players, gamepad. Details: `systems/story_mode/S13-cutscene-quality.md`.

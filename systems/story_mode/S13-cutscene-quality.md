@@ -1,7 +1,7 @@
 # S13: studio-quality cutscenes (Brady's Claude, cutscene thread)
 
-**Status: rebuilt; a few checks left** (22 Dec 2026, 09:35 ET). Boss intro saved in Lobby v580. Story changes are in
-Studio and travel with the next Story save. Nothing published.
+**Status: rebuilt, Chapter 3 scenes added; a few checks left** (22 Dec 2026, 04:52 ET). Boss intro saved in Lobby v580. Story changes are saved in
+Story v144. Nothing published.
 
 ## What Brady asked for
 1. Make every cutscene (boss intro, Story intro, the rest) studio quality, "as if it was made with a million dollar
@@ -38,7 +38,7 @@ during a replay. No script errors.
 - One added beat, plot unchanged: in the van, before the first hit on the door, the bear's face rises at the rear
   window (the doors get a real window hole on that client only, put back afterwards). Remove `windowFace` in
   `IntroPlayer` if Brady does not want it.
-- Latest fixes (22 Dec, 09:20-09:33 ET):
+- Latest fixes (22 Dec, 04:20-04:33 ET):
   - C3 "...Wait." parking lot shot was almost black: moonlight fill lights on the front, dimmed when the power returns.
   - C3 wrote Lighting on top of `fx:hold` and could leave the night lighting wrong after the scene; it no longer writes it.
   - Notched phones: the black now reaches the screen edges, the SKIP button stays inside the corner, and the thumbstick
@@ -53,8 +53,31 @@ and controls.
 - A real phone, a gamepad, portrait, low graphics settings, two or more players.
 - Story: a real skip vote through the server (the button shows and the client clean-up works), and these last tweaks:
   C4 after it was brightened, the intro's window face (15% bigger) and door distance, and the intro on a phone.
-- When last tried (09:31 ET) Story Play failed on the client: `NotebookUI` line 19 wanted
+- When last tried (04:31 ET) Story Play failed on the client: `NotebookUI` line 19 wanted
   `Story.Chapters.saferoom`, which was not there yet (most likely the Chapter 5 work in progress in another run).
+
+## Chapter 3 arrival and ending (22 Dec 2026, 04:52 ET, saved in Story v144)
+New scenes, built from `plan/03-story/05-cutscenes.md` and the Chapter 3 sneak-out in `01-chapters.md`.
+Chapter 3 is not open to players yet (`OPEN_CHAPTERS` = 2), so nobody sees them until it is.
+
+| Id | When | What happens | Length |
+|---|---|---|---|
+| `C2F` | first visit (`cutFirst`) | headlights climb to the sign, a poster, eyes blink in a boarded window, then from behind the player's shoulder | 24.7 s with title card |
+| `C3F` | chapter won (`cutWin`) | the van leaves; the rabbit stands in the door; Toby's voice calls from inside; it turns and walks back in; the sign dies | 22 s |
+
+- Leaving without finishing uses `C3b` (`cutOut`).
+- Parts: `Story.Shots.C2F` / `C3F` (camera keys and lines), `stages.C2F` / `C3F` in `CutscenePlayer`,
+  `Story.CineRigs.Springtrap` (client copy of `ServerStorage.StoryServer.Ch3Kit.Springtrap`: update both if the
+  model changes), two lines in `Config.Cutscenes` and one in `Config.Locations.fairground`.
+- C2F hides the caution tape and string lights for two shots on that client only, and puts them back.
+- A key's `Sub` shows while the camera travels **from that key to the next**. A key just before a `Cut` key shows
+  its line for one frame, so put the line on the key that starts the shot you want it on.
+- Watched in Studio, one player, PC and iPhone 14 landscape, played through `CutsceneService.play`. After C2F the
+  camera, lighting, tape and walk speed were back; after C3F the sign lights were back. No script errors.
+- Not checked: sound (the walkie voice is a subtitle and a buzz), a real chapter win or first drive there through
+  `TravelService`, a skip vote, 2+ players, a real phone, gamepad.
+- To play one: load `fairground` with `LocationLoader`, move the character to `Config.Locations.fairground.arrival[1]`,
+  wait, then `CutsceneService.play("C2F", players)`.
 
 ## How to test
 - **Boss intro:** workspace attribute `DevIntro` = true in Edit, press Play. `IntroHold` = seconds freezes it at that
