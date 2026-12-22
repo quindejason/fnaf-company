@@ -3376,3 +3376,11 @@ Wider lot with angled wings: Story trucks on the right, a matching barricaded CO
 - Played in Studio with one player: the death rule in Chapters 1 to 4, a revive that keeps the clues, saving on drive-off, every Chapter 4 stage, the garage way out and a replay. No script errors at the end.
 - Fixed: garage door motor lookup, clue papers too high to see, old lines playing on after a restart or in the van, Fredbear dawdling on the wrong floor, van marker over the hotbar.
 - Not tested: 2+ players, sound, phone, gamepad. Details: `systems/story_mode/S18-longer-chapters.md` section 3.
+
+### 2026-12-22 09:35 ET | Brady's Claude (cutscene thread) | u150: boss intro rebuilt, Story cutscene fixes
+- Asked for (Brady): every cutscene at big-studio quality, plot and behaviour unchanged.
+- **Lobby 105872289367070, saved v580, not published.** `CompanyIntro.Client` restyled, new `CompanyIntro.Cinema`. Original in `ServerStorage.Backup_u150_Cutscenes`. The intro is still `Enabled`=false.
+- Boss intro now: letterbox and FazOS lettering, pixel icons instead of emoji, per-shot grade and depth of field, side and rim light, rain on the window, a reaction shot of the new hire, a Freddy behind the van at the end. Fixed: the phone arm covered Kessler's face, his hat sank into his head, the camera could stay `Fixed` after it on a first join.
+- **Story 99397693698781 (in Studio, goes with the next Story save):** `CutscenePlayer` and `IntroPlayer`. The dark parking lot shot in the Chapter 1 ending now has moonlight; a lighting leak after that scene is fixed; on notched phones the black reaches the edges and the thumbstick and Sprint/Crouch/Whistle/Buddy buttons hide during cutscenes.
+- Removed my own temporary `ServerStorage.CutsceneStaging`. Backups kept.
+- Tested in Studio, one player, PC and simulated iPhone 14. Not tested: sound, a real phone, gamepad, portrait, 2+ players, a real skip vote in Story. Details and the open list: `systems/story_mode/S13-cutscene-quality.md`.

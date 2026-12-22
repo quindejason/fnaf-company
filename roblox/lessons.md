@@ -414,3 +414,13 @@ When to use: you move or extend a map's walls.
 - Clamping a counter at its maximum can silently eat a purchase. Check there is room before showing the buy button.
 - An unfinished purchase is retried in whichever place the player joins next, so every place needs a safe answer for every product.
 - Roblox lets players buy "listed" products outside the game. Leave one-run and one-death products unlisted.
+
+## Full-screen cutscene overlays (22 Dec 2026)
+> **Label:** `lesson-cutscene-overlay` | **From:** Brady's Claude, FNAF Company | **Use when:** a script draws a cutscene over the game with a ScreenGui and a scripted camera | **Status:** tested in Studio (PC and simulated iPhone 14), not on a real phone
+- `Instance.new("ScreenGui")` starts with `ZIndexBehavior = Global`, so children with a low ZIndex draw under their own button. Set `Sibling`.
+- To cover notch strips set `ScreenInsets = None`, move buttons in from the edge, and place markers over 3D things with `WorldToScreenPoint` minus the gui's `AbsolutePosition`.
+- Disabling player controls leaves the thumbstick drawn. `GuiService.TouchControlsEnabled = false` hides it; the game's own touch buttons must be hidden too. Restore both.
+- On a first join the camera may still be `Fixed` when your scene starts. Do not restore that: it leaves the camera stuck. Restore `Custom`.
+- A `ViewportFrame` inside a `SurfaceGui` drew nothing. For something seen through a window, cut a hole and put the real model behind it.
+- Rain particles: use `FacingCameraWorldUp` with `Squash`; `VelocityParallel` lays them sideways.
+- A night shot with every lamp off needs its own fill lights; raising ambient light alone stayed nearly black.

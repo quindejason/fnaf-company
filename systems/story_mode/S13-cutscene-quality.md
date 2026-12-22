@@ -1,6 +1,7 @@
 # S13: studio-quality cutscenes (Brady's Claude, cutscene thread)
 
-**Status: IN PROGRESS** (last updated 22 Dec 2026, about 00:15 ET). Saved place: not yet saved by this thread. Not published.
+**Status: rebuilt; a few checks left** (22 Dec 2026, 09:35 ET). Boss intro saved in Lobby v580. Story changes are in
+Studio and travel with the next Story save. Nothing published.
 
 ## What Brady asked for
 1. Make every cutscene (boss intro, Story intro, the rest) studio quality, "as if it was made with a million dollar
@@ -8,48 +9,67 @@
 2. Do **not** change the plot or how a cutscene works. Quality only.
 3. "Studio quality" means big game studio (AAA), not indie: "we wanna look like a real studio".
 
-## Where the code is (Story place 99397693698781, edited live in Studio)
+## Boss intro (Lobby 105872289367070, saved v580)
+`ReplicatedStorage.CompanyIntro`: `Client` (beats, lines and server calls behave as before), new `Cinema` (the look).
+`Server` and `AnimData` untouched. Original: `ServerStorage.Backup_u150_Cutscenes`.
+**The intro is still switched off** (`Enabled` = false, as before): players do not see it until it is turned on.
+
+- Letterbox with the line and speaker in FazOS fonts; pixel icons replace emoji, rounded boxes and gold strokes.
+- Shots retimed, each with its own grade and depth of field; a new reaction shot on the new hire (18.35 s).
+- Side key light and cold rim on Kessler, dust, mug steam, rain on the window.
+- Window ending: a dark Freddy (the game's `PrankFreddy` head and shoulders) stands behind the van and looks in.
+- Fixes: he lowers the phone while pointing at the map (his arm hid his face), the hat no longer sinks into his head,
+  and the camera could be left `Fixed` after the scene on a first join.
+
+Seen in Studio, one player, PC and iPhone 14 landscape: two full runs, skip by button and Backspace, replay, death
+during a replay. No script errors.
+
+## Story cutscenes (Story 99397693698781)
 | Script | What it is |
 |---|---|
-| `Story.Client.IntroPlayer` | The walkie intro. Same beats, lines and server calls as before; new look |
-| `Story.Client.CutscenePlayer` | All shot cutscenes (C1, C4, C2, C3b, C3, C2R): new camera spline, per-shot grade, rain, effects, title card |
-| `Story.Client.CineKit` (new) | Shared tools: grade, fog, lightning, rain, mist, sparks, dust, light shafts, handheld, impact shake, vignette. A session puts everything back on destroy |
+| `Story.Client.IntroPlayer` | The walkie intro. Same beats, lines and server calls; new look |
+| `Story.Client.CutscenePlayer` | All shot cutscenes (C1, C4, C2, C3b, C3, C2R): camera spline, per-shot grade and moonlight, rain, effects, title card |
+| `Story.Client.CineKit` (new) | Grade, fog, lightning, rain, mist, sparks, dust, light shafts, handheld, shake, vignette, `hold` (lighting that survives server writes) |
 | `Story.Client.IntroMonster` (new) | The blacked-out Freddy's acting |
 | `Story.Client.IntroProps` (new) | Walkie-talkie, hand dent, van door details, hanging lamp |
 
-- Originals: `ServerStorage.Backup_s13_Cutscenes`. `ServerStorage.CutsceneStaging` is this thread's temporary copy
-  folder (older than the live scripts): delete it once the pass is verified.
-- `Story.Config` was not edited (the pre-publish thread changed it in v116).
+- Originals: `ServerStorage.Backup_s13_Cutscenes`. The temporary `CutsceneStaging` folder is removed.
+  `Story.Config` was not edited.
+- One added beat, plot unchanged: in the van, before the first hit on the door, the bear's face rises at the rear
+  window (the doors get a real window hole on that client only, put back afterwards). Remove `windowFace` in
+  `IntroPlayer` if Brady does not want it.
+- Latest fixes (22 Dec, 09:20-09:33 ET):
+  - C3 "...Wait." parking lot shot was almost black: moonlight fill lights on the front, dimmed when the power returns.
+  - C3 wrote Lighting on top of `fx:hold` and could leave the night lighting wrong after the scene; it no longer writes it.
+  - Notched phones: the black now reaches the screen edges, the SKIP button stays inside the corner, and the thumbstick
+    and the Sprint, Crouch, Whistle and Pick Up Buddy buttons are hidden during a cutscene and restored after.
 
-## Verified so far (one player, PC viewport in Studio)
-- Intro ran start to finish twice with no script errors (the first polish round). C1 ran after it.
-- Watched on video: moonlit lot, monster waking and charging through the doorway, run to the van, face at the window,
-  hand pushing through the door, MISSING card.
+Seen on screen, one player, no errors from cutscene code: the intro (PC), C1, C4, C2, C3b, C3, C2R. C2 also on
+iPhone 14 landscape, with the SKIP button showing. Death during C2 and an early end of C3 restored camera, lighting
+and controls.
 
-## Changed after that and NOT yet watched
-Lamp post moved out of the sign; puddles turned into wet sheen; rain streaks upright; ground mist; lens vignette;
-bigger captions and title card with rules and a low hit; walkie and hand detail, smaller on screen; the window face is
-now the real Freddy head in a ViewportFrame with a head tilt; night sky and running rain on the van glass; blue
-moonlight through the windows; flatter dent in the door with a raking lamp; MISSING printed on a paper poster; C1
-windshield rain with two working wipers. All compile (checked with loadstring).
-
-## Still to do
-1. Play the intro again, fix what looks weak, then test skip (Enter and the SKIP button), death/respawn, camera
-   restore and a phone-sized screen.
-2. Watch C4, C2, C3b, C3 and C2R and polish them.
-3. Boss intro (Lobby `ReplicatedStorage.CompanyIntro`): wait until Brady says the Lobby is closed on their other
-   device. Read the live script first (Stark's Claude changes labels there, u145). Known problems are listed in
-   `S11-cutscene-handoff.md`. Backup as `Backup_u150_Cutscenes`.
-4. Delete `CutsceneStaging`, clear `Dev*` workspace attributes, save (never publish), release the claim.
+## Not checked
+- **Sound.** Claude cannot hear; nobody has listened to the chosen sounds in these scenes.
+- A real phone, a gamepad, portrait, low graphics settings, two or more players.
+- Story: a real skip vote through the server (the button shows and the client clean-up works), and these last tweaks:
+  C4 after it was brightened, the intro's window face (15% bigger) and door distance, and the intro on a phone.
+- When last tried (09:31 ET) Story Play failed on the client: `NotebookUI` line 19 wanted
+  `Story.Chapters.saferoom`, which was not there yet (most likely the Chapter 5 work in progress in another run).
 
 ## How to test
-Set workspace attributes `DevStorySlot` = 2 and `DevStoryNew` = a new number in Edit, press Play: the intro starts by
-itself and C1 follows. **This erases Studio's save slot 2.** Clear both attributes before saving.
-The sounds were chosen but nobody has listened to them: Claude cannot hear audio.
-
-## Lessons from this pass
-- Never run a long-yielding `execute_luau` in the Client during a cutscene: Studio Assistant resets the camera to Custom.
-- `ParticleOrientation.VelocityParallel` lays `Squash` sideways: rain made that way reads as horizontal dashes.
-  Use `FacingCameraWorldUp` for rain.
-- Dark Glass puddle parts read as holes in the ground at night.
-- Cutscene code that another playtest may be using: write it to a staging folder first, then swap.
+- **Boss intro:** workspace attribute `DevIntro` = true in Edit, press Play. `IntroHold` = seconds freezes it at that
+  moment (set it in Edit before Play, change it on the Server while playing). Clear both afterwards.
+- **Phone size from code:** `StudioDeviceSimulatorService:SetDeviceAsync("iphone_14")` in Edit, then
+  `StopSimulationAsync()`.
+- **Story intro:** `DevStorySlot` = 2 and `DevStoryNew` = a new number in Edit, press Play; C1 follows (about 2.5
+  minutes). **This overwrites story save slot 2 of the Studio account, in the real datastore.** Clear both afterwards.
+- **One Story shot cutscene:** `DevStorySlot` = 2 only, press Play, then on the server load the location with
+  `LocationLoader.load("oldtown")` and `applyLighting()`, move the character next to the van (38, 11, 295), wait, then
+  `CutsceneService.play("C2", players)`. **The character must be at the location**, or it does not stream in and every
+  shot is black.
+- **Client only** (works even if `StoryClient` fails): in the Client, `require` `CutscenePlayer`, call `init()`,
+  `play({id=99, name="C2", canSkip=true})`, later `finish({id=99, name="C2", skipped=true})`.
+- A cutscene started from the command bar is never skippable: that `require` is a separate copy with no save data.
+- Do not run C3b or C3 twice in one session: the drive-off leaves the van far away until the town unloads (the
+  original behaves the same), and the next shot frames itself on the van.
+- Never run a long-yielding `execute_luau` in the Client during a cutscene: Studio Assistant resets the camera.
