@@ -11,5 +11,6 @@ One image id in the map, 125067555138073, fails to load over and over (not looke
 ## Chapter 4, the old house on Sycamore Road
 Built: see `S17-chapter4.md` for how it works, what is tested and what is left.
 
-## Chapters 5 to 7: not built
-A survey of the Night 1 safe room for Chapter 5 is at the end of `S17-chapter4.md`.
+## Chapters 5 to 7: built
+See `S19-chapter5.md`, `S20-chapter6.md` (also Chapter 3's extra stage) and `S21-chapter7.md`.
+To reach a chapter in Studio set `DevOpenChapters` to 7, `DevStorySlot` to 3, and fire `ServerStorage.StoryDev` (server) with `unlock`, the player, and the district id. `stage` with a stage name jumps inside a chapter.

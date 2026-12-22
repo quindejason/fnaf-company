@@ -56,7 +56,8 @@ Props in `Ch4Layer`: Phone, StairGate + GateBlock, GarageShutter + ShutterBlock,
 blocks in, 0 cells upstairs and 0 in the garage can be reached; open, 3544 and 536.
 `FreddyBrain` got `visit`, `goHome`, `setRoute`, `held` and `opts.glare`.
 
-### Plan for the others (not built)
+### Plan for the others (written before they were built)
+**Built since, all four:** Chapter 3 and 6 in `S20-chapter6.md`, Chapter 5 in `S19-chapter5.md`, Chapter 7 in `S21-chapter7.md`. Those files are right where this list differs.
 - **Chapter 3, light touch.** Keep the clues. After the office tape the ventilation fails: red alarm light, everything sounds
   dull, Springtrap no longer slows down. Reset it at the panel at the far end, through the crawl vents. Then the wrong-voice moment in the quiet
   after it, then the cap, then the sneak-out with the calling walkie. One new rule, one new place to reach.

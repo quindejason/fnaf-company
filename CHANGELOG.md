@@ -3398,3 +3398,10 @@ Wider lot with angled wings: Story trucks on the right, a matching barricaded CO
 - **Story 99397693698781, saved v144, not published.** `C2F` plays on the first drive to the Fairground edge, `C3F` when Chapter 3 is won. Chapter 3 is still closed to players.
 - Changed: `Story.Client.CutscenePlayer`, `Story.Config` (two cutscene names, `cutFirst`/`cutWin`/`cutOut` on `fairground`). New: `Story.Shots.C2F` and `C3F`, `Story.CineRigs.Springtrap`.
 - Watched with one player, PC and simulated iPhone 14, no script errors. Not tested: sound, a real win, a skip vote, 2+ players, gamepad. Details: `systems/story_mode/S13-cutscene-quality.md`.
+
+### 2026-12-22 10:10 ET | Brady's Claude (pre-publish QA thread) | Story: Chapter 3 extra stage, Chapters 6 and 7 built
+- **Story 99397693698781, saved v153 (Chapters 3 and 6) and v163 (Chapter 7), not published.** Both saves also hold the cutscene thread's Chapter 3 cutscenes.
+- New: a ventilation failure in Chapter 3, Chapter 6 with a run through its own corridor, Chapter 7 with hide and seek in the workshop, the way out and the van. All seven chapters of Act 1 can now be played. Chapters 3 to 7 stay closed (`OPEN_CHAPTERS` = 2).
+- Changed: `ChapterService`, `FreddyBrain`, `Movement`, `StoryClient`, `ChapterHud`, `NotebookUI`, `ClueArt`, `DeathUI`, `HideSpots`, `Config`. Originals in `ServerStorage.Backup_s21_Ch3`, `Backup_s22_Ch6`, `Backup_s23_Ch7`.
+- Changed for every chapter: the notebook shows the current objective.
+- Played with one player on PC, no script errors at the end. Not tested: 2+ players, sound, phone, gamepad. Not built: rewards, cutscenes for Chapters 6 and 7. Details: `S20-chapter6.md`, `S21-chapter7.md`.

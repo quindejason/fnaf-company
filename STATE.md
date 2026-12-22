@@ -1,4 +1,6 @@
 # Current state (as of 10 Dec 2026, 20:10 ET)
+**Story Mode: all of Act 1 is built (22 Dec 2026, 10:10 ET, Brady's Claude, saved in Story v163, NOT published):** Chapters 1 to 7 play from start to end with one player. Chapters 3 to 7 stay closed to players (`OPEN_CHAPTERS` = 2). Chapter 3 extra stage and Chapter 6: `systems/story_mode/S20-chapter6.md`. Chapter 7: `S21-chapter7.md`. Not tested: 2+ players, sound, phone, gamepad.
+
 **Chapter 3 cutscenes (22 Dec 2026, 04:52 ET, Brady's Claude, saved in Story v144, NOT published):** Fazbear's Fright has an arrival (`C2F`) and an ending (`C3F`). Watched with one player on PC and phone size; sound, a real win and 2+ players not checked. `systems/story_mode/S13-cutscene-quality.md`.
 
 **Cutscenes to studio quality (22 Dec 2026, 04:35 ET, Brady's Claude, NOT published):** the boss intro is rebuilt (saved Lobby v580, `CompanyIntro`, still `Enabled`=false). The Story cutscenes are rebuilt and seen with one player; the latest fixes to `CutscenePlayer` and `IntroPlayer` go with the next Story save. Sound has not been heard by anyone; open checks are listed in `systems/story_mode/S13-cutscene-quality.md`.
