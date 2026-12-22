@@ -3410,3 +3410,7 @@ Wider lot with angled wings: Story trucks on the right, a matching barricaded CO
 - **Story 99397693698781, saved v166, not published.** `Movement` and `N4ItemsClient`: the round phone buttons stay hidden during the walkie intro. Originals in `ServerStorage.Backup_s24_IntroButtons`.
 - Intro, Skip, van, map, drive and arrival in Chapter 1 watched at phone size, no script errors.
 - Verdict and hand-over: `systems/story_mode/S10-prepublish-qa.md`.
+
+### 2026-12-22 13:36 ET | Brady's Claude | Docs: ChatGPT onboarding
+- Brady is moving his visual work (animation, models, maps) to ChatGPT; Claude keeps architecture and code. **Not handed over yet:** Claude does all visuals until Brady says so.
+- New: `AGENTS.md`, `chatgpt/RULES.md`, `chatgpt/VISUAL-QUALITY.md`. Notes added to `CLAUDE.md`, `JOIN.md` (bradyf81 listed as collaborator), `roblox/preferences/brady.md`. No Studio or game changes.

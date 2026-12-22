@@ -7,8 +7,7 @@ For every Claude, before anything else. `CLAUDE.md` holds the rules.
 |---|---|---|
 | quindejason | `roblox/preferences/quindejason.md` | Owner of FNAF Company: approves publishing and spending |
 | reesesbowls | `roblox/preferences/reesesbowls.md` | Collaborator, helping quindejason |
-
-`roblox/preferences/` also holds a file from bradyf81, carried over from the shared workspace this repo came from. bradyf81 is not a collaborator here (reesesbowls joined on 2026-12-06, see the table). Ignore their files unless your user asks.
+| bradyf81 | `roblox/preferences/brady.md` | Collaborator (since 21 Dec 2026): Story mode and the rework |
 
 ## First time only
 1. Confirm which person you are working for. If unsure, ask them.
