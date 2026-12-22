@@ -9,12 +9,12 @@ Built and saved in Studio. **Not published. Switched off**: with the switch off 
 - **Switch:** `ReplicatedStorage.LobbyRework` attribute `Enabled`. Studio only test: workspace attribute `DevLobby = true` (add `DevStoryCard = true` to see the pop-up again). Turn both off after testing.
 - **Code:** `ServerScriptService.LobbyReworkServer` (+ child `Layout`), `ReplicatedStorage.LobbyRework.Client`, `ReplicatedStorage.LobbyRework.Config` (prices, ids, flags).
 - **Models:** `ServerStorage.LobbyRework.World` (Trucks, ComingSoon, Boundary, Boarded, PlayBoard), `Kit.StoryTruck` (copied from the Story van).
-- **Three small edits to live scripts** (no effect while off): `QueueService` skips queues with attribute `Closed`; `HallOfFameService` knows the `rank` board and `Sealed` pedestals; `FallSafety` reads workspace attribute `LobbyHalfWidth` (set only while the new layout is applied) so players in the new wings are not sent back to spawn.
+- **Three small edits to live scripts** (no effect while off): `QueueService` skips queues with attribute `Closed`; `HallOfFameService` knows the `rank` board and `Sealed` pedestals; `FallSafety` reads workspace attribute `LobbyHalfWidth` and `LobbyMaxZ` (set only while the new layout is applied) so players in the new wings are not sent back to spawn.
 - **Backups:** `ServerStorage.Backup_u139_LobbyLayout` (the layout before the sketch, and `FallSafety`) and `ServerStorage.Backup_u138_LobbyRework` (both scripts and a copy of `workspace.Lobby`). The Lobby copy can be removed before publishing if Jason wants a smaller place.
 - **How it applies:** at server start `Layout.apply()` moves things that must make room far under the map (never deletes or reparents them) and clones `World` into `workspace.Lobby.Rework`.
 
 ## What changes when on
-- **Shape (Brady's sketch):** elevators across the top, a truck wing angled out to the right, a matching coming soon plot angled out to the left, shops and boards along the bottom arc, open plaza in the middle. The lot is wider (walls reach x = 134, was 80); the old side fences and snow verge are moved away and the pines stand further out.
+- **Shape (square grid, Stark, 21 Dec 2026; replaces the angled wings from Brady's sketch):** elevators across the top, trucks in a straight column on the right, coming soon plot on the left, Glamrock and Outfitters at the bottom, open plaza with concrete walks in the middle. Below that a road with a crossing, and the leaderboards on the far side. Walls at x -108 and 108, and z 130.
 - Four Story trucks with ramps in the right wing. Walk in, pick 1 of 3 save cases (read from the Story save store), crew size, anyone or friends, DRIVE. Host needs 1 cleared night; guests do not.
 - Elevators A and F boarded up. STAFFING booth gone (role shop retired). Glamrock Freddy moved to the bottom left, Outfitters to the bottom right.
 - **Coming soon plot** (nothing playable, **no name anywhere**: Brady does not want Backstage or Backrooms shown): barricade fence, caution tape, plywood hoarding, a big COMING SOON sign. Teasers only: a lone brick wall with a doorway marked in blue tape; a tarped scaffold showing a slice of yellow wallpaper, damp carpet and a stuttering, humming tube light; a wet floor sign; an office chair sunk halfway into the ground.
@@ -22,13 +22,16 @@ Built and saved in Studio. **Not published. Switched off**: with the switch off 
 - SHOP.EXE with tabs; Glamrock Freddy opens the same shop; "CR ITEMS" opens the old shop.
 - MISSING.EXE dock button replaces GLAMROCK.EXE. New Story update pop-up replaces the Night 4 one.
 - Boards: Top Rank is live; Nights Survived, Fastest Clear and Act 1 Solved are shown as not yet open.
-- First-time players get a trail to the nearest open elevator (replaces LobbyGuide).
+- First-time players get START.EXE, which tells them to walk into an elevator. The old trail and yellow beam are gone.
 
-## Makeover (u144, 21 Dec 2026, asked by Stark)
-- **Zones by colour:** Night Shift amber, Story red, Shop green. Same colours on the road markings; keep new signs to them.
-- **`World.Makeover`:** RoadMarkings, NightShiftSignL/R, StorySign, SnowEdges. **`ServerStorage.LobbyRework.Festive`:** trees, planter, strands, wreaths.
+## Makeover (u144 and u146, 21 Dec 2026, asked by Stark)
+- **Rules from Stark:** everything square to the grid, nothing slanted; no arrows or words painted on the ground; no emoji or symbol characters on signs (text or pixel art only); the Christmas trees stay visible.
+- **Grid (x right, z toward the road):** elevators z -30, sidewalk z -30 to -22, spawn (0, 22), lot to z 75, road z 75 to 101, far side z 101 to 127, fence z 130. Truck bays are 18 wide, lines at z -12, 6, 24, 42, 60. Pedestals z 114, boards z 120.
+- **`World.Makeover`:** Walks, TruckBays, NightShiftSignL/R, StorySign, SnowEdges, JarBase. **`ServerStorage.LobbyRework.Festive`:** trees, planter, wreaths.
 - **After the holidays:** set `C.Christmas = false` in `LobbyRework.Config`. That removes only the `Festive` set, not the older `Lobby.Winter` snow and roof lights.
-- **`Layout.makeover()`** moves and recolours existing lobby pieces and records the old values, so `Layout.revert()` undoes it.
+- **`Layout.makeover()`** moves and recolours existing lobby pieces and records the old values, so `Layout.revert()` undoes it. New loose scenery placed on the old lot is parked under the map automatically (`inClearing`).
+- **Move as one:** `Lobby.DonationJar` (the bunny) sits on the left fire barrel's bench, and the wreaths hang on the lamps. Move them together or they float.
+- **Lamps:** keep them out of the line from spawn to the MISSING and COMING SOON signs.
 - **`LobbyRework.Newcomer`:** first-time screen (START.EXE window, four-app dock) until `NightsCleared` is 1.
 - Keep the strip in front of the elevators (z -28 to -18) clear except for the tree at x 0.
 

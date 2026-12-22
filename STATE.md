@@ -1,6 +1,6 @@
 # Current state (as of 10 Dec 2026, 20:10 ET)
 
-**Lobby makeover (21 Dec 2026, 22:35 ET, Stark's Claude, u144, saved in Lobby v566, NOT published):** the new lobby has clear zones, road markings, signs, a simpler screen for first-time players and its Christmas trees back. Shows only when the new lobby is on. Details: `systems/lobby_rework/README.md`.
+**Lobby makeover (21 Dec 2026, 23:00 ET, Stark's Claude, u144 and u146, saved in Lobby v569, NOT published):** the new lobby stands on a square grid with nothing slanted: elevators at the top, trucks in painted bays on the right, coming soon plot on the left, shops at the bottom, leaderboards across a road players can cross. Christmas trees are back and first-time players get a simpler screen. Shows only when the new lobby is on. Details: `systems/lobby_rework/README.md`.
 
 **FazOS windows (21 Dec 2026, 22:20 ET, Stark's Claude, u143, saved in Lobby v564, NOT published):** PLAY.EXE and MISSING.EXE in the new lobby now match ELEVATOR.EXE and are built from shared parts in the Lobby's `ReplicatedStorage.FazOS`. All new UI must use them: `systems/fazos/README.md`.
 
