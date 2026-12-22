@@ -7,7 +7,7 @@ Brady asked for a visual pass across chapters 1–7 including UI and effects. Ga
 | 1 oldtown | entrance, hall | doorway, lot | note, bear radio | van, stage pair | idle, dent stages | intro, C1–C4 samples | standard | dent, rain | phone prompts, subtitles |
 | 2 ridgeway | lot, party room | entry | balloons, tables | Foxy, ToyBonnie | head motion | C2R | open space OK, wall angle open | small scares open | phone HUD |
 | 3 fairground | entrance, hall | doorway very dark | payphone | Springtrap | head motion | C2F title, C3F silhouette | standard | burnt figures open | phone death panel |
-| 4 sycamore | porch, study | book glare open | lamp, books | Fredbear, Chica | head motion | C3b exit | Fredbear | hurt preview | phone HUD |
+| 4 sycamore | porch, study | book glare revised | lamp, books | Fredbear, Chica | head motion | C3b exit | Fredbear | hurt preview | phone HUD |
 | 5 saferoom | lot, arcade | arcade | plush, cabinet | stage pair | head motion | C2 | standard | fake scare shared | phone HUD |
 | 6 wrecked | gate, lot, run | hall, lot | shutter, debris | Understudy | landing, reach | C5–C8 samples | chase catch | impact, debris | phone HUD |
 | 7 finale | entrance, stage, lot | revised | shelves, walkie | Toby revised | turn, wave | C11–14, C9 call | Toby, standard | glow, rain | call, map, captions |
@@ -27,4 +27,7 @@ The phone change **was saved**. Studio returned Saved to Roblox after the simula
 - Story.TobyBot eye and socket Z moved +0.105, screw X now ±0.362. Noncolliding. ActCine C12 stage spot 2.4 to 1.05. Rechecked profile, front and wave. Server playback cleared the companion label and inventory.
 - Story.Client.ScareOverlay hides game touch controls and inventory during StoryJumpscare, UnderstudyFX.caught (2.6 s) and TobyFX.catch (2.4 s). Verified all three on iPhone 13 landscape preset including Chapter 6 on ChaseTrack at ChaseS 48. Engine thumbstick remains. HUD and gear returned. Default viewport restored.
 - Sampled PC and simulated phone Play frames using TravelService, CutsceneService, IntroService and isolated test events. FakeScare textures loaded locally. Tested no purchases. Story.Shots.C4 is the travel film, not a Chapter 4 exclusive. Current intro shows three door dents. No window face seen in sampled frames.
-- Remaining checks include actual catches against walls, uninterrupted playback and audio, alternative takes, real devices, multiplayer, unvisited rooms, third-person taser and shelf, and mobile performance. No complete sign-off.
+- Remaining checks include actual catches against walls, uninterrupted playback and audio, alternative takes, real devices, multiplayer, unvisited rooms, and mobile performance. No complete sign-off.
+
+## 22 Dec 18:58 ET | ChatGPT (Codex)
+Saved to Roblox, no version returned. Story copy only, ServerStorage.StoryMaps.Night4. Compared the same torch view near (-57,11.5,141) before and after in Play. Changed 25 cream Book parts from #c8beaa to #918370 and 30 ochre from #bea05a to #926b35. All 55 noncolliding, color only, no parts placed. Backup_u214_StoryBooks_ChatGPT holds copies with original paths and transforms. Verified count and colors in Edit. The taser pointed forward in HeldItemWorld and sat over its label in a one-item preview of VanGear.BUILD.shelf. No purchase or persistent test objects. The grip rides high on this avatar. No item code changed. Claude's FRIENDLY work was present in the shared Story window.

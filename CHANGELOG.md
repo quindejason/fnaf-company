@@ -3455,3 +3455,6 @@ Story place 99397693698781, saved v202 (Team Create). Not published. Details: `s
 
 ### 22 Dec 2026 18:55 ET | ChatGPT (Codex) | Story visual saves verified
 S26 updated for all seven chapters. Saved, not published. Finale lights, Toby face and C12/C13, low-health edges, scare framing and touch overlays. Phone save confirmed, no version returned.
+
+### 22 Dec 2026 18:58 ET | ChatGPT (Codex) | Story
+Reduce Chapter 4 bookshelf glare and check taser presentation. See S26. No publish.
