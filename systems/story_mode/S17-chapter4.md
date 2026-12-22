@@ -43,7 +43,18 @@ floor's height), `collect` `c4_blueprint` / `c4_wrapper` / `c4_keys`, `wake`, `l
 ## Not built
 Nightmare Foxy at 3+ players, arrival and ending cutscenes.
 
-## Chapter 5 survey (nothing built)
-The Night 1 map already has a sealed safe room: `PizzeriaMap.Saferoom`, x -77..-48, z 124..142, with its own walls and floor.
-No player can reach it today. It touches the dining hall's west wall at x -45, next to `Locker6`. The visible walls are one
-big mesh each and Studio refuses to cut them ("non-manifold"), so use a gap you squeeze through with a short fade, not a hole.
+## Chapter 5 survey and plan (nothing built)
+Measured in Edit, not looked at on screen yet.
+- The Night 1 map already has a sealed safe room, `PizzeriaMap.Saferoom`: walkable x -62..-48, z 126..134, open to the west
+  as far as x -77, floor y 0, no lights of its own. Workbenches with spare parts stand along the south side.
+- **Its own steel door is already there**: `Saferoom__Grey15`, `Saferoom__Shadeless14`, knob `Saferoom__Grey14`, at x -57..-50.5,
+  z 123.7. It closes the south end of the restroom corridor (x -56..-48, z 68..122). Behind it is only invisible collision:
+  the `Facility.Walls` parts around z 123.2 to 124.6 and three small `Solids` at x -55. So the key can really open that door.
+- First step: look at the corridor's end in Studio. If the wall mesh `Saferoom__Walls15` has a doorway there, hide the
+  door and open the collision. If it is a closed wall, fall back to a "squeeze through" with a short fade. The wall meshes
+  can't be cut in Studio (non-manifold) and can't be read by script (no permission for the asset).
+- The poster and "Use Safe Room Key" go on that door, story layer only, so Classic never sees them.
+- Hunters: Freddy (`roamer`) and Bonnie (`roamer2`, `freezeWatched = true`, already in `FreddyBrain`) on the normal `roamer`
+  path. They need a `Ch5Kit` with copies of both `N1Kit` rigs marked `Stalker`; Freddy's pupils live in `HorrorSetup`.
+- Map card: its own district entry and location on `Night1`; `sycamore.nextDistrict` still says `oldtown` and must point to it.
+- The $800 plush fits the existing `loot.unique` (sold once per save); picking it up should also count as clue 2.
