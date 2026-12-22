@@ -111,3 +111,43 @@ Sources: gamedeveloper.com "How to build a better cutscene", "Until Dawn: antici
 chase: cinematic construction for gamers", "Eight tools for creating chilling horror (FAITH)", "The 12 principles of
 animation in video games"; GDC Vault 1023146 "Juicing your cameras with math". Sound notes are from general practice
 and Alien: Isolation coverage (pcgamer.com), not a measured rule.
+
+## Handheld props that read as high quality (22 Dec 2026, bear walkie-talkie; research + tried)
+"Rule" lines are from the sources; "Ours" lines are what worked on this prop.
+
+### Shape
+- Rule: big shapes, then medium, then small. If the grey shape without paint isn't recognised as a walkie-talkie, stop and fix the shape.
+- Rule: size it from the real thing (about a phone in the hand), then leave out screws and parts that do no work.
+- Ours: **measure the picture, don't eyeball it.** Untilt the drawing, read every centre and radius off it in one unit, build from
+  those numbers, then overlay the outline and count the overlap. This one: 95% (antenna not counted).
+- Ours: fat, soft edges everywhere, wide enough to catch a light line at arm's length. A hand-held prop is seen at 300-500 px, so an
+  edge radius under about 5% of its width vanishes.
+- Ours: one clear focal point (the face), one accent colour (the red button), everything else quiet.
+
+### Surface
+- Rule: order = base colour, colour variation, edges, dirt in the creases, then roughness built like the colour map.
+- Rule: wear goes where hands and tables touch (corners, rims, the grip side), never evenly; too many big chips look cheap.
+- Rule: broken-up edge highlights, not a clean outline. Creases never go fully black.
+- Rule: neutral white light when judging colour; then a rim light for the silhouette.
+- Ours: three wear passes were needed. The first looked like a rusty map: chips too large, too dark, hard borders, all over the
+  speaker bars. Fix: smaller marks, soft smudgy borders, and "calm" zones round the parts that must read (speaker slots, face).
+- Ours: place the drawing's own marks (forehead crack, corner chips, side scrapes) in the same spots; that is what makes it "the same toy".
+- Ours: roughness tells materials apart more than colour: shiny nose and eyes, satin plastic, chalky muzzle, dull rubber antenna.
+- Ours: the side the drawing doesn't show carries the story: belt clip, battery door, raised FAZ-TALKIE, tape with TOBY in marker.
+
+### In the hand, first person
+- Rule: the held thing keeps its size on screen when the FOV changes (move it nearer as the FOV narrows).
+- Ours: show the face, tilted about 10 degrees like the drawing, foot cut off by the screen edge so it feels held without modelling a hand.
+- Ours: a light in the dark tells the state faster than text: glow behind the speaker slots and a red lamp while Toby talks, button lit
+  and pressed while you talk. Pulse gently, under 3 flashes a second.
+
+### How it was made (repeatable: `systems/story_mode/blender/bear_walkie/`)
+- Shape as maths (signed distances) -> voxels -> detailed mesh -> reduced to about 10k triangles -> detail transferred to a normal map.
+  Soft joins, grooves and slots come free; changing one number rebuilds it.
+- Paint is computed per texel from its position on the toy (not in UV space), so scuffs never break at a seam.
+- Thin plates (the belt clip) come out of the voxel route badly; model them as clean bevelled boxes.
+- When transferring shading in Blender 3.6, switch off the light mesh's ray visibility and hide helper meshes, or they cast shade.
+
+Sources: 80.lv "How to create a visually compelling post-apocalyptic walkie-talkie", "Prop art tips: creating a realistic radio
+receiver", "Stylized PBR weapons: workflow for creating props", "The flare pistol: texturing and lighting a 3D weapon";
+gamesartist.co.uk "Motorola Handie Talkie"; create.roblox.com texture specifications; Epic's first person rendering page.
