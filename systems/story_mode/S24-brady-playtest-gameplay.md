@@ -46,8 +46,8 @@ Scriptable: set it back to Custom before moving, or it looks as if the camera is
 
 ## 4. Research (22 Dec) and what it changed
 
-- **Teach by doing, one thing at a time**, with a safe first try. So the tip comes at the mouth of the first duct and Foxy's very
-  first charge is slower. (gamedeveloper.com "Methods of creating invisible tutorials", wayline.io "Invisible tutorials")
+- **Teach by doing, one thing at a time**, with a safe first try. So the tip comes at the mouth of the first duct and Foxy's
+  first charge gives a longer warning. (gamedeveloper.com "Methods of creating invisible tutorials", wayline.io "Invisible tutorials")
 - **The monster should hear what the player hears.** Alien: Isolation lets the creature listen to the same sound the player
   makes, and keeps a second system that only nudges it closer. Ours: one loudness rule for everybody (`Ears`), the noise meter
   shows the same number, and Foxy's gate rattles while he is listening, so you know why he comes.
