@@ -43,7 +43,7 @@ Changed from the plan with Brady's OK: Foxy in Chapter 2 at every crew size, Fre
 2. `StoryFlags.STORY_OPEN` true. Lobby: `StoryOpen` on and the `LobbyRework` attribute `Enabled` true.
 3. Clear the workspace attributes `DevLobby` and `DevStoryCard` (Lobby), `DevStorySlot` and `DevTouchUI` (Story; clear since v103).
 4. Robux product ids and the grant code: quindejason. Items with no id stay hidden.
-5. Take the retired power items out of the old CR shop.
+5. Take the retired power items out of the old CR shop **and out of Story's own R$ page** (`Config.RobuxPasses` still sells five of them with real ids), and switch off their effects in Story. Do not paste product ids into Story before the revive tokens move out of the host's save. Details: `../monetization/CONFLICTS_ACROSS_MODES.md` rows 1 to 8.
 6. Publish Lobby, Story **and Nights 1-4** together: the nights carry the new `ServerScriptService.BoardScores` for the leaderboards (N1 v422, N2 v357, N3 v235, N4 v231).
 7. Chapter 3 stays closed with `OPEN_CHAPTERS` = 2 (Story) and `OpenChapters` = 2 (Lobby).
 

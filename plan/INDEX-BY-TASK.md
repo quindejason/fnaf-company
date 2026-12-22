@@ -10,6 +10,7 @@ Find your task, open only the listed files and sections. Check [`OPEN-QUESTIONS.
 | **Placing or changing anything in a map (required check)** | `../systems/map_qa/README.md` (run MapAudit, fix to clean) | `../CLAIMS.md` |
 | **The lobby or mode select** | `01-modes-and-lobby.md` s1, s2 | `05-technical.md` s1 (places), s3 (teleports) |
 | **Shared rewards across modes** (CR, rank XP, cosmetics, badges) | `01-modes-and-lobby.md` s3 | `04-systems/03-economy.md` s5 |
+| **Robux and lobby items that clash between modes** (what is retired, double-sold, or does nothing somewhere) | `../systems/monetization/CONFLICTS_ACROSS_MODES.md` | `../systems/REWORK_MASTER_PLAN.md` C6 to C24 |
 | **Any money or Robux item** (which currency, where it works, what each pass does in each mode) | `04-systems/04-currencies-and-robux.md` | `04-systems/03-economy.md` (Story cash) |
 | **Why players leave and what grows a Roblox horror game** (research with sources) | `12-research-roblox-horror-growth.md` | `16-growth-plan.md` s1 |
 | **Reworking any existing Robux pass or product, fairness rules, shop tabs** | `13-monetization-rework.md` | `04-systems/04-currencies-and-robux.md` s3 (per-mode table) |

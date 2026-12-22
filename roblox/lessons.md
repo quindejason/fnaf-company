@@ -406,3 +406,11 @@ When to use: you move or extend a map's walls.
 - Play test barricades by jumping into them: thin slats in front of an invisible wall can be stood on. Make the slats non-collidable and put the wall in front.
 
 - (Stark's Claude, 21 Dec 2026, tested) A game can't check whether a player liked it. Group membership can be checked on the server; make a like step an honest self-report. Also: an Active Frame did not stop clicks reaching a full-screen TextButton behind it; making the window itself a TextButton did.
+
+## Selling items in a game with several modes (21 Dec 2026)
+> **Label:** `lesson-robux-items-across-modes` | **From:** Brady's Claude, 21 Dec 2026, FNAF Company | **Use when:** one experience has several places or modes that share passes and products | **Don't use when:** a single-place game with one mode | **Status:** from code review and Roblox docs, not tested with real purchases
+- Keep bought tokens and purchase records on the buyer's account, never in a shared or host save. Otherwise a guest loses them on leaving, and resetting the save deletes them.
+- Decide in one place which passes work in which mode (where ownership is read), not in every script that uses one.
+- Clamping a counter at its maximum can silently eat a purchase. Check there is room before showing the buy button.
+- An unfinished purchase is retried in whichever place the player joins next, so every place needs a safe answer for every product.
+- Roblox lets players buy "listed" products outside the game. Leave one-run and one-death products unlisted.

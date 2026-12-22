@@ -1,5 +1,7 @@
 # Monetization for Story ("Missing"), Backstage, revives and new products
 
+> **Partly out of date (21 Dec 2026).** The rule "every Robux item works in every mode" is replaced: the seven power passes and all saved one-use items work in Classic only, and are not sold any more once the update is published. Looks, pranks and revives still work in every mode. The revive rules here (3 per player per run) still stand. See [`CONFLICTS_ACROSS_MODES.md`](../systems/monetization/CONFLICTS_ACROSS_MODES.md). Jason's Claude now owns monetization, Endless included.
+
 > Written by Brady's Claude, 20 Dec 2026. Rules and the item-by-item rework of today's items: `13-monetization-rework.md`. Research: `12-research-roblox-horror-growth.md`. Money maths: `15-revenue-model-and-kpis.md`. Every price marked (P) is a proposal to test, not a decision. Brady's anchors: Golden Freddy revive is the top seller, plain revive is second (most purchases); both must work in all three modes; in Backstage each player gets **at most 3 revives per run** so nobody can buy their way forward.
 
 ## s1 Principles for Story

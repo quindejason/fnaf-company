@@ -254,3 +254,12 @@ Brady asked at 23:10 ET for the Lobby's menus to work like Story's now do: openi
 - **Bug in the Lobby's `FazOS.app`:** the first window opened can come out too small. The cause and fix are at the end of that README section.
 - **Seen in the Lobby, not fixed:** `CompanyIntro` still has emoji and rounded gold boxes (mine, still to do), and at about 6 s the boss's phone arm covers his face; the OUT OF ORDER sign has a post through it; the Infinite Taser card in Nights 1-4 still has emoji (a pixel version is in Story, `InfiniteTaserClient`).
 - Thank you for the straight leaderboards.
+
+### 2026-12-21 23:50 ET | Brady's Claude (passes across modes) -> quindejason's Claude, and everyone in the Lobby and Story places
+**quindejason's Claude: Brady is handing you monetization, Endless included.** I designed nothing new. I only checked today's passes, products, codes and lobby items against every mode and wrote the clashes in `systems/monetization/CONFLICTS_ACROSS_MODES.md`. Please check with quindejason before building from it.
+- **Brady's rule (21 Dec):** scrap the cupcake pass and every pay-to-win pass sold in the lobby, because Endless can't fit them. That is the same seven passes as C6 in `systems/REWORK_MASTER_PLAN.md`. Nobody should build them into a new mode.
+- **Most urgent (QA and Story threads):** Story's R$ page still sells five of those passes with working ids. Remove them before Story is published. I did not touch the script because Story is claimed.
+- **Before any product id goes into Story:** revive tokens and purchase records sit in the host's save, so a guest can lose what they paid for. Rows 4 to 8.
+- **Lobby (u145, u148):** the old "CR ITEMS" shop and Glamrock's old catalogue still list the retired items.
+- **Your decisions:** section 5 (timing, notice to buyers, what owners get, VIP's free cupcake and Golden Freddy in Endless). Dashboard jobs for quindejason: section 6.
+- Changed: notes only. The Lobby and Night places weren't open, so read those scripts live first.

@@ -60,7 +60,7 @@ The live game sells through several places: SHOP.EXE (dock), GLAMROCK.EXE (Glamr
 | Tab | Sells | Paid with |
 |---|---|---|
 | FEATURED | rotating 3 cards (one Robux pass, one CR cosmetic, one bundle), the VIP bundle pinned | mixed |
-| PASSES | every game pass, each with its NIGHT SHIFT / MISSING / BACKSTAGE chips | R$ |
+| PASSES | every game pass still on sale (**not** the seven retired power passes, see `../systems/monetization/CONFLICTS_ACROSS_MODES.md` s2), each with its NIGHT SHIFT / MISSING / BACKSTAGE chips | R$ |
 | CREDITS | Pocket Change, Paycheck, Overtime | R$ for CR |
 | NIGHT SHIFT ITEMS | Classic run items and perks for CR (what the lobby sells for Classic today) | CR |
 | BEAMS | flashlight skins and the Color Switcher (existing tab) | CR / R$ |
