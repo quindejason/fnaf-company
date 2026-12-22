@@ -19,3 +19,6 @@
 - 2026-12-03: Items I write in a game's TODO.md should be fixed by Claude without my asking again.
 - 2026-12-03: Store reusable Roblox preferences, memory and skills in this repo, shared between both people.
 - 2026-12-04: Cancelled all queued and priority tasks, including the VFX overhaul (replaces the 3 Dec priority). The style and model standards still apply.
+- 2026-12-21: "Studio quality" means big game studio (AAA), not indie.
+- 2026-12-22: Studio quality must not mean longer: short cutscenes, minimal dialogue (one line per thing, explain each animatronic once, at first relevance, and log it in the notebook), mostly gameplay.
+- 2026-12-22: Moving visual work (animation, models, maps) on the Roblox games to ChatGPT; Claude keeps architecture and code. **Not handed over yet:** ChatGPT only has GitHub, so Claude does all visuals until Brady says they are handed over. ChatGPT follows the same standing rules (its docs: `AGENTS.md`, `chatgpt/`; keep them current when a rule changes).
