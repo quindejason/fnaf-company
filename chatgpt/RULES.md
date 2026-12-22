@@ -36,7 +36,7 @@
 
 ## 4. Your real limits (say them out loud)
 Checked 22 Dec 2026; these change fast, so test what you actually have at the start of a session.
-- **You can't see Studio, Blender or Brady's PC** unless that has been set up (section 6). From GitHub alone you cannot build, playtest, screenshot or upload anything.
+- **You can't see Studio, Blender or Brady's PC** unless the connection in section 6 works for you. From GitHub alone you cannot build, playtest, screenshot or upload anything.
 - **The GitHub app in a normal ChatGPT chat reads and searches; it does not commit or push** ([third-party guide](https://www.usecarly.com/blog/chatgpt-github-integration/); OpenAI's help page did not load when checked). Writing goes through **Codex**. If you can only read, give Brady the finished text and say it is **not saved**.
 - **You don't remember this repo between chats reliably.** Re-read it. Codex loads `AGENTS.md` by itself ([docs](https://learn.chatgpt.com/docs/agent-configuration/agents-md)); a chat may not.
 - **You can't see Claude's chat history or project folder.** If Brady refers to an image that is not in the repo, ask him to attach it.
@@ -54,9 +54,9 @@ Claude wires your assets into code. Give, for each:
 
 **Server timing is the truth** for hits and catches: retime the animation to it. **What players see must match what can hurt them.**
 
-## 6. Before the handover can happen (for Brady)
+## 6. Connecting Studio, Blender and GitHub (for Brady)
+The FNAF Company visuals are handed to ChatGPT (Brady, 22 Dec 2026; scope in `AGENTS.md`). ChatGPT can only do them once these work. Steps 1 and 2 were being set up on 22 Dec; none had been tried from ChatGPT when this was written.
 1. **Studio:** ChatGPT desktop app (or Codex CLI) plus Roblox's official [Studio plugin](https://github.com/Roblox/roblox-studio-agent-plugin); in Studio, Assistant > Settings > MCP Servers, turn on "Enable Studio as MCP server" and the ChatGPT (Codex) quick connect. The web and phone apps cannot connect to Studio.
 2. **Blender:** computer use in the desktop app, or a Blender MCP server (depends on plan and app version).
 3. **GitHub writes:** Codex with write access to the repo.
-4. **Trial run:** one prop and one animation in a test copy, MapAudit clean, screenshots, reviewed against `VISUAL-QUALITY.md`.
-5. **Say it:** "visuals are handed over", and what exactly. Claude releases its visual claims and tells Jason's Claude in `MESSAGES.md`.
+4. **First change:** make one small revision on a backed-up copy, run MapAudit if you placed anything, screenshot it and review it against `VISUAL-QUALITY.md` before doing more.
