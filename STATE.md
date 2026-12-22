@@ -18,6 +18,8 @@
 
 **Story systems fixes (21 Dec 2026, 18:00 ET, Brady's Claude, saved, NOT published):** Story place at v71. The van terminal is now a real upgrade shop plus sell app, door lever, Chapter 2/3 van interiors, Chapter 1 Freddy retuned, Balloon Boy hides in corners, gold outline on clues, loot toward the back, ambience, look-speed setting, and Story reads the save slot chosen in the lobby. Untested with 2+ players, phone, gamepad, sound by ear and a real lobby teleport. Notes: `systems/story_mode/S9-systems-fixes.md`.
 
+**Story Mode Chapter 5 (22 Dec 2026, 04:40 ET, Brady's Claude, saved in Story v139, NOT published):** "The Safe Room" is built and plays from start to end with one player. The save also holds the u150 cutscene changes. `systems/story_mode/S19-chapter5.md`.
+
 **Story Mode, 22 Dec 2026, 04:15 ET (Brady's Claude, saved in Story v132, NOT published):** dying now costs the clues of that night (no checkpoints any more) and Chapter 4 runs in stages. `systems/story_mode/S18-longer-chapters.md`.
 
 **Story Mode update (21 Dec 2026, 13:30 ET, Brady's Claude, saved, NOT published):** Chapter 2 got Foxy as a third threat (every crew size) plus checkpoints. The Lobby company-intro boss and the Story NPCs are now Roblox avatars (the boss mesh in the Lobby `CompanyIntro` was replaced; asset ids in `systems/company_intro/ROLLOUT.md` are stale; CompanyIntro is still disabled). Chapter 3 "Fazbear's Fright" (Night 3 map) is built and passes solo Studio tests. Unpublished; untested with 2+ players, phone, gamepad and sound; not visually checked (Studio window was minimized). Notes: `systems/story_mode/S6-chapter3.md`.

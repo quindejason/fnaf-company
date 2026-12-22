@@ -3384,3 +3384,10 @@ Wider lot with angled wings: Story trucks on the right, a matching barricaded CO
 - **Story 99397693698781 (in Studio, goes with the next Story save):** `CutscenePlayer` and `IntroPlayer`. The dark parking lot shot in the Chapter 1 ending now has moonlight; a lighting leak after that scene is fixed; on notched phones the black reaches the edges and the thumbstick and Sprint/Crouch/Whistle/Buddy buttons hide during cutscenes.
 - Removed my own temporary `ServerStorage.CutsceneStaging`. Backups kept.
 - Tested in Studio, one player, PC and simulated iPhone 14. Not tested: sound, a real phone, gamepad, portrait, 2+ players, a real skip vote in Story. Details and the open list: `systems/story_mode/S13-cutscene-quality.md`.
+
+### 2026-12-22 04:42 ET | Brady's Claude | Story Chapter 5 built
+- **Story 99397693698781, saved v139, not published.** The save also holds the u150 `CutscenePlayer` and `IntroPlayer` changes.
+- New: Chapter 5 "The Safe Room" on the Night 1 map in five stages (hidden door, room, trap with Bonnie, the show, the way out). Players can't reach it yet (`OPEN_CHAPTERS` = 2).
+- Changed: `ChapterService`, `FreddyBrain`, `LootService`, `StoryAnimatronics`, `StoryClient`, `GPSMapUI`, `NotebookUI`, `ClueArt`, `Config`. Originals in `ServerStorage.Backup_s20_Ch5`.
+- In Studio, goes with the next save: the map card of a finished place says "Done. Go back for loot.", and Chapter 5 shows the Old Town picture.
+- Played with one player, no script errors. Not tested: 2+ players, sound, phone, gamepad. Details: `systems/story_mode/S19-chapter5.md`.
