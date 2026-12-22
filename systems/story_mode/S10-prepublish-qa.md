@@ -1,6 +1,8 @@
 # Story S10/S11: pre-publish QA and menu rebuild (21 Dec 2026, Brady's Claude)
 
-**Start here to pick up Story Mode.** Story place 99397693698781 is at **v103, saved, NOT published**. Backups: `ServerStorage.Backup_s10_QA` (before QA), `Backup_s11_UI` (before the menu rebuild).
+**Start here to pick up Story Mode.** Story place 99397693698781 is at **v166, saved, NOT published** (22 Dec 2026, 10:20 ET).
+
+**Verdict, 22 Dec:** Chapters 1 and 2 are ready for Brady's own playtest, not yet for publishing. No open bug is known that stops a player. What is left is the "Not checked" list, the Lobby (menus and screenshots) and the steps under "Before publishing". Chapters 3 to 7 are built and stay closed. Backups: `ServerStorage.Backup_s10_QA` (before QA), `Backup_s11_UI` (before the menu rebuild).
 
 Brady asked for: a last check that Chapters 1-2 are ready, everything in the plan present, no stray prompts or lines, and (21 Dec, 22:40 ET) every menu opening the same way: opening one closes the others, nothing overlaps, the rest of the screen stays, all in FazOS.
 
@@ -25,13 +27,14 @@ Brady asked for: a last check that Chapters 1-2 are ready, everything in the pla
 | Close with X, same key, click beside the window, gamepad B | pass |
 | Dying or a cutscene with a menu open | menu closes, all comes back afterwards |
 | Drop, sell all, notebook tabs, locker prompt, vote with a window open | pass |
-| Phone size (854x402 window): map, notebook, terminal, bag, HUD, intro | fits |
+| Phone size (850x402 window): map, notebook, terminal, bag, HUD, intro from start to end, Skip, drive, arrival in Chapter 1 (again 22 Dec) | fits. Open: "WALK CLOSER" covers Toby's first line in the intro (`IntroPlayer`, cutscene thread) |
 
 ## Not checked
 - Two or more players (votes, shared clues, loot scaling, host leaving).
 - A real phone and a real gamepad. D-pad movement inside the windows was not tried, only R1 and B.
 - Sound by ear, a real teleport from the Lobby, frame rate on weak devices.
-- SHIFT.EXE and VOTE.EXE at phone size.
+- VOTE.EXE at phone size.
+- C4 (Chapter 1 ending) after it was brightened, and the intro's window face and door distance on PC, after their last tweaks. A real skip vote.
 
 ## In the plan, not built
 Playing as Golden Freddy after death; Brave difficulty; keeping the save when the host leaves; captions for sound cues; Archive collectibles; Uncle Ray's notes; radio news; walkie log tab; close-up card on pickup; Friendly Freddy; the 150 CR reward (`StoryCreditGrant`, needs quindejason). The Taser Turret and Glamrock passes do nothing in Story. Lockpicks open strongboxes, not rooms.
@@ -60,3 +63,11 @@ Changed from the plan with Brady's OK: Foxy in Chapter 2 at every crew size, Fre
 - Prompts only fire while shown: stand close and look at them.
 - Shrink the Studio window for phone tests and maximize it again after. Screen captures don't show Roblox's own chat and player list.
 - One Roblox account can be in one Studio session of a place. Opening it elsewhere throws the first one out.
+
+## Handed over, 22 Dec 2026, 10:20 ET
+The Story scripts are free for the next thread ("Raise Story chapters to AAA quality"). Start from the live scripts (v166 or later), not from any backup.
+- **Ideas and gaps per chapter:** the "Not tested" and "Open" parts of `S17` to `S21`.
+- **Rules to keep:** dying costs the night's clues, a revive keeps them; from Chapter 3 on chapters get longer through a new rule or place, not more clues; nobody can jump; only one menu at a time (`FazMenus`); the notebook stays a paper notebook.
+- **Last change here:** Sprint, Crouch, Whistle and Buddy buttons no longer show over the walkie intro on phones (`Movement`, `N4ItemsClient`, attribute `IntroSpeed`; originals in `ServerStorage.Backup_s24_IntroButtons`).
+- **Not looked into:** images `81504106` (van) and `125067555138073` (Chapter 3) fail to load.
+- Still mine: the Lobby menus (u148) and Lobby screenshots.

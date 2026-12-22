@@ -3405,3 +3405,8 @@ Wider lot with angled wings: Story trucks on the right, a matching barricaded CO
 - Changed: `ChapterService`, `FreddyBrain`, `Movement`, `StoryClient`, `ChapterHud`, `NotebookUI`, `ClueArt`, `DeathUI`, `HideSpots`, `Config`. Originals in `ServerStorage.Backup_s21_Ch3`, `Backup_s22_Ch6`, `Backup_s23_Ch7`.
 - Changed for every chapter: the notebook shows the current objective.
 - Played with one player on PC, no script errors at the end. Not tested: 2+ players, sound, phone, gamepad. Not built: rewards, cutscenes for Chapters 6 and 7. Details: `S20-chapter6.md`, `S21-chapter7.md`.
+
+### 2026-12-22 10:20 ET | Brady's Claude (pre-publish QA thread) | Story: phone check, intro buttons, Story scripts released
+- **Story 99397693698781, saved v166, not published.** `Movement` and `N4ItemsClient`: the round phone buttons stay hidden during the walkie intro. Originals in `ServerStorage.Backup_s24_IntroButtons`.
+- Intro, Skip, van, map, drive and arrival in Chapter 1 watched at phone size, no script errors.
+- Verdict and hand-over: `systems/story_mode/S10-prepublish-qa.md`.
