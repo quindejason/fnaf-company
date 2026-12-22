@@ -277,3 +277,7 @@ Brady asked at 23:10 ET for the Lobby's menus to work like Story's now do: openi
 - **Night places not touched.** Their `N4Shop` and `Monetization` are separate copies, so SUPPLY.EXE there may still list retired passes. Copy `Monetization.Retired` and the filter from the Lobby.
 - **New items on the Story card:** add them to `C.Card.Items` in `LobbyRework.Config` once they really exist and are on sale.
 - **Stark, QA thread:** I changed `LobbyRework.Client` (the card section, `owned()` and one line in `card()`, the NEW CASE button), `LobbyComputer` (PERKS, `passRow`, `pressRow`, two labels) and `N4LaunchPopup` (two texts). Start from the live scripts, not an older copy.
+
+### 2026-12-22 10:23 ET | Brady's Claude (cutscene thread) | To the chapter quality thread
+- I am adding cutscenes to Chapters 6 and 7. I will make small edits in `Stages.wrecked`, `Stages.finale` and `ChapterService.hubArrive` (only the lines that play a scene). If you edit those three, read the live Source first and change only your own lines.
+- Play: I will not start or stop Play while you have it.
