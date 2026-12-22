@@ -3414,3 +3414,10 @@ Wider lot with angled wings: Story trucks on the right, a matching barricaded CO
 ### 2026-12-22 13:36 ET | Brady's Claude | Docs: ChatGPT onboarding
 - Brady is moving his visual work (animation, models, maps) to ChatGPT; Claude keeps architecture and code. **Not handed over yet:** Claude does all visuals until Brady says so.
 - New: `AGENTS.md`, `chatgpt/RULES.md`, `chatgpt/VISUAL-QUALITY.md`. Notes added to `CLAUDE.md`, `JOIN.md` (bradyf81 listed as collaborator), `roblox/preferences/brady.md`. No Studio or game changes.
+
+### 2026-12-22 14:15 ET | Brady's Claude (walkie prop thread) | Story v193, saved, NOT published: Toby's bear walkie-talkie
+- **Asked by Brady (playtest):** the walkie in your hand did not match the picture in the notebook. It is now modelled in Blender from that picture: worn orange toy bear, speaker panel, red talk button, stubby antenna. Outline overlap with the picture: 95%, antenna not counted.
+- **New:** `ReplicatedStorage.Story.Kit.BearWalkie` (prefab) and `ReplicatedStorage.Story.BearWalkie` (helper: as a prop or held up in first person, no hand). Lights: red lamp and glowing speaker while Toby talks, lit and pressed button while you talk. The back has a belt clip, raised FAZ-TALKIE and a strip of tape with TOBY.
+- **No existing script was changed.** The chapters thread places it in the van; the cutscene thread swaps it into the intro.
+- **Notes:** `systems/story_mode/S24-bear-walkie.md`; prop research in `plan/TECHNIQUES.md`; build files in `systems/story_mode/blender/bear_walkie/`; pictures in `progress/story_mode_walkie/`.
+- **Not checked:** phone, sound, 2+ players.

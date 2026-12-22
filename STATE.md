@@ -1,4 +1,6 @@
 # Current state (as of 10 Dec 2026, 20:10 ET)
+**Toby's walkie-talkie (22 Dec 2026, 14:15 ET, Brady's Claude, saved in Story v193, NOT published):** the orange toy bear from the notebook picture is now a real model with a talk light: prefab `ReplicatedStorage.Story.Kit.BearWalkie`, helper `ReplicatedStorage.Story.BearWalkie`. Seen in the van with one player on PC; phone and sound not checked. The intro still holds the old yellow one until the cutscene thread swaps it. How to use it: `systems/story_mode/S24-bear-walkie.md`.
+
 **Story Mode: all of Act 1 is built (22 Dec 2026, 10:10 ET, Brady's Claude, saved in Story v166, NOT published):** Chapters 1 to 7 play from start to end with one player. Chapters 3 to 7 stay closed to players (`OPEN_CHAPTERS` = 2). Chapter 3 extra stage and Chapter 6: `systems/story_mode/S20-chapter6.md`. Chapter 7: `S21-chapter7.md`. Not tested: 2+ players, sound, phone, gamepad.
 
 **Chapter 3 cutscenes (22 Dec 2026, 04:52 ET, Brady's Claude, saved in Story v144, NOT published):** Fazbear's Fright has an arrival (`C2F`) and an ending (`C3F`). Watched with one player on PC and phone size; sound, a real win and 2+ players not checked. `systems/story_mode/S13-cutscene-quality.md`.

@@ -24,7 +24,7 @@ The prefab is about 1.0 wide, 1.55 tall with the antenna, 0.55 deep, in studs. P
 | `w:light(...)` | When | What you see |
 |---|---|---|
 | `"off"` | quiet | dark red lamp, black speaker slots |
-| `"toby"` | Toby is transmitting | the red lamp on top lights, the speaker slots glow amber and flutter like a voice |
+| `"toby"` | Toby is transmitting | the red lamp on top lights, the speaker slots glow pale warm yellow and flutter like a voice |
 | `"talk"` | the player is answering | the lamp stays on, the red button lights and presses in |
 
 `w:voice(0..1)` drives the flutter from a real voice line; `w:voice(nil)` goes back to the built-in flutter. Nothing strobes. `w:visible(bool)` and `w:destroy()` do what they say. Sounds belong on the attachment `Body.Speaker`.
@@ -38,3 +38,10 @@ The prefab is about 1.0 wide, 1.55 tall with the antenna, 0.55 deep, in studs. P
 From the `bear_walkie` folder, with Blender 3.6 in the background: `build.py` (shape) > `bake.py` > `paint.py` > `render.py` to look > `export.py` for the GLB. `held_preview.py` shows the in-hand poses through a 70 degree camera without opening Studio. The top line of each file says how to call it. Colours, wear and lettering are all in `paint.py`; the shape is all in `walkie_sdf.py`. What was learned is in `plan/TECHNIQUES.md`, "Handheld props that read as high quality".
 
 ## Checked
+Saved in Story v193 (22 Dec 2026, 14:11 ET), NOT published. Pictures: `progress/story_mode_walkie/` (the first two were taken while the tint was still being tuned; the saved one sits between them).
+
+**Seen in Studio, one player, PC size:** beside the notebook picture under neutral light; all sides; held in the van in every pose; the three light states in the van and in the dark; `lift`; a prop running its own lights and stopping when switched off. No script errors.
+
+**Changed after seeing it in the game:** the colour is tinted a little darker and warmer (`Body.SurfaceAppearance.Color`), because bright van light turned the orange yellow. The plate behind the speaker slots is always there, black when quiet; without it the slots looked brown. The glow is paler than the body, because orange on orange did not read. The lamp is about twice as tall as in the drawing's top plate, so it shows from the front.
+
+**Not checked:** a phone, the lean with `right = true`, sound, other players seeing it, and `IntroPlayer` really using it (that swap belongs to the cutscene thread).

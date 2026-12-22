@@ -151,3 +151,6 @@ and Alien: Isolation coverage (pcgamer.com), not a measured rule.
 Sources: 80.lv "How to create a visually compelling post-apocalyptic walkie-talkie", "Prop art tips: creating a realistic radio
 receiver", "Stylized PBR weapons: workflow for creating props", "The flare pistol: texturing and lighting a 3D weapon";
 gamesartist.co.uk "Motorola Handie Talkie"; create.roblox.com texture specifications; Epic's first person rendering page.
+- Ours, from the first look in the game: judge colour under the game's own lamps. Saturated orange turns yellow when it is lit brightly, so
+  the texture needed a darker, warmer tint. A glow must be paler than the paint around it, or it vanishes. Put a black unlit plate behind
+  any slots, so they stay black in every light.
