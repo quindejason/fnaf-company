@@ -3370,3 +3370,9 @@ Wider lot with angled wings: Story trucks on the right, a matching barricaded CO
 - One added beat: the bear's face at the van's rear window. Boss intro (Lobby) not started.
 - Testing overwrote story save slot 2 of the Studio account.
 - Details and how to test: `systems/story_mode/S13-cutscene-quality.md`.
+
+### 2026-12-22 04:15 ET | Brady's Claude (pre-publish QA thread) | Story: death rule and Chapter 4 stages tested and saved
+- **Story 99397693698781, saved v132, not published.** The save also holds the cutscene thread's current script edits.
+- Played in Studio with one player: the death rule in Chapters 1 to 4, a revive that keeps the clues, saving on drive-off, every Chapter 4 stage, the garage way out and a replay. No script errors at the end.
+- Fixed: garage door motor lookup, clue papers too high to see, old lines playing on after a restart or in the van, Fredbear dawdling on the wrong floor, van marker over the hotbar.
+- Not tested: 2+ players, sound, phone, gamepad. Details: `systems/story_mode/S18-longer-chapters.md` section 3.

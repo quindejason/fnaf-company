@@ -1,6 +1,6 @@
 # Dying costs the night, and longer chapters (22 Dec 2026, Brady)
 
-**State: written in the Story place in Edit. Not played, not saved yet.** Backups there: `ServerStorage.Backup_s18_Night`
+**State 22 Dec, 04:15 ET: played in Studio with one player, saved in Story v132, not published.** Backups there: `ServerStorage.Backup_s18_Night`
 (before the death rule) and `Backup_s19_Stages` (before the stages).
 
 Brady asked for two things: dying loses the clues of that night, so a revive is worth something; and from Chapter 3 on the
@@ -69,6 +69,15 @@ blocks in, 0 cells upstairs and 0 in the garage can be reached; open, 3544 and 5
 - **Exception to the death rule (told to Brady 22 Dec, he can change it):** the Chapter 6 chase and each Chapter 7 escape phase retry from their own start.
   A full night before each try at a chase would be the tedium he wants to avoid. Everything before the chase is lost as usual.
 
-## 3. To test in Play
-Die with 0, 1 and 3 clues; revive keeps them; every stage in order, and dying in each; Fredbear on the stairs; the closet; how dark the
-blackout is on screen; the garage door escape; coming back with 1 or 2 saved clues; replay; Chapters 1 to 3 again; 2+ players.
+## 3. Tested in Play (one player, stages reached partly with the test hooks and teleports)
+Pass: dying with 1, 2 and 3 clues in Chapter 1 to 4 (clues back, hunters home, stages back, right text on the restart screen); a granted
+revive keeps them; driving off with 2 of 3 saves them and coming back starts from there; dying then loses nothing saved; the tape does not play twice;
+every Chapter 4 stage; the garage door way out; the replay.
+Fixed on the way:
+- Papers on the Chapter 4 desks were invisible: eye height is about 8.6 and those desk tops are 9.5 to 12. They now hang on the front
+  edge (`hung()` in `Story.Chapters.sycamore`). Do the same for anything on tall furniture.
+- Lines from before a restart, or from the building once you drove off, kept playing. The server sends `hush`, the client clears the queue.
+- Fredbear now walks straight home when he is on the wrong floor (he used to dawdle where the player hides).
+- The garage door motor was looked up in the wrong place, so the door never opened. The replay reset left the shutter closed.
+- The van marker stays clear of the hotbar and the bag card.
+Not tested: 2+ players (one dies, others stand; two in the closet), dying in each single stage, sound, phone, gamepad, a person playing it through.
