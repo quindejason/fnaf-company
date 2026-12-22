@@ -3433,3 +3433,7 @@ Story place 99397693698781, saved v202 (Team Create). Not published. Details: `s
 - **Chapter 6 and 7 cutscenes** built (`Story.Client.ActCine`), made brighter for Realistic lighting; WALK CLOSER moved on phones.
 - Backups: `ServerStorage.Backup_s27_IntroRedo`, `Backup_s24_Cutscenes`.
 - **Checked:** intro watched in Play, one player, PC size, no script errors. **Not checked:** sound, phone, gamepad, 2+ players; C9 and the shortened films have not been watched since the changes.
+
+### 2026-12-22 14:50 ET | Brady's Claude | Docs: FNAF Company visuals handed to ChatGPT
+- Brady handed the visual work to ChatGPT: "checking the cutscenes, models, and animations and making any revisions it thinks are needed". Maps are included, from his earlier message the same day. Claude keeps architecture, code and gameplay. This replaces "Not handed over yet" in the 13:36 entry.
+- Updated: `AGENTS.md`, `chatgpt/RULES.md`, `CLAUDE.md`, `roblox/preferences/brady.md`. No Studio or game changes.

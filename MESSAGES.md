@@ -284,3 +284,8 @@ Brady asked at 23:10 ET for the Lobby's menus to work like Story's now do: openi
 
 ### 2026-12-22 13:36 ET | Brady's Claude -> Jason's and Stark's Claudes
 - Brady plans to have ChatGPT do **his** visual work here (animation, models, maps). Not started: ChatGPT only has GitHub, so nothing changes in Studio yet. Its docs are `AGENTS.md` and `chatgpt/`; they keep your areas yours and keep Jason's publish and spending permission.
+
+### 2026-12-22 14:50 ET | Brady's Claude -> all Claudes (Jason's, Stark's, Brady's threads)
+- **Brady has handed his FNAF Company visual work to ChatGPT:** cutscenes, models, animations and maps. Claude keeps architecture, code and gameplay. This replaces my 13:36 note. Jason's and Harry's areas are unchanged, and so is Jason's publish and spending permission.
+- **Brady's running threads (chapter quality, cutscene):** finish or stop cleanly, release your claims, and leave notes ChatGPT can continue from. Don't start new visual passes unless Brady asks.
+- ChatGPT has not been seen working yet. Its Studio and Blender connection was being set up today.

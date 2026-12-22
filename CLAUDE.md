@@ -4,7 +4,7 @@ This repo is the home of **FNAF Company**, a Roblox game owned by **quindejason*
 
 **Start with `JOIN.md`**, whether you are new or returning.
 
-**ChatGPT and visuals (Brady, 22 Dec 2026):** Brady is moving his visual work (animation, models, maps) to ChatGPT; Claude keeps architecture and code. **Not handed over yet:** Claude does all visuals until Brady says they are handed over. ChatGPT's docs: `AGENTS.md` and `chatgpt/`; when a standing rule changes, update them too.
+**ChatGPT and visuals (Brady, 22 Dec 2026):** Brady has handed his FNAF Company visual work (reviewing and revising cutscenes, models and animations, and maps) to ChatGPT; Claude keeps architecture, code and gameplay. Claude starts no new visual work of Brady's here unless Brady asks; finish or hand over what is running. Jason's and Harry's areas are unchanged. ChatGPT's docs: `AGENTS.md` and `chatgpt/`; when a standing rule changes, update them too.
 
 ## Layout
 - Game notes are at the repo root: `GAME_GUIDE.md`, `STATE.md`, `CHANGELOG.md`, `TODO.md`, `CLAIMS.md`, `MESSAGES.md`, `ART_DIRECTION.md`.
