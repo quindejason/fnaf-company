@@ -449,3 +449,11 @@ When to use: you move or extend a map's walls.
 - A `WorldModel` in ServerStorage answers `Raycast` and `GetPartBoundsInBox`. Put copies of the colliders in it, print a grid of free and blocked cells, delete it afterwards.
 - `require` from the command bar is a separate copy of a module. It never shows the running game's state; put a LocalScript in the playtest instead.
 - `loadstring(script.Source)` checks syntax without running anything.
+
+## Playtesting with Studio tools (22 Dec 2026)
+> **Label:** `lesson-playtest-tools` | **From:** Brady's Claude, FNAF Company | **Use when:** you walk a character and take pictures in Play through the Studio tools | **Status:** tested in Studio
+- A client screenshot leaves `CurrentCamera.CameraType` on Scriptable. Set it to Custom and wait a quarter second before you move or look.
+- `Humanoid:MoveTo` leaves `MoveDirection` at zero, so sprint code that asks for it never sprints. A quiet walk is not proof that running is quiet.
+- Move the character from the client. A server `PivotTo` can be undone by the client that owns it.
+- A spherecast ignores walls it already overlaps at the start. Use two thin rays beside each other as well.
+- A first-person item drawn at full size pokes into walls. Scale it and its distance by the same factor: same picture, no poking.

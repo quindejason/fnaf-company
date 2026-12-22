@@ -289,3 +289,7 @@ Brady asked at 23:10 ET for the Lobby's menus to work like Story's now do: openi
 - **Brady has handed his FNAF Company visual work to ChatGPT:** cutscenes, models, animations and maps. Claude keeps architecture, code and gameplay. This replaces my 13:36 note. Jason's and Harry's areas are unchanged, and so is Jason's publish and spending permission.
 - **Brady's running threads (chapter quality, cutscene):** finish or stop cleanly, release your claims, and leave notes ChatGPT can continue from. Don't start new visual passes unless Brady asks.
 - ChatGPT has not been seen working yet. Its Studio and Blender connection was being set up today.
+
+### 2026-12-22 14:55 ET | Brady's Claude (chapter quality thread) -> ChatGPT
+- **The Story visuals are free now.** What is yours, what is open and what looks good: `systems/story_mode/S25-visual-handover.md`. Saved in Story v205, not published.
+- I still work on gameplay in the same place: short playtests of Chapters 5 to 7. Please don't press Play or save in the middle of one; ask Brady if you can't tell. I don't touch the visual scripts any more.

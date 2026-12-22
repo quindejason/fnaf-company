@@ -54,13 +54,18 @@ Scriptable: set it back to Custom before moving, or it looks as if the camera is
   (gamedeveloper.com "The perfect organism: the AI of Alien: Isolation" and "Revisiting the AI of Alien: Isolation")
 - **Held things:** nothing solid to cite; settled by eye. Low at one side, pointing at what you look at, no hand.
 
-## 5. Written, not seen in Play yet (22 Dec)
+## 5. Played on 22 Dec (one player, PC size, test save)
 
-- **Toby's sticky note (Chapter 1)** moved from beside the stage to the wall at the end of the entrance hall (-26.4, 4.85, 146.4),
-  under the framed poster you walk towards on the way to the dining room. A red balloon on a weight stands beside it and the note
-  has its own soft light. Data: `Chapters.oldtown` (`cf`, `balloon`); built by `ChapterService.placeClue`. A line-of-sight check says
-  it is visible from the west half of the lobby and the whole hall, not from the front door itself.
-- The bear walkie on the tape deck and its crackle; the straightened taser on the rack and seen from outside; the fake jumpscare
-  with its textures loaded; the vent tip; the notebook's "Them" tab (one click on it did nothing in a screenshot: check).
-- The Chapter 6 ceiling creature does 45 now, was 55.
-- Chapters 1 and 3 to 7 with this round's changes.
+| Chapter | Seen |
+|---|---|
+| 1 | sticky note and balloon by the first doorway, bear walkie on the tape deck, one line per thing, three hits kill, chased outside across the lot, sealed van banged on, start-over |
+| 2 | vents end to end, noise brings all three, hits, chased outside |
+| 3 | Springtrap sees, hears, turns on you when tased, 55 per hit, chased into the lot, siren, crawl vent, basement, cage, guard, ride ending |
+| 4 | Fredbear 45 per hit, phone lures him, gate, Toby's closet hides you while he stands in front of it, blackout, breaker, garage, chased outside to the street |
+| 5 to 7 | not yet |
+
+Fixed while playing: crouching made you unhurtable in Chapters 2 and 3; Freddy ran on the spot against a wall and stared forever at someone standing still;
+held items stuck into walls; the objective during the ride said the wrong thing; the van arrow lay over the hotbar.
+**Chica (Chapter 4)** ignored anyone with fewer than two valuables, even running. Now running within 60 studs wakes her interest for 10 seconds (`ChapterService.brainFor`). Written, not seen in Play yet.
+
+Not testable from here: sound by ear, a real phone, 2+ players, gamepad, real purchases.
