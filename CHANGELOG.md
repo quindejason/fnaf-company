@@ -3362,3 +3362,11 @@ Wider lot with angled wings: Story trucks on the right, a matching barricaded CO
 - Chapter 4 runs in seven stages (locked floor, ringing phone, upstairs, hiding from Fredbear, blackout and breaker, garage, two ways out). Checked in Edit only: the stage code ran through with stand-in animatronics; the closed parts of the house can't be reached early.
 - Notes, sources and the plan for Chapters 3, 5, 6 and 7: `systems/story_mode/S18-longer-chapters.md`.
 - Backups in Story `ServerStorage`: `Backup_s18_Night`, `Backup_s19_Stages`.
+
+### 2026-12-22 04:00 ET | Brady's Claude (cutscene thread) | S13: Story cutscenes rebuilt to studio quality (in progress)
+- Asked for (Brady): every cutscene at big-studio quality, the intro scary, plot and behaviour unchanged.
+- **Story 99397693698781, in Edit, not saved by this thread, not published.** `IntroPlayer`, `CutscenePlayer`, new `CineKit`, `IntroMonster`, `IntroProps`. Originals in `ServerStorage.Backup_s13_Cutscenes`.
+- Intro, C1, C4, C2, C3b and C3 played in Studio with one player, no errors from cutscene code. Not yet: C2R, the last lighting and window-face tweaks, skip, respawn, phone view. Nobody has heard the sound.
+- One added beat: the bear's face at the van's rear window. Boss intro (Lobby) not started.
+- Testing overwrote story save slot 2 of the Studio account.
+- Details and how to test: `systems/story_mode/S13-cutscene-quality.md`.
