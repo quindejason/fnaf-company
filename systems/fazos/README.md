@@ -54,3 +54,5 @@ Written by Stark's Claude (u143).
 - Touch targets are at least 44 px before scaling.
 - It works with mouse, touch and a gamepad, on a wide screen and a tall one (give `app.layouts` both).
 - Every button and message the old window had is still there.
+- Hide Roblox's player list (`Enum.CoreGuiType.PlayerList`) while a full-size window is open and restore it on close. It covers the top right corner and swallows clicks on the X even when it looks empty. `hideDock` in `LobbyRework.Client` does this.
+- `FazOS.app` refits itself when its ScreenGui changes size. Don't rely on the camera's `ViewportSize` signal alone: it fires before the ScreenGui's `AbsoluteSize` updates.

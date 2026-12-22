@@ -1,5 +1,7 @@
 # Current state (as of 10 Dec 2026, 20:10 ET)
 
+**FazOS windows (21 Dec 2026, 22:20 ET, Stark's Claude, u143, saved in Lobby v564, NOT published):** PLAY.EXE and MISSING.EXE in the new lobby now match ELEVATOR.EXE and are built from shared parts in the Lobby's `ReplicatedStorage.FazOS`. All new UI must use them: `systems/fazos/README.md`.
+
 **Cutscene and design pass (21 Dec 2026, 17:52 ET, Brady's Claude, saved, NOT published):** the Lobby company intro was rewritten (about 26 s; `systems/company_intro/ROLLOUT.md`; still disabled) and Story got a new walkie intro, a new Chapter 1 ending, a Chapter 2 arrival cutscene, clue and balloon fixes and a FAZ-OS save-slot window. What is still untested: `systems/story_mode/PROGRESS-visuals.md`.
 
 **Story update lobby (21 Dec 2026, 18:00 ET, Brady's Claude, saved, NOT published, switched OFF):** Story trucks, new shop and menus, Backstage barricade, new boards. Start at `systems/lobby_rework/README.md`.

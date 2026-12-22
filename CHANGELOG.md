@@ -3285,3 +3285,12 @@ Wider lot with angled wings: Story trucks on the right, a matching barricaded CO
 - Tested in a solo Studio playtest: claim refused without the like step; refused when group forced to "no"; with the real group check, claim paid 1 cupcake + 1 Freddy; 13 more claim calls paid nothing; clicks on empty window space no longer close it. Playtests ran with DevLobby on.
 - Not tested: real saving (Studio is session only), the join dialog for a non-member, phone and gamepad, the old lobby layout on screen.
 - Studio test switch: workspace attribute DevSaubaiGroup = "yes"/"no" (Studio only, removed after testing). Backup ServerStorage.Backup_u142_Saubai.
+
+### 2026-12-21 22:20 ET | Stark's Claude | u143: PLAY.EXE and MISSING.EXE rebuilt in the FazOS look
+- Asked for: Stark asked for the two new lobby windows to match ELEVATOR.EXE, and for every future UI to follow FazOS.
+- Changed: Lobby `ReplicatedStorage.FazOS` got shared window parts taken from the ELEVATOR.EXE look (app window, buttons, segments, stepper, chips, banner, portraits; additions only) and a child module `VanScene` (pixel truck on a night road). `ReplicatedStorage.LobbyRework.Client`: PLAY.EXE, MISSING.EXE and the small "pick your case" bar in the truck now use those parts. Same functions as before: 3 case slots, hold to start over with undo, crew size, Anyone/Friends, Drive, Leave. New: a visible auto-start countdown, the crew list and Enter to drive.
+- Fixed while testing: Roblox's player list lies over the top right of the screen and swallowed clicks on the MISSING.EXE X, so the list hides while either window is open. Both windows refit when a phone is rotated.
+- Backups: `ServerStorage.Backup_u143_FazOSWindows` (Lobby).
+- Tested: Studio playtests with one player at 1416x623: every PLAY.EXE card and X; every MISSING.EXE control except the third case tab and the + button; hold/undo with made-up save data; the truck countdown. Layout only on a simulated iPhone 7, both ways up. Not tested: controller, two or more players, real save data, the real teleport to the Story place, real phones.
+- Published: no. The new lobby is still switched off (`LobbyRework` attribute `Enabled` = false). Workspace attributes `DevLobby` and `DevStoryCard` were already on and were left on; turn them off before publishing.
+- Next: SHOP.EXE, NEW_CASE.EXE and the dock's emoji icons in the new lobby still have the old look. Check whether the ELEVATOR.EXE X has the same player list problem on wide screens (not tested).
