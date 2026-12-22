@@ -56,3 +56,26 @@ Written by Stark's Claude (u143).
 - Every button and message the old window had is still there.
 - Hide Roblox's player list (`Enum.CoreGuiType.PlayerList`) while a full-size window is open and restore it on close. It covers the top right corner and swallows clicks on the X even when it looks empty. `hideDock` in `LobbyRework.Client` does this.
 - `FazOS.app` refits itself when its ScreenGui changes size. Don't rely on the camera's `ViewportSize` signal alone: it fires before the ScreenGui's `AbsoluteSize` updates.
+
+## One menu at a time (`FazMenus`)
+**Rule (Brady, 21 Dec 2026): opening a menu closes the one that was open. Nothing overlaps, and the rest of the screen stays up.** Built for Story by Brady's Claude; the Lobby gets the same module next (see `CLAIMS.md`).
+
+Code: `ReplicatedStorage.FazMenus` in the Story place (99397693698781). It does not depend on Story: copy the module as it is.
+
+1. Once: `Menus.register("bag", { close = Bag.close, root = app.root, first = function() return firstButton end })`
+2. When opening: `if not Menus.open("bag") then return end`. This closes the open menu. `false` means not now (cutscene or a window that can't be dismissed).
+3. When closing: `Menus.closed("bag")`.
+
+| Field or call | Use |
+|---|---|
+| `locked = true` | the player can't dismiss it and nothing replaces it |
+| `full = true` | the window covers the whole screen, so chat and player list always step aside |
+| `back` | returns true when it closed a page inside the window (B goes back one step first) |
+| `Menus.block(key, on)` | cutscenes: closes the menu and keeps menus shut |
+| `Menus.closeAll()`, `isOpen(id)`, `changed(fn)` | also the player attribute `MenuOpen` |
+
+It draws one shade **under** the HUD, frees the mouse, closes on X, gamepad B or a click beside the window, moves gamepad focus into the window, and pauses world prompts. Roblox's chat and player list step aside only when the window would lie on them, because they swallow clicks even while they look empty.
+
+**Look:** every window opens with `app.show()`, sits in the centre under whatever is at the top of the screen (`app.top`, in pixels), and closes the same way.
+
+**Bug in the Lobby's kit:** the first window a player opens can come out too small, because a ScreenGui that was never enabled reports 800x600 for one frame and the open tween keeps that size. Fixed in Story's `FazOS.app` (the refit cancels the tween), not in the Lobby's yet.
