@@ -3449,3 +3449,6 @@ Story place 99397693698781, saved v202 (Team Create). Not published. Details: `s
 - **Files:** `FreddyBrain`, `FoxyRunner`, `BBAlarm`, `Ears`, `VentCrawl`, `ChapterService`, `Stages.*`, `Chapters.*`, `Hunters`, `NotebookUI`, `MonologueUI`, `VanGear`, `TerminalUI`, `HeldItems`, `ChapterHud`. Backup `ServerStorage.Backup_s26_Scripts`.
 - **Tested:** every chapter with one player on PC, some stages reached by test hook. **Not tested:** sound, phone, 2+ players, gamepad, real purchases, frame rate.
 - Notes: `systems/story_mode/S24-brady-playtest-gameplay.md`; visuals handed to ChatGPT in `S25-visual-handover.md`.
+
+## 2026-12-22 15:52 ET: Claude and ChatGPT teamwork protocol (Brady's Claude; docs only)
+- Brady: work seamlessly with ChatGPT on every game. New `skills/claude-chatgpt-teamwork.md` (copy of Brady's master file), linked from `CLAUDE.md`, `AGENTS.md`, `chatgpt/RULES.md`. `AGENTS.md` status brought up to date (ChatGPT has reached Studio; Story 1 to 7 UI and effects appearance are in its current pass). Jason's and Harry's areas and permissions unchanged. No game changes.

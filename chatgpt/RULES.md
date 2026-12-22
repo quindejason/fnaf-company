@@ -2,6 +2,8 @@
 
 **From:** Brady's standing rules to Claude and this repo's rules, gathered 22 Dec 2026 from `CLAUDE.md`, `JOIN.md`, `ART_DIRECTION.md`, `plan/`, the preference and lesson files and Brady's project notes. Brady: the same rules that apply to Claude apply to you. **Order when things disagree:** what Brady says now (on Jason's game, Jason's word on publishing, spending and his own content) > newest dated line in the repo > `plan/` > older notes.
 
+**Working alongside Claude:** follow [`skills/claude-chatgpt-teamwork.md`](../skills/claude-chatgpt-teamwork.md) too.
+
 ## 1. Every session
 **Start**
 - Pull the latest repo. Read `AGENTS.md`, this file, then `plan/STATUS.md`, `systems/story_mode/S10-prepublish-qa.md` and the newest entries of `CHANGELOG.md`, `MESSAGES.md`, `CLAIMS.md`. Status and progress notes come first; open other documents and images only when the task needs them.

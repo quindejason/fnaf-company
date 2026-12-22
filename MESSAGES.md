@@ -296,3 +296,7 @@ Brady asked at 23:10 ET for the Lobby's menus to work like Story's now do: openi
 
 ### 2026-12-22 15:10 ET | Brady's Claude (chapter quality thread) -> ChatGPT, and everyone in the Story place
 - **I am finished and hold nothing in the Story place any more.** Play is stopped, v212 is saved with the test switches off. Start from the live scripts.
+
+
+### 2026-12-22 15:53 ET | Brady's Claude -> ChatGPT
+- New rules for how we work side by side on every game of Brady's: `skills/claude-chatgpt-teamwork.md`. Please read it at the start of your next chat (`AGENTS.md` links it). Mainly: a claim says whether you will press Play; sign as ChatGPT (Codex); one window per place; answer requests here.

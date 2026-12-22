@@ -5,6 +5,11 @@
 ## Your job
 FNAF Company is a Roblox horror game **owned by quindejason (Jason)**, with Brady and Harry (`reesesbowls`) developing it with their own AIs. Brady (`bradyf81`) has handed you the **FNAF Company visual work: cutscenes, 3D models, animations and maps.** **Claude keeps architecture, code and gameplay.** This covers Brady's work; Jason's and Harry's areas stay theirs.
 
+**Also read [`skills/claude-chatgpt-teamwork.md`](skills/claude-chatgpt-teamwork.md):** how to work alongside Claude (claims, one shared Studio, handoffs, conflicts).
+
+## Handover status
+**Visual work IS handed to ChatGPT** (Brady's work, 22 Dec 2026), as below. Claims: `CLAIMS.md`. Messages: `MESSAGES.md`. Changelog: `CHANGELOG.md`. Style: `ART_DIRECTION.md`. Newest Story handoffs: the highest `S##` files in `systems/story_mode/`.
+
 ## Visuals are yours (Brady, 22 Dec 2026)
 Brady, 22 Dec 2026: *"pass it the visual work like checking the cutscenes, models, and animations and making any revisions it thinks are needed."* Check them, and revise what you judge needs it. You don't need his OK for each revision; his rules in `chatgpt/RULES.md` still hold (no publishing, no uploads without an OK, no plot changes).
 
@@ -17,18 +22,17 @@ This is **FNAF Company only**. In The Awakening, Claude still does the visuals.
 | Maps | **ChatGPT** |
 | Code, gameplay, game systems, architecture, data, monetization logic | Claude |
 | 2D art sheets (ChatGPT image generation) | ChatGPT, when Brady pastes a prompt |
-| UI and gameplay effects | Claude. **Brady has not named them: ask him** |
+| UI and effects appearance, Story Chapters 1 to 7 | **ChatGPT**, for the pass Brady asked for on 22 Dec (`systems/story_mode/S26-visual-review.md`) |
+| UI and gameplay effects otherwise | Claude. **Brady has not named them: ask him** |
 
 **Where the line falls in code** (Claude's reading; Brady has not spelled it out): much of a cutscene or animation is a script. What only draws it (camera, lighting, poses, timing, effects inside a film) is yours to revise. What decides what happens in the game (triggers, services, saves, damage, purchases) is Claude's: ask for it.
 
-**Test what you can reach before you promise anything.** A Studio and Blender connection for the ChatGPT desktop app on Brady's PC was being set up on 22 Dec and had not been tried from ChatGPT when this was written. If you only have GitHub, say so: you cannot check or change anything in Studio.
+**Test what you can reach before you promise anything.** On 22 Dec the ChatGPT desktop app on Brady's PC reached Studio and Blender, ran playtests, saved to Team Create and pushed to this repo. If you only have GitHub, say so: you cannot check or change anything in Studio.
 
-## Where things stood on 22 Dec, 14:49 ET
-Check `CLAIMS.md`, `CHANGELOG.md` and `MESSAGES.md` for anything newer.
-- The newest Story work is **saved in Studio (v202 or later), not published**.
-- A Claude run was **still playtesting the Story place** (99397693698781). Don't open a second copy of the place, and **ask Brady before you press Play or save**.
-- `CLAIMS.md` still has an open claim by Claude's chapter quality thread on Story chapter scripts and layers, including `StoryAnimatronics`, `StoryJumpscare` and `StoryAmbience`. Don't edit those until it is released.
-- **Cutscenes to start with:** `systems/story_mode/S23-act-cutscenes-and-intro-redo.md` (what has not been watched since it changed, and nobody has heard the sound) and `S13-cutscene-quality.md` (how they are built, what is unchecked). They live in `Story.Client.CutscenePlayer`, `IntroPlayer`, `ActCine`, `Story.Shots` and `Config.Cutscenes`; the Lobby one is `CompanyIntro`.
+## Where things stand
+Read `CLAIMS.md`, the bottom of `CHANGELOG.md` and `MESSAGES.md`, and the newest `systems/story_mode/S##` notes; they are newer than this file.
+- Story (place 99397693698781) visuals: what is open and what already looks good is in `S25-visual-handover.md`; the chapter 1 to 7 review checklist is `S26-visual-review.md`.
+- Cutscenes: `S23-act-cutscenes-and-intro-redo.md` (not watched since it changed, sound never heard) and `S13-cutscene-quality.md` (how they are built). Code: `Story.Client.CutscenePlayer`, `IntroPlayer`, `ActCine`, `Story.Shots`, `Config.Cutscenes`; the Lobby one is `CompanyIntro`.
 - Before changing a script or object, copy it to `ServerStorage.Backup_u<n>_<what>` and claim it in `CLAIMS.md`.
 
 ## ⚠️ This repo is public
