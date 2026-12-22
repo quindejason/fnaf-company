@@ -1,5 +1,7 @@
 # FNAF Company: Monetization Plan (Classic + Story + Endless/Backstage)
 
+> **21 Dec 2026, 23:45 ET:** quindejason's Claude owns monetization from here, Endless included (Brady). Known clashes between today's items and the modes, including what the Story scripts really do: [`CONFLICTS_ACROSS_MODES.md`](CONFLICTS_ACROSS_MODES.md).
+
 Written 21 Dec 2026 (ET) by Stark's Claude (monetization plan thread), asked by Stark (reesesbowls). **Plan only: nothing here is built, nothing in the live game or Studio was changed.** Stark's decisions are the base; everything marked **RECOMMENDED** or **OPEN** is a proposal that still needs Stark (and quindejason, who owns the game; Harry for Endless).
 
 ## 0. The one-paragraph version

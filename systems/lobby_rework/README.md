@@ -37,7 +37,7 @@ Built and saved in Studio. **Not published. Switched off**: with the switch off 
 
 ## Launch day checklist (needs Jason)
 1. Create the products and passes that have id 0 in `Config` (Act 1 Pack, Revive Pack x5, Uniform Set, Van Paint, Walkie Skin, Notebook Cover, Lantern Beam) **and write the code that grants them** (not built).
-2. Take retired power items off sale (C6/C14). The old shop's ITEMS tab still sells them until then.
+2. Take retired power items off sale (C6/C14). The old shop's ITEMS tab still sells them until then. Full list of what to remove and why: `../monetization/CONFLICTS_ACROSS_MODES.md`.
 3. Set `Config.SaveStore` to the store the live Story place writes (`StorySave_v1`), `Config.StoryOpen = true`, `Enabled = true`.
 4. Publish Lobby and Story together.
 

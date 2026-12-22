@@ -1,5 +1,7 @@
 # Currencies across the three modes, and Robux items in every mode
 
+> **Partly out of date (21 Dec 2026).** The rule "every Robux item works in every mode" is replaced: the seven power passes and all saved one-use items work in Classic only, and are not sold any more once the update is published. Looks, pranks and revives still work in every mode. Do not build the Story and Backstage columns of s3 for the power items. See [`CONFLICTS_ACROSS_MODES.md`](../../systems/monetization/CONFLICTS_ACROSS_MODES.md). Jason's Claude now owns monetization, Endless included.
+
 > **Brady's rule, 20 Dec 2026 (supersedes the earlier defaults Q18 and Q27):** each mode keeps its own money and items; only Robux purchases (game passes and developer products) carry to **all** modes, and each one must do something meaningful in each mode so no purchase feels wasted. Robux items work in Story unless they would completely break it. Live list of Robux items: `quindejason/fnaf-company` `STATE.md` "Roblox store items" (checked 20 Dec 2026).
 
 > **Added 20 Dec 2026 (audit):** the Robux rework (tiers, fairness rules, per-item changes, the 3-revives-per-run Backstage cap, new revive packs and Story products) is in `../13-monetization-rework.md` and `../14-story-and-backstage-monetization.md`; this file stays the per-mode behaviour table. The live Night 4 items missing from the first version of this table (Fredbear Plush, Freddle Buddy, Night 4 Supporter Pack, Motion Radar, Xmas Tree skin, Freddle Treat) are added below.

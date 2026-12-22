@@ -3327,3 +3327,11 @@ Wider lot with angled wings: Story trucks on the right, a matching barricaded CO
 - Nights 1-4: one new script each, `ServerScriptService.BoardScores`, for the new leaderboards (N1 v422, N2 v357, N3 v235, N4 v231, saved, not published).
 - Tested with one player in Studio, on a wide window and a phone-sized one. Not tested: 2+ players, real phone, gamepad, sound by ear, teleport from the Lobby.
 - Details: `systems/story_mode/S10-prepublish-qa.md`. Backups: `ServerStorage.Backup_s10_QA`, `Backup_s11_UI`.
+
+### 2026-12-21 23:50 ET | Brady's Claude | Checked every Robux and lobby item against every mode (notes only)
+- Asked for (Brady): make sure today's Robux products and lobby items don't conflict across the modes; scrap the cupcake pass and other pay-to-win lobby passes. quindejason's Claude takes over monetization, Endless included.
+- New: `systems/monetization/CONFLICTS_ACROSS_MODES.md`: 21 clashes with the smallest fix for each, where each power pass is read in Story, decisions for quindejason's Claude, dashboard jobs.
+- Main findings: Story's van terminal still sells five retired passes with working ids; retired passes still give power in Story; Story keeps bought revive tokens in the host's save; the old lobby shop still sells the power items; the Plush, Ghost Sheet, Malfunction Emote and Golden Freddy revive do nothing in Story.
+- Updated so they stop contradicting this: `plan/02`, `plan/04-systems/04`, `plan/09`, `plan/13`, `plan/14`, `plan/INDEX-BY-TASK.md`, `plan/OPEN-QUESTIONS.md` (Q27, Q42), `MONETIZATION_PLAN.md`, `S10-prepublish-qa.md`, `lobby_rework/README.md`, `STATE.md`.
+- Checked by reading the open Story place (read only) and the notes. The Lobby and Night places were not open, and nothing was tested by buying.
+- No script, pass, product or price was changed. Nothing published.

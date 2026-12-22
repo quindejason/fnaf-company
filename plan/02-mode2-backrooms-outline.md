@@ -7,9 +7,9 @@ Harry has written no notes in either repo (checked 20 Dec 2026), so this ledger 
 | Rule | Source |
 |---|---|
 | Procedural backrooms, waves of animatronics, scrap and base defence (`s1` below) | Brady's description |
-| Money and everything else **reset every run**; only cosmetics, passes and Robux items persist | Brady, 20 Dec 2026 |
+| Money and everything else **reset every run**; only cosmetics and revives cross into it (21 Dec: the old power passes do not) | Brady, 20 Dec 2026 |
 | Long survival pays **lobby CR** (rate: Harry; suggestion in `04-systems/04-currencies-and-robux.md` s2) | Brady, 20 Dec 2026 |
-| Every Robux pass and product must do something meaningful in Backstage (suggestions in `04-systems/04-currencies-and-robux.md` s3) | Brady, 20 Dec 2026 |
+| ~~Every Robux pass and product must do something here~~ **Replaced 21 Dec 2026:** the cupcake pass and every other power pass do nothing here and leave the shop; looks and revives work. List: `../systems/monetization/CONFLICTS_ACROSS_MODES.md`. Jason's Claude plans what this mode sells | Brady, 21 Dec 2026 |
 | **Robux revives and Golden Freddy revive exist here, limited to 3 per player per run**; counter, UI and anti-cheese: `14-story-and-backstage-monetization.md` s5 (proposal, Harry may change details but not the cap) | Brady, 20 Dec 2026 |
 | Same look as Classic and Story, R15 only, same teleport module, same shared account data | plan |
 **Open for Harry:** everything not in this table, plus the new questions Q-H12 to Q-H16 in s4.
@@ -36,7 +36,7 @@ Harry has written no notes in either repo (checked 20 Dec 2026), so this ledger 
 | Animatronic AI | reuse the shared AI modules and models; Backstage needs a "wave attacker" profile (path to base, attack structures) |
 | Player tools | flashlight, battery, noise maker, flare behave the same in every mode |
 | Account data | CR payout by survival time, rank XP, badges, cosmetics, daily streak use the shared `Account_v1` data (`05-technical.md` s4); nothing else carries out of a run |
-| Robux items | every pass and product must do something in Backstage too (suggestions: `04-systems/04-currencies-and-robux.md` s3) |
+| Robux items | looks and revives only; the old power passes are ignored (`../systems/monetization/CONFLICTS_ACROSS_MODES.md`) |
 | Fazbear Archive | 3 to 5 collectibles hidden in rare generated rooms |
 | Analytics | same event names pattern (`mode_start`, `mode_end`, `wave_reached`) |
 | R15 only | as every place (`../GAME_GUIDE.md` s5) |

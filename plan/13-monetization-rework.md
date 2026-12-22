@@ -1,5 +1,7 @@
 # Monetization rework: rules, every existing item re-rolled, shop layout
 
+> **Partly out of date (21 Dec 2026).** The rule "every Robux item works in every mode" is replaced: the seven power passes and all saved one-use items work in Classic only, and are not sold any more once the update is published. Looks, pranks and revives still work in every mode. Do not build the Story and Backstage columns of s3 for the Gear items. See [`CONFLICTS_ACROSS_MODES.md`](../systems/monetization/CONFLICTS_ACROSS_MODES.md). Jason's Claude now owns monetization, Endless included.
+
 > Written by Brady's Claude, 20 Dec 2026, for Brady's ask: rework the "kind of pay to win" passes and products for the post-rework game, keep revives working in all three modes, and grow toward about $1,000 a week. **Everything priced "(P)" is a proposal.** Existing prices are from the live `quindejason/fnaf-company` `STATE.md` (Robux store table, checked 20 Dec 2026). Research and fairness basis: `12-research-roblox-horror-growth.md`. Money maths: `15-revenue-model-and-kpis.md`. New Story and Backstage products: `14-story-and-backstage-monetization.md`. Standing rule from Brady: only Robux items cross modes, and each must do something meaningful in each mode (`04-systems/04-currencies-and-robux.md`).
 
 ## s1 The rule: "Pay to start, never pay to win"

@@ -37,6 +37,8 @@ Multiplayer FNAF-style game with four places: Lobby, Night 1, Night 2, Night 3. 
 ## Roblox store items
 Every Robux purchase in the game (checked 8 Dec 2026 13:48 ET, all created by 20:53 ET: ids from the scripts, names and prices read live from Roblox). Passes belong to the group Animatronic Co. Ids live in `ReplicatedStorage.Monetization` (all four places, identical), `PlaceConfig.SHOP`, `RewardsConfig.PRODUCTS`, `ShopCatalog`, `DonationConfig` and `PrankConfig`. One `ProcessReceipt` per place: lobby `ShopService` (forwards to Rewards, then Store, then PrankReceipt), nights `NightProducts`.
 
+**Being retired when the update is published (not before):** Cupcake Companion, Taser Turret, Infinite Taser, Temu Flashlight, Permanent Glamrock Freddy, Bigger Backpack, Motion Radar; owners keep them in Classic only. Clashes between modes: `systems/monetization/CONFLICTS_ACROSS_MODES.md`.
+
 **Game passes** (bought once, kept forever)
 | Item | Price | ID | Sold in | What it does |
 |---|---|---|---|---|
