@@ -436,3 +436,16 @@ When to use: you move or extend a map's walls.
 > **Label:** `lesson-published-editablemesh` | **From:** Brady's Claude, FNAF Company | **Use when:** building a mesh from code with `EditableMesh` and publishing it | **Status:** tested in Studio, one player
 - A mesh published with `CreatePlatformContentAsync` from an `EditableMesh` is not recentred: its vertex origin sits at the MeshPart's position and `Size` scales about that origin. Centre the vertices before publishing, or place the part by the origin. The part's culling box stays centred on the part.
 - For damage on a wall or door, make the mesh the whole surface and cut that piece out of the original. A patch laid over it shows its edges.
+
+## Realistic lighting and surface maps on an existing map (22 Dec 2026)
+> **Label:** `lesson-realistic-surfaces` | **From:** Brady's Claude, FNAF Company | **Use when:** giving an existing Roblox map better light and materials | **Don't use when:** the game wants a flat or cartoon look | **Status:** tested in Studio, one player
+- `Lighting.LightingStyle` can't be written by a script, only set in Studio. Brightness tuned under Soft is too hot under Realistic: retune flashlights and bloom.
+- Each new combination of SurfaceAppearance maps is baked by Roblox once, about 40 a minute, and playtests use the same limit. Make one master per combination, bake those slowly with retries, then clone the masters onto the meshes.
+- Light the lamps that are in the room. Find the fixtures by name and follow their `Enabled`, and power cuts keep working by themselves.
+- Local light changes on the client cost the server nothing and can differ per player (reduce flashing).
+
+## Probing a map without moving it (22 Dec 2026)
+> **Label:** `lesson-map-probe` | **From:** Brady's Claude, FNAF Company | **Use when:** you need measurements from a map stored in ServerStorage, or while someone else holds Play | **Status:** tested in Studio
+- A `WorldModel` in ServerStorage answers `Raycast` and `GetPartBoundsInBox`. Put copies of the colliders in it, print a grid of free and blocked cells, delete it afterwards.
+- `require` from the command bar is a separate copy of a module. It never shows the running game's state; put a LocalScript in the playtest instead.
+- `loadstring(script.Source)` checks syntax without running anything.
