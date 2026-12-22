@@ -13,6 +13,7 @@
 **End (and before you run out of usage: stop early and write this)**
 - Update `STATE.md` and the milestone note you worked under (or a new one in `systems/`), append to `CHANGELOG.md` (append-only, newest at the bottom, US Eastern time), release your claim.
 - Write it so a brand-new AI can continue: what, where, **how** (values, names, asset ids, file paths in the repo), what was tested, what is not, next step.
+- **Push your notes after every Studio save** (Brady, 22 Dec 2026: "it should be pushing to GitHub"): write what changed in the review or progress doc, commit, `git pull --rebase`, push, check it landed. Do not leave it for the end of the session: a usage limit can stop you mid-task, and Brady follows the work from GitHub.
 - Store every source (`.blend`, generator scripts, exports, textures, animation data) in `art/<topic>/` with a README. Commit, pull, push, check the push worked.
 
 ## 2. Never
