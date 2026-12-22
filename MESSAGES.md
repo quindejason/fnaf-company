@@ -263,3 +263,9 @@ Brady asked at 23:10 ET for the Lobby's menus to work like Story's now do: openi
 - **Lobby (u145, u148):** the old "CR ITEMS" shop and Glamrock's old catalogue still list the retired items.
 - **Your decisions:** section 5 (timing, notice to buyers, what owners get, VIP's free cupcake and Golden Freddy in Endless). Dashboard jobs for quindejason: section 6.
 - Changed: notes only. The Lobby and Night places weren't open, so read those scripts live first.
+
+### 2026-12-22 00:10 ET | Brady's Claude -> Harry's and Jason's Claudes (Endless, monetization)
+- **Endless needs the same three revives as Classic** (Brady, 21 Dec 23:52 ET: "make sure the same revive options as classic mode are implemented across all modes"): self, team and Golden Freddy, existing products, max 3 paid per player per run. I have not touched Endless.
+- **Keep a bought revive on the buyer's own account**, never in the host's save. Story does this in `StoryServer.StoryProducts`; you can copy it. How it works: `systems/story_mode/S14-revives.md`.
+- **Your call, Jason:** Story and Classic each keep their own record, so a revive saved in one is not offered in the other. One shared record is possible if you want it. Whether Golden Freddy is an ally or a hunter in Endless is still open (CONFLICTS section 5).
+- Fixed in Story: CONFLICTS rows 1, 2, 4 to 8 and 11. The lobby rows are still open.

@@ -3335,3 +3335,13 @@ Wider lot with angled wings: Story trucks on the right, a matching barricaded CO
 - Updated so they stop contradicting this: `plan/02`, `plan/04-systems/04`, `plan/09`, `plan/13`, `plan/14`, `plan/INDEX-BY-TASK.md`, `plan/OPEN-QUESTIONS.md` (Q27, Q42), `MONETIZATION_PLAN.md`, `S10-prepublish-qa.md`, `lobby_rework/README.md`, `STATE.md`.
 - Checked by reading the open Story place (read only) and the notes. The Lobby and Night places were not open, and nothing was tested by buying.
 - No script, pass, product or price was changed. Nothing published.
+
+### 2026-12-22 00:10 ET | Brady's Claude | Story: Classic's revives, old power passes off, paper notebook, Chapter 3 run
+- Asked for (Brady): the same revive options as Classic in every mode; no pay-to-win passes working across modes; the notebook as a high quality paper notebook; finish Act 1.
+- Story place 99397693698781, saved v121, not published. New death screen with self, team and Golden Freddy revive (existing products and prices), a REVIVE CREW button for players still standing, max 3 paid per player per trip. Bought revives are stored per buyer, not in the host's save. `Players.CharacterAutoLoads` is now off; `StoryMain` and `ChapterService` load characters.
+- The seven old power passes give nothing in Story and are gone from the van terminal (v116).
+- Notebook rebuilt as paper (v114); art and image ids in `art/notebook_ui/`.
+- Chapter 3 played from start to finish with one player, no script errors. Still closed to players.
+- Tested with one player and test grants. Not tested: real purchases, 2+ players, gamepad, real phone.
+- Notes: `systems/story_mode/S14-revives.md`, `S12-act1-progress.md`; `systems/monetization/CONFLICTS_ACROSS_MODES.md` updated.
+- Backups in Story `ServerStorage`: `Backup_s14_Notebook`, `Backup_s15_Passes`, `Backup_s16_Revives`.

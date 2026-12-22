@@ -1,4 +1,6 @@
 # Current state (as of 10 Dec 2026, 20:10 ET)
+**Story revives and notebook (22 Dec 2026, 00:10 ET, Brady's Claude, saved in Story v121, NOT published):** Story has Classic's three revives (self, team, Golden Freddy) on the death screen, with bought revives kept on the buyer's own account (`systems/story_mode/S14-revives.md`). The old power passes do nothing in Story. The notebook is a real paper notebook. Chapter 3 plays through with one player; Chapter 4 is next (`systems/story_mode/S12-act1-progress.md`). v121 also holds the cutscene thread's newest scripts, which nobody has watched yet (S13): don't publish before that is confirmed. No real purchase and no 2+ player test.
+
 
 **Story QA and menus (21 Dec 2026, 23:20 ET, Brady's Claude, S10 and S11, saved in Story v103, NOT published):** Chapters 1 and 2 pass from start to finish with one player. The van terminal sells 16 upgrades plus supplies, every Story menu is in FazOS, and only one menu can be open at a time (`ReplicatedStorage.FazMenus`). Not tested with 2+ players, a real phone or a gamepad. Handoff, launch checklist and what is not built: `systems/story_mode/S10-prepublish-qa.md`.
 
