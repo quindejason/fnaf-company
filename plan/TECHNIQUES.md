@@ -62,3 +62,52 @@
 - Doors parked flat against the outside of a van must swing 270 degrees outward to close; the short 90 degrees cuts through the wall.
   Turn CanCollide off while they move so they never shove a player.
 - A shop opened by a prompt still needs a distance check on the server for its buy and sell remotes.
+
+## Cutscenes: what makes them land (21 Dec 2026, cutscene thread; research + tried practice)
+Use for every cutscene. "Rule" lines are from the sources; "Ours" lines are house numbers to tune by screenshot.
+
+### Shots and camera
+- Every shot needs an event. A shot where nothing happens is dead; cut transit and stretch the peak beat (Barwood).
+- Low camera = the character is in charge (boss, monster). High camera = the player is small and watched.
+- Keep one side of the line between two subjects; cut to a clearly different angle, never a 10 degree nudge.
+- Camera moves ease in and out and are motivated (following, pushing in on a discovery). No free flying.
+- Ours: move the camera on a spline through keys (never stop-start between keys), add layered noise for handheld
+  (position + a little roll), and "trauma" shake for impacts: shake amount = trauma squared, trauma decays over
+  time, driven by smooth noise, mostly rotational (Eiserloh, GDC 2016 camera talk).
+- Ours: lens = drama. FOV 70+ for fear and speed (walls rush past), 35-45 for faces, menace and comedy deadpans.
+  A slow push-in (3-6 studs over 2-3 s) reads as dread; a snap zoom (FOV jump over 2-3 frames) reads as a sting.
+- Ours: always compose for 844x390 as well as PC: keep the subject in the middle 60% width, nothing vital under
+  subtitles or the skip button.
+
+### Dread and scares (horror)
+- Give a little of what is coming, never when, how or where (M. Smith, FAITH talk).
+- Hold the monster back: it loses power the moment it is fully seen (Until Dawn). Show parts first: eyes, a hand on
+  a door frame, a shadow, a shape that was not there a moment ago.
+- Set up something safe (the van, the light, a brother's voice), then break it.
+- Take a tool away at the worst moment (lights die, radio turns wrong).
+- Show the approach when the threat matters; a scare with no run-up is only loud.
+- Ours, scare shape: notice -> wrong detail -> silence (cut ambience 0.8-1.5 s before the hit) -> hit (sound, light,
+  camera shake and motion on the SAME frame) -> aftermath held in near silence -> one small last wrong thing.
+- Ours: eyes are two small neon dots that appear before the body does; light the threat from behind (rim) so the
+  silhouette reads and detail stays hidden.
+
+### Comedy
+- Pause before the punchline, react after it (never during it), hold the deadpan one beat longer than feels right.
+- A smash cut is a punchline. A reaction shot of the player's avatar is the cheapest laugh we have.
+- Ours: about 0.5 s of nothing before the joke line; 0.8-1.2 s hold after.
+
+### Animation weight (animatronics and people)
+- Anticipation (small opposite move), then a fast main move, then overshoot and settle. Heavy = longer wind-up, later
+  stop, a rebound.
+- Never land every joint on the same frame: hips lead, chest, then head, then forearms and hands (overlap).
+- Pose to pose in Blender; hold strong poses; never perfectly still (breathing, servo twitch).
+- Machines: a tiny stepped servo jitter on top of smooth motion reads as "animatronic" without looking choppy.
+
+### Hiding what is hard
+- Cover actions that would look poor with a sound and a reaction instead of showing them.
+- Mask the gameplay-to-cutscene seam with a cut or a flash of black, not a camera fly from the player's view.
+
+Sources: gamedeveloper.com "How to build a better cutscene", "Until Dawn: anticipation as horror", "Cutting to the
+chase: cinematic construction for gamers", "Eight tools for creating chilling horror (FAITH)", "The 12 principles of
+animation in video games"; GDC Vault 1023146 "Juicing your cameras with math". Sound notes are from general practice
+and Alien: Isolation coverage (pcgamer.com), not a measured rule.
