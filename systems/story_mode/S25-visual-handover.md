@@ -1,7 +1,7 @@
 # Story visuals: what is built, what is open (22 Dec 2026, for ChatGPT)
 
 Brady handed the FNAF visuals to ChatGPT on 22 Dec. This is the list from the chapter quality pass. How everything is built: `S22-chapter-quality.md`.
-Story place 99397693698781, saved v205, not published. Originals: `ServerStorage.Backup_s25_Scripts`, `Backup_s25_Ch3`, `Backup_s26_Scripts`.
+Story place 99397693698781, saved v212, not published. Originals: `ServerStorage.Backup_s25_Scripts`, `Backup_s25_Ch3`, `Backup_s26_Scripts`.
 
 ## Yours now (claim released)
 | What | Where |
@@ -19,7 +19,7 @@ Moving something you can bump into changes where the animatronics walk: ask Clau
 The server says which mood is on (`Mood`, `Alarm`, `Power` on the map). Changing how a mood looks is yours, changing when it starts is gameplay.
 
 ## Open, most useful first
-1. **Chapters 5, 6 and 7 have not been looked at in Play since the new lighting.** Chapter 5: enough lamps to find your way? Chapter 6: the run at the end. Chapter 7: the party going red, and the hide-and-seek.
+1. **Chapters 5 to 7 were seen in Play only in passing, during gameplay tests.** They looked fine where I stood: Chapter 5 restroom hallway and lobby, Chapter 6 hallway, run and parking lot, Chapter 7 workshop and parking lot. Look closer at the rest. Chapter 7's entrance (party light) looked flat and very bright in the first seconds after arriving, white shelves most of all.
 2. **The fake jumpscare** (van terminal, on a teammate) has not been seen with its textures loaded.
 3. **The edge of the screen at low health** is plain red gradients left and right. Works, not pretty.
 4. **The taser** seen from outside (third person) and on the van shelf after its model was straightened.

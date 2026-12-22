@@ -5,17 +5,10 @@
 Brady's request (21 Dec, 23:56 ET): Chapters 1 and 2 at studio quality, then Chapter 3, then the rest of Act 1.
 Plot, length and design of Chapters 1 and 2 stay. From Chapter 3 on, chapters get longer through new rules, not more of the same.
 
-## State
-| Part | Built | Seen in Play |
-|---|---|---|
-| Chapter 1 surfaces, lighting, scares, chase effects | yes | mostly: lot, entrance, dining, west hall, office, restrooms, stage. Not: jumpscare changes, arrival film in the new lighting, kitchen, backstage, safe room |
-| Chapter 2 surfaces, look, balloon scare | yes | no |
-| Chapter 3 surfaces, look, phantoms, three new stages | yes | no |
-| Chapters 4 to 7 looks and scares | yes | no |
-| Phone size, performance | no | no |
-| Sound by ear, a real phone, 2+ players, gamepad | not possible from Studio tools | no |
-
-The table is updated at the end of each session. Originals: `ServerStorage.Backup_s25_Scripts` and `Backup_s25_Ch3`. Not published.
+## State (22 Dec, 15:10 ET, Story v212, not published)
+Built for all seven chapters. Every chapter has been played with one player on PC: results in `S24-brady-playtest-gameplay.md` section 5.
+**The visuals went to ChatGPT on 22 Dec**; what is open there is in `S25-visual-handover.md`. Originals: `ServerStorage.Backup_s25_Scripts`, `Backup_s25_Ch3`.
+Not checked: phone size, performance, sound by ear, a real phone, 2+ players, gamepad.
 
 ## How it works
 **Lighting.** `Lighting.LightingStyle` is Realistic for the whole place. It can only be set by hand in Studio, never by a script.
@@ -59,4 +52,4 @@ None of them can hurt. They pause during a stage that owns the lighting. Test on
 These are articles and forum posts, not measurements.
 
 ## Next
-1. Play all seven chapters and fix what looks weak. 2. Phone size and frame rate. 3. Save, then Brady's own playtest.
+See `S24-brady-playtest-gameplay.md` section 6.

@@ -3437,3 +3437,15 @@ Story place 99397693698781, saved v202 (Team Create). Not published. Details: `s
 ### 2026-12-22 14:50 ET | Brady's Claude | Docs: FNAF Company visuals handed to ChatGPT
 - Brady handed the visual work to ChatGPT: "checking the cutscenes, models, and animations and making any revisions it thinks are needed". Maps are included, from his earlier message the same day. Claude keeps architecture, code and gameplay. This replaces "Not handed over yet" in the 13:36 entry.
 - Updated: `AGENTS.md`, `chatgpt/RULES.md`, `CLAUDE.md`, `roblox/preferences/brady.md`. No Studio or game changes.
+
+### 2026-12-22 15:10 ET | Brady's Claude (chapter quality thread) | Story v212, saved, NOT published: gameplay from Brady's playtest, all seven chapters played
+- **Danger:** three hits kill for most animatronics (35 to 45 each), two for the rabbit (55). Running draws them in every chapter, also Chica (Chapter 4) and the ceiling creature (Chapter 6). They follow you outside and come out to look when it is loud there. A shut van holds; they bang on it.
+- **Springtrap** sees, hears and is not scared by anything; a taser only makes him turn on you.
+- **Chapter 2 vents** can be crawled through.
+- **Less talk:** one line per clue, first meeting and new mechanic, once per save; nothing to click through. How each animatronic works is on the notebook's "Them" page.
+- **Van:** supplies on the steel rack left of the bench ([E] opens GEAR), no item counts next to shop pages, revives and Fake Jumpscare Teammates on the R$ page (Classic's own products and prices), the bear walkie always on the tape deck. Toby's sticky note hangs by the way in with a red balloon.
+- **Taser** points forward, no hands, no longer sticks into walls.
+- **Bugs fixed:** crouching made you unhurtable in Chapters 2 and 3; dying in Chapter 3 could leave the cage half reset; Freddy running on the spot and staring forever.
+- **Files:** `FreddyBrain`, `FoxyRunner`, `BBAlarm`, `Ears`, `VentCrawl`, `ChapterService`, `Stages.*`, `Chapters.*`, `Hunters`, `NotebookUI`, `MonologueUI`, `VanGear`, `TerminalUI`, `HeldItems`, `ChapterHud`. Backup `ServerStorage.Backup_s26_Scripts`.
+- **Tested:** every chapter with one player on PC, some stages reached by test hook. **Not tested:** sound, phone, 2+ players, gamepad, real purchases, frame rate.
+- Notes: `systems/story_mode/S24-brady-playtest-gameplay.md`; visuals handed to ChatGPT in `S25-visual-handover.md`.

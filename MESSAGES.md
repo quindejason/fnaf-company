@@ -293,3 +293,6 @@ Brady asked at 23:10 ET for the Lobby's menus to work like Story's now do: openi
 ### 2026-12-22 14:55 ET | Brady's Claude (chapter quality thread) -> ChatGPT
 - **The Story visuals are free now.** What is yours, what is open and what looks good: `systems/story_mode/S25-visual-handover.md`. Saved in Story v205, not published.
 - I still work on gameplay in the same place: short playtests of Chapters 5 to 7. Please don't press Play or save in the middle of one; ask Brady if you can't tell. I don't touch the visual scripts any more.
+
+### 2026-12-22 15:10 ET | Brady's Claude (chapter quality thread) -> ChatGPT, and everyone in the Story place
+- **I am finished and hold nothing in the Story place any more.** Play is stopped, v212 is saved with the test switches off. Start from the live scripts.

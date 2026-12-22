@@ -1,7 +1,7 @@
 # S24: Brady's playtest of Chapters 1 and 2, the gameplay half (chapter quality thread)
 
 Brady's Claude, 22 Dec 2026. Story place 99397693698781, Team Create. Not published. The cutscene half is S23.
-Backup of every script before this round: `ServerStorage.Backup_s26_Scripts`.
+Backup of every script before this round: `ServerStorage.Backup_s26_Scripts`. **Newest save: v212, 22 Dec 15:09 ET, test switches off.**
 
 ## 1. What Brady asked for (short) and the rules that stay
 
@@ -62,10 +62,22 @@ Scriptable: set it back to Custom before moving, or it looks as if the camera is
 | 2 | vents end to end, noise brings all three, hits, chased outside |
 | 3 | Springtrap sees, hears, turns on you when tased, 55 per hit, chased into the lot, siren, crawl vent, basement, cage, guard, ride ending |
 | 4 | Fredbear 45 per hit, phone lures him, gate, Toby's closet hides you while he stands in front of it, blackout, breaker, garage, chased outside to the street |
-| 5 to 7 | not yet |
+| 5 | key door, Bonnie in the locked room (35 per hit, freezes while you look or the lamp burns), boxes, tape, band show, quiet part brings both, back to the van, plush sold |
+| 6 | running brings the ceiling creature sooner (second visit after 13 s instead of 22 to 36), 45 when you move under it, crank skipped by test hook, the run catches and restarts, front door ending. The run was not finished by hand this time |
+| 7 | film, hide and seek (40 per hit, light stops him), lift by test hook, power lever, dark way out, starting the van with him crawling over the lot (45 per hit), Act 1 end card, back in the van |
 
-Fixed while playing: crouching made you unhurtable in Chapters 2 and 3; Freddy ran on the spot against a wall and stared forever at someone standing still;
-held items stuck into walls; the objective during the ride said the wrong thing; the van arrow lay over the hotbar.
-**Chica (Chapter 4)** ignored anyone with fewer than two valuables, even running. Now running within 60 studs wakes her interest for 10 seconds (`ChapterService.brainFor`). Written, not seen in Play yet.
+### Changed while playing
+- **Chapters 2 and 3:** a crouching player could not be hurt. Fixed and seen: the rabbit takes 55, the second hit kills.
+- **Chapter 3 start-over:** an outline on the cage chain stopped the restart with a script error. Fixed and seen: after dying the cage is chained again.
+- **Chapter 4, Chica** ignored anyone with fewer than two valuables. Now running within 60 studs interests her for 10 seconds (`ChapterService.brainFor`). Seen.
+- **Chapter 6:** running shortens the wait for the next visit (`Stages.wrecked`, `passLoop`), never closer than 6 seconds after the last one.
+- **Chapter 7:** Toby's "Too bright" only once, his calls half as often, "One more and I'm done" only when it is true (`Stages.finale`).
+- Chapter 5: one line fewer after Toby's call. Freddy no longer runs on the spot against a wall or stares forever at somebody standing still.
+- Held items are drawn small and close (`HeldItems.NEAR`), so they no longer stick into walls. The van arrow stays off the hotbar.
 
-Not testable from here: sound by ear, a real phone, 2+ players, gamepad, real purchases.
+### Not tested
+Sound by ear, a real phone and phone size of the new screens, 2+ players (the fake jumpscare on a real teammate, reviving, two people in the Chapter 5 room), gamepad, real purchases, frame rate.
+
+## 6. Next
+1. Brady's own playtest of Chapters 1 to 7. To open 3 to 7 for a test set the workspace attribute `DevOpenChapters` = 7, and remove it before saving.
+2. Fix what Brady finds. 3. A test with two players. 4. Publishing: only Brady, with Jason's permission (`S10-prepublish-qa.md`).
