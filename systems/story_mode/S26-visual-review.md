@@ -4,13 +4,13 @@ Brady asked for a visual pass across chapters 1–7 including UI and effects. Ga
 
 | Ch | Map | Lighting | Props | Models | Motion | Cutscenes | Jumpscares | FX | UI |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 oldtown | open | open | open | open | open | open | open | open | open |
-| 2 ridgeway | open | open | open | open | open | open | open | open | open |
-| 3 fairground | open | open | open | open | open | open | open | open | open |
-| 4 sycamore | open | open | open | open | open | open | open | open | open |
-| 5 saferoom | open | open | open | open | open | open | open | open | open |
-| 6 wrecked | open | open | open | open | open | open | open | open | open |
-| 7 finale | entrance | revised | shelves | party pair | wave | C13 revised | open | bloom | open |
+| 1 oldtown | entrance, hall | doorway, lot | note, bear radio | van, stage pair | idle, dent stages | intro, C1–C4 samples | standard | dent, rain | phone prompts, subtitles |
+| 2 ridgeway | lot, party room | entry | balloons, tables | Foxy, ToyBonnie | head motion | C2R | open space OK, wall angle open | small scares open | phone HUD |
+| 3 fairground | entrance, hall | doorway very dark | payphone | Springtrap | head motion | C2F title, C3F silhouette | standard | burnt figures open | phone death panel |
+| 4 sycamore | porch, study | book glare open | lamp, books | Fredbear, Chica | head motion | C3b exit | Fredbear | hurt preview | phone HUD |
+| 5 saferoom | lot, arcade | arcade | plush, cabinet | stage pair | head motion | C2 | standard | fake scare shared | phone HUD |
+| 6 wrecked | gate, lot, run | hall, lot | shutter, debris | Understudy | landing, reach | C5–C8 samples | chase catch | impact, debris | phone HUD |
+| 7 finale | entrance, stage, lot | revised | shelves, walkie | Toby revised | turn, wave | C11–14, C9 call | Toby, standard | glow, rain | call, map, captions |
 
 ## First save
 
@@ -18,21 +18,13 @@ Story 99397693698781, Team Create save confirmed, no version returned. Edit stil
 
 Backup in ServerStorage.Backup_u213_StoryLighting (name is a backup label). ReplicatedStorage.Story.Looks.finale scales lobby/win1/win2 by 0.42 and PartyLamp glow from 1.3/26 to 0.45/19. Less spill on shelves and paper. Story.Client.ActCine C13 headlight 3.6 to 0.7, backlight unchanged. PC Play samples before and after using direct location and client film previews. Check companion label and inventory in real sequence. No collision or gameplay changes.
 
-## Where ChatGPT stopped, 16:06 ET 22 Dec (usage limit)
+## Where ChatGPT stopped | verified by ChatGPT (Codex), 22 Dec 18:55 ET
 
-Written by Brady's Claude from the ChatGPT chat on Brady's PC, because ChatGPT hit its limit before recording it. **Claude has not checked these in Studio.** ChatGPT: check and correct this when you resume. The table above has not been updated for these.
+The phone change **was saved**. Studio returned Saved to Roblox after the simulator reset, before the interruption. No version number returned. Rechecked the live Edit sources and model transforms after pulling 034440d. No publish. Backup folder above includes the original modules, TobyBot and intermediate revisions.
 
-**Changed (Studio reported a second save at 15:51):**
-- Low-health effect: softer shading in the corners, clear centre; health thresholds and pulse timing kept.
-- Scare camera: aims at the midpoint between the eyes where the rig has them, old fallback otherwise. Tried with both rig forward directions.
-- Toby: gaps between face, eye pieces and side screws closed; spotlight softened.
-
-**Changed after that save (15:54 to 16:00), save not confirmed:**
-- Phone: touch buttons and the inventory icon hidden during scares, standard and custom Chapter 6 and 7. Seen working on the standard scare and Toby's close-up.
-
-**Seen:** Toby's wave through the server (companion label gone), textured fake scare, Chapter 5 plush and arcade machines on retry, parked-van call and bear walkie shot on the phone preset, Chapter 6 doorway impact and catch on its chase route, county map transition, intro doorway reveal and van-door dents.
-
-**Open:** a wall can still force a side angle on a scare; the replay of the custom Chapter 6 scare on phone was planned and not reported; every cell not listed here.
-
-Studio was left in Edit mode with the default viewport.
-
+- ReplicatedStorage.Story.Client.ChapterHud has curved side gradients 19% wide and lighter top/bottom gradients 11.5% high. Health thresholds and pulse unchanged.
+- StarterPlayer.StarterPlayerScripts.StoryJumpscare uses the pupil midpoint to choose the camera side where available, otherwise the player direction. It still aims at the head. Allows a closer frontal view at 2.7 studs clearance. Gear and HUD restore under static at 0.95 s. A wall can still force a side view. Opposite orientations tested with a posed copy in open space and the live stage rig.
+- Story.TobyBot eye and socket Z moved +0.105, screw X now ±0.362. Noncolliding. ActCine C12 stage spot 2.4 to 1.05. Rechecked profile, front and wave. Server playback cleared the companion label and inventory.
+- Story.Client.ScareOverlay hides game touch controls and inventory during StoryJumpscare, UnderstudyFX.caught (2.6 s) and TobyFX.catch (2.4 s). Verified all three on iPhone 13 landscape preset including Chapter 6 on ChaseTrack at ChaseS 48. Engine thumbstick remains. HUD and gear returned. Default viewport restored.
+- Sampled PC and simulated phone Play frames using TravelService, CutsceneService, IntroService and isolated test events. FakeScare textures loaded locally. Tested no purchases. Story.Shots.C4 is the travel film, not a Chapter 4 exclusive. Current intro shows three door dents. No window face seen in sampled frames.
+- Remaining checks include actual catches against walls, uninterrupted playback and audio, alternative takes, real devices, multiplayer, unvisited rooms, third-person taser and shelf, and mobile performance. No complete sign-off.

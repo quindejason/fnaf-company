@@ -387,3 +387,5 @@ A donation buys nothing, but its receipt still has to be granted in `ShopService
 - Maps are copied into the Story place, not shared. Story movement uses Night 4's 14 / 21 / 5.
 - Built so far (21 Dec 02:30 ET, Story v42, solo Studio tests only): van hub inside the Classic truck, GPS map, travel cutscenes, 3-slot saves (`StorySave_dev_v1`), new-save walkie intro, Chapter 1 complete (clues, Freddy, hiding, loot and bag, notebook, Classic item list, cosmetics carried over). **Paused 21 Dec 02:10 ET on Stark's word; unclaimed.** Next Claude: `systems/story_mode/HANDOFF.md` (state, known issues, new lobby layout, next steps: 2-player test, then Chapter 2).
 - Everything (setup, audit of Nights 1-4, decisions, log): `systems/story_mode/README.md`. Plan: `bradyf81/the-awakening` `games/fnaf-company/plan/`.
+
+Story visuals 22 Dec 2026 18:55 ET | ChatGPT (Codex) verified saved phone scare controls and prior changes. See systems/story_mode/S26-visual-review.md for samples and gaps. No publish.

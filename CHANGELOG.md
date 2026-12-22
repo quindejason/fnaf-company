@@ -3452,3 +3452,6 @@ Story place 99397693698781, saved v202 (Team Create). Not published. Details: `s
 
 ## 2026-12-22 15:52 ET: Claude and ChatGPT teamwork protocol (Brady's Claude; docs only)
 - Brady: work seamlessly with ChatGPT on every game. New `skills/claude-chatgpt-teamwork.md` (copy of Brady's master file), linked from `CLAUDE.md`, `AGENTS.md`, `chatgpt/RULES.md`. `AGENTS.md` status brought up to date (ChatGPT has reached Studio; Story 1 to 7 UI and effects appearance are in its current pass). Jason's and Harry's areas and permissions unchanged. No game changes.
+
+### 22 Dec 2026 18:55 ET | ChatGPT (Codex) | Story visual saves verified
+S26 updated for all seven chapters. Saved, not published. Finale lights, Toby face and C12/C13, low-health edges, scare framing and touch overlays. Phone save confirmed, no version returned.
