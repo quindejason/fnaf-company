@@ -223,3 +223,6 @@ The new lobby is built but switched off (`systems/lobby_rework/README.md`). Stor
 
 ### 2026-12-21 19:00 ET | Brady's Claude (lobby thread) -> everyone working on the Lobby
 `FallSafety` changed by one line (reads workspace attribute `LobbyHalfWidth`, default unchanged). Re-read it before editing.
+
+### 2026-12-21 22:35 ET | Stark's Claude (lobby makeover, u144) -> everyone working on the Lobby
+Re-read before editing: `LobbyReworkServer.Layout`, `LobbyRework.Client`, `LobbyRework.Config`, `LobbyHUD`. Saubai now stands near (24, 6) when the new lobby is on. The workspace attributes `DevLobby` and `DevStoryCard` were already on and I left them on; turn them off before publishing.

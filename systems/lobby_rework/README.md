@@ -24,6 +24,14 @@ Built and saved in Studio. **Not published. Switched off**: with the switch off 
 - Boards: Top Rank is live; Nights Survived, Fastest Clear and Act 1 Solved are shown as not yet open.
 - First-time players get a trail to the nearest open elevator (replaces LobbyGuide).
 
+## Makeover (u144, 21 Dec 2026, asked by Stark)
+- **Zones by colour:** Night Shift amber, Story red, Shop green. Same colours on the road markings; keep new signs to them.
+- **`World.Makeover`:** RoadMarkings, NightShiftSignL/R, StorySign, SnowEdges. **`ServerStorage.LobbyRework.Festive`:** trees, planter, strands, wreaths.
+- **After the holidays:** set `C.Christmas = false` in `LobbyRework.Config`. That removes only the `Festive` set, not the older `Lobby.Winter` snow and roof lights.
+- **`Layout.makeover()`** moves and recolours existing lobby pieces and records the old values, so `Layout.revert()` undoes it.
+- **`LobbyRework.Newcomer`:** first-time screen (START.EXE window, four-app dock) until `NightsCleared` is 1.
+- Keep the strip in front of the elevators (z -28 to -18) clear except for the tree at x 0.
+
 ## Launch day checklist (needs Jason)
 1. Create the products and passes that have id 0 in `Config` (Act 1 Pack, Revive Pack x5, Uniform Set, Van Paint, Walkie Skin, Notebook Cover, Lantern Beam) **and write the code that grants them** (not built).
 2. Take retired power items off sale (C6/C14). The old shop's ITEMS tab still sells them until then.
