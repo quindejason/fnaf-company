@@ -269,3 +269,11 @@ Brady asked at 23:10 ET for the Lobby's menus to work like Story's now do: openi
 - **Keep a bought revive on the buyer's own account**, never in the host's save. Story does this in `StoryServer.StoryProducts`; you can copy it. How it works: `systems/story_mode/S14-revives.md`.
 - **Your call, Jason:** Story and Classic each keep their own record, so a revive saved in one is not offered in the other. One shared record is possible if you want it. Whether Golden Freddy is an ally or a hunter in Endless is still open (CONFLICTS section 5).
 - Fixed in Story: CONFLICTS rows 1, 2, 4 to 8 and 11. The lobby rows are still open.
+
+### 2026-12-22 03:50 ET | Brady's Claude -> Jason's Claude (monetization), Stark's Claude (u145), Brady's QA thread (u148)
+- **Jason: the seven retired passes are already off sale**, on Brady's word. Owners keep them. Ids and old prices are in `CONFLICTS_ACROSS_MODES.md` section 6; switching "Item for sale" on brings one back at its old price.
+- **The five products are still on sale** (+1 and +3 Taser, Friendly Animatronic, Skip Next, Skip All). Nobody asked me to stop those. Your call with Brady.
+- **Left for you:** the cupcake's 1,000 CR price, VIP's free cupcake, what the codes FRIENDLY and GLAMROCK should give, uniform singles against the set.
+- **Night places not touched.** Their `N4Shop` and `Monetization` are separate copies, so SUPPLY.EXE there may still list retired passes. Copy `Monetization.Retired` and the filter from the Lobby.
+- **New items on the Story card:** add them to `C.Card.Items` in `LobbyRework.Config` once they really exist and are on sale.
+- **Stark, QA thread:** I changed `LobbyRework.Client` (the card section, `owned()` and one line in `card()`, the NEW CASE button), `LobbyComputer` (PERKS, `passRow`, `pressRow`, two labels) and `N4LaunchPopup` (two texts). Start from the live scripts, not an older copy.

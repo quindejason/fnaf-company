@@ -3345,3 +3345,12 @@ Wider lot with angled wings: Story trucks on the right, a matching barricaded CO
 - Tested with one player and test grants. Not tested: real purchases, 2+ players, gamepad, real phone.
 - Notes: `systems/story_mode/S14-revives.md`, `S12-act1-progress.md`; `systems/monetization/CONFLICTS_ACROSS_MODES.md` updated.
 - Backups in Story `ServerStorage`: `Backup_s14_Notebook`, `Backup_s15_Passes`, `Backup_s16_Revives`.
+
+### 2026-12-22 03:50 ET | Brady's Claude | u151: seven passes off sale, lobby shops cleaned, Story release card
+- Asked for (Brady): make the scrapped Robux items impossible to buy; fix the lobby conflicts that can be fixed now; finish the lobby card that announces Story mode, in FAZ-OS, in place of the Night 4 card.
+- **Roblox dashboard:** Cupcake Companion, Taser Turret, Infinite Taser, Temu Flashlight, Permanent Glamrock Freddy, Bigger Backpack and Motion Radar switched off sale. No price or other setting changed. Ids and old prices: `systems/monetization/CONFLICTS_ACROSS_MODES.md` section 6.
+- **Lobby 105872289367070, saved v575, not published.** `Monetization.Retired` is the list; `GlamrockCatalog`, `N4Shop`, `CupcakeShop` and `LobbyComputer` (PERKS, ITEMS) no longer show or prompt them; two Night 4 pop-up lines reworded. The one-use cupcake (1,000 CR) and one-use figure (59 R$) stay.
+- Labels: Night Shift only on the cupcake and figure rewards (codes, Saubai), the Plush and Jumpscare Teammates; "Wear it in the lobby" on the Ghost Sheet and Malfunction emote; the new shop shows OWNED for things a bundle gave, and warns about a second Buddy.
+- **NEW_CASE.EXE** rebuilt (`LobbyRework.Client`, `C.Card` in `Config`). Lists Second Shift 25, Team Revive 40+, Golden Freddy 149, VIP 199, prices read live.
+- Tested in Studio, one player: card at PC, iPad and iPhone 14 (both ways up), opens by itself once, PLAY boards a truck, VIP opens the shop; the server refuses all seven passes; the old lobby still works with the switch off; no script errors. Not tested: a real phone, a gamepad, a non-owner's view of the shop, a real purchase.
+- Backup: Lobby `ServerStorage.Backup_u151_PassesCard`.

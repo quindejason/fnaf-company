@@ -40,7 +40,7 @@ Products that go with them: +1 Taser (15), +3 Taser (35), Friendly Animatronic (
 |---|---|---|---|
 | 1 | **Story's van terminal sells five of the retired passes** (Backpack, Radar, Infinite Taser, Temu, Cupcake Companion) under the heading "PASSES - YOURS FOREVER, EVERY MODE". Their ids are real, so the buttons work the moment Story is published | Story `Story.Config.RobuxPasses`, `Client.TerminalUI` line 138 | Remove those five rows. Change the heading so it doesn't promise every mode |
 | 2 | **Retired passes still give their power in Story** | See the list in section 4 | Ignore the seven keys outside Classic, in one place (section 4) |
-| 3 | **The old lobby shop still sells the power items.** The new lobby's "CR ITEMS" button opens it, and Glamrock Freddy's old catalogue lists them too | Lobby `LobbyComputer` (SHOP.EXE ITEMS), `GlamrockCatalog`, `CupcakeShop(Client)`, `ShopCatalog`, Night 4 pop-up | Remove those entries on publish day, together with taking the passes off sale on the dashboard |
+| 3 | **The old lobby shop still sells the power items.** The new lobby's "CR ITEMS" button opens it, and Glamrock Freddy's old catalogue lists them too | Lobby `LobbyComputer` (SHOP.EXE ITEMS), `GlamrockCatalog`, `CupcakeShop(Client)`, `ShopCatalog`, Night 4 pop-up | Remove those entries on publish day, together with taking the passes off sale on the dashboard **DONE in the Lobby, 22 Dec (u151, saved, not published). The Night places were not touched: their SUPPLY.EXE copy of `N4Shop` may still list Motion Radar** |
 | 4 | **Revive tokens bought in Story are kept in the host's save file.** A guest who buys the 99 R$ pack loses it when they leave, and "start over" deletes it. A pack bought in the lobby would not reach Story at all | Story `StoryProducts` (`data.tokens`) | Keep tokens on the player's own account, read by every place, before any id is filled in |
 | 5 | **The record of handled purchases is in the host's save too**, and the purchase is confirmed without checking that the save worked | Story `StoryProducts` (`data.purchases`) | Record it per buyer; confirm only after a good save |
 | 6 | **The limits are not enforced in Story.** `TOKENS_MAX` = 5 is written down but nothing reads it, and nothing counts 3 revives per run | Story `StoryProducts`, `ChapterService` 617-627 | Hide the buy button at the limit. Never swallow a purchase that was already paid |
@@ -52,10 +52,10 @@ Rows 4 to 8 can't hurt anyone yet: every product id in Story is still 0. Fix the
 ### Sold in the lobby, but does nothing in a mode
 | # | Item | Gap | Smallest fix |
 |---|---|---|---|
-| 9 | Fredbear Plush (39), also in the Night 4 Pack (249) | Can't be held or used in Story: no inventory slot. The Classic script comment says its squeak lures animatronics, but the plan calls it looks only | Add it to Story's item list, or say "Night Shift and lobby" on the card. Check the squeak in Classic; it must not lure in Story or Endless |
-| 10 | Ghost Sheet (79) and Malfunction Emote (49) | Story has no costume or emote scripts. The notes also say the nights never got them (not checked live) | Say "Lobby" on the card until they are ported |
+| 9 | Fredbear Plush (39), also in the Night 4 Pack (249) | Can't be held or used in Story: no inventory slot. The Classic script comment says its squeak lures animatronics, but the plan calls it looks only | Add it to Story's item list, or say "Night Shift and lobby" on the card. Check the squeak in Classic; it must not lure in Story or Endless **Lobby card DONE (u151): the Plush shows the Night Shift mark only** |
+| 10 | Ghost Sheet (79) and Malfunction Emote (49) | Story has no costume or emote scripts. The notes also say the nights never got them (not checked live) | Say "Lobby" on the card until they are ported **Lobby label DONE (u151): "Wear it in the lobby"** |
 | 11 | Revive as Golden Freddy (149, the top seller) | Not built in Story | Don't advertise it for Story. Endless needs a decision, section 5 |
-| 12 | Jumpscare Teammates (25), Freddle Treat (10) | Not built in Story | Don't show them there; say where they work |
+| 12 | Jumpscare Teammates (25), Freddle Treat (10) | Not built in Story | Don't show them there; say where they work **Lobby label DONE (u151): Jumpscare Teammates says "Night Shift only"** |
 | 13 | Permanent Glamrock Freddy, Taser Turret | Do nothing in Story | Solved by retiring them; the locker should say "Night Shift only" |
 
 VIP, Color Switcher, Freddle Buddy, Xmas Tree skin, Haunted Lantern skin and the three uniforms are wired up in Story.
@@ -63,8 +63,8 @@ VIP, Color Switcher, Freddle Buddy, Xmas Tree skin, Haunted Lantern skin and the
 ### Sold twice, or priced against itself
 | # | Items | Problem | Smallest fix |
 |---|---|---|---|
-| 14 | Chica's Cupcake | One use costs 1,000 CR in the lobby, more than the 300 CR you get for 29 R$, while the pass gives it forever for 50 R$. VIP and the code GLAMROCK also give one | Retire the pass. The agreed price is 250 CR (C7). Mark the lobby one "Night Shift only" |
-| 15 | VIP (199) and Night 4 Pack (249) | Both contain Freddle Buddy. The three VIP cosmetics are also sold alone | Show OWNED on the single items, and warn on the pack if the buyer already has the Buddy |
+| 14 | Chica's Cupcake | One use costs 1,000 CR in the lobby, more than the 300 CR you get for 29 R$, while the pass gives it forever for 50 R$. VIP and the code GLAMROCK also give one | Retire the pass. The agreed price is 250 CR (C7). Mark the lobby one "Night Shift only" **Pass retired (u151). The 1,000 CR price and VIP's free cupcake are left for Jason** |
+| 15 | VIP (199) and Night 4 Pack (249) | Both contain Freddle Buddy. The three VIP cosmetics are also sold alone | Show OWNED on the single items, and warn on the pack if the buyer already has the Buddy **DONE in the new lobby (u151): an item a bundle gave shows OWNED, and VIP and the pack say so if the Buddy is already owned** |
 | 16 | Three uniforms (99 each) and the planned Uniform Set (99) | One uniform costs the same as all three | Take the singles off sale at the same moment the set goes on |
 | 17 | Role Reroll (199) | The plan says 19 on the new role card, and the new lobby no longer has the role booth | Don't sell it until the role card exists |
 | 18 | Taser start in Story | The plan says 1 charge and no refill (C14). The script gives 2 and refills between visits, commented "Brady, 21 Dec" | The script is newer, so the plan is wrong. Same for the Story cupcake: $50 in the script, $35 in the plan |
@@ -72,7 +72,7 @@ VIP, Color Switcher, Freddle Buddy, Xmas Tree skin, Haunted Lantern skin and the
 ### Codes and free rewards
 | # | Item | Problem | Smallest fix |
 |---|---|---|---|
-| 19 | Codes FRIENDLY and GLAMROCK, and Saubai's join reward (one cupcake, one Glamrock Freddy) | They fill the old saved counts, which are Classic only. A new player who came for Story gets something that does nothing there | Say "Night Shift only" in the reward text, or let the monetization plan decide what replaces them |
+| 19 | Codes FRIENDLY and GLAMROCK, and Saubai's join reward (one cupcake, one Glamrock Freddy) | They fill the old saved counts, which are Classic only. A new player who came for Story gets something that does nothing there | Say "Night Shift only" in the reward text, or let the monetization plan decide what replaces them **Reward texts DONE (u151): they say "Use it in the Night Shift". What the codes give is unchanged** |
 | 20 | Unfinished purchases | All places share the same products. If a player leaves before a purchase is delivered, Roblox retries it in the next place they join, which may be another mode | Every place must deliver a product fairly or answer "not processed yet". Keep the handlers of retired products running |
 
 ### Leaderboards
@@ -100,9 +100,21 @@ Endless should start from the same gate, so none of these passes ever work there
 6. **Anything else sold in Endless.** Brady's only fixed points: no pay to win, and at most 3 paid revives per player per run.
 
 ## 6. Jobs for Jason on the Roblox dashboard
-Nothing before publish day except descriptions.
+**Update, 22 Dec 2026: Brady asked for it early, so the seven passes are OFF SALE now.** Only "Item for sale" was switched; owners keep them and the prices are kept, so switching it on again restores them.
+
+| Pass | Id | Price before |
+|---|---|---|
+| Cupcake Companion | 2116830417 | 50 |
+| Taser Turret | 2117467137 | 149 |
+| Infinite Taser | 2116507116 | 99 |
+| Temu Flashlight | 2118421132 | 89 |
+| Permanent Glamrock Freddy | 2130226617 | 199 |
+| Bigger Backpack | 2108254432 | 149 |
+| Motion Radar | 2129592740 | 129 |
+
+The five products in section 2 are still on sale. Everything else waits for publish day, except descriptions.
 - Rewrite the seven pass descriptions ("Night Shift only").
-- On publish day take off sale: the seven passes, and the five products in section 2. Uniform singles only once the set is ready.
+- On publish day take off sale: the five products in section 2 (the seven passes are already off, see above). Uniform singles only once the set is ready.
 - Do not delete any pass or product.
 - Products bought for one run or one death should not be listed on the game's store page, where people can buy them outside the game.
 

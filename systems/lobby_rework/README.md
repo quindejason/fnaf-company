@@ -35,9 +35,19 @@ Built and saved in Studio. **Not published. Switched off**: with the switch off 
 - **`LobbyRework.Newcomer`:** first-time screen (START.EXE window, four-app dock) until `NightsCleared` is 1.
 - Keep the strip in front of the elevators (z -28 to -18) clear except for the tree at x 0.
 
+## The Story release card (NEW_CASE.EXE, u151, 22 Dec 2026, asked by Brady)
+Replaces the Night 4 card when the new lobby is on. Pictures: `story_card_pc.jpg`, `story_card_phone.jpg`.
+- **Says:** STORY MODE OUT NOW, MISSING, NEW CHAPTER EVERY OTHER DAY, Chapters 1 and 2 OUT NOW, Chapter 3 COMING SOON.
+- **When a chapter comes out:** raise `C.OpenChapters` and add the next one to `C.Card.Chapters` in `LobbyRework.Config` (three cards fit, so drop the oldest).
+- **Robux items (`C.Card.Items`):** Second Shift, Team Revive, Golden Freddy, VIP. Only list things that are really on sale. Prices are read live and an item that goes off sale leaves the card by itself. The revives are not buttons: they are bought on the death screen.
+- **It never shows while Story is closed** (`C.StoryOpen`), because it says OUT NOW. It opens once per player, not on a first visit; the NEW CASE button opens it again.
+- PLAY puts you straight in a truck. Layouts: `wide` (PC, tablet), `low` (phone on its side), `tall` (phone upright).
+- To see the pop-up in Studio: workspace attributes `DevLobby` = true, `DevStoryCard` = true, `DevGuideArrows` = false. Clear the last two after.
+- **Scrapped passes:** `Monetization.Retired` is the one list. `GlamrockCatalog` and `N4Shop` drop those keys by themselves. Keep the ids in `M.Passes`, or owners lose them.
+
 ## Launch day checklist (needs Jason)
 1. Create the products and passes that have id 0 in `Config` (Act 1 Pack, Revive Pack x5, Uniform Set, Van Paint, Walkie Skin, Notebook Cover, Lantern Beam) **and write the code that grants them** (not built).
-2. Take retired power items off sale (C6/C14). The old shop's ITEMS tab still sells them until then. Full list of what to remove and why: `../monetization/CONFLICTS_ACROSS_MODES.md`.
+2. The seven retired passes are already off sale and gone from every lobby shop (22 Dec, u151). Still to take off sale: the five products. Full list of what to remove and why: `../monetization/CONFLICTS_ACROSS_MODES.md`.
 3. Set `Config.SaveStore` to the store the live Story place writes (`StorySave_v1`), `Config.StoryOpen = true`, `Enabled = true`.
 4. Publish Lobby and Story together.
 
