@@ -11,6 +11,7 @@ Story `ServerStorage.Backup_s6` and `ServerStorage.Backup_u_ch3`, Lobby `ServerS
 Added **Foxy** for every crew size as a third rule (keep your light on him). The plan had him at 3+ players only;
 at 1-2 players he is gentler (first comes after a clue, 50-75 s rest, a hit instead of a kill). He rattles his
 gate, charges, stops while lit, and goes back. Module `StoryServer.FoxyRunner`, data in `Chapters.ridgeway.foxy`.
+(Replaced 22 Dec 2026: no checkpoints any more, dying costs the clues of that night. See `S18-longer-chapters.md`.)
 Also added checkpoints: dying puts you back where you were just before the encounter, not at the van.
 Mangle stays off (a fourth rule would be too much).
 

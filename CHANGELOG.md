@@ -3354,3 +3354,11 @@ Wider lot with angled wings: Story trucks on the right, a matching barricaded CO
 - **NEW_CASE.EXE** rebuilt (`LobbyRework.Client`, `C.Card` in `Config`). Lists Second Shift 25, Team Revive 40+, Golden Freddy 149, VIP 199, prices read live.
 - Tested in Studio, one player: card at PC, iPad and iPhone 14 (both ways up), opens by itself once, PLAY boards a truck, VIP opens the shop; the server refuses all seven passes; the old lobby still works with the switch off; no script errors. Not tested: a real phone, a gamepad, a non-owner's view of the shop, a real purchase.
 - Backup: Lobby `ServerStorage.Backup_u151_PassesCard`.
+
+### 2026-12-22 03:58 ET | Brady's Claude (pre-publish QA thread) | Story: dying costs the night, Chapter 4 in stages
+- Asked for (Brady): clues found that night are lost when you die, so a revive is worth something; chapters from 3 on longer, but not with more of the same.
+- **Story 99397693698781, in Edit only: NOT saved, NOT played, NOT published yet** (another thread has the Play window). Scripts: `ChapterService`, `FreddyBrain`, `BBAlarm`, `StoryService`, `DeathUI`, `ChapterHud`, chapter modules, new `StoryServer.Stages.sycamore`, props in `Ch4Layer`.
+- Death rule: your clues of that night go back, you wake up at the van, and if nobody else is standing the animatronics reset. Checkpoints removed. Clues save when the van drives off.
+- Chapter 4 runs in seven stages (locked floor, ringing phone, upstairs, hiding from Fredbear, blackout and breaker, garage, two ways out). Checked in Edit only: the stage code ran through with stand-in animatronics; the closed parts of the house can't be reached early.
+- Notes, sources and the plan for Chapters 3, 5, 6 and 7: `systems/story_mode/S18-longer-chapters.md`.
+- Backups in Story `ServerStorage`: `Backup_s18_Night`, `Backup_s19_Stages`.

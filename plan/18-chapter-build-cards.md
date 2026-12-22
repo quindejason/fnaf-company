@@ -1,5 +1,7 @@
 # Chapter build cards: ids, hints, animatronic numbers, acceptance checks
 
+> **Brady, 22 Dec 2026:** from Chapter 3 on chapters run in stages, each with a new rule, and dying costs the clues of that night. Ids like `cp..` checkpoints apply only to the Ch6 chase and the Ch7 phases. See `systems/story_mode/S18-longer-chapters.md`.
+
 > Written by Brady's Claude, 20 Dec 2026, to close the audit findings F7 to F17, F21 to F25 in `17-build-readiness-audit.md`. The **beats and lines** stay in `03-story/01-chapters.md` (read it first); the set pieces in `03-story/06-chase-set-piece.md` and `07-act1-finale.md`. This file adds what a builder needs and the plan lacked: **stable ids, free hint lines, the live animatronic constants with Story start values, edge cases, valuables lists and acceptance checks.** All "start values" are **(P) proposals** to tune in playtests. Room coordinates come from the live DevTools spots in Stark's Claude's audit (`quindejason/fnaf-company` `systems/story_mode/audit/P0-03-audit.md`, x and z in studs); **verify in task P0-03b** (a short per-chapter room survey with screenshots) before placing a clue.
 
 ## G Global specs (apply to every chapter)

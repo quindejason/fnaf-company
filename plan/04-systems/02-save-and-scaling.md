@@ -25,7 +25,7 @@
 **Per account, not per save** (DataStore `Account_v1`): `seenHook`, Fazbear Archive collectibles, badges, CR, rank XP, cosmetics, settings (hints level, subtitles). Guests earn these too.
 
 ## s3 When it saves
-- **Every time a living player reaches the parked van** with carried clues (clues bank) and every sell (cash banks).
+- **Every sell** (cash banks). Clues bank when the van drives off (Brady, 22 Dec 2026).
 - **Leaving a location** (C3 or C3b) and **every 60 s in the hub**.
 - On **host leaving** and on **server shutdown** (`game:BindToClose`).
 - Never mid-chase.
@@ -52,6 +52,8 @@
 - Optional difficulty on the slot screen: **Normal** (default) and **Brave** (x1.2 speed, the instant-catch chase, +25% cash). Q17.
 
 ## s6 Death and checkpoints
+> **Changed by Brady, 22 Dec 2026:** no checkpoints and no saving on pickup. Clues are safe only once the van drives off; dying puts the clues you found that night back. A revive keeps them. The Ch6 chase and Ch7 phases still retry from their own start. As built: `systems/story_mode/S18-longer-chapters.md`. Where the table below differs, this note wins.
+
 **Brady's rule:** going back to the van saves; dying sends you to the van at the start of the night and loses that trip's loot unless it was banked.
 | Situation | What happens |
 |---|---|

@@ -5,6 +5,8 @@ Closed to players (`Config.OPEN_CHAPTERS` = 2). To test in Studio: workspace att
 
 **State 22 Dec, 03:45 ET: written and checked against the map in Edit. Not played yet, and not saved to Roblox yet (the cutscene thread had the Play window).**
 
+**Update 22 Dec:** Chapter 4 now runs in stages, see `S18-longer-chapters.md`.
+
 ## What is where
 | Thing | Where |
 |---|---|

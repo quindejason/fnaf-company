@@ -26,7 +26,7 @@ After the jumpscare, `SHIFT.EXE` opens. The free restart is the big button and h
 - **`Players.CharacterAutoLoads` is off in Story.** `StoryMain` loads the first character, `ChapterService` every later
   one. Turning it back on would pull a revived player or Golden Freddy back to the van.
 - `StoryServer.GoldenFreddy`, `StarterPlayerScripts.GoldenFreddyClient`: Classic's version, adapted. He counts as nobody
-  in the story: hunters, clues, loot, votes and checkpoints ignore him. He turns back into himself when the van leaves.
+  in the story: hunters, clues, loot and votes ignore him. He turns back into himself when the van leaves.
   Every location map needs a part named `GoldenFreddySpawn` (Night 3's was added; Night 4 already has one).
 - Attributes: player `Saved_<key>`, `RevivesLeft`, `RestartAt`, `RestartHeld`; workspace `CrewDown`, `GF_Survivors`.
 - Not built yet, needed later: hide the paid revives in the Chapter 6 chase and Chapter 7 escape.
