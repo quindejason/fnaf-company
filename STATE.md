@@ -1,5 +1,7 @@
 # Current state (as of 10 Dec 2026, 20:10 ET)
 
+**Story QA and menus (21 Dec 2026, 23:20 ET, Brady's Claude, S10 and S11, saved in Story v103, NOT published):** Chapters 1 and 2 pass from start to finish with one player. The van terminal sells 16 upgrades plus supplies, every Story menu is in FazOS, and only one menu can be open at a time (`ReplicatedStorage.FazMenus`). Not tested with 2+ players, a real phone or a gamepad. Handoff, launch checklist and what is not built: `systems/story_mode/S10-prepublish-qa.md`.
+
 **Lobby makeover (21 Dec 2026, 23:00 ET, Stark's Claude, u144 and u146, saved in Lobby v569, NOT published):** the new lobby stands on a square grid with nothing slanted: elevators at the top, trucks in painted bays on the right, coming soon plot on the left, shops at the bottom, leaderboards across a road players can cross. Christmas trees are back and first-time players get a simpler screen. Shows only when the new lobby is on. Details: `systems/lobby_rework/README.md`.
 
 **FazOS windows (21 Dec 2026, 22:20 ET, Stark's Claude, u143, saved in Lobby v564, NOT published):** PLAY.EXE and MISSING.EXE in the new lobby now match ELEVATOR.EXE and are built from shared parts in the Lobby's `ReplicatedStorage.FazOS`. All new UI must use them: `systems/fazos/README.md`.

@@ -1,5 +1,7 @@
 # Story Mode "Missing": handoff for the next Claude
 
+> **Update 21 Dec 2026, 23:20 ET:** start at `S10-prepublish-qa.md` instead. It has the current state (Story v103), what is tested, what is not built and the launch checklist.
+
 > **Update 21 Dec 2026, 04:55 ET:** Brady's PC session continued from this handoff: Chapter 1 polish (Story v46, `S4-chapter1-polish.md`) and Chapter 2 playable (v54, `S5-chapter2.md`). The next steps below are partly done; start from `S5-chapter2.md` "Not done" and "Not tested".
 
 Written 21 Dec 2026, 02:10 ET, by Stark's Claude (the thread that built Story so far). Stark (reesesbowls) asked at 01:51 ET to **stop all game work** and hand Story over. Nothing has been changed in Studio since Story place **v42**. My claim in `CLAIMS.md` is released, so Story is free to claim.

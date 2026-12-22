@@ -3318,3 +3318,12 @@ Wider lot with angled wings: Story trucks on the right, a matching barricaded CO
 - Edited: `LobbyReworkServer` (one word on the truck signs), `LobbyReworkServer.Layout`, `FallSafety` (one line), `LobbyRework.Newcomer` (one text line), `LobbyRework.Client` (beam block only), `ServerStorage.LobbyRework.World` and `Festive`.
 - Tested, one player in Studio: walked from spawn over the road to the boards without being sent back; stood at both far corners; walked up the ramp into truck 4 and it registered; stood in elevator C and it registered; paths exist from spawn to all four elevators, trucks 1 and 4, both shops, the boards and the bunny; ray checks found the invisible walls on both sides; no moved piece floats or overlaps another; `Layout.revert()` put every lobby group back where it was.
 - Not tested: two or more players, a real phone, controller, frame rate on weak devices. The layout was not looked at again on a simulated phone after this pass.
+
+### 2026-12-21 23:20 ET | Brady's Claude | Story S10 and S11: QA of Chapters 1-2, one menu at a time, all menus in FazOS (Story v103, saved, NOT published)
+- Asked for (Brady): check that Chapters 1 and 2 are ready, build the parts of the plan that were missing from the van shop, and make every menu open the same way: opening one closes the others and the rest of the screen stays.
+- New: `ReplicatedStorage.FazMenus` (one menu at a time, usable in any place) and `Story.Client.FazHud` (HUD pieces). Rebuilt in FazOS: bag, notebook, map, van terminal, vote, restart screen, case picker, objective card, Sam's lines, skip buttons, intro prompts, locker button, Infinite Taser card. `ChatAside` removed (FazMenus does its job).
+- `FazOS` in Story: a window no longer opens too small the first time; windows can start below the objective card (`app.top`).
+- Van shop: 16 upgrades, supplies (taser charges, batteries, noise maker, cupcake and more), shelf, Robux page (items without an id stay hidden), settings. Players start with a taser; the flashlight has no slot; loot goes to the bag only.
+- Nights 1-4: one new script each, `ServerScriptService.BoardScores`, for the new leaderboards (N1 v422, N2 v357, N3 v235, N4 v231, saved, not published).
+- Tested with one player in Studio, on a wide window and a phone-sized one. Not tested: 2+ players, real phone, gamepad, sound by ear, teleport from the Lobby.
+- Details: `systems/story_mode/S10-prepublish-qa.md`. Backups: `ServerStorage.Backup_s10_QA`, `Backup_s11_UI`.
