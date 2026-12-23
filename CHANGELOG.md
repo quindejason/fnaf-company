@@ -3571,3 +3571,7 @@ Stopped on a usage limit. New credit gear, saved revives, VIP, daily and group r
 ### 2026-12-23 00:10 ET | Brady's Claude | Docs: standing rule, ChatGPT never builds
 - Brady: *"it never does any building itself, standing rule make sure everyone is aware."* Claude does all of Brady's building here again, cutscenes, models, animations, maps and effects included. ChatGPT only puts reference images, game images, design direction, style references and layout/UI designs in the repo. This ends the 22 Dec visual handover. Jason's and Harry's areas are unchanged.
 - Changed: `CLAUDE.md`, `AGENTS.md`, `chatgpt/RULES.md`, `chatgpt/VISUAL-QUALITY.md`, `skills/claude-chatgpt-teamwork.md` (rewritten), `skills/README.md`, `roblox/preferences/brady.md`, and a note on top of `S25`, `S26` and the company intro brief. No Studio or game changes.
+
+### 2026-12-23 02:21 ET | Brady's Claude (player tracking thread) | Tracking: last Story checks passed (u232)
+- **Tested in Studio (one player, test slot 7802):** skipping the Story intro, driving off early, clearing Chapter 1 and replaying it each log the right event. Clues and the drive home were dev commands. No script changed.
+- **Not tested:** see the end of `systems/analytics/README.md`.

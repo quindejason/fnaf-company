@@ -52,5 +52,5 @@ Links open with everything set except filters: `.../explore?metric=CustomEventsV
 ## Tested in Studio, 22 Dec 2026 (one player; events read in the log, nothing reached Roblox)
 - **Lobby:** first join, cutscene watched to the end (36 s) and quit at 8 s, queued for Classic and for Story (attributes set by script), a truck leaving is not a quit.
 - **Nights 1 to 4:** night start, play time, quitting mid night. Night 3: leaving after the results is not a quit. Round states were set by script. NewPlayer steps 05 to 07, the control group and a skipped cutscene were checked by calling the module directly.
-- **Story:** opened, intro started and finished (sent by script), chapter 1 started, a death, quitting.
-- **Not tested:** Story chapter cleared / drove off / replay / host left, Story intro skipped, real teleports between places (Studio cannot), two or more players, the live dashboard.
+- **Story:** opened, intro started, finished (sent by script) and skipped, chapter 1 started, a death, quitting; and on 23 Dec: chapter 1 driven off early, cleared, replayed (clues and the drive home by dev command).
+- **Not tested:** the host leaving a crew mid chapter, NewPlayer steps 08 and 09 in Story, real teleports between places (Studio cannot), two or more players, the live dashboard.
