@@ -5,8 +5,8 @@ Brady asked for a visual pass across chapters 1–7 including UI and effects. Ga
 | Ch | Map | Lighting | Props | Models | Motion | Cutscenes | Jumpscares | FX | UI |
 |---|---|---|---|---|---|---|---|---|---|
 | 1 oldtown | entrance, hall | doorway, lot | note, bear radio | van, stage pair | idle, dent stages | intro, C1–C4 samples | standard | dent, rain | phone prompts, subtitles |
-| 2 ridgeway | lot, party room | entry | balloons, tables | Foxy, ToyBonnie | head motion | C2R | open space OK, wall angle open | small scares open | phone HUD |
-| 3 fairground | entrance, hall | doorway very dark | payphone | Springtrap | head motion | C2F title, C3F silhouette | standard | burnt figures open | phone death panel |
+| 2 ridgeway | lot, party room | entry | balloons, tables | Foxy, ToyBonnie | head motion | C2R | open space OK, wall angle open | balloon, eyes | phone HUD |
+| 3 fairground | entrance, hall | doorway very dark | payphone | Springtrap | head motion | C2F title, C3F silhouette | standard | 7 phantom sites verified | phone death panel |
 | 4 sycamore | porch, study | book glare revised | lamp, books | Fredbear, Chica | head motion | C3b exit | Fredbear | hurt preview | phone HUD |
 | 5 saferoom | lot, arcade | arcade | plush, cabinet | stage pair | head motion | C2 | standard | fake scare shared | phone HUD |
 | 6 wrecked | gate, lot, run | hall, lot | shutter, debris | Understudy | landing, reach | C5–C8 samples | chase catch | impact, debris | phone HUD |
@@ -31,3 +31,6 @@ The phone change **was saved**. Studio returned Saved to Roblox after the simula
 
 ## 22 Dec 18:58 ET | ChatGPT (Codex)
 Saved to Roblox, no version returned. Story copy only, ServerStorage.StoryMaps.Night4. Compared the same torch view near (-57,11.5,141) before and after in Play. Changed 25 cream Book parts from #c8beaa to #918370 and 30 ochre from #bea05a to #926b35. All 55 noncolliding, color only, no parts placed. Backup_u214_StoryBooks_ChatGPT holds copies with original paths and transforms. Verified count and colors in Edit. The taser pointed forward in HeldItemWorld and sat over its label in a one-item preview of VanGear.BUILD.shelf. No purchase or persistent test objects. The grip rides high on this avatar. No item code changed. Claude's FRIENDLY work was present in the shared Story window.
+
+## 22 Dec 19:03 ET | ChatGPT (Codex)
+Saved to Roblox, no version returned. Story.Looks.fairground.dread.phantoms only. Backup_u215_StoryPhantoms_ChatGPT. Six adjustments, one unchanged. X/Z at Y=0 now (33,86), (41,124), (-22,150), (26,152), (-4,68), (-36,92), (-42,130). No timing, trigger, model or map edits. Checked each point using Dread.play in Play from about 31–34 studs away. Collision query for a 3.6 x 8.4 x 3.6 body above the floor found overlapping blockers at 4/7 old sites and 0/7 new. MapAudit on temporary floor-based bounds plus overlapping scenery proxies reported 3 floating scenery proxies before, zero flags after. This measures clearance, not a full map audit. Also saw Ridgeway balloon lift and hallway eyes. Direct previews bypassed random selection.

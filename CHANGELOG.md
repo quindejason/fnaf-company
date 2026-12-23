@@ -3458,3 +3458,6 @@ S26 updated for all seven chapters. Saved, not published. Finale lights, Toby fa
 
 ### 22 Dec 2026 18:58 ET | ChatGPT (Codex) | Story
 Reduce Chapter 4 bookshelf glare and check taser presentation. See S26. No publish.
+
+### 22 Dec 2026 19:03 ET | ChatGPT (Codex) | Story
+Clear Chapter 3 apparition sightlines and verify Chapter 2 scares. See S26. No publish.
