@@ -3571,3 +3571,10 @@ Stopped on a usage limit. New credit gear, saved revives, VIP, daily and group r
 ### 2026-12-23 00:10 ET | Brady's Claude | Docs: standing rule, ChatGPT never builds
 - Brady: *"it never does any building itself, standing rule make sure everyone is aware."* Claude does all of Brady's building here again, cutscenes, models, animations, maps and effects included. ChatGPT only puts reference images, game images, design direction, style references and layout/UI designs in the repo. This ends the 22 Dec visual handover. Jason's and Harry's areas are unchanged.
 - Changed: `CLAUDE.md`, `AGENTS.md`, `chatgpt/RULES.md`, `chatgpt/VISUAL-QUALITY.md`, `skills/claude-chatgpt-teamwork.md` (rewritten), `skills/README.md`, `roblox/preferences/brady.md`, and a note on top of `S25`, `S26` and the company intro brief. No Studio or game changes.
+
+### 2026-12-23 01:48 ET | Stark's Claude (van door and crouch thread) | Story van ramp and crouch like the regular nights (u233)
+- **Asked for (Stark):** *"the van doesnt work like the regular nights (The closing door mechanism is completely different and doesnt make sense, and the button to close the door is like blocked off, and theres no crouching ...)"*
+- **Changed (Story):** `VanDoor` rewritten to the Classic folding ramp (1.4 s up, 20 s hold, 15 s cooldown), new `VanRampFx`; `RampPanel` at the Classic position and `Rack`/`RackCollider` moved out of its way in `StoryMaps` Night1 to Night4; `Movement` stands the player up after cutscenes and the drive, and crouching slows the intro walk; pixel look for the phone CROUCH, SPRINT and WHISTLE buttons. Also edited: `ChapterService`, `VanGear`, `StoryClient`, `FazOS`, `FazOS.Icons`.
+- **Not reproduced:** crouch failing completely. The carried-over crouch is the best guess.
+- **Tested:** one player, Chapters 1 to 4, Studio's phone layout. **Not tested:** 2+ players, real phone, controller, Chapters 5 and up. One ramp press in Chapter 2 did nothing, cause unknown.
+- **Backup:** `ServerStorage.Backup_u233_VanCrouch`. **Saved** as Story v253, **not published**. Details: `systems/story_mode/S29-van-ramp-and-crouch.md`.

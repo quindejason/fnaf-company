@@ -107,3 +107,6 @@ Stark (01:51 ET): stop all game work and log everything so another Claude can ta
 - **Chapter 2 "Freddy's: New and Improved" (S5), Ridgeway on the Night 2 map, playable solo start to finish:** three clues, **Toy Bonnie** (freezes while watched, hears running, now also sees), **Balloon Boy** (never hurts; his "Hi!" calls Toy Bonnie over), drive home. Fixed a NaN velocity bug in FreddyBrain/StoryAnimatronics that also affected Chapter 1. Story v54, **not published**. Log: `S5-chapter2.md`; crate model `blender/ch2_crate.py` (asset 86294016340909).
 - **Not tested:** 2+ players, real phone, gamepad, sound by ear. **Not built:** Foxy (3+ players), Mangle, Chapter 2 cutscenes, Chapter 3.
 - Session log: `PC-LOG-2026-12-21.md`. Techniques: `plan/TECHNIQUES.md`. Claims released.
+
+### 2026-12-23 01:48 ET | Stark's Claude (u233)
+The van uses the regular nights' folding ramp, panel and rules, the shelf no longer blocks the panel, and crouch no longer carries through cutscenes. Story v253, not published. Log: `S29-van-ramp-and-crouch.md`.

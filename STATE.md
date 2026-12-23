@@ -1,4 +1,6 @@
 # Current state (as of 10 Dec 2026, 20:10 ET)
+**Story van ramp and crouch (23 Dec 2026, 01:48 ET, Stark's Claude, saved in Story v253, NOT published):** the Story van now uses the regular nights' folding ramp, panel and rules instead of its own swinging doors; the shelf no longer blocks the panel; crouch no longer carries through cutscenes and the drive. One player, Chapters 1 to 4 only. `systems/story_mode/S29-van-ramp-and-crouch.md`.
+
 **Story fun pass, Chapters 1 and 2 (22 Dec 2026, Brady's Claude, saved in Story v247, NOT published, NOT finished):** both chapters are rebuilt around small jobs, stronger hiding and music that follows the danger. The last fixes have not been played and the chapters are not ready for release. Continue from the status at the end of `systems/story_mode/S27-fun-pass-chapters-1-3.md`.
 
 **New player path, Story launch switch and new dev menus (22 Dec 2026, Brady's Claude, saved in Lobby v614 and Story v240, NOT published):** new players can only play Night 1, everything else opens after one run; Story opens and chapters are released from F2 > LAUNCH without a publish. `systems/lobby_rework/NEW-PLAYER-AND-RELEASE.md`.
