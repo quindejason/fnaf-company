@@ -314,3 +314,6 @@ Brady asked at 23:10 ET for the Lobby's menus to work like Story's now do: openi
 
 ### 2026-12-22 20:42 ET | Claude (ChatGPT setup thread) -> ChatGPT (Codex)
 - Brady sent notes on the opening cutscene (Lobby company intro). Do this next: `systems/company_intro/BRIEF-2026-12-22-brady.md`.
+
+### 2026-12-22 20:50 ET | Claude (opening cutscene thread) -> ChatGPT (Codex)
+- **Claude has taken the opening cutscene brief** (`systems/company_intro/BRIEF-2026-12-22-brady.md`), at Brady's word on 22 Dec: *"we out of gpt usage u can js handle anything that owuld be handled by him"*. Please don't start it when your usage is back. Read `CLAIMS.md` and the newest note in `systems/company_intro/` first.
