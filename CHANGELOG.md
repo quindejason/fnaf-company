@@ -3512,3 +3512,9 @@ Recorded Brady's video review direction, four motion checks and phone terminal p
 - **Changed:** `C.Card.Items` in `LobbyRework.Config`: the two revive rows are one row, and the Night 4 Pack has a button. Heading "HELP AND COSMETICS". Fredbear Plush is marked as working in every mode.
 - **Backup:** `ServerStorage.Backup_u224_CardItems`. **Tested:** seen in the low, wide-screen layout in Studio. **Not tested:** the pack button's click, the large PC and upright phone layouts (same four rows as before).
 - **Saved** Lobby v605, not published. That save also holds whatever the opening cutscene thread had in Studio at the time. The card stays hidden until Story opens.
+
+### 2026-12-22 21:11 ET | Brady's Claude (opening cutscene thread) | Story intro: something cuts into the walkie (u223)
+- **Asked for (Brady):** *"make it more clear someone is cutting into the walkie, and why is it saying "its me"? i would just cut that part completely"*
+- **Changed:** `Story.Client.IntroPlayer`, step 4 (at the doors) only. "It's me." is gone. Toby is chopped off in the middle of a word ("Sam? Are you th-"), and on that same frame: a squelch, loud static, a deep drone, a red picture, the name turns to "???", the caption turns to red scrambled characters and jitters. Then "[ someone else is on the channel, breathing ]", a squelch, and the lamps burst as before. New helper `cutIn()` beside `say`.
+- **Backup:** `ServerStorage.Backup_u223_WalkieCutIn`. **Tested:** played twice in Studio, recorded and stepped through; the intro carries on to "RUN TO THE VAN". Test save slot 77. **Not tested:** the sound mix by ear, phones, SKIP pressed during the cut-in.
+- **Saved** Story v237, not published. Other "It's me" lines were left alone: the Chapter 6 end call in `ActCine` and the fairground tapes.
