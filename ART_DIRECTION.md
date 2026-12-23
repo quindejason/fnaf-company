@@ -31,3 +31,8 @@ _To be decided._
 
 ## Motion review, Brady, 22 Dec 2026
 > Btw when working on animations and cutscenes and stuff pls use ur native ability to watch videos to watch them rather than taking screenshots to determine what’s wrong; since that’s why I hired u
+
+## Lobby intro, Brady, 22 Dec 2026
+> get rid of freddy popping up in the window at the end
+
+> thhe cutscene is jsut supposed to engage players from the moment they first join.

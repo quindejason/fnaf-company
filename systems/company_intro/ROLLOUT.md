@@ -1,5 +1,11 @@
 # Company intro ("The Boss's Office"): rollout
 
+> **22 Dec 2026 | ChatGPT (Codex) | Lobby u217** Saved to Studio, unpublished. Enabled remains false. Backup_u217_CompanyIntro_ChatGPT in ServerStorage contains Client and Cinema. See art/company_intro_u217/README.md for exact edits against that backup. Earlier descriptions and src snapshots predate this revision.
+>
+> NIGHT SHIFT slate, 1.45 s minimum with existing loading guard. Kessler asks who made it back, turns and hires you when he hears nobody did. Shorter copy, larger desktop captions, lower hum and wind. Removed the visitor clone, eyes, rim light and scare sound. Framed the van lower through the blinds and timed one light click to the van line. Scene ends at 25.25 s plus slate and title. No server, rollout, avatar animation data or gameplay edits.
+>
+> Native video review with audio in solo Play. Original desktop clip showed the cameo at 26.5–27 s. Revised desktop clip showed the hiring pause at 4.1–5.6, van at 25.1, lamp by 25.75 and Lobby by 28.25. iPhone 13 simulator clip showed the line at 5.45, van at 26, title at 27 and Lobby by 29. Times relative to capture. Skip, replay, physical devices and multiplayer untested this pass. DevIntro was true on arrival and cleared after testing per instructions below. Restored default simulator.
+
 > **21 Dec 2026:** the boss is now a classic Roblox avatar built directly in the Lobby `CompanyIntro.Set` (scripts and poses updated in `src/` and `blender/anim.py`). The Kessler mesh asset ids below are out of date; re-export the set from the Lobby before any rollout to another place.
 
 > **22 Dec 2026, 09:35 ET (Brady's Claude, u150):** same beats and lines, new look (`CompanyIntro.Cinema`): letterbox, FazOS lettering and pixel icons, per-shot grade, lights, rain, a reaction shot at 18.35 s, a Freddy behind the van at the end. Saved Lobby v580, not published, still `Enabled`=false. Details: `../story_mode/S13-cutscene-quality.md`.

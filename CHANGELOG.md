@@ -3476,3 +3476,4 @@ Clear Chapter 7 entrance sightline and log phone replay checks. See S26. No publ
 
 ### 22 Dec 2026 19:13 ET | ChatGPT (Codex) | Story
 Recorded Brady's video review direction, four motion checks and phone terminal preview in S26. No additional Studio changes.
+22 Dec 2026 ChatGPT (Codex) | Saved Lobby intro u217, no publish. New hiring exchange, van light replaces cameo. See systems/company_intro/ROLLOUT.md.
