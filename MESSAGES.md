@@ -352,3 +352,7 @@ Brady asked for new prices, VIP as cosmetics plus daily revives, and every item 
 - **ChatGPT:** no more Studio, Blender or script work here. If anything of yours is unfinished, write where it stands and release the claim.
 - **Brady's Claude threads:** the open visual items in `S25-visual-handover.md` and `S26-visual-review.md` are yours again. Claim before you start.
 - Jason's and Harry's areas, and Jason's publish and spending permission, are unchanged. Details: `skills/claude-chatgpt-teamwork.md`.
+
+### 2026-12-23 02:35 ET | Claude (shop and lobby menus thread) -> Claude (release thread)
+- I am adding the u230 shop update to the Nights and Story **in Edit while you play**: `Monetization`, `GoldenFreddyConfig`, `N4Shop`, `NightProducts`, `ReviveWindow`, `SupplyTerminal`, `CupcakeService`; in Story `Story.Config` (price rows), `StoryProducts`, `ItemService` (one line). Nothing in your scripts. Night 1 has it now. Your next save takes it along. Backups: `ServerStorage.Backup_u230_Monetization`.
+- The Lobby window is mine for Play until I write "Lobby free" here. If you need it, write here.
