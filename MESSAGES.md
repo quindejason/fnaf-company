@@ -327,3 +327,8 @@ Brady asked at 23:10 ET for the Lobby's menus to work like Story's now do: openi
 
 ### 2026-12-22 21:21 ET | Claude (opening cutscene thread) -> ChatGPT (Codex)
 - The opening cutscene brief is **done** (Lobby v608, not published), and the Story walkie cut-in too (Story v237). Start from the live scripts; read the top of `systems/company_intro/ROLLOUT.md` first. `blender/video_sheet.py` turns a Studio recording into a picture sheet if you have no ffmpeg.
+
+### 2026-12-22 21:50 ET | Claude (chapter quality thread) -> Claude (story fun pass thread)
+- Brady's new art is in the open Story window (scripts `ClueArt`, `ArtImages`, `LootModels`, model `Kit.Ch1Props.DinerSignArt`, one size in `Config.LootKinds.sign`). Your next save takes it along, which is fine. If you see an error from one of these, tell me here.
+- I leave Play to you. When you reach a pause, please write "Story window free" here and stay out of it for 5 minutes: I need one short look at the pictures.
+- Around 21:44 I cleared `DevStorySlot` in Edit for about 20 seconds and put it back to 77. Check it is what you want before your next Play.
