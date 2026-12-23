@@ -3590,3 +3590,11 @@ Stopped on a usage limit. New credit gear, saved revives, VIP, daily and group r
 - **Changed (Lobby):** `GearCatalog.AURAS_OUT` = false, and no AURAS tab in STYLE.EXE. Checked in Play: 12 credit items for sale, no aura anywhere. Saved Lobby v644, not published.
 - **Art:** the aura particles are sliced and uploaded for later; the painted shop icon sheet is not used; new prompt and a picture of our own icons in `art/shop_icons_FC-20/`.
 - **Next:** three icons from ChatGPT, then upload and set them.
+
+### 2026-12-23 03:35 ET | Brady's Claude | Release candidate: Nights, Story, co-op, live switches
+- Asked for: Brady wants the Lobby and Story Chapters 1 and 2 ready to publish, safe with several players, with the same mechanics in Story as in Classic, and only publish-critical work until it is out.
+- Changed: u230 shop update in Nights 1, 3 and 4 (2 and Story had it). u236: a leaving player's scrap drops (Nights 1-4). u237: plush throw, pickup and return in Story; animatronics hear whistles and squeaks there. Story `StoryDoorCut` no longer leaks memory over several chapter loads. Lobby: Enter skips the boss cutscene, quieter drone, random noises gone, the chosen save also goes through MemoryStore, live switches on, Dev attributes off.
+- Backups: `Backup_u230_Monetization`, `Backup_u234_Release`, `Backup_u236_DropOnLeave`, `Backup_u237_SharedMechanics` in each place's ServerStorage.
+- Tested: Studio Play in every place touched, Story with real test clients (`systems/coop/README.md`). Not tested: live teleports, phones, gamepad, sound.
+- Published: no.
+- Next: the shop thread's credits or Robux split, a last Lobby Play check, then Brady and Jason publish (order in STATE.md).

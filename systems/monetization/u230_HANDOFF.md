@@ -3,11 +3,12 @@
 **State, 23 Dec 2026 03:05 ET (this line replaces "written, not installed" and the steps below):** nothing is published.
 | Place | u230 |
 |---|---|
-| Lobby | in, tested, saved v643 |
-| Night 2 | in, saved revives tested, saved v364 |
-| Night 1 | installed, not confirmed in the saved place yet |
-| Story | installed in the open Team Create window, not saved by this thread, not tested |
-| Nights 3, 4 | not in yet |
+| Lobby | in, tested, saved v644 (credit and Robux items being split again, see CLAIMS) |
+| Night 1 | in, saved v442 |
+| Night 2 | in, saved revives tested, saved v365 |
+| Night 3 | in, saved revives show on REVIVE.EXE, saved v242 |
+| Night 4 | in, saved v239 |
+| Story | in, saved v266 |
 
 Install: `InsertService:LoadAsset(114373032124761)` in Edit, find `kit`, `require(kit.Patch).run("night"|"lobby"|"story", true)` for a dry run, then `false`. The repo's `GearService` is newer by one line (`ReviveBank` starts when a player joins the Lobby); only the Lobby needs it.
 
