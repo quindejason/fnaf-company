@@ -3643,3 +3643,9 @@ Stopped on a usage limit. New credit gear, saved revives, VIP, daily and group r
 - Not tested: truck 4 (a lamp base stood in the straight line, being moved), frame rate (Studio gave no frame times), a real phone, two or more players.
 - MapAudit still lists snow mounds sunk on purpose and four tiny hidden edges.
 - Still to do: puddles, cracks, oil stains and tyre marks (14 textures made by us, not uploaded yet).
+
+### 2026-12-23 ET | Stark's Claude | u158, part 2: lamps moved off the path to the trucks (Lobby v622, saved, NOT published)
+- The two truck-side lamps stand between the ramps now, with longer arms so the light lands almost where it did; their wreaths moved with them. The four tiny hidden edges are fixed.
+- Tested, one player in Studio: walked straight from spawn to all four truck ramps; trucks 2 and 4 in and out; the elevator signs, MISSING, COMING SOON and the Christmas tree are clear from spawn; lowest graphics setting is readable, but with all eight lot lamps out of range the middle of the lot goes nearly black. No errors from the game.
+- The lobby has 119 lights, 7 with shadows; the lot accounts for 8 and 2 of them.
+- Still to do: puddles, cracks, oil stains and tyre marks (14 textures, waiting for the upload).
