@@ -1,8 +1,8 @@
 # Publish day: Story Chapters 1 and 2, ENDLESS and the new lobby
 
 **DONE 23 Dec 2026, 12:45 to 12:56 ET (Brady's Claude, at Brady's word):** all seven places published in this order, each read back as published: Lobby **v655**, Night 1 **v458**, Night 2 **v377**, Night 3 **v252**, Night 4 **v252**, Story **v298**, ENDLESS **v171**. Story opened from F2 > LAUNCH, chapters 1 to 2. All prices, texts and sale states below are set and read back. Title stays "[ENDLESS??] FNAF Company [HORROR]" (Brady).
-- Lobby servers that were already running keep the old version (v635) until they empty or are restarted: players there don't see Story or the new shop.
-- Seen live: Story Chapters 1 and 2 load and play their intro (test save, F2 > STORY); no client errors in Chapter 1. **Not seen live yet:** the new lobby, hosting Story like a player, and the list in section 4.
+- 12:59 ET: old lobby servers (v635) told to close, with 10 minutes for players to leave (Open Cloud `universes/{id}:restartServers`, lobby only, `bleedOffServers`, Brady said yes). New joins go to the new version. A publish alone does not replace running servers: do this after every lobby publish.
+- Seen live: Story Chapters 1 and 2 load and play their intro (test save, F2 > STORY); no client errors in Chapter 1. New lobby (13:00 to 13:04 ET, one player): update card, PLAY.EXE, hosting Story (save picked once in the truck, never asked again: section 4 item 1 done), an ENDLESS run on B1, and Night 1 up to the van. The console only shows "Failed to load MaterialService..." lines; the materials do appear on screen. **Not seen live yet:** section 4 items 2 to 4, sound, and two or more real players.
 - Passes and the title can be changed through Open Cloud now (`game-pass:write` and `universe.place:write` are on), no dashboard needed. Pass list to re-read: the public `game-passes/v1/universes/{id}/game-passes?passView=Full`.
 
 23 Dec 2026, Brady's Claude (u239). Jason (quindejason) said yes to this release and its prices; Brady passed it on and presses publish. This covers this one release. Ask Jason again for the next.
