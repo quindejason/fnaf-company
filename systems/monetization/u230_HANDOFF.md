@@ -1,7 +1,7 @@
 # u230 monetization update: handoff (Brady, 22 Dec 2026)
 
 **State, 23 Dec 2026 03:50 ET (replaces "written, not installed" and the steps below):** nothing is published. u230 plus the credits or Robux split (u237) is in every place:
-Lobby v645, Night 1 v444, Night 2 v366, Night 3 v243, Night 4 v240, Story v267.
+Lobby v645, Night 1 v447, Night 2 v367, Night 3 v244, Night 4 v242, Story v270.
 
 **Rule (Brady, 23 Dec):** *"anything sold for creidts in outfitters should never be a robux item ... only things that should sell for robux are things u CANT get for credits"*. Credits: all outfits, emotes, titles, flashlight skins, the six shoulder plushies. Robux only: VIP, Night 4 Pack, Beam Colors, Fredbear Plush, Freddle Buddy, revives, Friendly and Golden Freddy, credit packs, Jumpscare Lobby, Freddle Treat, tips.
 

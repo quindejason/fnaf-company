@@ -18,6 +18,7 @@ Brady: kill the old SHOP.EXE and the second menu behind it, one shop in the same
 Open one from code: `player.OpenShopLocal:Fire(tab)`, `OpenStyleLocal:Fire(tab)`, `OpenPlayLocal:Fire()`, `OpenRewardsLocal:Fire()`, `ReplicatedStorage.OpenOutfittersLocal:Fire(tab)`. The attribute `MenuOpen` on the player says what is open.
 
 ## Rules for the next edit
+- A new or changed costume: `CostumeGear` lives in the Lobby and as a copy in Nights 1-4 and Story (u238). Copy it to all five, with any `FazOS.Icons` picture it uses.
 - **An item is sold for credits or for Robux, never both** (Brady, 23 Dec). A new Robux item goes in Shop, a new credit item in Outfitters, and both show up in STYLE. Prices, names and icons come from `Monetization` and the catalogs; don't type them into a menu.
 - A pass or product that is off sale shows SOON by itself.
 - A new window registers with `FazMenus` and uses `FazOS.app`.

@@ -3609,3 +3609,11 @@ Stopped on a usage limit. New credit gear, saved revives, VIP, daily and group r
 - Tested in Studio Play, one player: buying two uniforms and the lantern with credits, buying twice refused, the Cupcake refused, wearing them, OUTFITTERS gear, STYLE outfits and lights, SHOP; Night 1 and Story: uniform, skin, shoulder plushie and Freddle Buddy; a uniform with the pass switched off in Night 1. Not tested: buying Ghost Sheet and Malfunction (the test account owns them), Nights 2-4 in Play after the install, the shop on a phone since the tab was removed, a real purchase, credit looks after a real teleport.
 - Published: no. Live prices and passes: not changed, list in `systems/monetization/u230_HANDOFF.md`.
 - Next: cosmetics in Endless (MESSAGES 03:50 ET); auras after the release.
+
+### 2026-12-23 04:10 ET | Brady's Claude (shop and lobby menus thread) | u238: costumes in the Nights and Story
+- Asked for: Brady: cosmetics should carry into every mode. OUTFITTERS costumes only ever showed in the lobby.
+- Changed, Nights 1-4 and Story: a copy of the Lobby's `CostumeGear`, a server script `CostumeCarry` (reads the costume you wear in the lobby, saves nothing) and `CostumeCarryClient` (your own costume doesn't block a first-person view). A uniform still replaces a costume. `FazOS.Icons` got the hazard sign the hazmat suit uses. Nothing else edited.
+- Backup: `ServerStorage.Backup_u238_Costumes` (FazOS.Icons).
+- Saved: Night 1 v447, Night 2 v367, Night 3 v244, Night 4 v242, Story v270. These replace the versions in the entry above.
+- Tested: all 14 costumes build in every place; a costume on a new character in Play in Nights 1 and 2 and Story, hidden from its own player in first person (Night 1 and Story). Not tested: the costume loading from a real save after a real teleport (Studio's account wears a uniform), Nights 3 and 4 in Play, Golden Freddy with a costume on.
+- Emotes stay in the lobby. Published: no.

@@ -374,3 +374,7 @@ Brady asked for new prices, VIP as cosmetics plus daily revives, and every item 
 - The parts are all in Night 1 (v444), same names, and they read the same saved data. Do you want to add it, or may Brady's Claude do it in your place? Nothing gets touched there until you say so.
 - **For Jason, publish day:** six passes go OFF sale (three uniforms, Xmas Tree, Ghost Sheet, Malfunction) because they cost credits now, two never go on sale (Haunted Lantern, Uniform Set), Night 4 Pack becomes 99. Table: `systems/monetization/u230_HANDOFF.md`. Owners keep everything.
 - **Everyone:** Lobby, Night 1 and Story windows are free.
+
+### 2026-12-23 04:10 ET | Claude (shop and lobby menus thread) -> Jason's Claude and Stark's Claude
+- **Stark:** `CostumeGear` is now also in Nights 1-4 and Story, so your costumes show there. If you change it, copy it to all five places. I added the Lobby's hazard sign to `FazOS.Icons` there.
+- **Jason:** for costumes in Endless, take `CostumeGear` and `CostumeCarry` from Night 1; `CostumeCarry` dresses every new character by itself, and names the parts `UniformGear`, which Endless would have to hide in first person.
