@@ -3476,3 +3476,13 @@ Clear Chapter 7 entrance sightline and log phone replay checks. See S26. No publ
 
 ### 22 Dec 2026 19:13 ET | ChatGPT (Codex) | Story
 Recorded Brady's video review direction, four motion checks and phone terminal preview in S26. No additional Studio changes.
+
+### 2026-12-22 ET (evening) | Stark's Claude | u153, part 1: last night's Lobby work checked, window-size bug fixed, last symbols replaced (Lobby v585, saved, NOT published)
+- Asked for (Stark): keep finding work that needs doing. Started by checking that u142, u143, u145, u146 and u147 are really in the Lobby. All of them are (place was at v580).
+- **`FazOS.app` window-size bug:** `show()` starts a 0.22 s tween to the first size, and the resize handler set the right size without stopping that tween, so the tween could overwrite it. `fit` now cancels the running tween and applies the right size. Tested at desktop size.
+- **Guitar notes:** the floating music notes are pixel art, using new `note` and `notes` sprites in `FazOS.Icons`. They no longer wobble as they fade.
+- **Hazmat Crew costume:** the chest patch in `CostumeGear` is a pixel hazard sign instead of a text symbol.
+- Backup: `ServerStorage.Backup_u153_Verify` (13 scripts, taken before any change).
+- Tested, one player in Studio: PLAY, MISSING, NEW_CASE and SHOP open and fit on desktop and on a simulated iPhone 13 both ways up; every SHOP tab, X and reopening on desktop; LEAVE in MISSING on the phone; the name tag as VIP and as non-VIP.
+- Not tested: MISSING's crew size, FRIENDS and case buttons; playing the guitar (the notes were placed in the world to look at them); real phones; two or more players.
+- Found, not fixed: SHOP's CR ITEMS tab opens the old-style shop (in `LobbyComputer`, u148). On an upright phone the side dock is too small to tap and the EMOTE button runs off the right edge.
