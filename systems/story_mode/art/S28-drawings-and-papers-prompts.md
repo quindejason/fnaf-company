@@ -43,7 +43,7 @@ Create ONE square image, 2048 x 2048, a strict grid of 3 columns x 3 rows (9 equ
 8 a typed work order pinned with a rusty nail: "Seal the room behind the wall.", "Nobody goes in.", "Fazbear Entertainment"
 9 a hand-lettered cardboard sign with tape on the corners: "OUT OF ORDER"
 ```
-Uncle Ray's note in the van stays text: it changes with the game.
+Uncle Ray's note in the van can stay handwriting on yellow paper; add a cell if Brady wants it drawn too.
 
 ## Next
 Cut the cells, upload after Brady's OK, add them to `Story.ArtImages`, map them in `ClueArt.IMAGES` (papers need a key per paper, today they share `paper` / `news` / `sign`), and look at each one in the world and in the notebook.
