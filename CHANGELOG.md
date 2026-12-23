@@ -3558,3 +3558,6 @@ Recorded Brady's video review direction, four motion checks and phone terminal p
 - **Fixed on the way:** a truck leaving for Story was logged in the Lobby as the player quitting.
 - **Where to read each number, what is tested and what is not:** `systems/analytics/README.md`. **Backups:** `ServerStorage.Backup_u232_Tracking`.
 - **Saved** Lobby, Nights 1 to 4. Story's edits are in its open Team Create window; no save version made by me (a playtest was running). **Not published**; no data until it is, and the opening cutscene is still switched off (`CompanyIntro.Enabled` = false).
+
+## 2026-12-23 03:04 ET, Claude (Brady, monetization thread): u230 written, not installed
+Stopped on a usage limit. New credit gear, saved revives, VIP, daily and group revives, and new prices are written as a patch kit; no game script is changed yet and nothing is live. Three new products exist, off sale. Night 1 only gained the gear models. Continue from `systems/monetization/u230_HANDOFF.md`.
