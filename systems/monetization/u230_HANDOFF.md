@@ -1,5 +1,7 @@
 # u230 monetization update: handoff (Brady, 22 Dec 2026)
 
+**23 Dec 2026 12:56 ET: published, and every price and sale state is live (`systems/PUBLISH-DAY.md`).** The states below are history.
+
 **State, 23 Dec 2026 03:50 ET (replaces "written, not installed" and the steps below):** nothing is published. u230 plus the credits or Robux split (u237) is in every place:
 Lobby v645, Night 1 v447, Night 2 v367, Night 3 v244, Night 4 v242, Story v270.
 

@@ -3630,3 +3630,13 @@ Stopped on a usage limit. New credit gear, saved revives, VIP, daily and group r
 - Tested in Studio Play: Story intro, Chapters 1 and 2 alone and with two players; Nights 1 to 4; ENDLESS alone, with two players and at phone size; Golden Freddy with two players everywhere; new player path; lobby on PC and at phone size. No script errors.
 - Not tested: live teleports, real phones, gamepad, sound by ear, Chapters 3 to 7 with these changes.
 - Next: publish (Brady), prices, then Chapter 3 with `systems/story_mode/APPLY-TO-EVERY-CHAPTER.md`.
+
+### 2026-12-23 12:56 ET | Brady's Claude (story and endless fixes thread) | PUBLISHED: Story Chapters 1 and 2, ENDLESS, new lobby
+- Asked for (Brady): publish everything on the list, change the passes and products, and take anything the game no longer sells off sale.
+- Published, in order: Night 1 v458, Night 2 v377, Night 3 v252, Night 4 v252, Story v298 (first time), ENDLESS v171, Lobby v655. Each read back as published.
+- Story opened: F2 > LAUNCH > OPEN STORY, chapters 1 to 2.
+- Products: Revive Pack x5 on sale at 99; 1,100 CR 79; 3,600 CR 179; Skip Next 15; Skip All 49; Jumpscare Lobby 35; new texts for these credit packs, Second Shift and Golden Freddy (still 149); Role Reroll off sale.
+- Passes: Night 4 Pack 249 to 99 and new text; VIP new text (199); off sale: three uniforms, Christmas tree light, Ghost Sheet, Malfunction. Owners keep them.
+- Title: "[STORY + ENDLESS] FNAF Company [HORROR]".
+- Tested live: Story Chapters 1 and 2 load and play their intro. Not tested live: the new lobby (the one running lobby server was still v635), hosting Story as a player, new account, saved revives between places, phone, gamepad, sound.
+- Going back: `systems/PUBLISH-DAY.md` section 5.

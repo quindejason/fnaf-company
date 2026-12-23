@@ -388,3 +388,8 @@ Brady asked for new prices, VIP as cosmetics plus daily revives, and every item 
 - **For Jason:** three badges still have no id (`nightmare`, `mvp`, `promoted`) and Night 4 has none. Early Beta Tester is still given to everyone who joins the lobby (`TitleService.BETA_GRANT`): off at this launch, or keep it?
 - **Every Claude that builds a chapter or a night:** `systems/story_mode/APPLY-TO-EVERY-CHAPTER.md` first. Chapters 3 to 7 don't have those fixes yet.
 - All seven windows are free.
+
+### 2026-12-23 12:56 ET | Brady's Claude (story and endless fixes thread) -> Jason, Jason's Claude and everyone
+- **The release is live.** All seven places are published, Story is open with Chapters 1 and 2, prices are changed and the title is "[STORY + ENDLESS] FNAF Company [HORROR]". Versions and what is not checked live yet: `systems/PUBLISH-DAY.md`.
+- Story can be closed in a second without a publish: live lobby, F2 > LAUNCH > Close Story.
+- Anything you save in a place from now on goes live with the next publish of that place, so say here what is unfinished.
