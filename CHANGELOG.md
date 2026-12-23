@@ -3544,3 +3544,11 @@ Recorded Brady's video review direction, four motion checks and phone terminal p
 - **Changed:** all of it. How it works, launch steps, what is untested: `systems/lobby_rework/NEW-PLAYER-AND-RELEASE.md`.
 - **Backups:** Lobby `Backup_u227_NewPlayer`, Story `Backup_u228_StoryRelease`. **Saved** Lobby v614, Story v240. **Not published.** These saves also hold what other threads had open.
 - **Classic check (from these notes, night windows were not open):** the smaller battery, lower stamina and power cuts are Story only.
+
+### 2026-12-22 22:03 ET | Brady's Claude (chapter quality thread) | Story: Brady's ChatGPT art replaces every code-drawn picture (u229)
+- **Asked for (Brady):** *"never do that, always just ask me for chatgpt art"*, then sent both sheets.
+- **Changed (Story):** 18 pictures in `Story.ArtImages` (group-owned). `Story.Client.ClueArt`: all clues and drawings use them, the code-drawn versions are deleted; papers, newspapers and the OUT OF ORDER sign are found by a line of their text and take the picture's shape. `Story.LootModels`: the family photo is a decal (also shows in the bag picture), the diner sign is a new mesh, `Kit.Ch1Props.DinerSignArt` (Blender, outline traced from the picture; old `DinerSign` kept). `Config.LootKinds.sign.size` 4.4 to 3.4, because the new sign is taller.
+- **Backup:** `ServerStorage.Backup_u229_ClueArt`. **Files and method:** `art/story/S28/README.md`.
+- **Checked:** every picture and the sign seen in a blank test place; in someone else's Chapter 1 playtest the papers and sign were in place with no script error (read only). **Not checked yet:** the look inside the chapters, the notebook, the Chapter 6 cutscene page.
+- **Not saved by me yet:** the Story window was in use. The edits are live in Team Create, so any save takes them along. Not published.
+- **Still plain writing on a card:** Uncle Ray's note (van), Mom's note (Chapter 4). Brady has a prompt for both.
