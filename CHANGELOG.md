@@ -3461,3 +3461,12 @@ Reduce Chapter 4 bookshelf glare and check taser presentation. See S26. No publi
 
 ### 22 Dec 2026 19:03 ET | ChatGPT (Codex) | Story
 Clear Chapter 3 apparition sightlines and verify Chapter 2 scares. See S26. No publish.
+
+### 2026-12-22 19:45 ET | Brady's Claude (FRIENDLY code thread) | u152: Friendly Freddy in Story, shops reorganised (saved, NOT published)
+- Asked by Brady. The FRIENDLY code figure is one shared use for Night Shift or Story. Story now has Friendly Freddy (scripts and hooks listed in `systems/friendly_freddy/README.md`, u152).
+- Story terminal: pay-to-win items moved into SHOP > SUPPLIES, Friendly Freddy first; the R$ tab is looks and the fake jumpscare only.
+- Night 1-4 SUPPLY.EXE: Friendly Animatronic first in the Robux panel with its figure picture, revives added, TITLES tab and Freddle Treat removed.
+- Lobby: code reward text now mentions Missing.
+- Saved: Night 1 v427, Night 2 v358, Night 3 v236, Night 4 v233, Story v222 or later, Lobby through Team Create. Not published. Backups `Backup_u152_*` in ServerStorage.
+- Tested solo in Studio: set-down on Nights 1-4, set-down and knockout in Story Chapter 1, shops on PC and phone size (Night 1 and Story). Not tested: live purchases, two players, Story chapters 2-7, him following through Story building doors.
+- Before publishing: the Lobby workspace attribute `DevLobby` is still true (it was before this change).

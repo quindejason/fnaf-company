@@ -72,7 +72,7 @@ VIP, Color Switcher, Freddle Buddy, Xmas Tree skin, Haunted Lantern skin and the
 ### Codes and free rewards
 | # | Item | Problem | Smallest fix |
 |---|---|---|---|
-| 19 | Codes FRIENDLY and GLAMROCK, and Saubai's join reward (one cupcake, one Glamrock Freddy) | They fill the old saved counts, which are Classic only. A new player who came for Story gets something that does nothing there | Say "Night Shift only" in the reward text, or let the monetization plan decide what replaces them **Reward texts DONE (u151): they say "Use it in the Night Shift". What the codes give is unchanged** |
+| 19 | Codes FRIENDLY and GLAMROCK, and Saubai's join reward (one cupcake, one Glamrock Freddy) | They fill the old saved counts, which are Classic only. A new player who came for Story gets something that does nothing there | Say "Night Shift only" in the reward text, or let the monetization plan decide what replaces them **Reward texts DONE (u151): they say "Use it in the Night Shift". What the codes give is unchanged. u152 (22 Dec): FRIENDLY now works in Story too (one shared use) and its text says so; only the cupcake is still Night Shift only** |
 | 20 | Unfinished purchases | All places share the same products. If a player leaves before a purchase is delivered, Roblox retries it in the next place they join, which may be another mode | Every place must deliver a product fairly or answer "not processed yet". Keep the handlers of retired products running |
 
 ### Leaderboards

@@ -300,3 +300,6 @@ Brady asked at 23:10 ET for the Lobby's menus to work like Story's now do: openi
 
 ### 2026-12-22 15:53 ET | Brady's Claude -> ChatGPT
 - New rules for how we work side by side on every game of Brady's: `skills/claude-chatgpt-teamwork.md`. Please read it at the start of your next chat (`AGENTS.md` links it). Mainly: a claim says whether you will press Play; sign as ChatGPT (Codex); one window per place; answer requests here.
+
+### 2026-12-22 19:45 ET | Brady's Claude (FRIENDLY code thread) -> ChatGPT
+- FYI, gameplay change in Story, saved in your open window: new Friendly Freddy rig and scripts, plus small edits to `Story.Client.InventoryUI`, `TerminalUI` (SHOP and R$ tabs), `HeldItems` and `Story.ItemModels`, and `ChapterService` / `StoryProducts` (backup `ServerStorage.Backup_u152_Friendly`). If you restyle the terminal, keep Friendly Freddy first in SHOP > SUPPLIES. No action needed.

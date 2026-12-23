@@ -93,3 +93,13 @@ Keep the Motor6Ds: skinning needs them. The rig faces -Z, with its pivot at the 
 
 ## u135 (20 Dec 2026): 59 R$, permanent pass, code FRIENDLY
 Product 3742605118 is now 59 R$. New pass **Permanent Glamrock Freddy** 2130226617 (199 R$): one free set-down every night run (`Store.free`/`Store.total`, attribute `FriendlyFree`, spent before saved figures, reset on `RoundState` -> playing). Code FRIENDLY grants one saved figure through `ServerStorage.FriendlyReceipt`. Not in VIP. Details: `systems/shop_u135/README.md`.
+
+## u152 (22 Dec 2026): Story support and shop placement (Brady; saved, NOT published)
+- **One saved figure, any mode.** `FriendlyFigures_v1` is universe wide, so a figure (bought or from the code `FRIENDLY`) is one use, spent in whichever mode it is set down in: a Night Shift night or Story.
+- **Story:** new `ReplicatedStorage.FriendlyFreddy`, `FriendlyFreddyFigure`, `FriendlyFreddyAnimator`, `StarterPlayerScripts.FriendlyFreddyClient`, `StoryServer.FriendlyFigureStore`, `ServerScriptService.FriendlyFreddyService` (Story version of the night script: hunters and the van come from `ItemService.friendlyArena()`, messages go through `Net.send "line"`). Hooks: `ChapterService` (friendlyArena), `StoryProducts` (receipt forward to `ServerStorage.FriendlyReceipt`), `Story.Client` `InventoryUI`, `HeldItems`, `TerminalUI`, `ReplicatedStorage.Story.ItemModels`. Backup `ServerStorage.Backup_u152_Friendly`.
+- **Story terminal:** pay-to-win items are in SHOP > SUPPLIES (Friendly Freddy first, then supplies, then revives and perks). The R$ tab holds looks and the fake jumpscare only.
+- **Night SUPPLY.EXE (Nights 1-4):** red Robux panel is Friendly Animatronic (with the figure picture), Second Shift, Team Revive (only buyable when someone is down, priced by how many), Jumpscare Teammates. No revives on Nightmare. The TITLES tab and the Freddle Treat tip are no longer in the terminal (titles are still sold in the lobby's OUTFITTERS). Backup `ServerStorage.Backup_u152_Shop`.
+- **Night 4** already had the Friendly Freddy service (the "Nights 1-3" note above is out of date).
+- **Lobby:** code reward text now says the figure works in Night Shift or Missing (backup `Backup_u152_FriendlyText`).
+- **Tested (Studio, solo, no real purchases):** code redeem in the lobby; set-down on Nights 1-3; set-down and knockout of Freddy in Story Chapter 1; Story terminal and Night shop at PC and phone size. **Not tested:** two players, live purchases, Story chapters 2-7, walking with him through Story building doors.
+- **Live game (from the version history, not tried live):** the published Lobby (v571) and Night 1 (v415) are newer than u135, so the code already works in Classic. Story support and the new shops need publishing.

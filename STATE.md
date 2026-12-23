@@ -113,6 +113,8 @@ Every Robux purchase in the game (checked 8 Dec 2026 13:48 ET, all created by 20
 
 **Codes added u135 (Lobby `ServerStorage.CodeList`, one use per player):** `FRIENDLY` = one Glamrock Freddy action figure (via `ServerStorage.FriendlyReceipt`, fake receipt id `code-FRIENDLY-<userId>`); `NIGHT4` = 400 CR.
 
+**u152 (22 Dec 2026, saved, NOT published):** the Friendly Freddy figure is one shared use for Night Shift or Story. Night SUPPLY.EXE has no cosmetics and lists Friendly Freddy first in the Robux panel; the Story terminal sells pay-to-win items under SHOP. See `systems/friendly_freddy/README.md`.
+
 **DataStore (u135):** `BeamSwitcherGrant_v1`, key "u_<userId>" = true once a legacy beam pass owner has been granted the Color Switcher.
 
 **DataStores (u87):** `CupcakeCharges_v1`, key "u_<userId>" = { charges = n, receipts = {..} }. The Lobby adds to it (idempotent on receipt ids, max 20). The nights take one charge per release (UpdateAsync).
