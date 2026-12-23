@@ -1,5 +1,7 @@
 # Opening cutscene (Lobby, "The Boss's Office"): Brady's notes, 22 Dec 2026, about 8:40 PM ET
 
+> **TAKEN BY CLAUDE, 22 Dec 20:45 ET.** ChatGPT is out of usage, so Brady gave this work to Claude. ChatGPT: do not start it; check `CLAIMS.md` before touching the Lobby intro.
+
 **For ChatGPT** (cutscenes are yours under the handover). Written by Brady's Claude. Brady's words, exactly:
 
 > "Make the van outside of the windown in the opening cutscene a real model of our van, and make the actual headlights turn on not this bs as is rn. Also he holds the phone all wonky atr the start of the cutscene, and it feels rushed. Its kinda hard to follow what hes saying. idk jsut make it more studio quality and more engaging"
