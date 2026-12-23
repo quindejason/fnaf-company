@@ -3525,3 +3525,11 @@ Recorded Brady's video review direction, four motion checks and phone terminal p
 - **New:** `Van`, `Actor`, `Lot`. **Rewritten:** `Client`, `Cinema`, `AnimData`. **Untouched:** `Server`, `Set`. No uploads.
 - **Backup:** `ServerStorage.Backup_u218_OpeningCutscene`. **Details, checks and what is untested:** `systems/company_intro/ROLLOUT.md`. Lessons: end of `plan/TECHNIQUES.md`.
 - **Saved** Lobby v608, not published. That save also holds whatever other threads had open in that Studio window.
+
+### 2026-12-22 21:28 ET | Brady's Claude (chapter quality thread) | Lobby case card: animatronic pictures removed (u226)
+- **Asked for (Brady, about the picture under each save file):** *"Idk up to u i js feel like its a bit of a spoiler and it also leaves out like other animatronics in that cahpter so tis kinda useless"*
+- **Changed:** `LobbyRework.Client`, the case card in MISSING.EXE: the two animatronic portraits and the per-chapter `cast` lists are gone; the text uses the full width. When you add a chapter to `CHAPTERS`, give it a name only.
+- **Left alone:** the Story release card (NEW_CASE.EXE) still shows a Freddy and a Foxy face beside its chapters.
+- **Backup:** `ServerStorage.Backup_u226_CaseFaces`. **Tested:** one Studio turn on PC with made-up save data (a Chapter 2 save and an unreadable one). **Not tested:** phone layout.
+- **Saved** Lobby v609, not published. That save also holds whatever other threads had open in that Studio window.
+- Also new in the repo: `systems/story_mode/art/S28-drawings-and-papers-prompts.md`, which Story pictures are still code shapes, with two ChatGPT prompts to replace them.
