@@ -1,6 +1,6 @@
 # Publish day: Story Chapters 1 and 2, ENDLESS and the new lobby
 
-**DONE 23 Dec 2026, 12:45 to 12:56 ET (Brady's Claude, at Brady's word):** all seven places published in this order, each read back as published: Lobby **v655**, Night 1 **v458**, Night 2 **v377**, Night 3 **v252**, Night 4 **v252**, Story **v298**, ENDLESS **v171**. Story opened from F2 > LAUNCH, chapters 1 to 2. All prices, texts and sale states below are set and read back. Title is now "[STORY + ENDLESS] FNAF Company [HORROR]" (was "[ENDLESS??] ...").
+**DONE 23 Dec 2026, 12:45 to 12:56 ET (Brady's Claude, at Brady's word):** all seven places published in this order, each read back as published: Lobby **v655**, Night 1 **v458**, Night 2 **v377**, Night 3 **v252**, Night 4 **v252**, Story **v298**, ENDLESS **v171**. Story opened from F2 > LAUNCH, chapters 1 to 2. All prices, texts and sale states below are set and read back. Title stays "[ENDLESS??] FNAF Company [HORROR]" (Brady).
 - Lobby servers that were already running keep the old version (v635) until they empty or are restarted: players there don't see Story or the new shop.
 - Seen live: Story Chapters 1 and 2 load and play their intro (test save, F2 > STORY); no client errors in Chapter 1. **Not seen live yet:** the new lobby, hosting Story like a player, and the list in section 4.
 - Passes and the title can be changed through Open Cloud now (`game-pass:write` and `universe.place:write` are on), no dashboard needed. Pass list to re-read: the public `game-passes/v1/universes/{id}/game-passes?passView=Full`.

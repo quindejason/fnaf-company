@@ -3637,6 +3637,6 @@ Stopped on a usage limit. New credit gear, saved revives, VIP, daily and group r
 - Story opened: F2 > LAUNCH > OPEN STORY, chapters 1 to 2.
 - Products: Revive Pack x5 on sale at 99; 1,100 CR 79; 3,600 CR 179; Skip Next 15; Skip All 49; Jumpscare Lobby 35; new texts for these credit packs, Second Shift and Golden Freddy (still 149); Role Reroll off sale.
 - Passes: Night 4 Pack 249 to 99 and new text; VIP new text (199); off sale: three uniforms, Christmas tree light, Ghost Sheet, Malfunction. Owners keep them.
-- Title: "[STORY + ENDLESS] FNAF Company [HORROR]".
+- Title: stays "[ENDLESS??] FNAF Company [HORROR]" (Brady). It was "[STORY + ENDLESS] ..." for about a minute at 12:56 ET.
 - Tested live: Story Chapters 1 and 2 load and play their intro. Not tested live: the new lobby (the one running lobby server was still v635), hosting Story as a player, new account, saved revives between places, phone, gamepad, sound.
 - Going back: `systems/PUBLISH-DAY.md` section 5.
