@@ -3500,3 +3500,9 @@ Recorded Brady's video review direction, four motion checks and phone terminal p
 - Removed `Cinema.objective` and its one call in `CompanyIntro.Client`. Backup `ServerStorage.Backup_u221_IntroHint`. The PLAY button and the replay button are unchanged. Don't bring the hint back; the older plan in `systems/company_intro/README.md` still describes it.
 - **Tested:** intro played to the end in Studio, one player: no hint, no errors, camera and movement normal.
 - The Lobby still has the test switches `DevLobby` and `DevIntro` on (they were on before). Turn both off before publishing.
+
+### 2026-12-22 21:10 ET | Brady's Claude | Story: battery, lights out, dialogue skip, taser range, cosmetics (S27)
+- **Asked for (Brady):** Toby's note flat and visible, a dialogue skip, faster animatronics, taser only in range, cosmetics worn and bought in Story, stamina and battery bars, a battery that runs out, lights out in some chapters, animatronics that see as well in the dark, a plush that faces you.
+- **Changed:** all of it, in Story 99397693698781. Details and rules: `systems/story_mode/S27-battery-dark-cosmetics.md`. Extras: green spare batteries, F swaps a flat battery, amber taser tag.
+- **Backups:** `ServerStorage.Backup_u222_StoryFixes`. **Tested:** one player in Studio, Chapters 1, 2 and 7. **Not tested:** 2+ players, real devices, purchases, Chapters 3 to 6 at the new speeds.
+- **Saved** Story v234, not published. No game pass created or removed.
