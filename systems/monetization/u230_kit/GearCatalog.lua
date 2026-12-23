@@ -57,8 +57,27 @@ if not G.AURAS_OUT then
 end
 G.ById = {}
 for i, it in ipairs(G.Items) do it.order = i; G.ById[it.id] = it end
-G.SLOT_NAME = { flash = "FLASHLIGHT", pal = "SHOULDER PLUSHIE", aura = "AURA" }
-G.ATTR = { flash = "FlashSkin", pal = "Pal", aura = "Aura" }   -- the player attribute that says what is worn
+-- 23 Dec 2026 (Brady: anything sold for credits is never a Robux item, "keep what people already bought"): looks that used to be Robux
+-- passes. pass = the old Monetization key: whoever has that pass (or VIP / Night 4 Pack where it includes it) owns the look, and
+-- buying it with credits sets the same Pass_<key> attribute, so every script that asks M.owns keeps working.
+-- (not in G.Items: Monetization reads that list to add NEW flashlight skins, and these two are already there)
+G.PassItems = {
+	{ id = "xmas", slot = "flash", pass = "xmas_tree", name = "Xmas Tree", price = 850, template = "FlashlightTemplateXmas", color = rgb(90, 210, 120), desc = "Light the halls. With a tree." },
+	{ id = "lantern", slot = "flash", pass = "lantern", name = "Haunted Lantern", price = 1100, template = "FlashlightTemplateLantern", color = rgb(255, 176, 90), desc = "A flickering lantern instead of a torch. Older than the building." },
+	{ id = "uni_guard", slot = "uniform", pass = "uni_guard", wear = "guard", name = "Night Guard", price = 900, color = rgb(90, 124, 220), desc = "Peaked cap, radio and belt torch." },
+	{ id = "uni_tech", slot = "uniform", pass = "uni_tech", wear = "tech", name = "Technician", price = 1000, color = rgb(236, 130, 50), desc = "Hard hat, headlamp and tool pouch." },
+	{ id = "uni_manager", slot = "uniform", pass = "uni_manager", wear = "manager", name = "Manager", price = 1400, color = rgb(190, 60, 70), desc = "Suit, shades and a gold watch." },
+}
+for i, it in ipairs(G.PassItems) do it.order = 50 + i; G.ById[it.id] = it end
+-- everything FAZBEAR OUTFITTERS sells as "gear": flashlights first
+G.Sold = {}
+for _, flash in ipairs({ true, false }) do
+	for _, list in ipairs({ G.Items, G.PassItems }) do
+		for _, it in ipairs(list) do if (it.slot == "flash") == flash then table.insert(G.Sold, it) end end
+	end
+end
+G.SLOT_NAME = { uniform = "UNIFORM", flash = "FLASHLIGHT", pal = "SHOULDER PLUSHIE", aura = "AURA" }
+G.ATTR = { uniform = "Uniform", flash = "FlashSkin", pal = "Pal", aura = "Aura" }   -- the player attribute that says what is worn
 
 -- the plushie on the shoulder of any character model, live or a shop preview (the free side: the flashlight is in the right hand)
 function G.putPal(char, id)

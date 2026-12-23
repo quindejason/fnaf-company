@@ -1,4 +1,6 @@
 # FC-20: shop icons (ChatGPT art)
+**Done, 23 Dec 2026:** Brady's sheet is `sheet_fazos_2026-12-23.png`. Only the revive pack is used: `revive_pack.png` is the icon of product 3750355755, `revive_pack_clear.png` (image 81840581645826) is in SHOP.EXE. The lantern and uniforms are sold for credits now, so their passes never go on sale and need no icon.
+
 **23 Dec 2026, Brady:** *"dont use these reference images for the shop, the shop icons shoudl fit with the other icons we have like for the fazos style"*. The first sheet (painted 3D look) is not used. Do not bring it back.
 
 Brady attaches `fazos_icons_reference.png` (our own icons from `FazOS.Icons`) and pastes this prompt. Only the three pictures publishing needs; the other products already have icons.

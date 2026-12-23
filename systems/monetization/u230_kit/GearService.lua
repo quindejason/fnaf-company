@@ -13,6 +13,7 @@ local DSS = game:GetService("DataStoreService")
 local HttpService = game:GetService("HttpService")
 local isStudio = game:GetService("RunService"):IsStudio()
 local G = require(RS:WaitForChild("GearCatalog")) :: any
+local M = require(RS:WaitForChild("Monetization")) :: any
 local inLobby = script:GetAttribute("Lobby") == true
 if inLobby then task.defer(function() require(SS:WaitForChild("ReviveBank")) end) end   -- so saved revives are read on join, not at the first purchase
 
@@ -36,10 +37,16 @@ local bf = Instance.new("BindableFunction"); bf.Name = "GearEquip"; bf.Parent = 
 
 local loaded: { [Player]: boolean } = {}
 local dirty: { [Player]: boolean } = {}
-local function owns(plr: Player, id: string): boolean return plr:GetAttribute("Pass_gear_" .. id) == true end
+-- a look that used to be a Robux pass (GearCatalog.PassItems) counts as owned with the pass too
+local function owns(plr: Player, id: string): boolean
+	local it = G.ById[id]
+	if it and it.pass then return M.owns(plr, it.pass) end
+	return plr:GetAttribute("Pass_gear_" .. id) == true
+end
+local function give(plr: Player, id: string) plr:SetAttribute("Pass_" .. (G.ById[id].pass or "gear_" .. id), true) end
 local function setOwned(plr: Player, list: any)
 	if type(list) ~= "table" then return end
-	for _, id in ipairs(list) do if type(id) == "string" and G.ById[id] and not owns(plr, id) then plr:SetAttribute("Pass_gear_" .. id, true) end end
+	for _, id in ipairs(list) do if type(id) == "string" and G.ById[id] and not owns(plr, id) then give(plr, id) end end
 end
 local function fromLobby(plr: Player)
 	local raw = plr:GetAttribute("StoreOwned")
@@ -78,7 +85,11 @@ local function wear(plr: Player, slot: any, id: any): (boolean, string)
 		if inLobby then fromLobby(plr) end   -- bought a moment ago: StoreOwned is written before this is asked
 		if not owns(plr, id) then return false, "You don't own that yet." end
 	end
-	if slot == "flash" then
+	if slot == "uniform" then   -- MonetizationService dresses and saves it (lobby only: in a Night it is put on by EquipCosmetic)
+		local eq = SS:FindFirstChild("EquipCosmeticServer") :: BindableFunction?
+		if not eq then return false, "Change it in the lobby." end
+		if not eq:Invoke(plr, "uniform", it and it.wear or nil) then return false, "Couldn't put that on." end
+	elseif slot == "flash" then
 		local eq = SS:FindFirstChild("EquipCosmeticServer") :: BindableFunction?   -- lobby: saved by MonetizationService
 		if eq then eq:Invoke(plr, "flash", id) else plr:SetAttribute("FlashSkin", id) end
 	else
@@ -108,7 +119,7 @@ local function added(plr: Player)
 		local ok, v = get(ownedStore, "u_" .. plr.UserId)
 		if ok and type(v) == "table" then setOwned(plr, v.gear) end
 	end
-	if isStudio and workspace:GetAttribute("GearTest") then for id in pairs(G.ById) do plr:SetAttribute("Pass_gear_" .. id, true) end end
+	if isStudio and workspace:GetAttribute("GearTest") then for id in pairs(G.ById) do give(plr, id) end end
 	local ok, w = get(wornStore, "u" .. plr.UserId)
 	if plr.Parent ~= Players then return end
 	loaded[plr] = ok
@@ -119,8 +130,19 @@ local function added(plr: Player)
 		end
 	end
 	-- the saved flashlight: MonetizationService may have looked before we knew it was owned
+	local _, look = nil, nil
+	if plr:GetAttribute("FlashSkin") == nil or plr:GetAttribute("Uniform") == nil then _, look = get(looksStore, "u" .. plr.UserId) end
+	-- the same for a uniform bought with credits
+	local uni = type(look) == "table" and look.uniform
+	if type(uni) == "string" and G.ById["uni_" .. uni] and owns(plr, "uni_" .. uni) and plr.Parent and plr:GetAttribute("Uniform") == nil and plr:GetAttribute("Costume") == nil then
+		local eq = SS:FindFirstChild("EquipCosmeticServer") :: BindableFunction?
+		if eq then eq:Invoke(plr, "uniform", uni)
+		else
+			plr:SetAttribute("Uniform", uni)   -- MonetizationService puts it on every new character
+			if plr.Character then (require(RS:WaitForChild("UniformGear")) :: any).dress(plr.Character, uni) end
+		end
+	end
 	if plr:GetAttribute("FlashSkin") == nil then
-		local _, look = get(looksStore, "u" .. plr.UserId)
 		local id = type(look) == "table" and look.flash
 		if type(id) == "string" and G.ById[id] and owns(plr, id) and plr.Parent and plr:GetAttribute("FlashSkin") == nil then
 			plr:SetAttribute("FlashSkin", id)

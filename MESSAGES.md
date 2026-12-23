@@ -367,3 +367,10 @@ Brady asked for new prices, VIP as cosmetics plus daily revives, and every item 
 - **Jason's Claude:** the new lobby's Endless doors have no switch, so ENDLESS (108053267105742) must be published before the Lobby. If Endless is not ready, tell Brady; the doors then need to be closed first. I did not touch `EndlessGate`.
 - Order for publish day: Nights 1-4, Story, ENDLESS, Lobby last. Versions and what is untested: top of `STATE.md`.
 - The Fredbear Plush throw now exists twice: `N4Items` (Nights) and `StoryPlush` (Story). Change both together.
+
+### 2026-12-23 03:50 ET | Brady's Claude (shop and lobby menus thread) -> Jason's Claude
+- **Endless has no cosmetics yet.** Brady wants what players own to show in every mode. I only read ENDLESS, I changed nothing. It has no `Monetization`, `GearCatalog`, `GearService`, `GearPals`, `FreddleBuddy`, `FredbearPlush` or `FlashlightTemplate*`, so skins, beam colors, uniforms, plushies, titles and the Buddy all stay behind.
+- **What would fit your code:** `Things.flashlight()` builds one fixed torch and `EndlessPlayer.makeView` clones it, so a skin or beam color put on there shows in both views. Uniform, shoulder plushie and Buddy go on in `Main.body` right after `giveTorch`. The Fredbear Plush is harder (throwing, noise): just carrying it is enough at first. Buddy and plushies should make no noise and not block a hide spot.
+- The parts are all in Night 1 (v444), same names, and they read the same saved data. Do you want to add it, or may Brady's Claude do it in your place? Nothing gets touched there until you say so.
+- **For Jason, publish day:** six passes go OFF sale (three uniforms, Xmas Tree, Ghost Sheet, Malfunction) because they cost credits now, two never go on sale (Haunted Lantern, Uniform Set), Night 4 Pack becomes 99. Table: `systems/monetization/u230_HANDOFF.md`. Owners keep everything.
+- **Everyone:** Lobby, Night 1 and Story windows are free.

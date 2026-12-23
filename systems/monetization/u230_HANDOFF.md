@@ -1,14 +1,9 @@
 # u230 monetization update: handoff (Brady, 22 Dec 2026)
 
-**State, 23 Dec 2026 03:05 ET (this line replaces "written, not installed" and the steps below):** nothing is published.
-| Place | u230 |
-|---|---|
-| Lobby | in, tested, saved v644 (credit and Robux items being split again, see CLAIMS) |
-| Night 1 | in, saved v442 |
-| Night 2 | in, saved revives tested, saved v365 |
-| Night 3 | in, saved revives show on REVIVE.EXE, saved v242 |
-| Night 4 | in, saved v239 |
-| Story | in, saved v266 |
+**State, 23 Dec 2026 03:50 ET (replaces "written, not installed" and the steps below):** nothing is published. u230 plus the credits or Robux split (u237) is in every place:
+Lobby v645, Night 1 v444, Night 2 v366, Night 3 v243, Night 4 v240, Story v267.
+
+**Rule (Brady, 23 Dec):** *"anything sold for creidts in outfitters should never be a robux item ... only things that should sell for robux are things u CANT get for credits"*. Credits: all outfits, emotes, titles, flashlight skins, the six shoulder plushies. Robux only: VIP, Night 4 Pack, Beam Colors, Fredbear Plush, Freddle Buddy, revives, Friendly and Golden Freddy, credit packs, Jumpscare Lobby, Freddle Treat, tips.
 
 Install: `InsertService:LoadAsset(114373032124761)` in Edit, find `kit`, `require(kit.Patch).run("night"|"lobby"|"story", true)` for a dry run, then `false`. The repo's `GearService` is newer by one line (`ReviveBank` starts when a player joins the Lobby); only the Lobby needs it.
 
@@ -33,17 +28,19 @@ Getting it into Studio: pack the .lua files as ModuleScripts in one Model in a .
 4. ChatGPT pictures: slice, upload, set icons and aura textures.
 5. The live Friendly Animatronic description mentions a retired pass: safe to fix now.
 
-## Publish day (hold until then: the live game still shows the old prices and VIP still gives the cupcake)
+## Publish day (hold until then: the live game still shows the old shop)
 | Item | Id | Now | New |
 |---|---|---|---|
-| VIP | 2107282959 | 199 | 199, new description |
-| Night 4 Pack | 2130470753 | 249 | 129 (167 one by one) |
-| Haunted Lantern | 2130828933 | off sale | 49 |
-| Uniforms guard / tech / manager | 2108866295 / 2108566372 / 2107564549 | 99 each | 59 each |
-| Uniform Set | 2129031529 | off sale | 119 (177 one by one) |
+| VIP | 2107282959 | 199 | 199, new description: crown, VIP chat tag, Freddle Buddy, any beam color, 3 revives and 1 Golden Freddy revive every day. No cupcake, no skins |
+| Night 4 Pack | 2130470753 | 249 | **99**, new description: Freddle Buddy, Fredbear Plush, a title, 500 CR (Buddy and Plush alone are 118) |
 | Revive Pack x5 | 3750355755 | off sale | 99 (125 one by one) |
 | Golden Freddy | 3742256451 | 149 | 99 |
 | 1,100 CR / 3,600 CR | 3738392677 / 3738392696 | 99 / 299 | 79 / 179 |
 | Role Reroll | 3741838509 | 199 | 19 |
+| Uniforms guard / tech / manager | 2108866295 / 2108566372 / 2107564549 | on sale | **take off sale**, now 900 / 1,000 / 1,400 CR |
+| Xmas Tree | 2131682752 | on sale | **take off sale**, now 850 CR |
+| Ghost Sheet / Malfunction | 2115097406 / 2113929297 | on sale | **take off sale**, now 1,600 / 1,000 CR |
+| Haunted Lantern / Uniform Set | 2130828933 / 2129031529 | off sale | **never put on sale** (lantern is 1,100 CR) |
 
-Everything else keeps its price. The 500 and 1000 R$ tips cost more than VIP; left alone as donations, Brady to be told. Say in the update notes that VIP's cupcake was replaced by daily revives.
+Whoever bought one of these passes keeps the item. VIP and Night 4 Pack owners also keep the Lantern (and VIP the Xmas Tree), but the shop no longer advertises it.
+Everything else keeps its price. The 500 and 1000 R$ tips cost more than VIP; left alone as donations. Say in the update notes that VIP's cupcake was replaced by daily revives.

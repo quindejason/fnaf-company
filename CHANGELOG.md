@@ -3598,3 +3598,14 @@ Stopped on a usage limit. New credit gear, saved revives, VIP, daily and group r
 - Tested: Studio Play in every place touched, Story with real test clients (`systems/coop/README.md`). Not tested: live teleports, phones, gamepad, sound.
 - Published: no.
 - Next: the shop thread's credits or Robux split, a last Lobby Play check, then Brady and Jason publish (order in STATE.md).
+
+### 2026-12-23 03:50 ET | Brady's Claude (shop and lobby menus thread) | u237: credits or Robux, never both
+- Asked for: Brady: no Cupcake in Outfitters; whatever sells for credits is never a Robux item (skins, titles, outfits, emotes); decide the plushies; packs match; cosmetics work in every mode.
+- Changed, Lobby: Cupcake gone from OUTFITTERS (server refuses it too). The three uniforms, Haunted Lantern, Xmas Tree, Ghost Sheet and Malfunction cost credits only. SHOP.EXE lost its OUTFITS tab; links to those items open OUTFITTERS. Night 4 Pack is Buddy, Plush, title and 500 CR for 99 R$. Revive Pack has Brady's icon. The six shoulder plushies stay credits; Fredbear Plush and Freddle Buddy stay Robux.
+- Changed, Nights 1-4 and Story: `GearCatalog` and `GearService` know the new credit looks and put them on after loading. Story's R$ page hides credit looks you don't own; owners can still wear or take them off there.
+- Pass owners keep what they bought.
+- Saved: Lobby v645, Night 1 v444, Night 2 v366, Night 3 v243, Night 4 v240, Story v267.
+- Backups: `ServerStorage.Backup_u237_CreditItems` in each place.
+- Tested in Studio Play, one player: buying two uniforms and the lantern with credits, buying twice refused, the Cupcake refused, wearing them, OUTFITTERS gear, STYLE outfits and lights, SHOP; Night 1 and Story: uniform, skin, shoulder plushie and Freddle Buddy; a uniform with the pass switched off in Night 1. Not tested: buying Ghost Sheet and Malfunction (the test account owns them), Nights 2-4 in Play after the install, the shop on a phone since the tab was removed, a real purchase, credit looks after a real teleport.
+- Published: no. Live prices and passes: not changed, list in `systems/monetization/u230_HANDOFF.md`.
+- Next: cosmetics in Endless (MESSAGES 03:50 ET); auras after the release.
