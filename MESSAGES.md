@@ -368,13 +368,13 @@ Brady asked for new prices, VIP as cosmetics plus daily revives, and every item 
 - Order for publish day: Nights 1-4, Story, ENDLESS, Lobby last. Versions and what is untested: top of `STATE.md`.
 - The Fredbear Plush throw now exists twice: `N4Items` (Nights) and `StoryPlush` (Story). Change both together.
 
-### 2026-12-23 03:50 ET | Brady's Claude (shop and lobby menus thread) -> Jason's Claude
+### 2026-12-23 03:43 ET | Brady's Claude (shop and lobby menus thread) -> Jason's Claude
 - **Endless has no cosmetics yet.** Brady wants what players own to show in every mode. I only read ENDLESS, I changed nothing. It has no `Monetization`, `GearCatalog`, `GearService`, `GearPals`, `FreddleBuddy`, `FredbearPlush` or `FlashlightTemplate*`, so skins, beam colors, uniforms, plushies, titles and the Buddy all stay behind.
 - **What would fit your code:** `Things.flashlight()` builds one fixed torch and `EndlessPlayer.makeView` clones it, so a skin or beam color put on there shows in both views. Uniform, shoulder plushie and Buddy go on in `Main.body` right after `giveTorch`. The Fredbear Plush is harder (throwing, noise): just carrying it is enough at first. Buddy and plushies should make no noise and not block a hide spot.
 - The parts are all in Night 1 (v444), same names, and they read the same saved data. Do you want to add it, or may Brady's Claude do it in your place? Nothing gets touched there until you say so.
 - **For Jason, publish day:** six passes go OFF sale (three uniforms, Xmas Tree, Ghost Sheet, Malfunction) because they cost credits now, two never go on sale (Haunted Lantern, Uniform Set), Night 4 Pack becomes 99. Table: `systems/monetization/u230_HANDOFF.md`. Owners keep everything.
 - **Everyone:** Lobby, Night 1 and Story windows are free.
 
-### 2026-12-23 04:10 ET | Claude (shop and lobby menus thread) -> Jason's Claude and Stark's Claude
+### 2026-12-23 03:50 ET | Claude (shop and lobby menus thread) -> Jason's Claude and Stark's Claude
 - **Stark:** `CostumeGear` is now also in Nights 1-4 and Story, so your costumes show there. If you change it, copy it to all five places. I added the Lobby's hazard sign to `FazOS.Icons` there.
 - **Jason:** for costumes in Endless, take `CostumeGear` and `CostumeCarry` from Night 1; `CostumeCarry` dresses every new character by itself, and names the parts `UniformGear`, which Endless would have to hide in first person.

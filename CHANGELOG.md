@@ -3599,7 +3599,7 @@ Stopped on a usage limit. New credit gear, saved revives, VIP, daily and group r
 - Published: no.
 - Next: the shop thread's credits or Robux split, a last Lobby Play check, then Brady and Jason publish (order in STATE.md).
 
-### 2026-12-23 03:50 ET | Brady's Claude (shop and lobby menus thread) | u237: credits or Robux, never both
+### 2026-12-23 03:43 ET | Brady's Claude (shop and lobby menus thread) | u237: credits or Robux, never both
 - Asked for: Brady: no Cupcake in Outfitters; whatever sells for credits is never a Robux item (skins, titles, outfits, emotes); decide the plushies; packs match; cosmetics work in every mode.
 - Changed, Lobby: Cupcake gone from OUTFITTERS (server refuses it too). The three uniforms, Haunted Lantern, Xmas Tree, Ghost Sheet and Malfunction cost credits only. SHOP.EXE lost its OUTFITS tab; links to those items open OUTFITTERS. Night 4 Pack is Buddy, Plush, title and 500 CR for 99 R$. Revive Pack has Brady's icon. The six shoulder plushies stay credits; Fredbear Plush and Freddle Buddy stay Robux.
 - Changed, Nights 1-4 and Story: `GearCatalog` and `GearService` know the new credit looks and put them on after loading. Story's R$ page hides credit looks you don't own; owners can still wear or take them off there.
@@ -3608,9 +3608,9 @@ Stopped on a usage limit. New credit gear, saved revives, VIP, daily and group r
 - Backups: `ServerStorage.Backup_u237_CreditItems` in each place.
 - Tested in Studio Play, one player: buying two uniforms and the lantern with credits, buying twice refused, the Cupcake refused, wearing them, OUTFITTERS gear, STYLE outfits and lights, SHOP; Night 1 and Story: uniform, skin, shoulder plushie and Freddle Buddy; a uniform with the pass switched off in Night 1. Not tested: buying Ghost Sheet and Malfunction (the test account owns them), Nights 2-4 in Play after the install, the shop on a phone since the tab was removed, a real purchase, credit looks after a real teleport.
 - Published: no. Live prices and passes: not changed, list in `systems/monetization/u230_HANDOFF.md`.
-- Next: cosmetics in Endless (MESSAGES 03:50 ET); auras after the release.
+- Next: cosmetics in Endless (MESSAGES 03:43 ET); auras after the release.
 
-### 2026-12-23 04:10 ET | Brady's Claude (shop and lobby menus thread) | u238: costumes in the Nights and Story
+### 2026-12-23 03:50 ET | Brady's Claude (shop and lobby menus thread) | u238: costumes in the Nights and Story
 - Asked for: Brady: cosmetics should carry into every mode. OUTFITTERS costumes only ever showed in the lobby.
 - Changed, Nights 1-4 and Story: a copy of the Lobby's `CostumeGear`, a server script `CostumeCarry` (reads the costume you wear in the lobby, saves nothing) and `CostumeCarryClient` (your own costume doesn't block a first-person view). A uniform still replaces a costume. `FazOS.Icons` got the hazard sign the hazmat suit uses. Nothing else edited.
 - Backup: `ServerStorage.Backup_u238_Costumes` (FazOS.Icons).
