@@ -1,4 +1,6 @@
 # Current state (as of 10 Dec 2026, 20:10 ET)
+**No emoji in Nights 1-4 (22 Dec 2026, 20:08 ET, Stark's Claude, u154, saved: N1 v429, N2 v359, N3 v237, N4 v234, Lobby v596, NOT published):** every emoji or symbol character found in the night UI and signs is now pixel art or a plain word. Solo Studio tests only. The nights' `FazOS` now has `Icons` and `sprite` but not the Lobby's full window parts. Details: CHANGELOG u154.
+
 **Lobby windows all in the FazOS look, except the `LobbyComputer` ones (22 Dec 2026, 19:50 ET, Stark's Claude, u153, saved in Lobby v595, NOT published):** SAUBAI, RECRUIT, DONATE, PAYROLL, OUTFITTERS, BACKDOOR, EMOTES, the E prompts, the PLAY button and the prank tile are rebuilt, and the bug that could open a FazOS window too small is fixed. Still old: REWARDS, CODES, STYLE, LOCKER, SCAREDEX, the CR ITEMS shop and the dock (`LobbyComputer`, waiting on u148). One player in Studio; nothing bought, no real phone. Details: CHANGELOG u153.
 
 **Story visuals, 22 Dec 2026 19:13 ET, ChatGPT (Codex)** — Saved in Studio, unpublished. S26 covers chapters 1–7, fixes, backups and outstanding checks. Native video reviewed for C6/C7/C12/C13. Other motion checks still need recordings. Play stopped, default simulator restored.

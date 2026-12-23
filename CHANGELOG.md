@@ -3509,3 +3509,15 @@ Recorded Brady's video review direction, four motion checks and phone terminal p
 - Found, not fixed: the side dock is too small to tap on phones (about 17x12 px upright, 33x22 px sideways; `fitDock` in `LobbyComputer`, u148). OUTFITTERS opened without talking to the shopkeeper may not close when you walk away (seen once on the phone; that code was not changed; closes normally when opened with E).
 22 Dec 2026 ChatGPT (Codex) | Story saved. Doorway walk, ramp approach, van and weather checks in S26. Unpublished.
 22 Dec 2026 ChatGPT (Codex) | Lobby saved, shorter briefing and phone pose verified. See company_intro/ROLLOUT.md. Unpublished.
+
+### 2026-12-22 20:08 ET | Stark's Claude | u154: no emoji in Nights 1-4 (N1 v429, N2 v359, N3 v237, N4 v234, Lobby v596; saved, NOT published)
+- Asked for (Stark, standing rule): never emoji in any UI, always pixel art.
+- **How:** the Lobby's `FazOS.Icons` module and `FazOS.sprite` were added to each night's older `FazOS` copy (additions only). Where a sprite doesn't fit inside a sentence, a plain word is used.
+- **All four nights:** Supply Depot card pictures (backpack, shoe, flashlight, radar, battery, shovel, medkit, syringe, grenade, glow stick, coin, popcorn; the retired fuse too, except in Night 2 where it wasn't a symbol); level squares read "TIER 0 / 2"; terminal training squares read "LEVEL 0 / 10"; Infinite Taser card has a blue pixel bolt and no infinity sign; van ramp screen has a pixel LIVE dot and pixel arrows; deposit and exit markers a pixel arrow; knockout pixel stars; guitar pixel notes; top-tier scrap says "RARE"; gate sign "TEMPORAL GATE: 1993" (1987 in Night 2).
+- **Signs:** TEMPORAL FIELD warning triangle (Nights 2-4); Night 2 canopy stars and the SIDE DOOR and PARTY ROOM arrows; Night 3 B1 MAINTENANCE arrows.
+- **Lobby:** the X on the shared FazOS windows has a touch area of about 51x48 px on phones (measured on OUTFITTERS).
+- Backup: `ServerStorage.Backup_u154_NoEmoji` in each night. Sign labels are in its `Signs` folder; Night 1's two old sign texts are attributes on the backup folder.
+- Tested, one player in Studio: in every night at phone size, the shop cards, training tab, ramp screen, deposit marker and taser card. On desktop: cards in Nights 1, 2 and 4, training tab in Night 3, ramp screen, markers and taser card in Night 1. The shop card script broke during the Night 1 work; it was found in the first test and fixed before saving.
+- Not tested: guitar notes in a real swing, a real knockout (tried on a test dummy), two or more players. Console errors were not recorded before the change, so there is no true before and after; none seen afterwards came from the changed scripts.
+- Seen in the console, not from this change: archived mesh 7194767686, Springtrap's thumb mesh in Night 3 (no permission), and `FrontSignFlicker` in Night 4 waiting for a missing "Facade".
+- Left: `GuitarClient` keeps emoji on two touch buttons that are switched off.
