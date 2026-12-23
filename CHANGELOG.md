@@ -3494,3 +3494,9 @@ Recorded Brady's video review direction, four motion checks and phone terminal p
 - **File:** `StarterPlayerScripts.Movement` (`DRAIN`, `WINDED_UNTIL`). Older copy: `ServerStorage.Backup_s28_Speed.Movement_before_stamina`.
 - **Tested:** one player on PC, Chapter 2, Shift and W held for 7 s: ran 3.4 s, walked 1.7 s, ran 0.8 s. Not tested: a chase, the phone button, 2+ players.
 - **Open:** Story shows no stamina bar, only the noise meter, so nothing on screen says why you slow down.
+
+### 2026-12-22 20:31 ET | Claude (chapter quality thread) | Lobby v600, saved, NOT published: new-player hint removed
+- **Brady:** "just take it out completely": the bar with a moon, 1, green arrow and coin at the top of the screen after the boss intro. It looked like a button and nobody could tell what it meant.
+- Removed `Cinema.objective` and its one call in `CompanyIntro.Client`. Backup `ServerStorage.Backup_u221_IntroHint`. The PLAY button and the replay button are unchanged. Don't bring the hint back; the older plan in `systems/company_intro/README.md` still describes it.
+- **Tested:** intro played to the end in Studio, one player: no hint, no errors, camera and movement normal.
+- The Lobby still has the test switches `DevLobby` and `DevIntro` on (they were on before). Turn both off before publishing.
