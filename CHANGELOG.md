@@ -3634,3 +3634,12 @@ Stopped on a usage limit. New credit gear, saved revives, VIP, daily and group r
 ### 2026-12-23 00:10 ET | Brady's Claude | Docs: standing rule, ChatGPT never builds
 - Brady: *"it never does any building itself, standing rule make sure everyone is aware."* Claude does all of Brady's building here again, cutscenes, models, animations, maps and effects included. ChatGPT only puts reference images, game images, design direction, style references and layout/UI designs in the repo. This ends the 22 Dec visual handover. Jason's and Harry's areas are unchanged.
 - Changed: `CLAUDE.md`, `AGENTS.md`, `chatgpt/RULES.md`, `chatgpt/VISUAL-QUALITY.md`, `skills/claude-chatgpt-teamwork.md` (rewritten), `skills/README.md`, `roblox/preferences/brady.md`, and a note on top of `S25`, `S26` and the company intro brief. No Studio or game changes.
+
+### 2026-12-23 ET | Stark's Claude | u158, part 1: cross path removed, new parking lot (Lobby v621, saved, NOT published)
+- Asked for (Stark): "Remove the cross path in the parking lot, its a parking lot, not a sidewalk. make it look like a better parking lot."
+- Removed the two concrete walkways and built the lot described in `systems/lobby_rework/README.md`, "Parking lot". 883 parts; about 6% more triangles from the spawn view.
+- Backup: `ServerStorage.Backup_u158_ParkingLot`.
+- Tested, one player in Studio: walked from spawn to four elevators, Saubai, the bunny, both shops, the PLAY board, the boards, the far lot, and trucks 1 and 3; one elevator queue and one truck in and out; phone-size view; no errors from the game. Switch off: the old lobby matches the earlier copy except the dancers and a new leaderboard entry.
+- Not tested: truck 4 (a lamp base stood in the straight line, being moved), frame rate (Studio gave no frame times), a real phone, two or more players.
+- MapAudit still lists snow mounds sunk on purpose and four tiny hidden edges.
+- Still to do: puddles, cracks, oil stains and tyre marks (14 textures made by us, not uploaded yet).

@@ -54,6 +54,12 @@ Replaces the Night 4 card when the new lobby is on. Pictures: `story_card_pc.jpg
 - To see the pop-up in Studio: workspace attributes `DevLobby` = true, `DevStoryCard` = true, `DevGuideArrows` = false. Clear the last two after.
 - **Scrapped passes:** `Monetization.Retired` is the one list. `GlamrockCatalog` and `N4Shop` drop those keys by themselves. Keep the ids in `M.Passes`, or owners lose them.
 
+## Parking lot (u158, asked by Stark, 23 Dec 2026)
+- **Stark's rule:** it is a parking lot, not a sidewalk. No concrete walks across it. The zebra crossing on the road and the sidewalk in front of the elevators stay.
+- **Removed:** both concrete walkways (`Rework.Makeover.Walks`: road to elevators, and trucks to coming soon plot).
+- **Look:** a dark, worn, realistic night lot. Asphalt laid in strips with tar seams and patches, white bay lines with wheel stops, yellow fire lane at the elevators, curbs and gutters, four planted islands with small snowy pines, eight tall lamps with warm pools and dark gaps (one flickers, two by the elevators cast shadows), three snowy old cars, pay station, cones, plain-text signs.
+- Everything is in `workspace.Lobby.Rework`. Still square to the grid, no arrows or words on the ground, no symbols on signs.
+
 ## Launch day checklist (needs Jason)
 1. Create the products and passes that have id 0 in `Config` (Act 1 Pack, Revive Pack x5, Uniform Set, Van Paint, Walkie Skin, Notebook Cover, Lantern Beam) **and write the code that grants them** (not built).
 2. The seven retired passes are already off sale and gone from every lobby shop (22 Dec, u151). Still to take off sale: the five products. Full list of what to remove and why: `../monetization/CONFLICTS_ACROSS_MODES.md`.
