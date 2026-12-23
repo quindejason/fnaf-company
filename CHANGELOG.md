@@ -3487,3 +3487,10 @@ Recorded Brady's video review direction, four motion checks and phone terminal p
 - **Tested:** one player on PC: 11 / 17 measured in the van (walk only) and Chapter 2, 14 / 21 in Chapter 4, no errors on the server log. Not tested: the other chapters, phone, 2+ players.
 22 Dec 2026 ChatGPT (Codex) | Story saved. Doorway walk, ramp approach, van and weather checks in S26. Unpublished.
 22 Dec 2026 ChatGPT (Codex) | Lobby saved, shorter briefing and phone pose verified. See company_intro/ROLLOUT.md. Unpublished.
+
+### 2026-12-22 20:16 ET | Claude (chapter quality thread) | Story v229, saved, NOT published: less stamina in Story
+- **Brady:** "Decrease stamina." A full bar now lasts 3.5 s of running (was 5). Refilling still takes about 7 s. All chapters; Classic is not touched.
+- **Winded:** run it empty and you can't run until a quarter is back (about 1.8 s). Before, holding Shift on an empty bar kept giving short bursts, about 40% of full sprinting.
+- **File:** `StarterPlayerScripts.Movement` (`DRAIN`, `WINDED_UNTIL`). Older copy: `ServerStorage.Backup_s28_Speed.Movement_before_stamina`.
+- **Tested:** one player on PC, Chapter 2, Shift and W held for 7 s: ran 3.4 s, walked 1.7 s, ran 0.8 s. Not tested: a chase, the phone button, 2+ players.
+- **Open:** Story shows no stamina bar, only the noise meter, so nothing on screen says why you slow down.
