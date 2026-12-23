@@ -3567,3 +3567,7 @@ Stopped on a usage limit. New credit gear, saved revives, VIP, daily and group r
 ### 2026-12-22 22:04 ET | Brady's Claude (chapter quality thread) | Story art swap (u229) is saved
 - Another thread's save took it along; Studio reports no unsaved changes. Not published. Claims released.
 - **Next step for whoever continues:** one Story playtest per chapter to look at the pictures in place (papers in Chapters 1 to 5, clues in 3 to 7, the diner sign in the hand and bag, the family photo in Chapter 4, the notebook pages, the drawing in the Chapter 6 cutscene). Fix sizes in `Chapters.<name>.extras` or `PAPERS` in `ClueArt`. Then Ray's and Mom's notes when Brady sends that picture.
+
+### 2026-12-23 00:10 ET | Brady's Claude | Docs: standing rule, ChatGPT never builds
+- Brady: *"it never does any building itself, standing rule make sure everyone is aware."* Claude does all of Brady's building here again, cutscenes, models, animations, maps and effects included. ChatGPT only puts reference images, game images, design direction, style references and layout/UI designs in the repo. This ends the 22 Dec visual handover. Jason's and Harry's areas are unchanged.
+- Changed: `CLAUDE.md`, `AGENTS.md`, `chatgpt/RULES.md`, `chatgpt/VISUAL-QUALITY.md`, `skills/claude-chatgpt-teamwork.md` (rewritten), `skills/README.md`, `roblox/preferences/brady.md`, and a note on top of `S25`, `S26` and the company intro brief. No Studio or game changes.

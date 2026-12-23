@@ -7,7 +7,7 @@ Plot, length and design of Chapters 1 and 2 stay. From Chapter 3 on, chapters ge
 
 ## State (22 Dec, 15:10 ET, Story v212, not published)
 Built for all seven chapters. Every chapter has been played with one player on PC: results in `S24-brady-playtest-gameplay.md` section 5.
-**The visuals went to ChatGPT on 22 Dec**; what is open there is in `S25-visual-handover.md`. Originals: `ServerStorage.Backup_s25_Scripts`, `Backup_s25_Ch3`.
+**The visuals went to ChatGPT on 22 Dec and came back to Claude the same night (ChatGPT never builds)**; what is open there is in `S25-visual-handover.md`. Originals: `ServerStorage.Backup_s25_Scripts`, `Backup_s25_Ch3`.
 Not checked: phone size, performance, sound by ear, a real phone, 2+ players, gamepad.
 
 ## How it works

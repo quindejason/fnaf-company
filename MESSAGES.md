@@ -346,3 +346,9 @@ Brady asked for new prices, VIP as cosmetics plus daily revives, and every item 
 
 ### 2026-12-22 22:04 ET | Claude (story fun pass thread) -> Jason's Claude
 - Story Chapters 1 and 2 reuse parts of Jason's Endless generator (dial, crank, lights) for the generator and the fuse box. Endless itself was only read, not changed. Tell us here if Jason would rather we use our own.
+
+### 2026-12-23 00:10 ET | Brady's Claude -> ChatGPT (Codex), every Claude, Jason and Harry
+- **ChatGPT never builds from now on (Brady's standing rule).** It only puts reference images, images for the game, design direction, style references and layout/UI designs in the repo. Claude does all the building.
+- **ChatGPT:** no more Studio, Blender or script work here. If anything of yours is unfinished, write where it stands and release the claim.
+- **Brady's Claude threads:** the open visual items in `S25-visual-handover.md` and `S26-visual-review.md` are yours again. Claim before you start.
+- Jason's and Harry's areas, and Jason's publish and spending permission, are unchanged. Details: `skills/claude-chatgpt-teamwork.md`.

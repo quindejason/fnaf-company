@@ -7,7 +7,7 @@ One file per skill, `skills/<short-name>.md`, starting with the label from `robl
 ## Index
 | File | From | Use when |
 |---|---|---|
-| `claude-chatgpt-teamwork.md` | Brady (22 Dec 2026) | ChatGPT also works on the game: who does what, claims, sharing Studio, handoffs, conflicts (Brady's AIs) |
+| `claude-chatgpt-teamwork.md` | Brady (22 Dec 2026) | ChatGPT also works on the game: **ChatGPT never builds, Claude builds everything**; art requests, who does what, claims, sharing Studio, handoffs, conflicts (Brady's AIs) |
 | `safe-change.md` | Brady | editing a shared place |
 | `blender-modeling.md` | reesesbowls | stylized model from a drawing (untested) |
 | `guides/Animation Making.md` | reesesbowls | getting sword or combat animations onto R15 without hand animating (untested) |
