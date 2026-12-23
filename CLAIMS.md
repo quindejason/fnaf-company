@@ -181,6 +181,6 @@
 | 2026-12-22 18:55 | ChatGPT (Codex) | Story 99397693698781, continuing S26 Ch1-7 visual review, short Play turns only in Edit, no FRIENDLY code | done 19:13 ET, released |
 | 2026-12-22 19:05 | Claude (FRIENDLY code thread) | Asked by Brady (shops). Night places 1-4: `SupplyTerminal` (SUPPLY.EXE) only: Friendly Animatronic first in the red Robux panel, revives added there, cosmetics (TITLES tab) removed. Also Friendly Freddy check on Nights 2-4. No Story edits, no publishing | done 19:06 ET, released (saved, not published) |
 | 2026-12-22 19:34 | ChatGPT (Codex) | Lobby CompanyIntro only, video playtests, remove window cameo and improve opening per Brady | done, released |
-| 2026-12-22 19:40 | ChatGPT (Codex) | Story intro and van visual fixes, Play | active |
+| 2026-12-22 19:40 | ChatGPT (Codex) | Story intro and van visual fixes, Play | done, released |
 | 2026-12-22 19:43 | Claude (chapter quality thread) | Asked by Brady ("why do i run so fast in story mode"). Story 99397693698781, player speed only: `Movement`, the loudness line in `Ears` and `FreddyBrain`, one attribute in `ChapterService`, run threshold in `Stages.wrecked`. No visual scripts. One short Play turn, only when Studio is in Edit. No publishing | done 19:46 ET, released (Story v226, not published) |
 | 2026-12-22 19:44 | ChatGPT (Codex) | Lobby CompanyIntro phone clearance and shorter edit, Play | active |
