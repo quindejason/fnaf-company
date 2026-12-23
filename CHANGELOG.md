@@ -3640,3 +3640,15 @@ Stopped on a usage limit. New credit gear, saved revives, VIP, daily and group r
 - Title: stays "[ENDLESS??] FNAF Company [HORROR]" (Brady). It was "[STORY + ENDLESS] ..." for about a minute at 12:56 ET.
 - Tested live: Story Chapters 1 and 2 load and play their intro. After the old lobby servers were told to close (12:59 ET): new lobby, update card, PLAY.EXE, hosting Story (save picked once), ENDLESS B1 and Night 1 up to the van. Not tested live: new account, saved revives between places, phone, gamepad, sound.
 - Going back: `systems/PUBLISH-DAY.md` section 5.
+
+### 2026-12-23 16:17 ET | Brady's Claude (story and endless fixes thread) | Story playtest fixes, Chapters 1 and 2 (u240, saved in Story v308, NOT published)
+- Asked for (Brady, after playing it live): a sticky note nobody can miss, the power cut about 40 s after it, the office without the "keep Freddy out" part, phone controls that are a tap anywhere, a timing check whenever an animatronic comes close to your hiding spot, two hits to die, and a taser that really saves you.
+- **Sticky note:** much bigger, glowing edge, on a cork board you see from the front doors. Walk past it, or wait, and Sam says a line and an arrow points back ("NOTE 8m").
+- **Power cut:** 41.5 s after the note in a timed run (`CALM` in `Stages.oldtown`). Freddy's own wake timer is 240 s so he no longer wakes before it.
+- **Office:** press Play, the old recording says its line, Toby cuts in, then you are sent to the back hallway. The two-door stand, rewinding and the power cost are gone. The doors and light buttons do nothing.
+- **Phone:** no dark box while hiding, tap anywhere for the breath check, the generator and the music box, big ring with TAP / HOLD / LET GO in it.
+- **Breath check:** starts when he comes within about 10 studs of a table, locker or the closet, also for a friend hiding next to you. Keep quiet and he walks off, fail and he drags you out. Toy Bonnie and Foxy do it too. The first green you miss is free.
+- **Hits:** every swipe is 50 in all chapters. After the first you limp for 10 s and he comes straight back a little faster. The taser stuns him right then, ends the limp and gives a head start. New module `StoryServer.Hurt`.
+- Tested in Studio, one player: Chapter 1 note, power cut, office, hiding, both hits, taser, leaving in the van to Chapter 2 (stages between were skipped by dev commands); iPhone 14 size for hiding, generator and music box; Chapter 2 Toy Bonnie and Foxy (first hit, second hit, breath check, taser right after the first hit: stunned about 8 s and 6 s, limp gone). Two simulated players side by side: the quiet one was safe, the other was dragged out.
+- Not tested: a real phone, gamepad, sound by ear, a full play from start to end by hand, Chapters 3 to 7 with 50 per hit.
+- Backup: `ServerStorage.Backup_u240_Playtest` in Story.

@@ -46,7 +46,7 @@ Clue ids, the notebook and saves stay the same. What changes is **how you get** 
 | First hide | The lights die room by room towards you. Get in a locker or under a table | Freddy walks through. This is where hiding is taught, once |
 | Generator | Restart it: the handle spins, press in the green. Every push is loud. Progress stays when you let go | He comes to the noise. Push once more, or hide? |
 | Power on | The shutter opens, the drawing is behind it | Quiet. Bonnie has left the stage |
-| **Office** | Toby's tape has to run to its end. Two doors, two door lights, one battery | Freddy on one side, Bonnie on the other. A closed door eats power |
+| **Office** (scrapped 23 Dec 2026, u240: now just press Play) | Toby's tape has to run to its end. Two doors, two door lights, one battery | Freddy on one side, Bonnie on the other. A closed door eats power |
 | Run | The power goes. Dark, Freddy's tune, run for the van | Freddy |
 Co-op: one on the handle and one on watch; in the office one at each door.
 

@@ -25,6 +25,12 @@ Next chapter = Chapter 3 (`fairground`, Fazbear's Fright, `S6-chapter3.md`). Bra
 | 14 | A job already done on an earlier visit still works on a replay, and gives nothing twice | `Stages.oldtown` ~500 | No |
 | 15 | Two prompts never share a key at the same spot (hide under the desk against rewind the tape) | `Stages.oldtown` ~191 | No |
 | 16 | Cutscenes short, few words, the player does the big moment (grab the lever yourself). Hands and models animated in Blender | `IntroPlayer`, `IntroArm`, `art/story/intro_lever/` | No |
+| 17 | The first thing to take is impossible to miss: in sight of the door, big, glowing edge, on a dark board. Walk past it and a line plus an arrow send you back | `Chapters.oldtown` `first`, and `rim` / `board` on the clue; `ChapterService` `nudge` | Shared code, each chapter fills in its own `first` |
+| 18 | On touch every timing job is a tap (or hold) anywhere on the screen, never a small button. No dark box over the screen while hiding | `JobHands` (`StoryTap`), `StoryHide` | Yes |
+| 19 | An animatronic that comes close to your hiding spot starts the breath check: quiet = he leaves, fail = he drags you out | `FreddyBrain` (`CLOSE`, `inspect`), `FoxyRunner` `quiz`, `ChapterService` `askBreath` / `rip` | Yes for `FreddyBrain` and `FoxyRunner`. Other hunters: check |
+| 20 | Two hits kill: 50 per hit, the second one is the jumpscare | `swipe = 50` | Numbers are set in all seven, only Chapters 1 and 2 are played |
+| 21 | After the first hit you limp and he comes straight back. The taser ends the limp and gives a head start, without it getting away is hard | `StoryServer.Hurt`, `FreddyBrain` (`RAGE`), `InventoryUI` | Yes for `FreddyBrain` and `FoxyRunner` |
+| 22 | No "hold the office doors" part. Brady scrapped it: press Play, hear the tape, Toby cuts in | `Stages.oldtown` `play` | No |
 
 ## Golden Freddy (149 R$, the best seller): test in every new night and chapter
 Two players. All five problems below were real bugs until 23 Dec.
