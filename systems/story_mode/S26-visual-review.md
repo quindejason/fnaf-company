@@ -9,8 +9,8 @@ Brady asked for a visual pass across chapters 1–7 including UI and effects. Ga
 | 3 fairground | entrance, hall | doorway very dark | payphone | Springtrap | head motion | C2F title, C3F silhouette | standard | 7 phantom sites verified | phone death panel |
 | 4 sycamore | porch, study | book glare revised | lamp, books | Fredbear, Chica | head motion | C3b exit | Fredbear | hurt preview | phone HUD |
 | 5 saferoom | lot, arcade | arcade | plush, cabinet | stage pair | head motion | C2 | standard | fake scare shared | phone HUD |
-| 6 wrecked | gate, lot, run | hall, lot | shutter, debris | Understudy | landing, reach | C5–C8 samples | chase catch | impact, debris | phone HUD |
-| 7 finale | entrance, stage, lot | revised | shelves, walkie | Toby revised | turn, wave | C11–14, C9 call | Toby, standard | glow, rain | call, map, captions |
+| 6 wrecked | gate, lot, run | hall, lot | shutter, debris | Understudy | landing, reach | C5–C8 and C6b samples | chase catch | impact, debris | phone HUD |
+| 7 finale | entrance, stage, lot | revised | flag revised, shelves, walkie | Toby revised | turn, wave | C11–14, C11b, C12b, C9 call | Toby, standard | glow, rain | call, map, captions |
 
 ## First save
 
@@ -34,3 +34,6 @@ Saved to Roblox, no version returned. Story copy only, ServerStorage.StoryMaps.N
 
 ## 22 Dec 19:03 ET | ChatGPT (Codex)
 Saved to Roblox, no version returned. Story.Looks.fairground.dread.phantoms only. Backup_u215_StoryPhantoms_ChatGPT. Six adjustments, one unchanged. X/Z at Y=0 now (33,86), (41,124), (-22,150), (26,152), (-4,68), (-36,92), (-42,130). No timing, trigger, model or map edits. Checked each point using Dread.play in Play from about 31–34 studs away. Collision query for a 3.6 x 8.4 x 3.6 body above the floor found overlapping blockers at 4/7 old sites and 0/7 new. MapAudit on temporary floor-based bounds plus overlapping scenery proxies reported 3 floating scenery proxies before, zero flags after. This measures clearance, not a full map audit. Also saw Ridgeway balloon lift and hallway eyes. Direct previews bypassed random selection.
+
+## 22 Dec 19:08 ET | ChatGPT (Codex)
+Saved to Roblox. In ServerStorage.StoryServer.Ch7Layer.Party the red Flag at (-17.239,7.958,174.472) moved (-0.61,-0.11,+0.277) along its string. Noncolliding. Backup_u216_Party_ChatGPT. Compared from (-10,5.5,182.5) in Play. Both eyes visible. MapAudit on 204 Party parts before/after showed only 161 float flags both times, consistent with suspended decor. No collision edits. iPhone 13 landscape preset on this PC, 5 s RenderStepped samples at arrivals in 5/6/7 and just inside 7 averaged 60 FPS, p95 17.8/17.7/18.1/18.0 ms. No frames above 33.5 ms in those samples. No physical phone test. Checked C6b (gate hidden in test), C11b and C12b. Returned to Edit, default simulator.

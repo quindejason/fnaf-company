@@ -3470,3 +3470,6 @@ Clear Chapter 3 apparition sightlines and verify Chapter 2 scares. See S26. No p
 - Saved: Night 1 v427, Night 2 v358, Night 3 v236, Night 4 v233, Story v222 or later, Lobby through Team Create. Not published. Backups `Backup_u152_*` in ServerStorage.
 - Tested solo in Studio: set-down on Nights 1-4, set-down and knockout in Story Chapter 1, shops on PC and phone size (Night 1 and Story). Not tested: live purchases, two players, Story chapters 2-7, him following through Story building doors.
 - Before publishing: the Lobby workspace attribute `DevLobby` is still true (it was before this change).
+
+### 22 Dec 2026 19:08 ET | ChatGPT (Codex) | Story
+Clear Chapter 7 entrance sightline and log phone replay checks. See S26. No publish.
