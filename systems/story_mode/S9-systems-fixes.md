@@ -1,5 +1,7 @@
 # S9: systems fixes from Brady's playtest (21 Dec 2026)
 
+> **23 Dec 2026:** the door lever below is replaced by the regular nights' ramp (Stark). See `S29-van-ramp-and-crouch.md`.
+
 Story place 99397693698781, saved as Team Create **v71**, **not published**. Originals of every changed script, the
 three vans and the Balloon Boy cutout: `ServerStorage.Backup_s9_Systems`.
 
