@@ -1,0 +1,53 @@
+# Publish day: Story Chapters 1 and 2, ENDLESS and the new lobby
+
+23 Dec 2026, Brady's Claude (u239). Jason (quindejason) said yes to this release and its prices; Brady passed it on and presses publish. This covers this one release. Ask Jason again for the next.
+
+## 1. Publish in this order (File > Publish to Roblox in each)
+| Order | Place | Id | Saved version to publish | Live before (to roll back) |
+|---|---|---|---|---|
+| 1 | Night 1 | 139034145196316 | v457 | v447 |
+| 2 | Night 2 | 123299741456715 | v375 | v368 |
+| 3 | Night 3 | 133237505331886 | v250 | v246 |
+| 4 | Night 4 | 111983232059145 | v250 | v243 |
+| 5 | Story | 99397693698781 | v298 | never published |
+| 6 | ENDLESS | 108053267105742 | v171 | v165 |
+| 7 | **Lobby, last** | 105872289367070 | v655 | v635 |
+
+A higher number is fine if only an autosave came after it. The Lobby is last because its new doors lead to the other places.
+
+## 2. Open Story
+In the live lobby: F2 > LAUNCH > OPEN STORY, press twice, chapters 1 to 2. Until then the update card says "coming soon" and nobody gets in. First go in yourself once from F2 > STORY.
+
+## 3. Prices, only after publishing
+Passes (Creator Dashboard, by hand):
+| Pass | Id | Do |
+|---|---|---|
+| Night 4 Pack | 2130470753 | 249 to **99**. Text: Freddle Buddy, Fredbear Plush, a title and 500 CR |
+| VIP | 2107282959 | stays 199. Text: crown, VIP chat tag, Freddle Buddy, any beam color, 3 revives and 1 Golden Freddy revive every day |
+| Uniforms | 2108866295, 2108566372, 2107564549 | off sale (now for credits) |
+| Xmas Tree, Ghost Sheet, Malfunction | 2131682752, 2115097406, 2113929297 | off sale (now for credits) |
+| Haunted Lantern, Uniform Set | 2130828933, 2129031529 | stay off sale, for good |
+
+Products (a Claude with Studio can do these through Open Cloud):
+| Product | Id | Do |
+|---|---|---|
+| Revive Pack x5 | 3750355755 | put on sale at 99. Text: use them in any Night, in Story or in Endless |
+| 1,100 CR / 3,600 CR | 3738392677 / 3738392696 | 99 to **79** / 299 to **179** |
+| All three credit packs | 3738392581, 3738392677, 3738392696 | drop the old bonus percent and "at the start of your next shift": credits are there at once |
+| Skip Next / Skip All Rewards | 3740945581 / 3740945674 | 25 to **15** / 99 to **49** (new on 23 Dec: the whole ladder is worth 550 CR) |
+| Jumpscare Lobby | 3742291736 | 49 to **35** (new on 23 Dec) |
+| Second Shift | 3738315005 | stays 25. Text: get back up where you fell in any Night, Story or Endless. Saved until you use it |
+| Golden Freddy | 3742256451 | stays **149**. Text: works in every mode, saved until you use it |
+| Role Reroll | 3741838509 | **off sale**: the role booth is gone and roles do nothing |
+
+Unchanged: Friendly Animatronic 59, Jumpscare Teammates 25, team revives 40 / 55 / 75, tasers 15 / 35, treat 10, tips.
+Say in the update notes that VIP's free cupcake was replaced by daily revives.
+
+## 4. Check live right after (Studio can't test these)
+1. Host a Story game from the lobby: pick the save slot once, and it must not ask again in the van.
+2. A second account that has never played: only Night 1 is open, the tape explains it, and Story and ENDLESS open after it.
+3. One saved revive used in Story and in ENDLESS goes down by one in the lobby.
+4. A phone and a gamepad.
+
+## 5. If something breaks
+Story: F2 > LAUNCH > close Story, no publish needed. Any other place: Creator Dashboard > the place > version history, back to "Live before". Lobby first, because it is the entrance.

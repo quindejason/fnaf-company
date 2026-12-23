@@ -3617,3 +3617,16 @@ Stopped on a usage limit. New credit gear, saved revives, VIP, daily and group r
 - Saved: Night 1 v447, Night 2 v367, Night 3 v244, Night 4 v242, Story v270. These replace the versions in the entry above.
 - Tested: all 14 costumes build in every place; a costume on a new character in Play in Nights 1 and 2 and Story, hidden from its own player in first person (Night 1 and Story). Not tested: the costume loading from a real save after a real teleport (Studio's account wears a uniform), Nights 3 and 4 in Play, Golden Freddy with a costume on.
 - Emotes stay in the lobby. Published: no.
+
+### 2026-12-23 11:00 ET | Brady's Claude (story and endless fixes thread) | u239: Story, ENDLESS and lobby ready to publish
+- Asked for (Brady): a list of fixes for Story, revives and cosmetics in ENDLESS, a jumpscare button under the cutscene replay, no lobby music in Story, fairer prices and up to date texts, a full test of everything up to the end of Chapter 2, only Chapters 1 and 2 open with a new one advertised every other day, new players through Night 1 first, and Golden Freddy working in every mode.
+- **Story:** you grab the van's lever yourself in the intro (Blender arm); Freddy treats doors as real and no longer gives up on a noise; working on the generator and the fuse box is silent, only the finished job calls him; his hearing is 17% lower; signs roll up with the shutters; Chapter 1 is Freddy only; the van terminal has a COSMETICS page and Robux items under SUPPLIES; quiet creepy ambience, loud music only in a chase; he wakes 12 s after somebody goes back in; your body turns with your eyes at a machine.
+- **ENDLESS** (Brady said yes to editing it): saved revives, Golden Freddy, skins, beam colors, costumes, uniforms, titles, Buddy, shoulder plushies and the Fredbear Plush. New scripts `EndlessTorch`, `EndlessPlush`, `EndlessPlushHand`, `EndlessCosmetics`; small edits in `Main`, `Things`, `Revives`, `EndlessPlayer`.
+- **Lobby:** one update card for Story and ENDLESS on every join, "new chapter every other day", "Chapter 3 very soon"; Friendly Freddy out of the lobby shop; red jumpscare button; the save slot is picked once; Story and ENDLESS closed until the first Night 1; wrong "at the start of your next shift" texts gone.
+- **Nights 1 to 4:** Golden Freddy fixes (no static from his own body, reach by rig size, the victim sees his face, Night 4 spawn and guard), tape sells a real item, Hazard Pay 300 to 200, Crew Snack Box 280 to 200, Adrenaline 130 to 100, stat upgrades 100 + 10 per level.
+- **Lobby prices:** Skip Next 25 to 15, Skip All 99 to 49, Jumpscare Lobby 49 to 35. The live products change after publishing: `systems/PUBLISH-DAY.md`.
+- Backups: `ServerStorage.Backup_u239_*` in every place.
+- Saved: Lobby v655, Night 1 v457, Night 2 v375, Night 3 v250, Night 4 v250, Story v298, ENDLESS v171. **Not published.**
+- Tested in Studio Play: Story intro, Chapters 1 and 2 alone and with two players; Nights 1 to 4; ENDLESS alone, with two players and at phone size; Golden Freddy with two players everywhere; new player path; lobby on PC and at phone size. No script errors.
+- Not tested: live teleports, real phones, gamepad, sound by ear, Chapters 3 to 7 with these changes.
+- Next: publish (Brady), prices, then Chapter 3 with `systems/story_mode/APPLY-TO-EVERY-CHAPTER.md`.

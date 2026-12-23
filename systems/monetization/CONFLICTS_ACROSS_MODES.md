@@ -54,7 +54,7 @@ Rows 4 to 8 can't hurt anyone yet: every product id in Story is still 0. Fix the
 |---|---|---|---|
 | 9 | Fredbear Plush (39), also in the Night 4 Pack (249) | Can't be held or used in Story: no inventory slot. The Classic script comment says its squeak lures animatronics, but the plan calls it looks only | Add it to Story's item list, or say "Night Shift and lobby" on the card. Check the squeak in Classic; it must not lure in Story or Endless **Lobby card DONE (u151): the Plush shows the Night Shift mark only** **DONE in Story (S27): held, squeaks, lures nobody** |
 | 10 | Ghost Sheet (79) and Malfunction Emote (49) | Story has no costume or emote scripts. The notes also say the nights never got them (not checked live) | Say "Lobby" on the card until they are ported **Lobby label DONE (u151): "Wear it in the lobby"** |
-| 11 | Revive as Golden Freddy (149, the top seller) | Not built in Story | Don't advertise it for Story. Endless needs a decision, section 5 |
+| 11 | Revive as Golden Freddy (149, the top seller) | Not built in Story | Don't advertise it for Story. Endless needs a decision, section 5 **DONE (u239, 23 Dec 2026): works in Story and in ENDLESS, tested with two players. May be advertised for every mode** |
 | 12 | Jumpscare Teammates (25), Freddle Treat (10) | Not built in Story | Don't show them there; say where they work **Lobby label DONE (u151): Jumpscare Teammates says "Night Shift only"** |
 | 13 | Permanent Glamrock Freddy, Taser Turret | Do nothing in Story | Solved by retiring them; the locker should say "Night Shift only" |
 
@@ -96,7 +96,7 @@ Endless should start from the same gate, so none of these passes ever work there
 2. **Notice to buyers.** Roblox's rules say you can't sell a feature and then take it away without proper notice. Classic keeps working, so nothing is taken away, but put "Night Shift only" in each pass description before publish.
 3. **What owners get**, if anything. The master plan suggests a Founder title and looks-only versions (C6).
 4. **VIP's free cupcake.** It is the only gameplay perk left in a lobby pass. Fine in Classic and Story; is it on in Endless?
-5. **Golden Freddy in Endless.** A player who hunts the crew can end a survival run. Ally, or off?
+5. **Golden Freddy in Endless.** A player who hunts the crew can end a survival run. Ally, or off? **Built (23 Dec 2026): he hunts the crew on that floor and becomes a waiting ghost when they take the stairs, so he can't end a run forever.**
 6. **Anything else sold in Endless.** Brady's only fixed points: no pay to win, and at most 3 paid revives per player per run.
 
 ## 6. Jobs for Jason on the Roblox dashboard

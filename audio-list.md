@@ -2,6 +2,13 @@
 
 Curated for the code side to wire up. All ids are Roblox-licensed Creator Store audio (Pro Sound Effects or APM) or already in the Story scripts. **Picked by name and description, not by ear: listen to each before keeping it.**
 
+## In the game since 23 Dec 2026 (u239, this wins over the suggestions below)
+Brady: *"Remove the lobby music from story mode, make sure there is very little background music and only intense music when being chased or pursued"*. All of it sits in `Story.Config` `Ambience`; `StoryAmbience` plays it.
+- Van: its own hum 9114572239 (0.08), and rarely 96727522170625 (0.05), every 70 to 140 s. No calm songs.
+- Inside: drone 99895453377463 (0.04) and buzz 104588137862268 (0.03); once in a while a creepy track, 96727522170625 (0.07) or 139053896078359 (0.035).
+- Danger, in layers: 1843867553 when one is near, 1839260411 when it is after you, 9038867563 when you have to run.
+- No random creaks or robot sounds: what you hear is really there. **The volumes are set by measured loudness, so don't compare the numbers of two sounds.**
+
 ## Background beds (to wire: loop, quiet, per location)
 
 | Where | Id | What | Suggested volume |

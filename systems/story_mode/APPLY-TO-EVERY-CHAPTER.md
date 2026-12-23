@@ -1,0 +1,46 @@
+# Apply this to every chapter and every night (read before building or releasing one)
+
+23 Dec 2026, Brady's Claude (u239). Asked by Brady: *"since u didnt apply the same fixes u made ot chapters one and two across all chapters, make note of it in the github somehwere so any claude working knows that those need to be applied to all nights."*
+
+**Status:** done and tested in the Story intro, Chapters 1 and 2. **Chapters 3 to 7 do NOT have these unless the "Shared" column says yes.** A chapter is not ready to release until every row below is true in it and it has been played from start to end, alone and with two players.
+
+Next chapter = Chapter 3 (`fairground`, Fazbear's Fright, `S6-chapter3.md`). Brady promises players a new chapter **every other day**, so it is the next job.
+
+## Checklist per chapter
+| # | Rule | How Chapters 1 and 2 do it | Shared already? |
+|---|---|---|---|
+| 1 | A sign on a shutter rolls up with the shutter, never floats | `Stages.oldtown` line ~75 and `Stages.ridgeway` ~78: sign and screws are moved with the slats | No, each stage script |
+| 2 | Working on a machine (generator, fuse box, winding, cranks) is silent. Only the **finished** job makes noise, then the animatronic comes after a moment to get away | `Stages.oldtown` ~175 and ~244, `Stages.ridgeway` ~218 and ~253 | No |
+| 3 | Hearing 15 to 20% lower than before 23 Dec | `Chapters.oldtown` `hearMult` 3.2 to 2.65. Do the same to each hunter's `hearMult` and test that walking near him still matters | No, per chapter |
+| 4 | Animatronics treat shut doors as real: they go around or shove them open, never walk through | `HideSpots` (doors in the path planner), `Doors`, `FoxyRunner` pushes doors | Yes, but check every door in the new map |
+| 5 | A noise from a place he can't stand on sends him to the nearest free floor in the same room, and he tries another way before giving up | `FreddyBrain` ~156 and ~692 | Yes for hunters that use `FreddyBrain` |
+| 6 | After everybody died and started over, the animatronic is active again within about 12 s of someone going inside (it used to be 80 s) | `Stages.oldtown` ~507 | No |
+| 7 | After **every** `task.wait` in a stage, `if gen ~= my then return end` before showing meters, parking an animatronic or playing a sound. Otherwise a finished try leaks into the van | everywhere in both stage scripts | No |
+| 8 | A dead body inside must not start the clock of the next try | `ChapterService` ~787 | Yes |
+| 9 | At a machine your body turns with your eyes, so anything that checks "is somebody looking" works while you work | `JobHands` ~187 | Yes |
+| 10 | Messages sit under the meters, not on top | `JobHands` ~370 | Yes |
+| 11 | Music: almost none. No lobby songs. A very quiet creepy track once in a while, loud music only when one of them is really after you | `Story.Config` `Ambience` (volumes are set by measured loudness) and `StoryAmbience` | Yes. New chapters add their own row and set `Heat` only for real danger |
+| 12 | Only animatronics that belong in the chapter are there. Chapter 1 is Freddy only | `Chapters.<name>` | No |
+| 13 | The first time you see each animatronic move, your character says one short line about how to survive it | `ChapterService` ~105, `S.meet(...)` | Partly: give the new one its line |
+| 14 | A job already done on an earlier visit still works on a replay, and gives nothing twice | `Stages.oldtown` ~500 | No |
+| 15 | Two prompts never share a key at the same spot (hide under the desk against rewind the tape) | `Stages.oldtown` ~191 | No |
+| 16 | Cutscenes short, few words, the player does the big moment (grab the lever yourself). Hands and models animated in Blender | `IntroPlayer`, `IntroArm`, `art/story/intro_lever/` | No |
+
+## Golden Freddy (149 R$, the best seller): test in every new night and chapter
+Two players. All five problems below were real bugs until 23 Dec.
+1. He spawns on real floor, not in a wall or under the map.
+2. Spawn guards and stuck checks skip a character with the `GFCharacter` attribute. Night 4's guard used to pull him back.
+3. His own body doesn't trigger the "animatronic near" static and shake on his own screen (`OldCamera`).
+4. Grab reach is scaled to his rig (`GoldenFreddyConfig.GRAB_RANGE`).
+5. When he finishes someone, their view snaps to his face (`GoldenFreddyClient`).
+6. A saved revive says "USE (1)" and is not charged again. With nobody left to hunt he is refused and the revive is kept.
+7. In Story his turn ends when the van leaves. In ENDLESS he becomes a waiting ghost when the crew takes the stairs.
+
+## The Nights
+Nights 1 to 4 have rows 4 and the Golden Freddy list. Not looked at there: row 2 and row 3 (Brady asked for them in Story), row 9 (only Story uses `JobHands`).
+
+## Releasing a chapter
+1. Play it alone and with two players against this list. Save and publish the Story place.
+2. In the live lobby: F2 > LAUNCH, chapters +1, press twice. No Lobby publish needed; every server follows within a minute.
+3. The words "next chapter very soon" and "new chapter every other day" on the update card, the case window and the end of the last chapter follow the number by themselves.
+4. If something is wrong: set the number back with the same button.

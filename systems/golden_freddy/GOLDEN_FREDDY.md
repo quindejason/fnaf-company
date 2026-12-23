@@ -3,6 +3,8 @@
 Requested by reesesbowls (Stark), built 9 to 10 Dec 2026. Installed in Night 1, Night 2 and Night 3. The Lobby is untouched.
 Saved in Team Create, not published.
 
+> **Update 23 Dec 2026 (u239):** he is in Nights 1 to 4, Story and ENDLESS, tested with two players in each. What to test in a new night or chapter, and the five bugs fixed that day: `systems/story_mode/APPLY-TO-EVERY-CHAPTER.md`. The scripts in this folder are older than the ones in the places.
+
 ## What it is
 
 - A 149 R$ developer product, **REVIVE AS GOLDEN FREDDY** (product 3742256451, universe 10775635031).

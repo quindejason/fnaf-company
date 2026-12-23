@@ -29,6 +29,8 @@ Getting it into Studio: pack the .lua files as ModuleScripts in one Model in a .
 5. The live Friendly Animatronic description mentions a retired pass: safe to fix now.
 
 ## Publish day (hold until then: the live game still shows the old shop)
+**Out of date since 23 Dec 2026: use the table in `systems/PUBLISH-DAY.md`.** Golden Freddy stays 149, Role Reroll goes off sale, reward skips and Jumpscare Lobby got cheaper.
+
 | Item | Id | Now | New |
 |---|---|---|---|
 | VIP | 2107282959 | 199 | 199, new description: crown, VIP chat tag, Freddle Buddy, any beam color, 3 revives and 1 Golden Freddy revive every day. No cupcake, no skins |
