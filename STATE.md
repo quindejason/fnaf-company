@@ -1,4 +1,6 @@
 # Current state (as of 10 Dec 2026, 20:10 ET)
+**New player path, Story launch switch and new dev menus (22 Dec 2026, Brady's Claude, saved in Lobby v614 and Story v240, NOT published):** new players can only play Night 1, everything else opens after one run; Story opens and chapters are released from F2 > LAUNCH without a publish. `systems/lobby_rework/NEW-PLAYER-AND-RELEASE.md`.
+
 **Story battery, lights out and cosmetics (22 Dec 2026, 21:10 ET, Brady's Claude, saved in Story v234, NOT published):** stamina and battery bars, a flashlight that runs out, a power cut in Chapters 1 and 2 where animatronics see as well as ever, dialogue skip, taser only in range, cosmetics bought and worn in Story. `systems/story_mode/S27-battery-dark-cosmetics.md`.
 
 **Story visuals, 22 Dec 2026 19:13 ET, ChatGPT (Codex)** — Saved in Studio, unpublished. S26 covers chapters 1–7, fixes, backups and outstanding checks. Native video reviewed for C6/C7/C12/C13. Other motion checks still need recordings. Play stopped, default simulator restored.

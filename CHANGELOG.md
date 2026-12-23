@@ -3538,3 +3538,9 @@ Recorded Brady's video review direction, four motion checks and phone terminal p
 - **Brady, on learning some Story drawings and clues are flat UI shapes:** *"i didnt realize u were using blocky ones never do that, always just ask me for chatgpt art, the same way we make things in blender, we make art with gpt"*
 - **Where it is written:** `AGENTS.md`, `CLAUDE.md`, `skills/claude-chatgpt-teamwork.md` section 1 (the steps). Same in `bradyf81/the-awakening`.
 - **Still code shapes in Story, waiting for his art:** the list and two prompts are in `systems/story_mode/art/S28-drawings-and-papers-prompts.md`.
+
+### 2026-12-22 22:00 ET | Claude (new player thread) | New player path, Story launch switch, dev menus (u227, u228)
+- **Asked for (Brady):** new players only get Night 1 and one thing to do; Story, shop and daily rewards introduced lightly after the first run; Story publishable but only playable from the dev menu; later chapters say coming soon; dev menu tidied, with Story tools and "reset me to a new player".
+- **Changed:** all of it. How it works, launch steps, what is untested: `systems/lobby_rework/NEW-PLAYER-AND-RELEASE.md`.
+- **Backups:** Lobby `Backup_u227_NewPlayer`, Story `Backup_u228_StoryRelease`. **Saved** Lobby v614, Story v240. **Not published.** These saves also hold what other threads had open.
+- **Classic check (from these notes, night windows were not open):** the smaller battery, lower stamina and power cuts are Story only.

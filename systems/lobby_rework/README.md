@@ -32,7 +32,7 @@ Built and saved in Studio. **Not published. Switched off**: with the switch off 
 - **`Layout.makeover()`** moves and recolours existing lobby pieces and records the old values, so `Layout.revert()` undoes it. New loose scenery placed on the old lot is parked under the map automatically (`inClearing`).
 - **Move as one:** `Lobby.DonationJar` (the bunny) sits on the left fire barrel's bench, and the wreaths hang on the lamps. Move them together or they float.
 - **Lamps:** keep them out of the line from spawn to the MISSING and COMING SOON signs.
-- **`LobbyRework.Newcomer`:** first-time screen (START.EXE window, four-app dock) until `NightsCleared` is 1.
+- **New players, the welcome-back window, the launch switch and the dev menu: `NEW-PLAYER-AND-RELEASE.md` (u227).** It replaces the older notes here about START.EXE, the four-app dock and "host needs 1 cleared night".
 - Keep the strip in front of the elevators (z -28 to -18) clear except for the tree at x 0.
 
 ## The Story release card (NEW_CASE.EXE, u151, 22 Dec 2026, asked by Brady)
@@ -48,7 +48,7 @@ Replaces the Night 4 card when the new lobby is on. Pictures: `story_card_pc.jpg
 ## Launch day checklist (needs Jason)
 1. Create the products and passes that have id 0 in `Config` (Act 1 Pack, Revive Pack x5, Uniform Set, Van Paint, Walkie Skin, Notebook Cover, Lantern Beam) **and write the code that grants them** (not built).
 2. The seven retired passes are already off sale and gone from every lobby shop (22 Dec, u151). Still to take off sale: the five products. Full list of what to remove and why: `../monetization/CONFLICTS_ACROSS_MODES.md`.
-3. Set `Config.SaveStore` to the store the live Story place writes (`StorySave_v1`), `Config.StoryOpen = true`, `Enabled = true`.
+3. `Config.SaveStore` is automatic now. Leave `Config.StoryOpen` false; set `Enabled = true`. Story opens with F2 > LAUNCH (`NEW-PLAYER-AND-RELEASE.md`).
 4. Publish Lobby and Story together.
 
 ## Still to do

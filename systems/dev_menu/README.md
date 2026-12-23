@@ -79,3 +79,7 @@ Every server command above was called from the client and its result checked: te
 
 ### Still the Night 1 panel in Nights 2 and 3
 Nights 2 and 3 run the same Night 1 copy (Freddy + Bonnie only, pizzeria spots). Night 2's Toy Bonnie / Mangle / Foxy and Night 3's Springtrap have no animatronic buttons there. Not part of this ask; the u134 Night 4 version is a good template (data-driven ANIMS + `spots`).
+
+
+## 5. Lobby and Story menus rebuilt (u227, 22 Dec 2026)
+Tabs instead of one list, both on `ReplicatedStorage.DevUI`. Lobby tabs, Story jump, launch switch and new-player reset: `../lobby_rework/NEW-PLAYER-AND-RELEASE.md`. Nights 1-4 and Endless keep the old panel.

@@ -49,3 +49,6 @@ The u138 Chica/Fredbear thread replaced `SHOP.ALL_NIGHTS_PASS` in `PlaceConfig` 
 
 ## Not tested
 - The elevator shift menu by walking in and pressing 1-4 (code path read: the only gate left is `r.open`, i.e. released); real teleport; two players; phone layout of the 4-tab row (u136's `fitWindows` scaling applies to the window, the tabs are offsets as before).
+
+
+**u227 (22 Dec 2026, Brady):** one exception: a player who has never played a run can only pick Night 1. See `../lobby_rework/NEW-PLAYER-AND-RELEASE.md`.
