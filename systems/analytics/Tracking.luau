@@ -169,6 +169,20 @@ return function(M: any)
 	function M.killedBy(plr: Player, what: any)
 		M.event(plr, "KilledBy", 1, M.placeLabel, type(what) == "string" and #what > 0 and what:lower():sub(1, 24) or "unknown")
 	end
+	-- the Nights: every animatronic tells ServerStorage.ScaredexHit whom it got. Counted when that player really goes down.
+	local falling = setmetatable({}, { __mode = "k" })
+	task.spawn(function()
+		local hit = game:GetService("ServerStorage"):WaitForChild("ScaredexHit", 30)
+		if not hit then return end
+		(hit :: any).Event:Connect(function(plr, what)
+			if M.placeLabel:sub(1, 5) ~= "night" or falling[plr] then return end
+			falling[plr] = true
+			local t0 = os.clock()
+			while plr.Parent and not plr:GetAttribute("Spectating") and os.clock() - t0 < 8 do task.wait(0.1) end
+			if plr.Parent and plr:GetAttribute("Spectating") then M.killedBy(plr, what) end
+			falling[plr] = nil
+		end)
+	end)
 
 	------------------------------------------------------------------------------------------------ leaving
 	local function longBand(t: number): string
