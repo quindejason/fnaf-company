@@ -3663,3 +3663,15 @@ Stopped on a usage limit. New credit gear, saved revives, VIP, daily and group r
 - Tested in Studio: Chapter 1 after two clues and the generator, Chapter 2 with all three clues found, both alone; two simulated players in Chapter 1 (one down, then both down, one pressing early); power cut 41 s after the note in the new try.
 - Not tested: a revive or Golden Freddy while everybody is down, a phone, Chapters 3 to 7.
 - Backup: `ServerStorage.Backup_u242_ChapterRestart`.
+
+### 2026-12-23 16:58 ET | Brady's Claude (story and endless fixes thread) | Story: the dead spectate their team, like Classic (u243, saved in Story v320, NOT published)
+- Asked for (Brady): if people die while teammates are still alive they spectate them, working the same as Classic: the revive buttons pop up in the middle and after a bit minimize to the side.
+- **Rule change:** with somebody still standing a dead player no longer restarts for free at the van after 10 s. They stay down and watch until a revive, until the van leaves, or until the whole crew is down (then the chapter restarts, u242).
+- **What you see:** SPECTATE.EXE at the bottom (Q / E or the arrows change who you watch), a camera behind them, everything lit on your own screen. REVIVE? for 5 seconds with SECOND SHIFT and REVIVE AS ANIMATRONIC, then REVIVE.EXE on the right with those two, plus TEAM REVIVE when two or more are down. It folds. Prices and saved revives are Story's own, unchanged.
+- **Living players** get a line that somebody is down. If the one you watch dies you move to the next. If somebody gets revived during the restart countdown, the others go back to watching.
+- Chase speed now counts living players only.
+- Code: new `Story.Client.SpectateUI`, `StoryServer.Spectate` and remote `Look` (loads the map around who you watch), `ChapterService.settle`, `DeathUI` (`get`, `tag`, `away`), `ChapterHud`, `StoryClient`, `Atmosphere.force`, `Flashlight`. Player attribute `Spectating`.
+- Fixed while checking screenshots: the place's own lighting drew over the bright view, your own torch hung in the picture, Sam's lines covered SPECTATE.EXE, Roblox's empty health bar showed, arrows were too small for a finger.
+- Tested in Studio with three simulated players: Chapter 1 (one down, two down, a test revive, the watched player dying, all down, a revive during the countdown, one down when the van leaves), Chapter 2 (one, two and all down, restart). Screenshots at PC size and small screen with the phone layout. In a solo run the side window's buttons and fold were clicked: TEAM REVIVE opened Roblox's price window, nothing was bought.
+- Not tested: a real phone, gamepad, the Q / E keys (the switching itself was run by script), coming back as Golden Freddy from this window, a real purchase. After the last screenshots only the bigger phone arrows, hiding the bar during REVIVE? on small screens, and an Alt hint when folded were changed; those were not looked at in a phone run.
+- Backup: `ServerStorage.Backup_u243_Spectate`.
