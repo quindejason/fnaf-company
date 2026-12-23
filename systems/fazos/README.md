@@ -41,11 +41,14 @@ Written by Stark's Claude (u143).
 | `portrait`, `banner`, `scene` | animatronic face, scene, pixel art from rows of letters |
 | `link` | quiet red text button (LEAVE) |
 | `sfx` | open, tick and go sounds |
+| `sprite`, `Icons` | hand-drawn pixel icons: `FazOS.sprite(parent, name, pixelSize, position, anchor, zIndex)`. Add new ones to `Icons` |
+| `aside` | hides Roblox's player list while a window is open (u153) |
+| `shield` | stops clicks on empty window space from closing the window (u153) |
 
 **Button skins:** `box_card` normal, `box_green` chosen, `box_red` hard or erase, `box_violet` nightmare, `box_dead` not available, `box_amber` the one main action of the window.
 
 ## Don't
-- No emoji. Use the atlas icons (star, check, lock, play, close, minus, plus, elevator) or a small pixel sprite.
+- **Never use emoji or symbol characters anywhere in any UI (Stark, 21 Dec 2026). Always draw pixel art.** Use the atlas icons (star, check, lock, play, close, minus, plus, elevator) or a small pixel sprite.
 - No `UICorner`, `UIStroke`, gradients or flat coloured cards.
 - No more than one amber button in a window.
 - No `TextScaled`. Set the size and let `app` scale the whole window.
@@ -78,4 +81,4 @@ It draws one shade **under** the HUD, frees the mouse, closes on X, gamepad B or
 
 **Look:** every window opens with `app.show()`, sits in the centre under whatever is at the top of the screen (`app.top`, in pixels), and closes the same way.
 
-**Bug in the Lobby's kit:** the first window a player opens can come out too small, because a ScreenGui that was never enabled reports 800x600 for one frame and the open tween keeps that size. Fixed in Story's `FazOS.app` (the refit cancels the tween), not in the Lobby's yet.
+**Fixed in the Lobby's kit (u153, 22 Dec 2026):** a window could open at the wrong size because the resize set the right size but the opening tween overwrote it. `FazOS.app` now cancels that tween in `fit`. Any older copy of the kit still has the bug.

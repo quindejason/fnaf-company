@@ -457,3 +457,9 @@ When to use: you move or extend a map's walls.
 - Move the character from the client. A server `PivotTo` can be undone by the client that owns it.
 - A spherecast ignores walls it already overlaps at the start. Use two thin rays beside each other as well.
 - A first-person item drawn at full size pokes into walls. Scale it and its distance by the same factor: same picture, no poking.
+
+### Uploading images from Studio's Assistant tools (Stark's Claude, 23 Dec 2026; tested in the FNAF Company Lobby)
+- When: uploading textures through the Studio MCP for a group-owned game.
+- `upload_image` puts the picture on the personal account and can garble its name to ####. Use `open_cloud_invoke` (`POST /assets/v1/assets`) with `creator.groupId` instead.
+- A Play test by the account that uploaded the image can't show a permission problem, because owners can always load their own uploads.
+- `open_cloud_invoke` only reads files from folders on Studio's list (Start Page > Background agents > Permissions > Local file access). A folder inside a listed folder has to be added separately. Ask the person to add it; don't copy the file elsewhere.

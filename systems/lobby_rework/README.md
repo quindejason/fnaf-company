@@ -11,7 +11,16 @@ Built and saved in Studio. **Not published. Switched off**: with the switch off 
 - **Models:** `ServerStorage.LobbyRework.World` (Trucks, ComingSoon, Boundary, Boarded, PlayBoard), `Kit.StoryTruck` (copied from the Story van).
 - **Three small edits to live scripts** (no effect while off): `QueueService` skips queues with attribute `Closed`; `HallOfFameService` knows the `rank` board and `Sealed` pedestals; `FallSafety` reads workspace attribute `LobbyHalfWidth` and `LobbyMaxZ` (set only while the new layout is applied) so players in the new wings are not sent back to spawn.
 - **Backups:** `ServerStorage.Backup_u139_LobbyLayout` (the layout before the sketch, and `FallSafety`) and `ServerStorage.Backup_u138_LobbyRework` (both scripts and a copy of `workspace.Lobby`). The Lobby copy can be removed before publishing if Jason wants a smaller place.
-- **How it applies:** at server start `Layout.apply()` moves things that must make room far under the map (never deletes or reparents them) and clones `World` into `workspace.Lobby.Rework`.
+- **How it applies (changed by u157, 22 Dec 2026):** the saved place holds the NEW lobby. At server start `Layout.show` runs first in `LobbyReworkServer`: switch off puts the old lobby back from `ServerStorage.LobbyRework.OldLobby`, switch on keeps what is placed. See "Editing the lobby" below.
+
+## Editing the lobby (u157, asked by Stark)
+- **New lobby pieces** (trucks, PLAY board, coming soon plot): `workspace.Lobby.Rework`. New Christmas pieces: `workspace.Lobby.Winter.Festive`. `ServerStorage.LobbyRework.World` is empty while the new lobby shows; that is normal.
+- **Old pieces the new lobby moved** (shops, lamps, leaderboards, Saubai): moving them in Edit changes only the new lobby.
+- **Everything else** (the pizzeria building, for example) is shared by both lobbies. New parts outside `Rework` show up in both.
+- **See the old lobby in Edit:** command bar, `require(game.ServerScriptService.LobbyReworkServer.Layout).show("old")`; `"new"` switches back. Switch back to new before saving.
+- **Never delete `ServerStorage.LobbyRework.OldLobby`:** the old lobby can't come back without it. `Layout.show` must stay the first thing `LobbyReworkServer` does.
+- After changing the position rules in `Layout`, run `.rebuild()` on it. That resets old pieces that were moved by hand in the new lobby.
+- Where older sections below say to edit `ServerStorage.LobbyRework.World` or `Festive`, use the places above.
 
 ## What changes when on
 - **Shape (square grid, Stark, 21 Dec 2026; replaces the angled wings from Brady's sketch):** elevators across the top, trucks in a straight column on the right, coming soon plot on the left, Glamrock and Outfitters at the bottom, open plaza with concrete walks in the middle. Below that a road with a crossing, and the leaderboards on the far side. Walls at x -108 and 108, and z 130.
@@ -44,6 +53,16 @@ Replaces the Night 4 card when the new lobby is on. Pictures: `story_card_pc.jpg
 - PLAY puts you straight in a truck. Layouts: `wide` (PC, tablet), `low` (phone on its side), `tall` (phone upright).
 - To see the pop-up in Studio: workspace attributes `DevLobby` = true, `DevStoryCard` = true, `DevGuideArrows` = false. Clear the last two after.
 - **Scrapped passes:** `Monetization.Retired` is the one list. `GlamrockCatalog` and `N4Shop` drop those keys by themselves. Keep the ids in `M.Passes`, or owners lose them.
+
+## Parking lot (u158, asked by Stark, 23 Dec 2026)
+- **Stark's rule:** it is a parking lot, not a sidewalk. No concrete walks across it. The zebra crossing on the road and the sidewalk in front of the elevators stay.
+- **Removed:** both concrete walkways (`Rework.Makeover.Walks`: road to elevators, and trucks to coming soon plot).
+- **Look:** a dark, worn, realistic night lot. Asphalt laid in strips with tar seams and patches, white bay lines with wheel stops, yellow fire lane at the elevators, curbs and gutters, four planted islands with small snowy pines, eight tall lamps with warm pools and dark gaps (one flickers, two by the elevators cast shadows), three snowy old cars, pay station, cones, plain-text signs.
+- **Where:** `workspace.Lobby.Rework.ParkingLot`, 883 parts. Built by `ServerStorage.Backup_u158_ParkingLot.Builder`: change the Builder for big changes. Running it again replaces parts that were moved by hand.
+- **Sizes (studs):** asphalt strips 18 x 110, car bays 9 x 20, truck bays 18 x 52, elevator islands 12 x 8, west islands 8 x 10, wheel stops 6 long, curbs about 0.55 high.
+- **Lamps (x, z):** (-46, 7), (-46, 41) flickers, (53.4, 6), (53.4, 42), (30.5, -10) and (-30.5, -10) with shadows, (46, 106), (-46, 106). SpotLights, colour 255/206/156, brightness 3.4; tall ones 24 high, angle 146, range 56; the elevator pair 19 high, angle 140, range 40.
+- **Keep the walk clear:** lamps by the trucks stand between the ramps. Don't put one back in the straight line from spawn to a truck.
+- Still square to the grid, no arrows or words on the ground, no symbols on signs.
 
 ## Launch day checklist (needs Jason)
 1. Create the products and passes that have id 0 in `Config` (Act 1 Pack, Revive Pack x5, Uniform Set, Van Paint, Walkie Skin, Notebook Cover, Lantern Beam) **and write the code that grants them** (not built).

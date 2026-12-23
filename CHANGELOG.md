@@ -3476,6 +3476,16 @@ Clear Chapter 7 entrance sightline and log phone replay checks. See S26. No publ
 
 ### 22 Dec 2026 19:13 ET | ChatGPT (Codex) | Story
 Recorded Brady's video review direction, four motion checks and phone terminal preview in S26. No additional Studio changes.
+
+### 2026-12-22 ET (evening) | Stark's Claude | u153, part 1: last night's Lobby work checked, window-size bug fixed, last symbols replaced (Lobby v585, saved, NOT published)
+- Asked for (Stark): keep finding work that needs doing. Started by checking that u142, u143, u145, u146 and u147 are really in the Lobby. All of them are (place was at v580).
+- **`FazOS.app` window-size bug:** `show()` starts a 0.22 s tween to the first size, and the resize handler set the right size without stopping that tween, so the tween could overwrite it. `fit` now cancels the running tween and applies the right size. Tested at desktop size.
+- **Guitar notes:** the floating music notes are pixel art, using new `note` and `notes` sprites in `FazOS.Icons`. They no longer wobble as they fade.
+- **Hazmat Crew costume:** the chest patch in `CostumeGear` is a pixel hazard sign instead of a text symbol.
+- Backup: `ServerStorage.Backup_u153_Verify` (13 scripts, taken before any change).
+- Tested, one player in Studio: PLAY, MISSING, NEW_CASE and SHOP open and fit on desktop and on a simulated iPhone 13 both ways up; every SHOP tab, X and reopening on desktop; LEAVE in MISSING on the phone; the name tag as VIP and as non-VIP.
+- Not tested: MISSING's crew size, FRIENDS and case buttons; playing the guitar (the notes were placed in the world to look at them); real phones; two or more players.
+- Found, not fixed: SHOP's CR ITEMS tab opens the old-style shop (in `LobbyComputer`, u148). On an upright phone the side dock is too small to tap and the EMOTE button runs off the right edge.
 22 Dec 2026 ChatGPT (Codex) | Saved Lobby intro u217, no publish. New hiring exchange, van light replaces cameo. See systems/company_intro/ROLLOUT.md.
 
 ### 2026-12-22 19:46 ET | Claude (chapter quality thread) | Story v226, saved, NOT published: slower player in Story
@@ -3485,9 +3495,32 @@ Recorded Brady's video review direction, four motion checks and phone terminal p
 - **Hearing kept:** walking and running are heard as far as before (`Ears.heard`, used by `Ears` and `FreddyBrain`). Chapter 6 counts running from 12.5 studs/s (was 15.5).
 - **Files:** `StarterPlayerScripts.Movement`, `Ears`, `FreddyBrain`, `Stages.wrecked`. Backup `ServerStorage.Backup_s28_Speed`.
 - **Tested:** one player on PC: 11 / 17 measured in the van (walk only) and Chapter 2, 14 / 21 in Chapter 4, no errors on the server log. Not tested: the other chapters, phone, 2+ players.
+
+### 2026-12-22 19:50 ET | Stark's Claude | u153, part 2: the remaining old Lobby windows rebuilt in FazOS (Lobby v595, saved, NOT published)
+- Asked for (Stark): keep going on work that needs doing; every UI follows FazOS.
+- **Rebuilt from `FazOS` parts, with wide and upright layouts:** SAUBAI.EXE and RECRUIT.EXE (`GroupRecruiterClient`), DONATE.EXE (`DonateClient`), PAYROLL.EXE (`DailyBonus`), OUTFITTERS.EXE, BACKDOOR.EXE and EMOTES.EXE (`StoreClient`; BUY is the only amber button, and the square brackets around button text are gone).
+- **Pixel frames and buttons:** E prompts (`FazPrompts`), PLAY and INVITE FRIENDS (`QuickPlay`), the prank tile (`PrankJumpscareClient`).
+- **EMOTE button:** on an upright phone it sits above PLAY instead of running off the screen.
+- **Kit:** new helpers `FazOS.aside` (hides the player list while a window is open) and `FazOS.shield` (clicks on empty window space no longer close it).
+- Look only: prices, messages, remote calls and purchase code were left as they were.
+- Backup: `ServerStorage.Backup_u153_Verify`. Saves: v586 SAUBAI, v588 DONATE and PAYROLL, v590 prompts, PLAY and prank, v593 to v595 OUTFITTERS and EMOTES.
+- Tested, one player in Studio: with the new lobby, the windows on desktop and on a simulated iPhone 13 both ways up; with the old lobby, on desktop only, PLAY by the P key, SAUBAI, DONATE, OUTFITTERS, BACKDOOR and EMOTES. No console errors from our scripts.
+- Not tested: PAYROLL sideways, BACKDOOR on a phone, E prompts and the prank tile at every phone size; anything that spends money or writes to the account (BUY, EQUIP, tips, I LIKED IT, JOIN, a real SAUBAI claim); INVITE FRIENDS; dragging the avatar; PAYROLL closing by itself; hold prompts; a real phone; two or more players.
+- Found, not fixed: the side dock is too small to tap on phones (about 17x12 px upright, 33x22 px sideways; `fitDock` in `LobbyComputer`, u148). OUTFITTERS opened without talking to the shopkeeper may not close when you walk away (seen once on the phone; that code was not changed; closes normally when opened with E).
 22 Dec 2026 ChatGPT (Codex) | Story saved. Doorway walk, ramp approach, van and weather checks in S26. Unpublished.
 22 Dec 2026 ChatGPT (Codex) | Lobby saved, shorter briefing and phone pose verified. See company_intro/ROLLOUT.md. Unpublished.
 
+### 2026-12-22 20:08 ET | Stark's Claude | u154: no emoji in Nights 1-4 (N1 v429, N2 v359, N3 v237, N4 v234, Lobby v596; saved, NOT published)
+- Asked for (Stark, standing rule): never emoji in any UI, always pixel art.
+- **How:** the Lobby's `FazOS.Icons` module and `FazOS.sprite` were added to each night's older `FazOS` copy (additions only). Where a sprite doesn't fit inside a sentence, a plain word is used.
+- **All four nights:** Supply Depot card pictures (backpack, shoe, flashlight, radar, battery, shovel, medkit, syringe, grenade, glow stick, coin, popcorn; the retired fuse too, except in Night 2 where it wasn't a symbol); level squares read "TIER 0 / 2"; terminal training squares read "LEVEL 0 / 10"; Infinite Taser card has a blue pixel bolt and no infinity sign; van ramp screen has a pixel LIVE dot and pixel arrows; deposit and exit markers a pixel arrow; knockout pixel stars; guitar pixel notes; top-tier scrap says "RARE"; gate sign "TEMPORAL GATE: 1993" (1987 in Night 2).
+- **Signs:** TEMPORAL FIELD warning triangle (Nights 2-4); Night 2 canopy stars and the SIDE DOOR and PARTY ROOM arrows; Night 3 B1 MAINTENANCE arrows.
+- **Lobby:** the X on the shared FazOS windows has a touch area of about 51x48 px on phones (measured on OUTFITTERS).
+- Backup: `ServerStorage.Backup_u154_NoEmoji` in each night. Sign labels are in its `Signs` folder; Night 1's two old sign texts are attributes on the backup folder.
+- Tested, one player in Studio: in every night at phone size, the shop cards, training tab, ramp screen, deposit marker and taser card. On desktop: cards in Nights 1, 2 and 4, training tab in Night 3, ramp screen, markers and taser card in Night 1. The shop card script broke during the Night 1 work; it was found in the first test and fixed before saving.
+- Not tested: guitar notes in a real swing, a real knockout (tried on a test dummy), two or more players. Console errors were not recorded before the change, so there is no true before and after; none seen afterwards came from the changed scripts.
+- Seen in the console, not from this change: archived mesh 7194767686, Springtrap's thumb mesh in Night 3 (no permission), and `FrontSignFlicker` in Night 4 waiting for a missing "Facade".
+- Left: `GuitarClient` keeps emoji on two touch buttons that are switched off.
 ### 2026-12-22 20:16 ET | Claude (chapter quality thread) | Story v229, saved, NOT published: less stamina in Story
 - **Brady:** "Decrease stamina." A full bar now lasts 3.5 s of running (was 5). Refilling still takes about 7 s. All chapters; Classic is not touched.
 - **Winded:** run it empty and you can't run until a quarter is back (about 1.8 s). Before, holding Shift on an empty bar kept giving short bursts, about 40% of full sprinting.
@@ -3501,6 +3534,28 @@ Recorded Brady's video review direction, four motion checks and phone terminal p
 - **Tested:** intro played to the end in Studio, one player: no hint, no errors, camera and movement normal.
 - The Lobby still has the test switches `DevLobby` and `DevIntro` on (they were on before). Turn both off before publishing.
 
+### 2026-12-22 20:37 ET | Stark's Claude | u155: Night 1 HUD and Supply Depot in FazOS, as a pilot (N1 v433, Lobby v598; saved, NOT published)
+- Asked for (Stark, standing rule): every UI follows FazOS. Night 1 only, so Stark can look before Nights 2-4 change.
+- **HUD:** meters are pixel blocks; the held item has a gold slot; key hints are brighter; square battery ring and a pixel flashlight that goes dark when off. **Warnings:** on low health, loud noise or low battery the whole panel turns red (before, only a thin bar or a small number did); numbers stay cream.
+- **Phone buttons:** Sprint, Crouch, Whistle, Use, Switch, Drop and Buddy are pixel buttons in the same places and sizes; Sprint and Crouch are amber while on.
+- **Infinite Taser card:** restyled to match, reads "INF. TASER".
+- **Supply Depot (`HubUI`):** FazOS window, same items and prices; frees the mouse while open and the phone buttons no longer cover it. Players normally never see it: the van opens SUPPLY.EXE, and the Depot only opens if that is missing.
+- **Lobby:** ELEVATOR.EXE's X has a touch area of about 48 px on phones.
+- Backups: Night 1 `ServerStorage.Backup_u155_NightHud`, Lobby `ServerStorage.Backup_u155_ElevatorX`.
+- Tested, one player in Studio, desktop and a simulated iPhone 13: pick up, hold, crouch, deposit; on desktop also 6 full slots, drop one, drop all, switch, flashlight off, sprint; one Depot upgrade bought with test credits on each. No new console errors. Low health, loud noise and low battery were set by hand. The tests changed the reesesbowls test balance; it was set back to 2639 CR and loaded as 2639.
+- Not tested: the RECHARGING text, carrying a body, a controller, closing the Depot with Escape, a real phone, two or more players.
+- For Nights 2-4: Nights 2-4 also have VendingUI and RiftChargeUI, Night 2 CrawlHint, Nights 3-4 Minimap, Night 4 its own ProximityPrompts. Their scripts differ a little, so each needs its own edit and test. HideHint and DevPanel still have the old look, in Night 1 too.
+
+### 2026-12-22 (evening) ET | Stark's Claude | u156: small fixes in Nights 1-4 (N1 v434, N2 v360, N3 v239, N4 v235; saved, NOT published)
+- **Upright phone, all nights:** all six item slots fit on screen above the thumb buttons, the Infinite Taser card no longer covers the Buddy button, and pickup messages moved up. Sideways, the slots and card are where they were.
+- **Blink meter, Nights 3-4:** the map covered it on upright phones, so it sits just under the map (position checked by numbers, not seen on screen).
+- **Night 4 `FrontSignFlicker`:** made for a roof sign Night 4 doesn't have. It now stops quietly instead of waiting for `Facade`.
+- **Van, all nights:** archived mesh 7194767686 was the grab bar behind the cab. It is now a copy of the van's own rear door bar.
+- Backup: `ServerStorage.Backup_u156_NightFixes` in each night.
+- Tested, one player in Studio: Nights 2-4 on desktop, all four on a simulated iPhone 13, no new console errors. Not tested: Night 1 on desktop after this change, a real phone, two or more players.
+- **Not fixed, Springtrap's thumbs (Night 3):** they stick straight out because the script that bends them may not edit his hand meshes, 106524224534102 and 111812385611398. Their owner, FastJasonthefox, would have to share them with the game.
+- **Not fixed:** in Nights 3-4 the map also covers the blink meter on a sideways phone.
+- **Retired passes (read only):** no shop or pop-up found in the nights offers any of the seven to a player. Leftover: `motion_radar` is still in `N4Shop` line 20, and `N4Items` line 118 would open its purchase prompt if something asked for it; no button does. "Bigger Backpack" in the shop is the credits upgrade, not the pass.
 ### 2026-12-22 21:10 ET | Brady's Claude | Story: battery, lights out, dialogue skip, taser range, cosmetics (S27)
 - **Asked for (Brady):** Toby's note flat and visible, a dialogue skip, faster animatronics, taser only in range, cosmetics worn and bought in Story, stamina and battery bars, a battery that runs out, lights out in some chapters, animatronics that see as well in the dark, a plush that faces you.
 - **Changed:** all of it, in Story 99397693698781. Details and rules: `systems/story_mode/S27-battery-dark-cosmetics.md`. Extras: green spare batteries, F swaps a flat battery, amber taser tag.
@@ -3568,6 +3623,34 @@ Stopped on a usage limit. New credit gear, saved revives, VIP, daily and group r
 - Another thread's save took it along; Studio reports no unsaved changes. Not published. Claims released.
 - **Next step for whoever continues:** one Story playtest per chapter to look at the pictures in place (papers in Chapters 1 to 5, clues in 3 to 7, the diner sign in the hand and bag, the family photo in Chapter 4, the notebook pages, the drawing in the Chapter 6 cutscene). Fix sizes in `Chapters.<name>.extras` or `PAPERS` in `ClueArt`. Then Ray's and Mom's notes when Brady sends that picture.
 
+### 2026-12-22 (late evening) ET | Stark's Claude | u157: the new lobby shows in Studio's Edit view (Lobby v617, saved, NOT published)
+- Asked for (Stark): "how come when im like not play testing it shows the old lobby", "yea mkae the new lobby show in edit view".
+- **Cause:** the saved place held the old lobby. `LobbyReworkServer` built the new one only at server start, with `Enabled` on or `DevLobby` in Studio.
+- **Now:** the new lobby is what is saved. The old values are kept in `ServerStorage.LobbyRework.OldLobby`, and `Layout.show` restores the old lobby at server start while the switch is off. `Enabled` is still false, so players keep the old lobby even if the place is published.
+- How to edit, and how to see the old lobby: `systems/lobby_rework/README.md`, "Editing the lobby".
+- Backup: `ServerStorage.Backup_u157_EditView`.
+- Tested, one player in Studio, each run compared with the same run before the change. Switch off: 8,058 objects both times, 117 differ (Saubai and the leaderboard avatars mid-dance, and the centre points of their groups). Switch on: 11,621 objects both times, nothing doubled, 64 differ (the same dancers and a few centre points). Walked from spawn to the boards and back and into Truck 2; no errors from the game.
+- Not tested: a live server, a phone, two or more players.
 ### 2026-12-23 00:10 ET | Brady's Claude | Docs: standing rule, ChatGPT never builds
 - Brady: *"it never does any building itself, standing rule make sure everyone is aware."* Claude does all of Brady's building here again, cutscenes, models, animations, maps and effects included. ChatGPT only puts reference images, game images, design direction, style references and layout/UI designs in the repo. This ends the 22 Dec visual handover. Jason's and Harry's areas are unchanged.
 - Changed: `CLAUDE.md`, `AGENTS.md`, `chatgpt/RULES.md`, `chatgpt/VISUAL-QUALITY.md`, `skills/claude-chatgpt-teamwork.md` (rewritten), `skills/README.md`, `roblox/preferences/brady.md`, and a note on top of `S25`, `S26` and the company intro brief. No Studio or game changes.
+
+### 2026-12-23 ET | Stark's Claude | u158, part 1: cross path removed, new parking lot (Lobby v621, saved, NOT published)
+- Asked for (Stark): "Remove the cross path in the parking lot, its a parking lot, not a sidewalk. make it look like a better parking lot."
+- Removed the two concrete walkways and built the lot described in `systems/lobby_rework/README.md`, "Parking lot". 883 parts; about 6% more triangles from the spawn view.
+- Backup: `ServerStorage.Backup_u158_ParkingLot`.
+- Tested, one player in Studio: walked from spawn to four elevators, Saubai, the bunny, both shops, the PLAY board, the boards, the far lot, and trucks 1 and 3; one elevator queue and one truck in and out; phone-size view; no errors from the game. Switch off: the old lobby matches the earlier copy except the dancers and a new leaderboard entry.
+- Not tested: truck 4 (a lamp base stood in the straight line, being moved), frame rate (Studio gave no frame times), a real phone, two or more players.
+- MapAudit still lists snow mounds sunk on purpose and four tiny hidden edges.
+- Still to do: puddles, cracks, oil stains and tyre marks (14 textures made by us, not uploaded yet).
+
+### 2026-12-23 ET | Stark's Claude | u158, part 2: lamps moved off the path to the trucks (Lobby v622, saved, NOT published)
+- The two truck-side lamps stand between the ramps now, with longer arms so the light lands almost where it did; their wreaths moved with them. The four tiny hidden edges are fixed.
+- Tested, one player in Studio: walked straight from spawn to all four truck ramps; trucks 2 and 4 in and out; the elevator signs, MISSING, COMING SOON and the Christmas tree are clear from spawn; lowest graphics setting is readable, but with all eight lot lamps out of range the middle of the lot goes nearly black. No errors from the game.
+- The lobby has 119 lights, 7 with shadows; the lot accounts for 8 and 2 of them.
+- Still to do: puddles, cracks, oil stains and tyre marks (14 textures, waiting for the upload).
+
+### 2026-12-23 ET | Stark's Claude | u158, part 3: ground textures waiting for a Studio setting (Lobby v623, saved, NOT published)
+- Built-in asphalt made a bit lighter. The middle of the lot is still nearly black with all lamps out of range on the lowest graphics.
+- The 14 ground textures are not in yet. Studio's upload tool refuses files from a folder that isn't on its Local file access list, and says not to copy or move files to get around it, so Stark has to add the folder.
+- One test image (asphalt colour, 93859368141450) went to a personal account. Not used: this game's uploads must be made with the group as creator (see `art/story/S28/README.md`).
