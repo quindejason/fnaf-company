@@ -50,6 +50,11 @@ G.Items = {
 		{ Texture = "rbxasset://textures/particles/smoke_main.dds", Color = ColorSequence.new(rgb(70, 40, 110), rgb(20, 10, 34)), Size = num(0, 0.7, 1, 1.9), Transparency = num(0, 1, 0.25, 0.55, 1, 1), Lifetime = NumberRange.new(1.4, 2.2),
 			Rate = 9, Speed = NumberRange.new(0.2, 0.7), SpreadAngle = Vector2.new(70, 70), Rotation = NumberRange.new(0, 360), RotSpeed = NumberRange.new(-25, 25), LightEmission = 0, LightInfluence = 0.5 } } },
 }
+-- auras are paused until after the release (Brady, 23 Dec 2026): not sold, not listed, not worn. true brings them back everywhere
+G.AURAS_OUT = false
+if not G.AURAS_OUT then
+	for i = #G.Items, 1, -1 do if G.Items[i].slot == "aura" then table.remove(G.Items, i) end end
+end
 G.ById = {}
 for i, it in ipairs(G.Items) do it.order = i; G.ById[it.id] = it end
 G.SLOT_NAME = { flash = "FLASHLIGHT", pal = "SHOULDER PLUSHIE", aura = "AURA" }

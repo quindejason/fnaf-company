@@ -3584,3 +3584,9 @@ Stopped on a usage limit. New credit gear, saved revives, VIP, daily and group r
 - **Backups:** `ServerStorage.Backup_u235_LobbyMenus` (Lobby), `ServerStorage.Backup_u230_Monetization` (each place).
 - **Saved** Lobby v643, Night 2 v364. **Not published.**
 - **Next:** u230 in Nights 3 and 4, check Night 1, save and test Story; then ChatGPT's icons.
+
+### 2026-12-23 03:27 ET | Brady's Claude (shop and lobby menus thread) | Auras paused, new shop icon prompt
+- **Brady:** *"dont use these reference images for the shop, the shop icons shoudl fit with the other icons we have like for the fazos style"* and *"auras can take a pause ... only things necessary for pbulsihing should get done rn"*.
+- **Changed (Lobby):** `GearCatalog.AURAS_OUT` = false, and no AURAS tab in STYLE.EXE. Checked in Play: 12 credit items for sale, no aura anywhere. Saved Lobby v644, not published.
+- **Art:** the aura particles are sliced and uploaded for later; the painted shop icon sheet is not used; new prompt and a picture of our own icons in `art/shop_icons_FC-20/`.
+- **Next:** three icons from ChatGPT, then upload and set them.

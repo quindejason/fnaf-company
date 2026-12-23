@@ -36,5 +36,6 @@ Every window on PC; shop, style, rewards and PLAY at iPhone 14 size; wearing a u
 Originals: `ServerStorage.Backup_u235_LobbyMenus`.
 
 ## Still open
-- Pictures for Revive Pack, Haunted Lantern and Uniform Set are stand-ins until ChatGPT's sheet FC-20 arrives (`art/shop_icons_FC-20/README.md`); auras wait for FC-21.
+- Icons for Revive Pack, Haunted Lantern and Uniform Set: waiting for ChatGPT, in our FazOS pixel style (`art/shop_icons_FC-20/README.md`).
+- Auras are paused until after the release: `GearCatalog.AURAS_OUT` = false hides them in OUTFITTERS and STYLE (Lobby v644). Art is ready: `art/aura_particles_FC-21/README.md`.
 - `DevIntro` and `DevLobby` on `workspace` are true in the saved Lobby: off before publishing.
