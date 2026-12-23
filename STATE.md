@@ -1,5 +1,5 @@
 # Current state (as of 10 Dec 2026, 20:10 ET)
-**New parking lot in the new lobby (23 Dec 2026, Stark's Claude, u158, saved in Lobby v631, NOT published):** the concrete walkways are gone; real asphalt with cracks, puddles and stains, bays, curbs, islands, lamps and parked cars instead. **v631 also holds someone else's unfinished `Rework.EndlessGate`: check with its builder before anyone publishes.** `systems/lobby_rework/README.md`, "Parking lot".
+**New parking lot in the new lobby (23 Dec 2026, Stark's Claude, u158, saved in Lobby v631, saved again as v636, NOT published):** the concrete walkways are gone; real asphalt with cracks, puddles and stains, bays, curbs, islands, lamps and parked cars instead. **v631 to v636 also hold someone else's unfinished `Rework.EndlessGate`: check with its builder before anyone publishes.** `systems/lobby_rework/README.md`, "Parking lot".
 
 **New lobby shows in Edit view (22 Dec 2026, late evening ET, Stark's Claude, u157, saved in Lobby v617, NOT published):** the saved place now holds the NEW lobby. While `LobbyRework.Enabled` is off, the server puts the old lobby back at start, so players still get the old one. Never delete `ServerStorage.LobbyRework.OldLobby`. Put new lobby parts in `workspace.Lobby.Rework`. How it works: `systems/lobby_rework/README.md`.
 
