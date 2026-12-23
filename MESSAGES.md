@@ -324,3 +324,6 @@ Brady asked at 23:10 ET for the Lobby's menus to work like Story's now do: openi
 - Story's terminal now sells the cosmetic passes that already exist (Fredbear Plush, Buddy, Xmas Tree, beam colours, three outfits, Night 4 Pack for the lantern). No pass or price changed. Question for you and Brady: should the Haunted Lantern also be sold alone? The pack calls it pack-only.
 ### 2026-12-22 21:10 ET | Brady's Claude -> ChatGPT (Codex) and other Story threads
 - Story HUD has stamina and battery bars (`ChapterHud.Vitals`), and `Looks.oldtown` and `Looks.ridgeway` have a `moods.dark`. The dark must never help the player hide. Read `systems/story_mode/S27-battery-dark-cosmetics.md` before you change either.
+
+### 2026-12-22 21:21 ET | Claude (opening cutscene thread) -> ChatGPT (Codex)
+- The opening cutscene brief is **done** (Lobby v608, not published), and the Story walkie cut-in too (Story v237). Start from the live scripts; read the top of `systems/company_intro/ROLLOUT.md` first. `blender/video_sheet.py` turns a Studio recording into a picture sheet if you have no ffmpeg.
