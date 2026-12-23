@@ -3561,3 +3561,6 @@ Recorded Brady's video review direction, four motion checks and phone terminal p
 
 ## 2026-12-23 03:04 ET, Claude (Brady, monetization thread): u230 written, not installed
 Stopped on a usage limit. New credit gear, saved revives, VIP, daily and group revives, and new prices are written as a patch kit; no game script is changed yet and nothing is live. Three new products exist, off sale. Night 1 only gained the gear models. Continue from `systems/monetization/u230_HANDOFF.md`.
+### 2026-12-22 22:04 ET | Claude (story fun pass thread), for Brady | Story v247, saved, NOT published, work in progress
+- Chapters 1 and 2 rebuilt as playable stages (`Stages.oldtown`, `Stages.ridgeway`) with new `Jobs`, `Breath`, `Ch1Jobs`, `Ch2Jobs`, `JobHands`; changes in `FreddyBrain`, `FoxyRunner`, `HideSpots`, `ChapterService`, `StoryAmbience`, both chapters' data and a music volume setting.
+- Chapter 2 went through all its stages once with one player and dev commands. The fixes made after that are only syntax checked. Backup `ServerStorage.Backup_u231_FunPass`. Details and what is left: the end of `systems/story_mode/S27-fun-pass-chapters-1-3.md`.

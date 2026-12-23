@@ -99,3 +99,33 @@ Not touched: Robux items, prices, revives, anything of Jason's Claude's monetiza
 - 99 Nights: https://devforum.roblox.com/t/creator-spotlight-the-story-behind-99-nights-in-the-forest/4036940
 - Our own growth research: `plan/12-research-roblox-horror-growth.md`; stage research: `S18-longer-chapters.md`
 - Jason's machines (read only, ENDLESS 108053267105742): `ServerScriptService.Endless.Work`, `ReplicatedStorage.EndlessRig`, `StarterPlayerScripts.EndlessWork`
+
+## Status 2026-12-22 22:04 ET: paused, not finished (continue here)
+
+Saved in Story v247, **not published**. Backup of the originals: `ServerStorage.Backup_u231_FunPass`. The live scripts in Studio are newer than `src_funpass/` here: always start from Studio.
+
+**Built**
+- Chapter 1: generator job, hold-your-breath hiding, office stand, new run to the van (`Stages.oldtown`, `Ch1Jobs`, `Jobs`, `Breath`, `JobHands`).
+- Chapter 2, "Don't let the music stop" (`Stages.ridgeway`, `Ch2Jobs`): note, wind the music box, fuse box with your back to Foxy's cage, Parts and Service shutter opens, old robots move in the dark, tape, run with Foxy and Toy Bonnie. The music lasts 100 s; when it stops, Toy Bonnie hunts for up to 20 s.
+- Music that follows the danger (`StoryAmbience`, `Config.Ambience`) and a music volume setting.
+
+**Seen working in Chapter 2 (one player, clues given and lever hits sent by dev commands):** music box and MUSIC bar, silent phase, winding back to full, fuse box, Foxy creeping to the bars (z 61, 57, 53.4), shutter opening, old robots scare, tape, Foxy's repeated charges. A scripted run from the office to the van was hit twice and arrived with 10 of 100 health.
+
+**Changed after that run, NOT played yet (syntax checked only)**
+- `ChapterService` + both stages: `holds(id, player)`, so dying no longer costs every clue, only the last one when nobody else is left to carry it.
+- Chapter 2: Toy Bonnie now starts from `BEHIND` (2, 0, 40), once someone is past x -40 and nobody sees that spot. Foxy charges again if a death sent him back to his cage.
+- Chapter 1: the tape is partly rewound on a second try.
+- `JobHands`: your own body stays hidden when you look behind you; the low bar colour fix.
+- Lamps at the fuse box and the cage, FUSE BOX sign above the box, WIND ME sign moved.
+
+**Next**
+1. Play Chapter 2 again: the list above, Foxy visible when looking back from the fuse box, how hard the run is, dying in the run, replay, silent phase inside a locker. The Parts and Service shutter was too dark; it has no lamp of its own yet.
+2. Winding by hand: the simulated mouse tries did not raise the music, sent hits did. Check with a real mouse that letting go in the green counts.
+3. Chapter 1 second playthrough: breath game, being seen getting in, run, empty power, starting over (map `Heat` read 0.4 at the van once), replay, music blend.
+4. `Story.Hunters`: Bonnie's line is written for Chapter 5 and is wrong in Chapter 1.
+5. Move `MusicBoxMesh` and `FuseBoxMesh` (source meshes) out of `Ch2Jobs`: they are cloned into the map.
+6. Lobby music is still loud: `LobbyClient` drone 99895453377463 at 0.32, planned about 0.05. Not changed yet.
+7. Check that the other chapters still work with the changed `FreddyBrain`, `FoxyRunner`, `HideSpots` and ambience. Phone layout, gamepad, 2+ players: never checked.
+8. Export the scripts to `src_funpass/`, then the release check for the lobby and Chapters 1 and 2. Chapter 3 comes after that.
+
+**Starting a chapter in Play:** from the client, `ReplicatedStorage.StoryDevCommand:InvokeServer("jump", 2)` until it returns true, then wait about 12 s for the arrival film. The attributes `DevStoryChapter` and `DevStorySlot` were cleared before saving.
