@@ -184,3 +184,4 @@
 | 2026-12-22 19:40 | ChatGPT (Codex) | Story intro and van visual fixes, Play | done, released |
 | 2026-12-22 19:43 | Claude (chapter quality thread) | Asked by Brady ("why do i run so fast in story mode"). Story 99397693698781, player speed only: `Movement`, the loudness line in `Ears` and `FreddyBrain`, one attribute in `ChapterService`, run threshold in `Stages.wrecked`. No visual scripts. One short Play turn, only when Studio is in Edit. No publishing | done 19:46 ET, released (Story v226, not published) |
 | 2026-12-22 19:44 | ChatGPT (Codex) | Lobby CompanyIntro phone clearance and shorter edit, Play | done, released |
+| 2026-12-22 20:15 | Claude (chapter quality thread) | Asked by Brady ("Decrease stamina"). Story 99397693698781, sprint stamina only: `Movement`. One short Play turn, only when Studio is in Edit. No publishing | active |
