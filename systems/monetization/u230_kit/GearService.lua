@@ -14,6 +14,7 @@ local HttpService = game:GetService("HttpService")
 local isStudio = game:GetService("RunService"):IsStudio()
 local G = require(RS:WaitForChild("GearCatalog")) :: any
 local inLobby = script:GetAttribute("Lobby") == true
+if inLobby then task.defer(function() require(SS:WaitForChild("ReviveBank")) end) end   -- so saved revives are read on join, not at the first purchase
 
 local function ds(name: string): DataStore?
 	local ok, s = pcall(function() return DSS:GetDataStore(name) end)

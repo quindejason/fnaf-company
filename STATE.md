@@ -1,4 +1,6 @@
 # Current state (as of 10 Dec 2026, 20:10 ET)
+**Shop, style and PLAY menus rebuilt, shop update going in (23 Dec 2026, 03:05 ET, Brady's Claude, u230 + u235, saved in Lobby v643 and Night 2 v364, NOT published):** one SHOP.EXE for Robux, OUTFITTERS for credits, STYLE.EXE for everything you wear, a big PLAY on top that picks the mode. `systems/lobby_menus/README.md`. Shop update per place and the publish-day prices: `systems/monetization/u230_HANDOFF.md`.
+
 **Story fun pass, Chapters 1 and 2 (22 Dec 2026, Brady's Claude, saved in Story v247, NOT published, NOT finished):** both chapters are rebuilt around small jobs, stronger hiding and music that follows the danger. The last fixes have not been played and the chapters are not ready for release. Continue from the status at the end of `systems/story_mode/S27-fun-pass-chapters-1-3.md`.
 
 **New player path, Story launch switch and new dev menus (22 Dec 2026, Brady's Claude, saved in Lobby v614 and Story v240, NOT published):** new players can only play Night 1, everything else opens after one run; Story opens and chapters are released from F2 > LAUNCH without a publish. `systems/lobby_rework/NEW-PLAYER-AND-RELEASE.md`.

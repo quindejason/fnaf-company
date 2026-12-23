@@ -3575,3 +3575,12 @@ Stopped on a usage limit. New credit gear, saved revives, VIP, daily and group r
 ### 2026-12-23 02:21 ET | Brady's Claude (player tracking thread) | Tracking: last Story checks passed (u232)
 - **Tested in Studio (one player, test slot 7802):** skipping the Story intro, driving off early, clearing Chapter 1 and replaying it each log the right event. Clues and the drive home were dev commands. No script changed.
 - **Not tested:** see the end of `systems/analytics/README.md`.
+
+### 2026-12-23 03:05 ET | Brady's Claude (shop and lobby menus thread) | Lobby menus rebuilt (u235), u230 installed in Lobby and Night 2
+- **Asked for (Brady):** *"kil the whole shop.exe menu, and the glitcy other menu, and rebuild it to look the same as the other menus"*, *"remake the style.exe menu and make sure the tutorial introduces taht menu"*, missing.exe should be PLAY, *"front and center"*, *"go thru every menu int he lobby and make sure they are all up to date"*.
+- **Changed (Lobby):** new `LobbyMenus` (Shop, Style, Look), `FazMenus` in the Lobby, dock without MISSING.EXE, PLAY on top, PLAY sign gone, OUTFITTERS credits only, all dock windows in the FazOS frame, welcome-back card with YOUR STYLE, phone layouts. Details, tests and what is not tested: `systems/lobby_menus/README.md`.
+- **Changed (Night 2):** the u230 kit. Tested in Play: a saved revive brings you back and leaves the account, a second one the same night is refused, Golden Freddy with nobody left to hunt is refused and not used up.
+- **Live on Roblox:** only the Friendly Animatronic description, which mentioned a pass that is no longer sold.
+- **Backups:** `ServerStorage.Backup_u235_LobbyMenus` (Lobby), `ServerStorage.Backup_u230_Monetization` (each place).
+- **Saved** Lobby v643, Night 2 v364. **Not published.**
+- **Next:** u230 in Nights 3 and 4, check Night 1, save and test Story; then ChatGPT's icons.
