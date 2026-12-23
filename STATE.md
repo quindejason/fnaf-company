@@ -1,4 +1,6 @@
 # Current state (as of 10 Dec 2026, 20:10 ET)
+**Small night fixes (22 Dec 2026, evening ET, Stark's Claude, u156, saved: N1 v434, N2 v360, N3 v239, N4 v235, NOT published):** item slots and the Infinite Taser card fit on upright phones, van grab bar replaced, Night 4's endless sign-script wait gone. Open: Springtrap's thumbs in Night 3 need FastJasonthefox to share two meshes. Details: CHANGELOG u156.
+
 **Night 1 HUD in the FazOS look, a pilot (22 Dec 2026, 20:37 ET, Stark's Claude, u155, saved: N1 v433, Lobby v598, NOT published):** pixel meters, slots, key hints and phone buttons; the whole panel turns red on low health, loud noise or low battery. Nights 2-4 keep the old HUD until Stark has looked at Night 1. Details: CHANGELOG u155.
 
 **No emoji in Nights 1-4 (22 Dec 2026, 20:08 ET, Stark's Claude, u154, saved: N1 v429, N2 v359, N3 v237, N4 v234, Lobby v596, NOT published):** every emoji or symbol character found in the night UI and signs is now pixel art or a plain word. Solo Studio tests only. The nights' `FazOS` now has `Icons` and `sprite` but not the Lobby's full window parts. Details: CHANGELOG u154.

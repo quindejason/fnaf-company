@@ -3545,3 +3545,14 @@ Recorded Brady's video review direction, four motion checks and phone terminal p
 - Tested, one player in Studio, desktop and a simulated iPhone 13: pick up, hold, crouch, deposit; on desktop also 6 full slots, drop one, drop all, switch, flashlight off, sprint; one Depot upgrade bought with test credits on each. No new console errors. Low health, loud noise and low battery were set by hand. The tests changed the reesesbowls test balance; it was set back to 2639 CR and loaded as 2639.
 - Not tested: the RECHARGING text, carrying a body, a controller, closing the Depot with Escape, a real phone, two or more players.
 - For Nights 2-4: Nights 2-4 also have VendingUI and RiftChargeUI, Night 2 CrawlHint, Nights 3-4 Minimap, Night 4 its own ProximityPrompts. Their scripts differ a little, so each needs its own edit and test. HideHint and DevPanel still have the old look, in Night 1 too.
+
+### 2026-12-22 (evening) ET | Stark's Claude | u156: small fixes in Nights 1-4 (N1 v434, N2 v360, N3 v239, N4 v235; saved, NOT published)
+- **Upright phone, all nights:** all six item slots fit on screen above the thumb buttons, the Infinite Taser card no longer covers the Buddy button, and pickup messages moved up. Sideways, the slots and card are where they were.
+- **Blink meter, Nights 3-4:** the map covered it on upright phones, so it sits just under the map (position checked by numbers, not seen on screen).
+- **Night 4 `FrontSignFlicker`:** made for a roof sign Night 4 doesn't have. It now stops quietly instead of waiting for `Facade`.
+- **Van, all nights:** archived mesh 7194767686 was the grab bar behind the cab. It is now a copy of the van's own rear door bar.
+- Backup: `ServerStorage.Backup_u156_NightFixes` in each night.
+- Tested, one player in Studio: Nights 2-4 on desktop, all four on a simulated iPhone 13, no new console errors. Not tested: Night 1 on desktop after this change, a real phone, two or more players.
+- **Not fixed, Springtrap's thumbs (Night 3):** they stick straight out because the script that bends them may not edit his hand meshes, 106524224534102 and 111812385611398. Their owner, FastJasonthefox, would have to share them with the game.
+- **Not fixed:** in Nights 3-4 the map also covers the blink meter on a sideways phone.
+- **Retired passes (read only):** no shop or pop-up found in the nights offers any of the seven to a player. Leftover: `motion_radar` is still in `N4Shop` line 20, and `N4Items` line 118 would open its purchase prompt if something asked for it; no button does. "Bigger Backpack" in the shop is the credits upgrade, not the pass.
