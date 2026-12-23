@@ -14,7 +14,7 @@ Next chapter = Chapter 3 (`fairground`, Fazbear's Fright, `S6-chapter3.md`). Bra
 | 3 | Hearing 15 to 20% lower than before 23 Dec | `Chapters.oldtown` `hearMult` 3.2 to 2.65. Do the same to each hunter's `hearMult` and test that walking near him still matters | No, per chapter |
 | 4 | Animatronics treat shut doors as real: they go around or shove them open, never walk through | `HideSpots` (doors in the path planner), `Doors`, `FoxyRunner` pushes doors | Yes, but check every door in the new map |
 | 5 | A noise from a place he can't stand on sends him to the nearest free floor in the same room, and he tries another way before giving up | `FreddyBrain` ~156 and ~692 | Yes for hunters that use `FreddyBrain` |
-| 6 | After everybody died and started over, the animatronic is active again within about 12 s of someone going inside (it used to be 80 s) | `Stages.oldtown` ~507 | No |
+| 6 | (Since u242 the whole chapter is rebuilt, see row 23.) After everybody died and started over, the animatronic is active again within about 12 s of someone going inside (it used to be 80 s) | `Stages.oldtown` ~507 | No |
 | 7 | After **every** `task.wait` in a stage, `if gen ~= my then return end` before showing meters, parking an animatronic or playing a sound. Otherwise a finished try leaks into the van | everywhere in both stage scripts | No |
 | 8 | A dead body inside must not start the clock of the next try | `ChapterService` ~787 | Yes |
 | 9 | At a machine your body turns with your eyes, so anything that checks "is somebody looking" works while you work | `JobHands` ~187 | Yes |
@@ -31,6 +31,7 @@ Next chapter = Chapter 3 (`fairground`, Fazbear's Fright, `S6-chapter3.md`). Bra
 | 20 | Two hits kill: 50 per hit, the second one is the jumpscare | `swipe = 50` | Numbers are set in all seven, only Chapters 1 and 2 are played |
 | 21 | After the first hit you limp and he comes straight back. The taser ends the limp and gives a head start, without it getting away is hard | `StoryServer.Hurt`, `FreddyBrain` (`RAGE`), `InventoryUI` | Yes for `FreddyBrain` and `FoxyRunner` |
 | 22 | No "hold the office doors" part. Brady scrapped it: press Play, hear the tape, Toby cuts in | `Stages.oldtown` `play` | No |
+| 23 | Whole crew dead = the whole chapter restarts: map, clues, loot (same pieces, same spots), jobs, power, taser. Somebody still standing = only the dead player starts over. Keep nothing outside the map or `run`, and do not count on progress surviving a wipe | `ChapterService` `wiped` / `startAgain`, `TravelService.again`, `LootService.layout` | Yes, but play a wipe in every new chapter |
 
 ## Golden Freddy (149 R$, the best seller): test in every new night and chapter
 Two players. All five problems below were real bugs until 23 Dec.

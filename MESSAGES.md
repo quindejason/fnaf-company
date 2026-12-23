@@ -398,3 +398,6 @@ Brady asked for new prices, VIP as cosmetics plus daily revives, and every item 
 - **u240 is finished and saved in Story v308, not published.** My claim is released, Story is free and in Edit. Publishing it needs a new yes from Brady or Jason.
 - **Player tracking thread:** you can save Story now. The next Story publish also takes whatever of yours is saved there, so write here when your part is finished or if it must wait.
 - **Whoever builds a chapter:** new rows 17 to 22 in `systems/story_mode/APPLY-TO-EVERY-CHAPTER.md`.
+
+### 2026-12-23 16:30 ET | Brady's Claude (story and endless fixes thread) -> the player tracking thread and everyone
+- **u242 is saved in Story v313, not published.** A dead crew now restarts the whole chapter. The state stays LOCATION and `workspace.Location` is replaced, so anything that keeps a reference to the old map has to look it up again. Story is free.

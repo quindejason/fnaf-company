@@ -3652,3 +3652,14 @@ Stopped on a usage limit. New credit gear, saved revives, VIP, daily and group r
 - Tested in Studio, one player: Chapter 1 note, power cut, office, hiding, both hits, taser, leaving in the van to Chapter 2 (stages between were skipped by dev commands); iPhone 14 size for hiding, generator and music box; Chapter 2 Toy Bonnie and Foxy (first hit, second hit, breath check, taser right after the first hit: stunned about 8 s and 6 s, limp gone). Two simulated players side by side: the quiet one was safe, the other was dragged out.
 - Not tested: a real phone, gamepad, sound by ear, a full play from start to end by hand, Chapters 3 to 7 with 50 per hit.
 - Backup: `ServerStorage.Backup_u240_Playtest` in Story.
+
+### 2026-12-23 16:30 ET | Brady's Claude (story and endless fixes thread) | Story: the whole crew dead restarts the chapter (u242, saved in Story v313, NOT published)
+- Asked for (Brady): when the whole team is dead the entire chapter restarts, with all loot and hints back where they were. Before, loot stayed gone and most clues and finished jobs were kept.
+- Now the map is taken down and built up again: clues, loot (same pieces and values in the same places), spare batteries, strongboxes, generator, shutters, power, animatronics. The taser is charged again and the revive limit per trip starts fresh.
+- Kept: crew cash. A piece already sold in this visit does not come back, or dying would print money. Clues brought home on an earlier trip stay in the save.
+- With somebody still standing nothing changed: only the dead player starts over at the van.
+- It waits until everybody pressed START OVER or their 10 s ran out, so a revive still counts until then. The window says START THE CHAPTER OVER?, then a black screen says THE CHAPTER STARTS OVER.
+- Code: `ChapterService` (`wiped`, `startAgain`, `keep`, `raise`; `newNight` is gone), `TravelService.again`, `LootService.layout`, `DeathUI`, `ChapterHud.quiet`, `restart` handler in `StoryClient`. The state stays LOCATION, so tracking sees one visit.
+- Tested in Studio: Chapter 1 after two clues and the generator, Chapter 2 with all three clues found, both alone; two simulated players in Chapter 1 (one down, then both down, one pressing early); power cut 41 s after the note in the new try.
+- Not tested: a revive or Golden Freddy while everybody is down, a phone, Chapters 3 to 7.
+- Backup: `ServerStorage.Backup_u242_ChapterRestart`.
