@@ -3506,3 +3506,9 @@ Recorded Brady's video review direction, four motion checks and phone terminal p
 - **Changed:** all of it, in Story 99397693698781. Details and rules: `systems/story_mode/S27-battery-dark-cosmetics.md`. Extras: green spare batteries, F swaps a flat battery, amber taser tag.
 - **Backups:** `ServerStorage.Backup_u222_StoryFixes`. **Tested:** one player in Studio, Chapters 1, 2 and 7. **Not tested:** 2+ players, real devices, purchases, Chapters 3 to 6 at the new speeds.
 - **Saved** Story v234, not published. No game pass created or removed.
+
+### 2026-12-22 21:12 ET | Brady's Claude | Lobby card: cosmetics added (u224)
+- **Asked for (Brady):** the update card should advertise the new cosmetics and Robux items.
+- **Changed:** `C.Card.Items` in `LobbyRework.Config`: the two revive rows are one row, and the Night 4 Pack has a button. Heading "HELP AND COSMETICS". Fredbear Plush is marked as working in every mode.
+- **Backup:** `ServerStorage.Backup_u224_CardItems`. **Tested:** seen in the low, wide-screen layout in Studio. **Not tested:** the pack button's click, the large PC and upright phone layouts (same four rows as before).
+- **Saved** Lobby v605, not published. That save also holds whatever the opening cutscene thread had in Studio at the time. The card stays hidden until Story opens.

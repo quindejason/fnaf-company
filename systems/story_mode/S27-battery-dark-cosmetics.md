@@ -30,7 +30,7 @@ It is sold only inside the Night 4 Pack (249), so the Story row sells the pack a
 
 ## Tested (one player, Studio)
 Chapter 1 and 2 power cuts, battery run flat and spare put in, battery pickup, plush, taser in and out of range, all R$ rows' looks, WEAR / TAKE OFF, touch layout, Chapter 7's dark stage.
-**Not tested:** 2+ players, a real phone or gamepad (R1 skip was fixed after its test), real purchases, sound by ear, Chapters 3 to 6 at the new speeds.
+**Not tested:** 2+ players, a real phone or gamepad (R1 skip works with a simulated button), real purchases, sound by ear, Chapters 3 to 6 at the new speeds.
 
 ## Learned
 - A measured walk speed from `RootX`/`RootZ` is an average over turns and stops. Compare the numbers in the configs, not that.

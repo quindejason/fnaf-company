@@ -39,7 +39,7 @@ Built and saved in Studio. **Not published. Switched off**: with the switch off 
 Replaces the Night 4 card when the new lobby is on. Pictures: `story_card_pc.jpg`, `story_card_phone.jpg`.
 - **Says:** STORY MODE OUT NOW, MISSING, NEW CHAPTER EVERY OTHER DAY, Chapters 1 and 2 OUT NOW, Chapter 3 COMING SOON.
 - **When a chapter comes out:** raise `C.OpenChapters` and add the next one to `C.Card.Chapters` in `LobbyRework.Config` (three cards fit, so drop the oldest).
-- **Robux items (`C.Card.Items`):** Second Shift, Team Revive, Golden Freddy, VIP. Only list things that are really on sale. Prices are read live and an item that goes off sale leaves the card by itself. The revives are not buttons: they are bought on the death screen.
+- **Robux items (`C.Card.Items`):** Revives (self and crew in one row), Golden Freddy, VIP, Night 4 Pack (Buddy, Plush, Lantern; added u224, all three work in Story). Four is the most the phone layouts hold, so swap, don't add. Only list things that are really on sale. Prices are read live and an item that goes off sale leaves the card by itself. The revives are not buttons: they are bought on the death screen.
 - **It never shows while Story is closed** (`C.StoryOpen`), because it says OUT NOW. It opens once per player, not on a first visit; the NEW CASE button opens it again.
 - PLAY puts you straight in a truck. Layouts: `wide` (PC, tablet), `low` (phone on its side), `tall` (phone upright).
 - To see the pop-up in Studio: workspace attributes `DevLobby` = true, `DevStoryCard` = true, `DevGuideArrows` = false. Clear the last two after.
