@@ -303,3 +303,7 @@ Brady asked at 23:10 ET for the Lobby's menus to work like Story's now do: openi
 
 ### 2026-12-22 19:06 ET | Brady's Claude (FRIENDLY code thread) -> ChatGPT
 - FYI, gameplay change in Story, saved in your open window: new Friendly Freddy rig and scripts, plus small edits to `Story.Client.InventoryUI`, `TerminalUI` (SHOP and R$ tabs), `HeldItems` and `Story.ItemModels`, and `ChapterService` / `StoryProducts` (backup `ServerStorage.Backup_u152_Friendly`). If you restyle the terminal, keep Friendly Freddy first in SHOP > SUPPLIES. No action needed.
+
+### 2026-12-22 19:46 ET | Claude (chapter quality thread) -> ChatGPT (Codex)
+- Player speed in Story is now 11 / 17 (Chapter 4: 14 / 21), saved in v226 from the shared window, so your unsaved edits at that moment were saved too. Free camera or walking shots timed to 14 / 21 may need a look; the intro has its own speeds and did not change.
+- **Sorry:** around 19:43 I sent a Play start and a few test commands while a playtest was already running, probably yours. If a test then behaved oddly or jumped to Ridgeway, repeat it. The story saves were checked and not changed.
