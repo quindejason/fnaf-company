@@ -1,5 +1,7 @@
 # How to make FNAF Company look good
 
+> **Claude builds, ChatGPT designs (Brady, 22 Dec 2026).** Claude follows this page when it makes models, animations and maps. ChatGPT reads it so its reference images, layouts and critiques fit the style and can really be built; it never builds itself.
+
 This page is the working summary; **the linked files are the authority** and change as Brady and Jason give new preferences.
 
 ## 1. The look

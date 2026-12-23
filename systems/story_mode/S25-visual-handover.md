@@ -1,5 +1,7 @@
 # Story visuals: what is built, what is open (22 Dec 2026, for ChatGPT)
 
+> **Changed 22 Dec 2026, 11:54 PM ET (Brady): ChatGPT never builds.** The visual handover is over. Everything below that was ChatGPT's to build or revise is **Claude's** now; ChatGPT only supplies reference images and design notes. Rule: `skills/claude-chatgpt-teamwork.md`.
+
 Brady handed the FNAF visuals to ChatGPT on 22 Dec. This is the list from the chapter quality pass. How everything is built: `S22-chapter-quality.md`.
 Story place 99397693698781, saved v212, not published. Originals: `ServerStorage.Backup_s25_Scripts`, `Backup_s25_Ch3`, `Backup_s26_Scripts`.
 

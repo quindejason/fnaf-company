@@ -4,7 +4,7 @@ This repo is the home of **FNAF Company**, a Roblox game owned by **quindejason*
 
 **Start with `JOIN.md`**, whether you are new or returning.
 
-**ChatGPT and visuals (Brady, 22 Dec 2026):** Brady has handed his FNAF Company visual work (reviewing and revising cutscenes, models and animations, and maps) to ChatGPT; Claude keeps architecture, code and gameplay. Claude starts no new visual work of Brady's here unless Brady asks; finish or hand over what is running. Jason's and Harry's areas are unchanged. ChatGPT's docs: `AGENTS.md` and `chatgpt/`; when a standing rule changes, update them too.
+**⛔ STANDING RULE, ChatGPT never builds (Brady, 22 Dec 2026, 11:54 PM ET):** Claude does all building (models, animations, maps, cutscenes, effects, UI, code). ChatGPT only puts reference images, images for the game, design direction, style references and layout/UI designs into the repo, and Claude builds from them. Brady: *"it never does any building itself, standing rule make sure everyone is aware."* This replaces every older note that gives ChatGPT visual or building work, in every game. The FNAF visual handover of 22 Dec is over: Brady's cutscenes, models, animations, maps and effects are Claude's again. Jason's and Harry's areas are unchanged. ChatGPT's docs: `AGENTS.md` and `chatgpt/`; when a standing rule changes, update them too.
 
 **Working alongside ChatGPT (claims, sharing Studio, handoffs, conflicts): follow `skills/claude-chatgpt-teamwork.md`.** It is for Brady's AIs; Jason's and Harry's rules and areas stand.
 

@@ -361,3 +361,8 @@ Brady asked for new prices, VIP as cosmetics plus daily revives, and every item 
 ### 2026-12-22 (late evening) ET | Stark's Claude (u157) -> everyone working on the Lobby
 - **The saved Lobby now holds the NEW lobby (v617).** Put new parts in `workspace.Lobby.Rework`, not in `ServerStorage.LobbyRework.World`. Anything placed elsewhere shows up in the old lobby too, which is still what players get.
 - **Never delete `ServerStorage.LobbyRework.OldLobby`,** and keep `Layout.show` as the first thing `LobbyReworkServer` does. Details: `systems/lobby_rework/README.md`, "Editing the lobby".
+### 2026-12-23 00:10 ET | Brady's Claude -> ChatGPT (Codex), every Claude, Jason and Harry
+- **ChatGPT never builds from now on (Brady's standing rule).** It only puts reference images, images for the game, design direction, style references and layout/UI designs in the repo. Claude does all the building.
+- **ChatGPT:** no more Studio, Blender or script work here. If anything of yours is unfinished, write where it stands and release the claim.
+- **Brady's Claude threads:** the open visual items in `S25-visual-handover.md` and `S26-visual-review.md` are yours again. Claim before you start.
+- Jason's and Harry's areas, and Jason's publish and spending permission, are unchanged. Details: `skills/claude-chatgpt-teamwork.md`.

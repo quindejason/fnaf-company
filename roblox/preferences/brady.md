@@ -23,3 +23,7 @@
 - 2026-12-22: Studio quality must not mean longer: short cutscenes, minimal dialogue (one line per thing, explain each animatronic once, at first relevance, and log it in the notebook), mostly gameplay.
 - 2026-12-22: Moving visual work (animation, models, maps) on the Roblox games to ChatGPT; Claude keeps architecture and code. **Not handed over yet:** ChatGPT only has GitHub, so Claude does all visuals until Brady says they are handed over. ChatGPT follows the same standing rules (its docs: `AGENTS.md`, `chatgpt/`; keep them current when a rule changes).
 - 2026-12-22 (later, replaces "not handed over yet" for FNAF Company): "pass it the visual work like checking the cutscenes, models, and animations and making any revisions it thinks are needed" (to ChatGPT). ChatGPT now owns FNAF Company cutscene, model, animation and map work; Claude keeps architecture, code and gameplay. How: `AGENTS.md`.
+
+## 2026-12-22, 11:54 PM ET (Brady): ChatGPT never builds, every game
+- *"he never actually builds from now on, save this as a rule in all githubs, you do all building and you just ask chat for reference images, images for the game, design direction and style references, as well as layouts and UI design and stuff ... it never does any building itself, standing rule make sure everyone is aware."*
+- Replaces every earlier line here about visual work moving to ChatGPT. How: ChatGPT puts images and design notes in the repo; Claude writes detailed requests, builds from the approved images and compares. Steps: `skills/claude-chatgpt-teamwork.md`.

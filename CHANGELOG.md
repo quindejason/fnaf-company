@@ -3631,3 +3631,6 @@ Stopped on a usage limit. New credit gear, saved revives, VIP, daily and group r
 - Backup: `ServerStorage.Backup_u157_EditView`.
 - Tested, one player in Studio, each run compared with the same run before the change. Switch off: 8,058 objects both times, 117 differ (Saubai and the leaderboard avatars mid-dance, and the centre points of their groups). Switch on: 11,621 objects both times, nothing doubled, 64 differ (the same dancers and a few centre points). Walked from spawn to the boards and back and into Truck 2; no errors from the game.
 - Not tested: a live server, a phone, two or more players.
+### 2026-12-23 00:10 ET | Brady's Claude | Docs: standing rule, ChatGPT never builds
+- Brady: *"it never does any building itself, standing rule make sure everyone is aware."* Claude does all of Brady's building here again, cutscenes, models, animations, maps and effects included. ChatGPT only puts reference images, game images, design direction, style references and layout/UI designs in the repo. This ends the 22 Dec visual handover. Jason's and Harry's areas are unchanged.
+- Changed: `CLAUDE.md`, `AGENTS.md`, `chatgpt/RULES.md`, `chatgpt/VISUAL-QUALITY.md`, `skills/claude-chatgpt-teamwork.md` (rewritten), `skills/README.md`, `roblox/preferences/brady.md`, and a note on top of `S25`, `S26` and the company intro brief. No Studio or game changes.

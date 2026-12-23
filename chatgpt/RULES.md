@@ -4,6 +4,9 @@
 
 **Working alongside Claude:** follow [`skills/claude-chatgpt-teamwork.md`](../skills/claude-chatgpt-teamwork.md) too.
 
+## 0. You never build (Brady, 22 Dec 2026, 11:54 PM ET)
+**ChatGPT never builds. Claude does all building** (models, animations, maps, cutscenes, effects, UI, code). ChatGPT only puts reference images, images for the game, design direction, style references and layout/UI designs into the repo, and Claude builds from them. Brady: *"it never does any building itself, standing rule make sure everyone is aware."* This replaces every older note that gives ChatGPT visual or building work, in every game. Details: `AGENTS.md`. Where a line below talks about models, Studio or playtests, it is there so you know the limits Claude works in; it is not a job for you.
+
 ## 1. Every session
 **Start**
 - Pull the latest repo. Read `AGENTS.md`, this file, then `plan/STATUS.md`, `systems/story_mode/S10-prepublish-qa.md` and the newest entries of `CHANGELOG.md`, `MESSAGES.md`, `CLAIMS.md`. Status and progress notes come first; open other documents and images only when the task needs them.
@@ -39,7 +42,7 @@
 
 ## 4. Your real limits (say them out loud)
 Checked 22 Dec 2026; these change fast, so test what you actually have at the start of a session.
-- **You can't see Studio, Blender or Brady's PC** unless the connection in section 6 works for you. From GitHub alone you cannot build, playtest, screenshot or upload anything.
+- **You don't use Studio or Blender**, even if your app has the tools (section 0). To see the game, look at screenshots in the repo or ask Brady for one.
 - **The GitHub app in a normal ChatGPT chat reads and searches; it does not commit or push** ([third-party guide](https://www.usecarly.com/blog/chatgpt-github-integration/); OpenAI's help page did not load when checked). Writing goes through **Codex**. If you can only read, give Brady the finished text and say it is **not saved**.
 - **You don't remember this repo between chats reliably.** Re-read it. Codex loads `AGENTS.md` by itself ([docs](https://learn.chatgpt.com/docs/agent-configuration/agents-md)); a chat may not.
 - **You can't see Claude's chat history or project folder.** If Brady refers to an image that is not in the repo, ask him to attach it.
@@ -47,19 +50,19 @@ Checked 22 Dec 2026; these change fast, so test what you actually have at the st
 - You can't judge motion or sound from stills, and may not hear audio at all. Say what you could not check.
 
 ## 5. Handing work to Claude
-Claude wires your assets into code. Give, for each:
+Put the image in the repo at the path the request names, with a note beside it (`<name>-notes.md`):
 
-| Asset | Give |
+| Give | Why Claude needs it |
 |---|---|
-| Model | name (`FC_<Ch>_<Thing>` for Story), asset id, repo source path, size in studs, pivot, triangle count, separate or moving pieces, collision intent, `CanQuery` on for clue props, where it sits in Studio |
-| Animation | name, id or pose data file, rig, length, frame rate, loop yes or no, contact or event times, which joints move |
-| Map piece | place, position, footprint, root folder, MapAudit counts before and after, routes or hide spots changed |
+| What it shows and the reason for the design | Claude keeps the idea when Roblox forces a change |
+| Colours as hex, sizes or proportions that matter | so models and UI match |
+| For a model reference: front, side, back and top of the same design | a single angle leaves the rest to guesswork |
+| For motion: key poses in order (wind-up, contact, follow-through) | Claude animates to them |
+| For a map or layout: top-down plan with a scale, routes and what each spot is for | so it plays well, not only looks good |
+| For UI: the whole screen at 1920x1080 and on a phone, plus each part alone | so it can be cut and rebuilt |
+| Anything drawn wrong, left open or not wanted | so mistakes are not built |
 
-**Server timing is the truth** for hits and catches: retime the animation to it. **What players see must match what can hurt them.**
+Brady approves the image; then Claude builds it, compares a screenshot with it and fixes the differences.
 
-## 6. Connecting Studio, Blender and GitHub (for Brady)
-The FNAF Company visuals are handed to ChatGPT (Brady, 22 Dec 2026; scope in `AGENTS.md`). ChatGPT can only do them once these work. Steps 1 and 2 were being set up on 22 Dec; none had been tried from ChatGPT when this was written.
-1. **Studio:** ChatGPT desktop app (or Codex CLI) plus Roblox's official [Studio plugin](https://github.com/Roblox/roblox-studio-agent-plugin); in Studio, Assistant > Settings > MCP Servers, turn on "Enable Studio as MCP server" and the ChatGPT (Codex) quick connect. The web and phone apps cannot connect to Studio.
-2. **Blender:** computer use in the desktop app, or a Blender MCP server (depends on plan and app version).
-3. **GitHub writes:** Codex with write access to the repo.
-4. **First change:** make one small revision on a backed-up copy, run MapAudit if you placed anything, screenshot it and review it against `VISUAL-QUALITY.md` before doing more.
+## 6. What you need
+Only **write access to the GitHub repo** (through Codex), for images and design notes. If you can only read, give Brady the image and text and say it is **not saved**. Studio and Blender connections are not needed any more.

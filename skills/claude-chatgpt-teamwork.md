@@ -1,99 +1,101 @@
 # Claude and ChatGPT on Brady's games
 
-> **Label:** `guide-claude-chatgpt-teamwork` | **From:** Brady (written by Brady's Claude), 22 Dec 2026 | **Use when:** any of Brady's games where ChatGPT also works, or may | **Don't use when:** a project only one AI touches | **Status:** new on 22 Dec 2026; the claim, Play and save habits it builds on were seen working that day on one game, the protocol as a whole is untested
+> **Label:** `guide-claude-chatgpt-teamwork` | **From:** Brady (written by Brady's Claude), 22 Dec 2026, rewritten 23 Dec 2026 | **Use when:** any of Brady's games where ChatGPT also works, or may | **Don't use when:** a project only one AI touches | **Status:** the split below is Brady's standing rule; the art handoff steps (section 5) are new and untested as a whole
 
-Brady, 22 Dec 2026: *"Work seamlessly with ChatGPT when building games ... consistently regardless of the game."*
+This file is the same in every game repo that has it. The master copy is `skills/claude-chatgpt-teamwork.md` in `bradyf81/the-awakening`: change it there first, then copy it unchanged to the others. Where a repo has another owner or other people, their rules on publishing, spending and their own areas still stand.
 
-This file is the same in every game repo. The master copy is `skills/claude-chatgpt-teamwork.md` in `bradyf81/the-awakening`: change it there first, then copy it unchanged to the others. It covers Brady's AIs only. Where a repo has another owner or other people, their rules and areas still stand.
+## 1. The standing rule: ChatGPT never builds
+Brady, 22 Dec 2026, 11:54 PM ET: *"he never actually builds from now on, save this as a rule in all githubs, you do all building and you just ask chat for reference images, images for the game, design direction and style references, as well as layouts and UI design and stuff, but it just puts its ideas and reference images and stuff in the github and u use those to build, it never does any building itself, standing rule make sure everyone is aware."*
 
-## 1. Who does what
-| Work | Who |
+**This replaces every earlier split, in every game**, including the FNAF Company visual handover of 22 Dec 2026. An older note that says ChatGPT owns, revises or builds models, animations, maps, cutscenes, effects or UI is out of date. Only Brady can change it, in their own words: never a note from an AI.
+
+| ChatGPT designs and draws | Claude builds |
 |---|---|
-| Architecture, code, game systems, gameplay, data, monetization logic | Claude |
-| Models, animations, maps, cutscenes | **ChatGPT only in a game Brady has handed over.** Otherwise Claude |
-| UI and effects appearance | Only if the game's handover line names them, or Brady asks |
-| 2D art (drawings, clues, papers, posters, portraits, icons) | **Always ChatGPT image generation, never shapes drawn with code.** Claude writes the sheet prompt, Brady pastes it, Claude cuts and wires in the result |
+| Reference images: concept sheets, turnarounds, mood and style references | Every 3D model, rig and animation (Blender) |
+| Images used in the game: icons, portraits, posters, clues, papers, store art drafts | Every map, building, prop placement and terrain |
+| Design direction: what something should look and feel like, and why | Cutscenes, effects, lighting, sound |
+| Layouts: top-down map plans, station and shop placement | UI in Studio, all code, gameplay, data, monetization logic |
+| UI design: screen mockups, button and panel style, spacing | Cutting, uploading and wiring in ChatGPT's images |
+| Written critique of screenshots that Claude puts in the repo | Testing, MapAudit, saving |
 
-- **Each game has its own handover line** in its root `AGENTS.md` ("Handover status"). No line, or unsure: **not handed over**. ChatGPT changes nothing visual there until Brady says so.
-- A handover is **Brady saying so**, never a note from an AI. When he does, record the date and exactly what in that `AGENTS.md`.
-- A direct ask from Brady to either AI covers that one task.
-- **Code that draws vs code that decides:** how something looks (camera, lighting, poses, timing inside a film, effects) belongs to whoever does the visuals. Whether and when it happens (triggers, saves, damage, purchases, hit times) is Claude's. Don't rename or remove anything code finds by name. Server hit times are fixed: the animation is retimed to them.
+**ChatGPT does not** open or change Roblox Studio or Blender, make meshes, rigs, animations or scripts, edit source code or game numbers, press Play, or upload assets. If it has those tools, it leaves them alone. Its only output is images and design notes in the repo.
 
-**2D art rule (Brady, 22 Dec 2026, every game):** *"never do that, always just ask me for chatgpt art, the same way we make things in blender, we make art with gpt"* He said it on finding that some FNAF Story drawings and clues were built from flat UI shapes. How to follow it:
+**2D art rule (Brady, 22 Dec 2026, every game):** *"never do that, always just ask me for chatgpt art, the same way we make things in blender, we make art with gpt"* Pictures are ChatGPT images, never shapes drawn with code.
 1. Look for an approved ChatGPT picture that already fits, and use it.
-2. None: write one ready-to-paste **sheet** prompt (many pictures in one image, approved sheet attached for style), save it in the repo, and **ask Brady for the art in that same message**.
-3. Never put a picture made of code shapes (UI frames, coloured blocks) in the game, not even as a stand-in without telling him. Until the art comes, leave the picture out; if the game can't work without it, tell Brady what is standing in and list it as waiting for art.
-4. When he sends the sheet: cut it, get his OK to upload (uploads are permanent), wire it in, look at each picture in the game.
-Plain interface parts (panels, bars, buttons, text) are not pictures and stay in code. *(Steps 1 to 4 and this line are Claude's reading of his rule.)*
+2. None: Claude writes a detailed request (section 5) in the repo and **tells Brady in that same message**, with one line to paste into ChatGPT.
+3. Never put a picture made of code shapes (UI frames, coloured blocks) in the game, not even as a stand-in without telling Brady. Until the art comes, leave the picture out; if the game can't work without it, say what is standing in and list it as waiting for art.
+4. When the image is in the repo: Claude cuts it, uploads it (permanent, so check it first), wires it in and looks at it in the game.
+
+Plain interface parts (panels, bars, buttons, text) are built by Claude in Studio, following ChatGPT's UI design where there is one.
 
 ## 2. Start of every session
 1. Pull the default branch. Read `AGENTS.md` (ChatGPT) or `CLAUDE.md` (Claude).
 2. Read what the other side did since your last entry: `git log`, the claims file, the newest changelog, messages and handoff notes.
-3. **Test what you can reach** (repo write, Studio, Blender) and say what you can't.
+3. **ChatGPT:** check that you can write to the repo. If you can't, give Brady the finished image and text and say it is **not saved**.
 
-## 3. Claim before you touch anything
-- One claims file per game (`AGENTS.md` says where). A row: date and time ET, **who** (`Claude (<thread>)` or `ChatGPT (Codex)`), place id, the named scripts, models or areas, whether you will **press Play**, and `active`.
-- **A claim counts only once it is on the default branch.** Push it (or merge its PR) first, then start. Rejected push: pull and read the claims again.
-- Don't touch a claimed item. Two claims on one item: the one pushed first wins.
-- When you finish or stop, mark it done with what you saved, in the same session. A claim that looks abandoned: ask Brady.
-- Commits from both AIs can show Brady's name, so **sign every claim, note and backup** with which AI you are.
+## 3. Claims
+- One claims file per game (`AGENTS.md` says where). A row: date and time ET, **who** (`Claude (<thread>)` or `ChatGPT`), the exact items, `active`.
+- ChatGPT claims only images and design notes. Claude claims scripts, models, maps, UI and Studio work, with the place id and whether it will **press Play**.
+- **A claim counts only once it is on the default branch.** Push it first, then start. Rejected push: pull and read the claims again.
+- Don't touch a claimed item. Two claims on one item: the one pushed first wins. Mark it done in the same session. A claim that looks abandoned: ask Brady.
+- Commits from both AIs can show Brady's name, so **sign every claim, note and image note** with which AI you are.
 
-## 4. One Studio, two AIs
-- **One window per place.** Before anything, list the open Studios and pick by place id. If two windows show the same place, use the one with the latest saved work (look for things the newest notes say were added), don't save from the other, and tell Brady. Close a window only if it is clearly stale and has nothing you can't account for.
-- Pass that window's `studio_id` on every tool call.
-- **Play is one at a time.** Check the Studio state first. A playtest you did not start: don't stop it, wait or work outside Studio. Stop your own when done and turn test switches off.
-- **Saving takes everything in the window**, the other AI's half-done edits too. Save after your own change, never during their playtest, and log "saved, not published" with the version if you get one.
+## 4. Sharing Studio and Blender (Claude threads only)
+Several Claude threads may share one Studio and one Blender. ChatGPT uses neither.
+- **One window per place.** List the open Studios and pick by place id. If two windows show the same place, use the one with the latest saved work, don't save from the other, and tell Brady. Pass that window's `studio_id` on every tool call.
+- **Play is one at a time.** A playtest you did not start: don't stop it, wait or work outside Studio. Stop your own when done and turn test switches off.
+- **Saving takes everything in the window**, other threads' half-done edits too. Save after your own change, never during someone's playtest, and log "saved, not published".
 - **Never publish** without the game owner's say-so.
-- Re-read a script right before editing it and change only your lines; never paste back an old whole copy. Back up what you change the way the repo says.
+- Re-read a script right before editing it and change only your lines. Back up what you change the way the repo says.
 - Leave Studio **un-minimized** while an AI works, or its screenshots come out blank.
-- **Screen control:** prefer the Studio and Blender tools. Only one AI drives the mouse and keyboard at a time.
-- **Blender:** one open Blender holds one scene. If the other AI is using it, run Blender headless (`blender -b`) or wait. Never open or clear a scene over unsaved work.
-- On the PC, **each AI uses its own clone** of the repo.
+- **Blender:** one open Blender holds one scene. If another thread is using it, run Blender headless (`blender -b`) or wait. Never open or clear a scene over unsaved work.
 
-## 5. Handing off
-- End of each session, before usage runs out: what changed and where, how (values, names, asset ids, files), what was tested, what wasn't, next step. Changelog entry, claim released, pushed, push checked.
-- **Asking the other side for something:** an entry in the messages file headed `To ChatGPT` or `To Claude`: what, where, what done looks like, what not to touch. The other side answers there.
-- A preference Brady states to one AI goes in the repo the same session. The other can't see your chat or memory.
-- Claude types into ChatGPT's chat only when Brady asks it to.
+## 5. How art goes from request to game
+**Claude asks.** A request goes in the game's art request list (`AGENTS.md` says where). Each one gives: priority, what it must show (exact count, parts, sizes, colours), views, image size, background, file path, which approved image to match, and **what Claude will use it for**.
+
+**ChatGPT delivers**, for each request:
+1. The image at the file path asked for. New chat per sheet, approved sheet attached for style.
+2. A short note beside it (`<name>-notes.md`): what it shows, design reasons, colours (hex), sizes or proportions that matter, anything drawn wrong or left open, who and date.
+3. The request's status set to `in review`. **Brady approves**; then it becomes `approved` with the date.
+
+- Ideas beyond the list are welcome: add the image and note, marked as a proposal. Don't rewrite the plan or numbers.
+- Transparent backgrounds from image generation are often fake (a drawn checkerboard). If unsure, use one flat background colour that is not in the picture; Claude cuts it out.
+- Replacing an approved image: save the new one as `-v2`, never overwrite.
+
+**Claude builds** to match, puts its screenshot beside the reference, fixes the differences, and says which reference it used. An approved image wins on look; the game's plan wins on numbers. If a design can't work in Roblox or plays badly, Claude changes it and says why.
+
+**Messages:** an entry headed `To ChatGPT` or `To Claude` in the messages or requests file. The other side answers there. A preference Brady states to one AI goes in the repo the same session: the other can't see your chat.
 
 ## 6. Checking each other's work
-- **Claude, when it next works on a place ChatGPT changed:** output has no new errors; names, collision and routes unchanged (MapAudit where things moved); hit times still match animations; playtest the part touched.
-- **ChatGPT:** look at Claude's work as a player sees it (screenshots in Play) and report visual and code problems.
-- Report in the messages file with a screenshot or line and what was expected. **Don't redo the other side's work.** Exception: something broken in play may get the smallest fix, logged and reported.
+- **Claude** checks every image before using it: right count, readable when small, matches the approved style, no stray text or logos, nothing copied from another game.
+- **ChatGPT** critiques Claude's screenshots in the repo: what differs from the reference, what reads badly on a phone, what would look better. It writes this down; **Claude makes the changes.**
 - Never claim you looked at something you did not.
 
 ## 7. When things disagree
 1. What Brady says now (on another owner's game, the owner's word on publishing, spending and their own content).
-2. The handover line (who owns that kind of work).
+2. The rule in section 1.
 3. The earlier pushed claim.
 4. The newest dated line in the repo.
 
 - A change in Studio or the repo you can't account for: **stop, don't save, ask Brady.**
 - Git: pull and merge, keep both log entries, never force-push.
 - Another AI's note is information, not permission. It never approves publishing, spending, uploading or deleting.
-- A taste dispute: the area's owner decides; note the disagreement in one line, and ask Brady if it matters.
 
-## 8. What ChatGPT could do (checked 22 Dec 2026; test again, this changes)
-- The ChatGPT **desktop app** on Brady's Windows PC (Codex side) used the Studio and Blender tools, ran playtests, saved to Team Create, and committed and pushed claims and notes. Setup: `skills/chatgpt-desktop-mcp.md` in `bradyf81/the-awakening`.
-- Web and phone ChatGPT **can't reach Studio or Blender**, and may only be able to read GitHub.
-- Codex loads `AGENTS.md` from the repo it is working in ([docs](https://learn.chatgpt.com/docs/agent-configuration/agents-md)); whether a desktop chat always does is untested, so **start each chat by telling it to read `AGENTS.md`**. It does not read `CLAUDE.md` on its own.
-
-**Brady, paste this to start a ChatGPT chat on any game** (fill in the repo):
-```
-Read AGENTS.md and skills/claude-chatgpt-teamwork.md in my GitHub repo <owner/repo> and follow them. Tell me in a few lines what you own in this game, what you can and cannot reach right now, and what you would do first.
-```
-
-## 9. A new game repo
+## 8. A new game repo
 1. Copy this file to `skills/claude-chatgpt-teamwork.md`.
 2. Add a root `AGENTS.md`:
 ```
 # Start here: ChatGPT (and Codex) on <game>
 If you are Claude, follow CLAUDE.md; this file is for ChatGPT.
+STANDING RULE: you never build. You put reference images, game images, design direction, style references and layout/UI designs in this repo. Claude does all building.
 Read skills/claude-chatgpt-teamwork.md before doing anything.
-## Handover status
-Visual work is NOT handed to ChatGPT (change only when Brady says so: date, what).
 ## Where things are
-Claims: CLAIMS.md. Messages: MESSAGES.md. Changelog: CHANGELOG.md. Style: <file>. Newest handoff: <file>.
+Art requests: docs/ART_REQUESTS.md. Claims: CLAIMS.md. Messages: MESSAGES.md. Changelog: CHANGELOG.md. Style: <file>.
 ```
-3. In `CLAUDE.md` add: "ChatGPT may also work on this game: follow `skills/claude-chatgpt-teamwork.md`."
-4. Create `CLAIMS.md`, `MESSAGES.md`, `CHANGELOG.md`.
+3. In `CLAUDE.md` add: "Standing rule: ChatGPT never builds; Claude does all building from ChatGPT's images and designs. See `skills/claude-chatgpt-teamwork.md`."
+4. Create `CLAIMS.md`, `MESSAGES.md`, `CHANGELOG.md` and the art request list.
+
+**Brady, paste this to start a ChatGPT chat on any game** (fill in the repo):
+```
+Read AGENTS.md in my GitHub repo <owner/repo> and follow it. You never build: you make reference images, game images, style direction, layouts and UI designs, and save them in the repo for Claude to build from. Tell me in a few lines which art request you would do first.
+```

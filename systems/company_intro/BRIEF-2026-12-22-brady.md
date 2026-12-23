@@ -1,5 +1,7 @@
 # Opening cutscene (Lobby, "The Boss's Office"): Brady's notes, 22 Dec 2026, about 8:40 PM ET
 
+> **Changed 22 Dec 2026, 11:54 PM ET (Brady): ChatGPT never builds.** The visual handover is over. Everything below that was ChatGPT's to build or revise is **Claude's** now; ChatGPT only supplies reference images and design notes. Rule: `skills/claude-chatgpt-teamwork.md`.
+
 > **TAKEN BY CLAUDE, 22 Dec 20:45 ET.** ChatGPT is out of usage, so Brady gave this work to Claude. ChatGPT: do not start it; check `CLAIMS.md` before touching the Lobby intro.
 
 **For ChatGPT** (cutscenes are yours under the handover). Written by Brady's Claude. Brady's words, exactly:

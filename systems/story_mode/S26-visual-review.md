@@ -1,5 +1,7 @@
 # S26 | Story visual review, 22 Dec 2026
 
+> **Changed 22 Dec 2026, 11:54 PM ET (Brady): ChatGPT never builds.** The visual handover is over. Everything below that was ChatGPT's to build or revise is **Claude's** now; ChatGPT only supplies reference images and design notes. Rule: `skills/claude-chatgpt-teamwork.md`.
+
 Brady asked for a visual pass across chapters 1–7 including UI and effects. Gameplay stays with Claude. Each cell is open until checked. A sample is not a sign-off.
 
 | Ch | Map | Lighting | Props | Models | Motion | Cutscenes | Jumpscares | FX | UI |
