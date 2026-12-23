@@ -53,8 +53,8 @@ A co-op horror game: a small-town crew, a van, abandoned children's pizza restau
 - Check on a phone size (844 x 390): nothing vital under subtitles or buttons.
 
 ## 6. Review before you report
-1. Screenshot every deliverable (several angles and beside a character; animation key frames; maps and cutscene shots from the player's view, PC and phone).
+1. Review animations, cutscenes, scares and timed effects from recorded gameplay using native video understanding. Check transitions and audio, revisit quick motion at higher sampling rates, then record again after revisions. Use screenshots only for static work. Check PC and phone views.
 2. Compare, in order: **Brady's words and reference images** (pass or fail for each), **work already approved**, then this page and `ART_DIRECTION.md`.
 3. Sort each: **acceptable**, **needs Brady's input**, or **revise**. Revise and re-check (about 3 rounds, then say what is still wrong).
 4. **Test by playing**, not only by checks.
-5. Report a short table with screenshots and verdicts. **If you could not capture or hear something, say so.**
+5. Report a short table with video timestamps for motion, screenshots for static work and verdicts. **If you could not capture or hear something, say so.**

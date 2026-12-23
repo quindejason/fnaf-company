@@ -28,3 +28,6 @@ _To be decided._
   - Every lobby menu is a FAZ-OS window (SHOP, NIGHTS, BOARDS, REWARDS, LOCKER).
 - In-world signs and boards are weathered wood or metal with typewriter lettering (SpecialElite), chalk-cream text and gold titles, lit by flickering sodium lamps.
 - Don't copy another game's menus or layout; build features in this style instead.
+
+## Motion review, Brady, 22 Dec 2026
+> Btw when working on animations and cutscenes and stuff pls use ur native ability to watch videos to watch them rather than taking screenshots to determine what’s wrong; since that’s why I hired u

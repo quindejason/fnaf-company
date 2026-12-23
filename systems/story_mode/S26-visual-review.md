@@ -1,4 +1,4 @@
-﻿# S26 | Story visual review, 22 Dec 2026
+# S26 | Story visual review, 22 Dec 2026
 
 Brady asked for a visual pass across chapters 1–7 including UI and effects. Gameplay stays with Claude. Each cell is open until checked. A sample is not a sign-off.
 
@@ -9,8 +9,8 @@ Brady asked for a visual pass across chapters 1–7 including UI and effects. Ga
 | 3 fairground | entrance, hall | doorway very dark | payphone | Springtrap | head motion | C2F title, C3F silhouette | standard | 7 phantom sites verified | phone death panel |
 | 4 sycamore | porch, study | book glare revised | lamp, books | Fredbear, Chica | head motion | C3b exit | Fredbear | hurt preview | phone HUD |
 | 5 saferoom | lot, arcade | arcade | plush, cabinet | stage pair | head motion | C2 | standard | fake scare shared | phone HUD |
-| 6 wrecked | gate, lot, run | hall, lot | shutter, debris | Understudy | landing, reach | C5–C8 and C6b samples | chase catch | impact, debris | phone HUD |
-| 7 finale | entrance, stage, lot | revised | flag revised, shelves, walkie | Toby revised | turn, wave | C11–14, C11b, C12b, C9 call | Toby, standard | glow, rain | call, map, captions |
+| 6 wrecked | gate, lot, run | hall, lot | shutter, debris | Understudy | landing, reach | C6/C7 video, C5/C8/C6b samples | chase catch | impact, debris | phone HUD |
+| 7 finale | entrance, stage, lot | revised | flag revised, shelves, walkie | Toby revised | turn, wave | C12/C13 video, C11/C14/C11b/C12b/C9 samples | Toby, standard | glow, rain | call, map, captions |
 
 ## First save
 
@@ -37,3 +37,13 @@ Saved to Roblox, no version returned. Story.Looks.fairground.dread.phantoms only
 
 ## 22 Dec 19:08 ET | ChatGPT (Codex)
 Saved to Roblox. In ServerStorage.StoryServer.Ch7Layer.Party the red Flag at (-17.239,7.958,174.472) moved (-0.61,-0.11,+0.277) along its string. Noncolliding. Backup_u216_Party_ChatGPT. Compared from (-10,5.5,182.5) in Play. Both eyes visible. MapAudit on 204 Party parts before/after showed only 161 float flags both times, consistent with suspended decor. No collision edits. iPhone 13 landscape preset on this PC, 5 s RenderStepped samples at arrivals in 5/6/7 and just inside 7 averaged 60 FPS, p95 17.8/17.7/18.1/18.0 ms. No frames above 33.5 ms in those samples. No physical phone test. Checked C6b (gate hidden in test), C11b and C12b. Returned to Edit, default simulator.
+
+## 22 Dec 2026 19:13 ET | ChatGPT (Codex) | Motion recheck
+
+Earlier motion entries used stills. Only the four clips below have native video review here. Local Studio recordings with sound, one simulated phone client, direct server triggers. Times in seconds from each recording. Sampled more densely around cuts. These are previews, not a continuous chapter run.
+
+- C6 with gate hidden in Play. At 5.6–7.5 the landing emerges from shadow into warm light. The roar builds through the push toward the eyes, then cuts to rain and black around 10.5.
+- C7 at 5.07–5.57 the fist breaks through and bricks briefly cover the strike. The hand clears before the next reach. Wide shot by 9.27, HUD back by 11.09.
+- C12 at 13.53–14.75 the bow holds and recovers before the spotlight fades. Footfalls over the dark pan. Keep timing.
+- C13 at 9–12.67 the wave continues across the cut. Face remains readable as hand moves out of frame. Reversing beeps in mirror shot. Post crosses face briefly around 15.0. Clip ends in mirror at 16.55, final transition unchecked.
+- No further Studio edits from these checks. Static Friendly Freddy row, description and R$ 59 button fit in phone shop preview using TerminalUI.init/show with mock data, no purchase. Stopped Play, restored default. See art/story_visual_review for source references. Remaining motion entries need video review before sign-off.

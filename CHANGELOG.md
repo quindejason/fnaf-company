@@ -3473,3 +3473,6 @@ Clear Chapter 3 apparition sightlines and verify Chapter 2 scares. See S26. No p
 
 ### 22 Dec 2026 19:08 ET | ChatGPT (Codex) | Story
 Clear Chapter 7 entrance sightline and log phone replay checks. See S26. No publish.
+
+### 22 Dec 2026 19:13 ET | ChatGPT (Codex) | Story
+Recorded Brady's video review direction, four motion checks and phone terminal preview in S26. No additional Studio changes.
