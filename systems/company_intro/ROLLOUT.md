@@ -52,3 +52,7 @@ Lines shortened for reading time; the objective chip after the scene is symbols 
 
 ## Rebuild
 `blender/build_set.py` (models), `blender/anim.py` (Kessler's poses to `src/AnimData.lua`), `export/pack.sh` (scripts).
+
+## 22 Dec 2026 follow-up | ChatGPT (Codex) | Supersedes u217 timing
+
+Saved to Roblox, not published. Backup_u220_Kessler_ChatGPT in ServerStorage. See art/company_intro_u217/shorter-cut.md. Removed the second scrap briefing shot, accelerated selected beats, trimmed title hold. Authored clock still uses the earlier times and skips 7.7 to 10.6. About 20.8 s action plus loading slate and title. Adjusted forearm rotation while the phone is raised. Sampled head-space receiver bounds at 30 Hz over 14 s of authored poses, minimum separating gap about 0.12 studs. Desktop video with audio showed clear phone at 4.13–5.13 s, kit by 8.18, title at 21.67 and Lobby by 23.33. First angle dark in this run. Final timing tested on desktop only. Enabled remains false, DevIntro cleared.

@@ -3486,3 +3486,4 @@ Recorded Brady's video review direction, four motion checks and phone terminal p
 - **Files:** `StarterPlayerScripts.Movement`, `Ears`, `FreddyBrain`, `Stages.wrecked`. Backup `ServerStorage.Backup_s28_Speed`.
 - **Tested:** one player on PC: 11 / 17 measured in the van (walk only) and Chapter 2, 14 / 21 in Chapter 4, no errors on the server log. Not tested: the other chapters, phone, 2+ players.
 22 Dec 2026 ChatGPT (Codex) | Story saved. Doorway walk, ramp approach, van and weather checks in S26. Unpublished.
+22 Dec 2026 ChatGPT (Codex) | Lobby saved, shorter briefing and phone pose verified. See company_intro/ROLLOUT.md. Unpublished.
