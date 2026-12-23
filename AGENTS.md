@@ -21,7 +21,7 @@ This is **FNAF Company only**. In The Awakening, Claude still does the visuals.
 | Models and animations: review and revise | **ChatGPT** |
 | Maps | **ChatGPT** |
 | Code, gameplay, game systems, architecture, data, monetization logic | Claude |
-| 2D art sheets (ChatGPT image generation) | ChatGPT, when Brady pastes a prompt |
+| 2D art: drawings, clues, papers, posters, portraits, icons | **Always ChatGPT image generation, never shapes drawn with code** (Brady, 22 Dec 2026; `skills/claude-chatgpt-teamwork.md` s1). Brady pastes the prompt |
 | UI and effects appearance, Story Chapters 1 to 7 | **ChatGPT**, for the pass Brady asked for on 22 Dec (`systems/story_mode/S26-visual-review.md`) |
 | UI and gameplay effects otherwise | Claude. **Brady has not named them: ask him** |
 
@@ -47,12 +47,13 @@ Anyone can read it. Never commit passwords, keys, tokens, emails, personal detai
 
 Brady's other game, **The Awakening**, lives in `bradyf81/the-awakening` with its own `AGENTS.md` and a different style. Never mix them.
 
-## The five rules that matter most
+## The six rules that matter most
 1. **Pull the newest repo before doing anything.** If your copy may be stale, say so.
 2. **Never publish (Jason's permission is required), delete a backup or original, spend money or Robux, or upload an asset without an OK.** Uploads are permanent.
 3. **Research before every important model or animation, and save what you learn in `plan/TECHNIQUES.md`.**
 4. **Review your own work against the references and Brady's words, fix it, then report.** Never claim you looked at something you did not.
 5. **End with notes a brand-new AI with no background could continue from.**
+6. **2D art is made with ChatGPT image generation, the way models are made in Blender.** Brady, 22 Dec 2026: *"never do that, always just ask me for chatgpt art, the same way we make things in blender, we make art with gpt"* No art yet: ask him, with a ready-to-paste sheet prompt.
 
 ## Brady: paste this to start a ChatGPT chat
 ```

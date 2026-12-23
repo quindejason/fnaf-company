@@ -29,6 +29,7 @@ So a claim reaches the other person within one reply. Everything else (art, scri
 
 ## Rules
 - **UI:** every UI follows FazOS, the look of the lobby's ELEVATOR.EXE (Stark, 21 Dec 2026). Read `systems/fazos/README.md` before making or changing any UI.
+- **2D art (Brady, 22 Dec 2026; his work):** drawings, clues, papers, posters, portraits and icons are ChatGPT pictures, never shapes drawn with code: *"never do that, always just ask me for chatgpt art, the same way we make things in blender, we make art with gpt"* No art yet: write a sheet prompt and ask Brady. Steps: `skills/claude-chatgpt-teamwork.md` s1.
 - **Publishing:** never publish any FNAF Company place without quindejason's permission. Saving in Studio (Team Create) is fine.
 - **Spending and deleting:** spending Robux or money needs quindejason's permission. Never delete backups or originals. Before a risky change in Studio, copy what you change to ServerStorage as `Backup_u<n>_<what>`.
 - **Logs:** `CHANGELOG.md` and `MESSAGES.md` are append-only, newest at the bottom, US Eastern time. Correct a mistake with a new entry.

@@ -3556,3 +3556,69 @@ Recorded Brady's video review direction, four motion checks and phone terminal p
 - **Not fixed, Springtrap's thumbs (Night 3):** they stick straight out because the script that bends them may not edit his hand meshes, 106524224534102 and 111812385611398. Their owner, FastJasonthefox, would have to share them with the game.
 - **Not fixed:** in Nights 3-4 the map also covers the blink meter on a sideways phone.
 - **Retired passes (read only):** no shop or pop-up found in the nights offers any of the seven to a player. Leftover: `motion_radar` is still in `N4Shop` line 20, and `N4Items` line 118 would open its purchase prompt if something asked for it; no button does. "Bigger Backpack" in the shop is the credits upgrade, not the pass.
+### 2026-12-22 21:10 ET | Brady's Claude | Story: battery, lights out, dialogue skip, taser range, cosmetics (S27)
+- **Asked for (Brady):** Toby's note flat and visible, a dialogue skip, faster animatronics, taser only in range, cosmetics worn and bought in Story, stamina and battery bars, a battery that runs out, lights out in some chapters, animatronics that see as well in the dark, a plush that faces you.
+- **Changed:** all of it, in Story 99397693698781. Details and rules: `systems/story_mode/S27-battery-dark-cosmetics.md`. Extras: green spare batteries, F swaps a flat battery, amber taser tag.
+- **Backups:** `ServerStorage.Backup_u222_StoryFixes`. **Tested:** one player in Studio, Chapters 1, 2 and 7. **Not tested:** 2+ players, real devices, purchases, Chapters 3 to 6 at the new speeds.
+- **Saved** Story v234, not published. No game pass created or removed.
+
+### 2026-12-22 21:12 ET | Brady's Claude | Lobby card: cosmetics added (u224)
+- **Asked for (Brady):** the update card should advertise the new cosmetics and Robux items.
+- **Changed:** `C.Card.Items` in `LobbyRework.Config`: the two revive rows are one row, and the Night 4 Pack has a button. Heading "HELP AND COSMETICS". Fredbear Plush is marked as working in every mode.
+- **Backup:** `ServerStorage.Backup_u224_CardItems`. **Tested:** seen in the low, wide-screen layout in Studio. **Not tested:** the pack button's click, the large PC and upright phone layouts (same four rows as before).
+- **Saved** Lobby v605, not published. That save also holds whatever the opening cutscene thread had in Studio at the time. The card stays hidden until Story opens.
+
+### 2026-12-22 21:11 ET | Brady's Claude (opening cutscene thread) | Story intro: something cuts into the walkie (u223)
+- **Asked for (Brady):** *"make it more clear someone is cutting into the walkie, and why is it saying "its me"? i would just cut that part completely"*
+- **Changed:** `Story.Client.IntroPlayer`, step 4 (at the doors) only. "It's me." is gone. Toby is chopped off in the middle of a word ("Sam? Are you th-"), and on that same frame: a squelch, loud static, a deep drone, a red picture, the name turns to "???", the caption turns to red scrambled characters and jitters. Then "[ someone else is on the channel, breathing ]", a squelch, and the lamps burst as before. New helper `cutIn()` beside `say`.
+- **Backup:** `ServerStorage.Backup_u223_WalkieCutIn`. **Tested:** played twice in Studio, recorded and stepped through; the intro carries on to "RUN TO THE VAN". Test save slot 77. **Not tested:** the sound mix by ear, phones, SKIP pressed during the cut-in.
+- **Saved** Story v237, not published. Other "It's me" lines were left alone: the Chapter 6 end call in `ActCine` and the fairground tapes.
+
+### 2026-12-22 21:21 ET | Brady's Claude (opening cutscene thread) | Opening cutscene: real van, real headlights, new phone hold, slower (u218)
+- **Asked for (Brady):** *"Make the van outside of the windown in the opening cutscene a real model of our van, and make the actual headlights turn on ... he holds the phone all wonky ... it feels rushed. Its kinda hard to follow what hes saying ... more studio quality and more engaging"*
+- **Changed (Lobby `ReplicatedStorage.CompanyIntro`):** the toy van is replaced by a copy of the lobby's own truck in a rainy lot; its two lamps switch on, light the office and Kessler's face. Kessler's whole performance is re-animated in Blender (phone at the ear, fingers round it). New lines, one idea each; the scene is 36 s instead of about 21. New opening shot of the lot, new shot of the light hitting them. Bigger captions. Tap to skip ahead is gone (the Skip button stays). Sounds now start on time.
+- **New:** `Van`, `Actor`, `Lot`. **Rewritten:** `Client`, `Cinema`, `AnimData`. **Untouched:** `Server`, `Set`. No uploads.
+- **Backup:** `ServerStorage.Backup_u218_OpeningCutscene`. **Details, checks and what is untested:** `systems/company_intro/ROLLOUT.md`. Lessons: end of `plan/TECHNIQUES.md`.
+- **Saved** Lobby v608, not published. That save also holds whatever other threads had open in that Studio window.
+
+### 2026-12-22 21:28 ET | Brady's Claude (chapter quality thread) | Lobby case card: animatronic pictures removed (u226)
+- **Asked for (Brady, about the picture under each save file):** *"Idk up to u i js feel like its a bit of a spoiler and it also leaves out like other animatronics in that cahpter so tis kinda useless"*
+- **Changed:** `LobbyRework.Client`, the case card in MISSING.EXE: the two animatronic portraits and the per-chapter `cast` lists are gone; the text uses the full width. When you add a chapter to `CHAPTERS`, give it a name only.
+- **Left alone:** the Story release card (NEW_CASE.EXE) still shows a Freddy and a Foxy face beside its chapters.
+- **Backup:** `ServerStorage.Backup_u226_CaseFaces`. **Tested:** one Studio turn on PC with made-up save data (a Chapter 2 save and an unreadable one). **Not tested:** phone layout.
+- **Saved** Lobby v609, not published. That save also holds whatever other threads had open in that Studio window.
+- Also new in the repo: `systems/story_mode/art/S28-drawings-and-papers-prompts.md`, which Story pictures are still code shapes, with two ChatGPT prompts to replace them.
+
+### 2026-12-22 21:38 ET | Brady's Claude (chapter quality thread) | Rule: 2D art is always ChatGPT art (docs only)
+- **Brady, on learning some Story drawings and clues are flat UI shapes:** *"i didnt realize u were using blocky ones never do that, always just ask me for chatgpt art, the same way we make things in blender, we make art with gpt"*
+- **Where it is written:** `AGENTS.md`, `CLAUDE.md`, `skills/claude-chatgpt-teamwork.md` section 1 (the steps). Same in `bradyf81/the-awakening`.
+- **Still code shapes in Story, waiting for his art:** the list and two prompts are in `systems/story_mode/art/S28-drawings-and-papers-prompts.md`.
+
+### 2026-12-22 22:00 ET | Claude (new player thread) | New player path, Story launch switch, dev menus (u227, u228)
+- **Asked for (Brady):** new players only get Night 1 and one thing to do; Story, shop and daily rewards introduced lightly after the first run; Story publishable but only playable from the dev menu; later chapters say coming soon; dev menu tidied, with Story tools and "reset me to a new player".
+- **Changed:** all of it. How it works, launch steps, what is untested: `systems/lobby_rework/NEW-PLAYER-AND-RELEASE.md`.
+- **Backups:** Lobby `Backup_u227_NewPlayer`, Story `Backup_u228_StoryRelease`. **Saved** Lobby v614, Story v240. **Not published.** These saves also hold what other threads had open.
+- **Classic check (from these notes, night windows were not open):** the smaller battery, lower stamina and power cuts are Story only.
+
+### 2026-12-22 22:03 ET | Brady's Claude (chapter quality thread) | Story: Brady's ChatGPT art replaces every code-drawn picture (u229)
+- **Asked for (Brady):** *"never do that, always just ask me for chatgpt art"*, then sent both sheets.
+- **Changed (Story):** 18 pictures in `Story.ArtImages` (group-owned). `Story.Client.ClueArt`: all clues and drawings use them, the code-drawn versions are deleted; papers, newspapers and the OUT OF ORDER sign are found by a line of their text and take the picture's shape. `Story.LootModels`: the family photo is a decal (also shows in the bag picture), the diner sign is a new mesh, `Kit.Ch1Props.DinerSignArt` (Blender, outline traced from the picture; old `DinerSign` kept). `Config.LootKinds.sign.size` 4.4 to 3.4, because the new sign is taller.
+- **Backup:** `ServerStorage.Backup_u229_ClueArt`. **Files and method:** `art/story/S28/README.md`.
+- **Checked:** every picture and the sign seen in a blank test place; in someone else's Chapter 1 playtest the papers and sign were in place with no script error (read only). **Not checked yet:** the look inside the chapters, the notebook, the Chapter 6 cutscene page.
+- **Not saved by me yet:** the Story window was in use. The edits are live in Team Create, so any save takes them along. Not published.
+- **Still plain writing on a card:** Uncle Ray's note (van), Mom's note (Chapter 4). Brady has a prompt for both.
+### 2026-12-22 22:03 ET | Brady's Claude (player tracking thread) | Tracking: cutscene, new players, modes, Story (u232)
+- **Asked for (Brady):** *"create something that tracks when players are leaving, and what mode they are playing most so we can see if the cutscene is working and if they like story mode"*
+- **Changed:** analytics only. New `Telemetry.Tracking` in the Lobby, Nights 1 to 4 and Story; new `StoryTelemetry` (Story) and `NightTelemetry` (Nights 3 and 4, which never tracked quitting or play time). Lines marked u232 in `Telemetry` (Lobby, Nights 1 and 2), `CompanyIntro.Server`, `LobbyReworkServer.depart`, `IntroService`.
+- **Fixed on the way:** a truck leaving for Story was logged in the Lobby as the player quitting.
+- **Where to read each number, what is tested and what is not:** `systems/analytics/README.md`. **Backups:** `ServerStorage.Backup_u232_Tracking`.
+- **Saved** Lobby, Nights 1 to 4. Story's edits are in its open Team Create window; no save version made by me (a playtest was running). **Not published**; no data until it is, and the opening cutscene is still switched off (`CompanyIntro.Enabled` = false).
+
+## 2026-12-23 03:04 ET, Claude (Brady, monetization thread): u230 written, not installed
+Stopped on a usage limit. New credit gear, saved revives, VIP, daily and group revives, and new prices are written as a patch kit; no game script is changed yet and nothing is live. Three new products exist, off sale. Night 1 only gained the gear models. Continue from `systems/monetization/u230_HANDOFF.md`.
+### 2026-12-22 22:04 ET | Claude (story fun pass thread), for Brady | Story v247, saved, NOT published, work in progress
+- Chapters 1 and 2 rebuilt as playable stages (`Stages.oldtown`, `Stages.ridgeway`) with new `Jobs`, `Breath`, `Ch1Jobs`, `Ch2Jobs`, `JobHands`; changes in `FreddyBrain`, `FoxyRunner`, `HideSpots`, `ChapterService`, `StoryAmbience`, both chapters' data and a music volume setting.
+- Chapter 2 went through all its stages once with one player and dev commands. The fixes made after that are only syntax checked. Backup `ServerStorage.Backup_u231_FunPass`. Details and what is left: the end of `systems/story_mode/S27-fun-pass-chapters-1-3.md`.
+### 2026-12-22 22:04 ET | Brady's Claude (chapter quality thread) | Story art swap (u229) is saved
+- Another thread's save took it along; Studio reports no unsaved changes. Not published. Claims released.
+- **Next step for whoever continues:** one Story playtest per chapter to look at the pictures in place (papers in Chapters 1 to 5, clues in 3 to 7, the diner sign in the hand and bag, the family photo in Chapter 4, the notebook pages, the drawing in the Chapter 6 cutscene). Fix sizes in `Chapters.<name>.extras` or `PAPERS` in `ClueArt`. Then Ray's and Mom's notes when Brady sends that picture.

@@ -1,0 +1,39 @@
+# u230 monetization update: handoff (Brady, 22 Dec 2026)
+
+**State: written, NOT installed, NOT tested.** No game script has been changed in any place. Nothing live changed.
+
+## What Brady asked for
+Every product also sold alone, packs only as bulk discounts, nothing too pricey. VIP 199 R$ is the top item: cosmetics only (no free cupcake), plus 3 normal revives and 1 Golden Freddy revive every day. Daily rewards: days 3 and 7 give 1 Golden Freddy revive, every other day 1 normal revive, on top of the credits. Revives for joining the group. Plenty of cosmetics for credits. Icons and art come from ChatGPT, models from Blender.
+Likes: no Roblox API shows who liked, and rewarding likes is reportedly against the rules, so only the group gives revives. Brady has not been told yet.
+
+## Already done
+- Created OFF SALE: Haunted Lantern pass 2130828933 (49), Uniform Set pass 2129031529 (119), Revive Pack x5 product 3750355755 (99). Default icons.
+- Gear model pack uploaded: asset 130860966443157 (6 flashlight templates + `GearPals`). Night 1 already has them in ReplicatedStorage (saved, version 436, not published).
+- Placeholder particle images 90225642463378, 85997537159319, 115472765532096 are drawn by script: replace with ChatGPT sheet FC-21.
+- Brady has two ChatGPT prompts (`art/shop_icons_FC-20/README.md`); no pictures back yet.
+
+## The kit (`u230_kit/`)
+`GearCatalog`, `GearService`, `GearClient`, `ReviveBank` are new scripts. `Patch` + `P_night` / `P_lobby` / `P_story` are exact text replacements: `require(Patch).run("night"|"lobby"|"story", dry)`. It backs up to `ServerStorage.Backup_u230_Monetization`, skips a script if any text is not found exactly once, and compiles each result first. "] ]" in the patch files means "]]".
+Getting it into Studio: pack the .lua files as ModuleScripts in one Model in a .rbxlx, open it with `open_place`, upload the Model with `AssetService:CreateAssetAsync` (group 965559933), then `InsertService:LoadAsset` it in each place and run it. Opening the .rbxlx in Studio timed out once; whether it can open was not established. Pasting the sources in with `execute_luau` also works.
+
+## Left to do
+1. `run(kind, true)` (dry) in each place, fix misses, then run it: Night 1, Lobby, Nights 2-4 (compare their copies with Night 1 first), Story. Check claims and that nobody is in Play there.
+2. Test in Studio: buying gear with credits, wearing it, rejoining; daily, group and VIP revives; using them in a Night and in Story; receipts; phone and PC screenshots.
+3. Save, do not publish. Update STATE and CHANGELOG, release the claim.
+4. ChatGPT pictures: slice, upload, set icons and aura textures.
+5. The live Friendly Animatronic description mentions a retired pass: safe to fix now.
+
+## Publish day (hold until then: the live game still shows the old prices and VIP still gives the cupcake)
+| Item | Id | Now | New |
+|---|---|---|---|
+| VIP | 2107282959 | 199 | 199, new description |
+| Night 4 Pack | 2130470753 | 249 | 129 (167 one by one) |
+| Haunted Lantern | 2130828933 | off sale | 49 |
+| Uniforms guard / tech / manager | 2108866295 / 2108566372 / 2107564549 | 99 each | 59 each |
+| Uniform Set | 2129031529 | off sale | 119 (177 one by one) |
+| Revive Pack x5 | 3750355755 | off sale | 99 (125 one by one) |
+| Golden Freddy | 3742256451 | 149 | 99 |
+| 1,100 CR / 3,600 CR | 3738392677 / 3738392696 | 99 / 299 | 79 / 179 |
+| Role Reroll | 3741838509 | 199 | 19 |
+
+Everything else keeps its price. The 500 and 1000 R$ tips cost more than VIP; left alone as donations, Brady to be told. Say in the update notes that VIP's cupcake was replaced by daily revives.

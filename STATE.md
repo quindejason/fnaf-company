@@ -1,4 +1,5 @@
 # Current state (as of 10 Dec 2026, 20:10 ET)
+<<<<<<< HEAD
 **Small night fixes (22 Dec 2026, evening ET, Stark's Claude, u156, saved: N1 v434, N2 v360, N3 v239, N4 v235, NOT published):** item slots and the Infinite Taser card fit on upright phones, van grab bar replaced, Night 4's endless sign-script wait gone. Open: Springtrap's thumbs in Night 3 need FastJasonthefox to share two meshes. Details: CHANGELOG u156.
 
 **Night 1 HUD in the FazOS look, a pilot (22 Dec 2026, 20:37 ET, Stark's Claude, u155, saved: N1 v433, Lobby v598, NOT published):** pixel meters, slots, key hints and phone buttons; the whole panel turns red on low health, loud noise or low battery. Nights 2-4 keep the old HUD until Stark has looked at Night 1. Details: CHANGELOG u155.
@@ -6,12 +7,23 @@
 **No emoji in Nights 1-4 (22 Dec 2026, 20:08 ET, Stark's Claude, u154, saved: N1 v429, N2 v359, N3 v237, N4 v234, Lobby v596, NOT published):** every emoji or symbol character found in the night UI and signs is now pixel art or a plain word. Solo Studio tests only. The nights' `FazOS` now has `Icons` and `sprite` but not the Lobby's full window parts. Details: CHANGELOG u154.
 
 **Lobby windows all in the FazOS look, except the `LobbyComputer` ones (22 Dec 2026, 19:50 ET, Stark's Claude, u153, saved in Lobby v595, NOT published):** SAUBAI, RECRUIT, DONATE, PAYROLL, OUTFITTERS, BACKDOOR, EMOTES, the E prompts, the PLAY button and the prank tile are rebuilt, and the bug that could open a FazOS window too small is fixed. Still old: REWARDS, CODES, STYLE, LOCKER, SCAREDEX, the CR ITEMS shop and the dock (`LobbyComputer`, waiting on u148). One player in Studio; nothing bought, no real phone. Details: CHANGELOG u153.
+=======
+**Story fun pass, Chapters 1 and 2 (22 Dec 2026, Brady's Claude, saved in Story v247, NOT published, NOT finished):** both chapters are rebuilt around small jobs, stronger hiding and music that follows the danger. The last fixes have not been played and the chapters are not ready for release. Continue from the status at the end of `systems/story_mode/S27-fun-pass-chapters-1-3.md`.
+
+**New player path, Story launch switch and new dev menus (22 Dec 2026, Brady's Claude, saved in Lobby v614 and Story v240, NOT published):** new players can only play Night 1, everything else opens after one run; Story opens and chapters are released from F2 > LAUNCH without a publish. `systems/lobby_rework/NEW-PLAYER-AND-RELEASE.md`.
+
+**Story battery, lights out and cosmetics (22 Dec 2026, 21:10 ET, Brady's Claude, saved in Story v234, NOT published):** stamina and battery bars, a flashlight that runs out, a power cut in Chapters 1 and 2 where animatronics see as well as ever, dialogue skip, taser only in range, cosmetics bought and worn in Story. `systems/story_mode/S27-battery-dark-cosmetics.md`.
+>>>>>>> origin/main
 
 **Story visuals, 22 Dec 2026 19:13 ET, ChatGPT (Codex)** — Saved in Studio, unpublished. S26 covers chapters 1–7, fixes, backups and outstanding checks. Native video reviewed for C6/C7/C12/C13. Other motion checks still need recordings. Play stopped, default simulator restored.
 
 **Story Mode, Brady's playtest notes done for gameplay, all seven chapters played (22 Dec 2026, 15:10 ET, Brady's Claude, saved in Story v212, NOT published):** noise costs something in every chapter, most animatronics need three hits (the rabbit two), chases go outside, Chapter 2's vents work, each animatronic is explained once and kept in the notebook, dialogue is one line per thing, supplies stand on the prop shelves, the terminal sells revives and the fake jumpscare. **Speed since v226: walk 11, sprint 17, Chapter 4 14 / 21.. Since v229 a full sprint lasts 3.5 s.** One player on PC only; sound, phone, 2+ players and gamepad not tested. Chapters 3 to 7 stay closed to players. `systems/story_mode/S24-brady-playtest-gameplay.md`. Visuals are ChatGPT's now: `S25-visual-handover.md`.
 
 **Story intro rebuilt to Brady's playtest notes, cutscenes tightened (22 Dec 2026, 14:45 ET, Brady's Claude, saved in Story v202, NOT published):** the intro starts at the van with the walkie, you talk to Toby while walking to the door (no barrier), the lamps burst, two eyes and one iron step, you run, and only after the van doors slam do you look back and watch the door dent inward with each bang. About 55 s. The mouse stays locked in cutscenes. Chapter 3's lights film is 8 s and the other films are tighter. Chapter 6 and 7 cutscenes are built. Intro watched with one player on PC; sound, phone and the shortened films not checked. `systems/story_mode/S23-act-cutscenes-and-intro-redo.md`.
+
+**Lobby case card (22 Dec 2026, 21:28 ET, Lobby v609, NOT published):** no animatronic pictures under the saves any more (Brady: spoiler). **Story art (22:03 ET):** Brady's two ChatGPT sheets replace all code-drawn pictures (`art/story/S28/README.md`); saved in Story, not published; still to do: look at them inside the chapters, in the notebook and in the Chapter 6 cutscene. Ray's and Mom's notes wait for a picture.
+
+**Opening cutscene reworked (22 Dec 2026, 21:21 ET, Brady's Claude, saved in Lobby v608, NOT published):** real van outside the window with working headlights, new phone hold and acting, slower lines (36 s), still `Enabled`=false. `systems/company_intro/ROLLOUT.md` (top). Story intro walkie cut-in: Story v237, "It's me" removed. Sound mix and real phones not checked. The Lobby test switch `DevLobby` is still on; turn it off before publishing.
 
 **Toby's walkie-talkie (22 Dec 2026, 14:15 ET, Brady's Claude, saved in Story v193, NOT published):** the orange toy bear from the notebook picture is now a real model with a talk light: prefab `ReplicatedStorage.Story.Kit.BearWalkie`, helper `ReplicatedStorage.Story.BearWalkie`. Seen in the van with one player on PC; phone and sound not checked. The intro now holds it (swapped in by the cutscene thread, v202). How to use it: `systems/story_mode/S24-bear-walkie.md`.
 
@@ -54,6 +66,7 @@
 Multiplayer FNAF-style game with four places: Lobby, Night 1, Night 2, Night 3. Players earn scrap toward a nightly quota, deposit it for credits (CR), and spend credits on items, perks and cosmetics.
 
 ## Built and saved in Studio (Lobby, Night 1, Night 2)
+- **Player tracking (u232, 22 Dec 2026):** cutscene, new-player steps, play time per mode and Story progress, in every place except Endless. Saved, not published. `systems/analytics/README.md`.
 - **Phase 1 (getting players started):** funnel analytics, Night 1 objective tracker UI, every released night open to everyone from the first join (u137, 20 Dec 2026: no locked nights, Master Keycard retired), friends can join.
 - **Phase 2 (things to spend on):** consumables (Spare Battery, Noise Maker, Flare), crew perks, cosmetics bought only with credits, and a title/name-tag system. Purchases go through a safe ledger.
 - **Phase 3 (reasons to come back):** 7-day daily streak with a cosmetic reward on day 7, employee rank XP (Trainee, Night Guard, Security Chief), Roblox badge code (IDs still missing), opt-in notification prompts.

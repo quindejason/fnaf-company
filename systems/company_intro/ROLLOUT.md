@@ -1,5 +1,17 @@
 # Company intro ("The Boss's Office"): rollout
 
+> **22 Dec 2026, 21:21 ET (Brady's Claude, u218) | newest, replaces the versions below. Lobby v608, saved, NOT published, `Enabled`=false.** Backup `ServerStorage.Backup_u218_OpeningCutscene`. Pictures: `shots/u218_a.png`, `shots/u218_b.png`.
+>
+> **Scripts (the live ones are in Studio; `src/` is older except `AnimData.lua`):** `Client` (lines, shots, beats, sound), `Actor` (solves Kessler's arms and fingers from hand targets), `Lot` (van, headlights, rain, lot, night light), `Cinema` (captions, bars, grades), `AnimData` (made by `blender/run.py` from `blender/performance.py`), `Van` (trimmed copy of the lobby's real truck).
+>
+> **Beats (36.3 s, was about 21):** lot at night with our truck and the one lit window; 2.4 Kessler on the phone "Nobody made it back?"; 5.6 "You're hired.", slams the phone; 9.2 map "Freddy's gets torn down Friday."; 12.65 thumb at the van "Fill the van with anything worth money."; 15.9 van keys, flashlight, taser dealt one by one; 20.65 "The taser's for emergencies." "Not that we have any."; 24.75 DAYS WITHOUT INCIDENT 0; 26.1 poster falls; 27.25 "Bring back the van." "And you, I guess."; 32.15 relay clunk, the headlights catch, flicker (2 flashes) and stay on; they hit Kessler's face; the empty van stares in; title.
+>
+> **Rules for edits:** one idea per line, on screen at least 1 s + 0.3 s a word; no line changes on a cut; the thing named is in the picture; no speed-up while he talks; outdoor shots need the raised ambient in `Lot.night(true)` or low graphics shows black.
+>
+> **Test:** workspace `DevIntro`=true, then Play. Studio only: `IntroHold`=seconds freezes a moment, `IntroCam`="x,y,z,lookX,lookY,lookZ,fov" looks from anywhere. Set all three to nil before saving.
+>
+> **Checked:** whole scene recorded in real time and stepped through (60 fps on this PC), phone hold from the front and both sides, low and high graphics, iPhone 14 simulator sideways and upright, skip, lobby light, camera and controls given back, all sounds start on time (they were 0.1 to 0.25 s late; now one of each waits loaded). **Not checked:** the mix by ear, real phones, gamepad, 2+ players, a live server.
+
 > **22 Dec 2026 | ChatGPT (Codex) | Lobby u217** Saved to Studio, unpublished. Enabled remains false. Backup_u217_CompanyIntro_ChatGPT in ServerStorage contains Client and Cinema. See art/company_intro_u217/README.md for exact edits against that backup. Earlier descriptions and src snapshots predate this revision.
 >
 > NIGHT SHIFT slate, 1.45 s minimum with existing loading guard. Kessler asks who made it back, turns and hires you when he hears nobody did. Shorter copy, larger desktop captions, lower hum and wind. Removed the visitor clone, eyes, rim light and scare sound. Framed the van lower through the blinds and timed one light click to the van line. Scene ends at 25.25 s plus slate and title. No server, rollout, avatar animation data or gameplay edits.

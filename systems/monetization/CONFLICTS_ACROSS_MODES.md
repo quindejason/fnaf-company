@@ -52,7 +52,7 @@ Rows 4 to 8 can't hurt anyone yet: every product id in Story is still 0. Fix the
 ### Sold in the lobby, but does nothing in a mode
 | # | Item | Gap | Smallest fix |
 |---|---|---|---|
-| 9 | Fredbear Plush (39), also in the Night 4 Pack (249) | Can't be held or used in Story: no inventory slot. The Classic script comment says its squeak lures animatronics, but the plan calls it looks only | Add it to Story's item list, or say "Night Shift and lobby" on the card. Check the squeak in Classic; it must not lure in Story or Endless **Lobby card DONE (u151): the Plush shows the Night Shift mark only** |
+| 9 | Fredbear Plush (39), also in the Night 4 Pack (249) | Can't be held or used in Story: no inventory slot. The Classic script comment says its squeak lures animatronics, but the plan calls it looks only | Add it to Story's item list, or say "Night Shift and lobby" on the card. Check the squeak in Classic; it must not lure in Story or Endless **Lobby card DONE (u151): the Plush shows the Night Shift mark only** **DONE in Story (S27): held, squeaks, lures nobody** |
 | 10 | Ghost Sheet (79) and Malfunction Emote (49) | Story has no costume or emote scripts. The notes also say the nights never got them (not checked live) | Say "Lobby" on the card until they are ported **Lobby label DONE (u151): "Wear it in the lobby"** |
 | 11 | Revive as Golden Freddy (149, the top seller) | Not built in Story | Don't advertise it for Story. Endless needs a decision, section 5 |
 | 12 | Jumpscare Teammates (25), Freddle Treat (10) | Not built in Story | Don't show them there; say where they work **Lobby label DONE (u151): Jumpscare Teammates says "Night Shift only"** |

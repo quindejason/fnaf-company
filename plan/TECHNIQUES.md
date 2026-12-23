@@ -154,3 +154,32 @@ gamesartist.co.uk "Motorola Handie Talkie"; create.roblox.com texture specificat
 - Ours, from the first look in the game: judge colour under the game's own lamps. Saturated orange turns yellow when it is lit brightly, so
   the texture needed a darker, warmer tint. A glow must be paler than the paint around it, or it vanishes. Put a black unlit plate behind
   any slots, so they stay black in every light.
+
+## Boss-office cutscene rework (22 Dec 2026, opening cutscene thread; research + tried)
+Use for any dialogue cutscene. "Ours" = tried in the Lobby company intro; "Rule" = from the sources.
+
+### Captions and pacing
+- Rule: a caption stays 5/6 s to 7 s, with a small gap between two; do not end one within half a second of a cut, hold it to the cut (Netflix).
+- Rule: at least 46 px at 1080p on a dark plate, with the speaker's name (80.lv, Game Developer, Xbox guideline 104).
+- Ours: 1 s + 0.3 s a word, one idea a line, whole phrase at once instead of typing. Held upright, size the text by the screen's WIDTH, or the third row is cut off.
+- Rule: a one-sided phone call works when the reaction carries the other half (The Guilty; John August).
+
+### Acting for block avatars
+- Rule: eyes lead, then head, then body; anticipation before, follow-through after (12 principles).
+- Ours: pose the HAND (target and turn) and solve elbow and shoulder from it. A phone looks right when its earpiece is pinned to the ear and the hand is measured from the phone, never the other way round. Block hands need thin finger parts round the handset, touching the fist.
+- Ours: glance at something between the camera and the real target, or his head turns away and you lose the face.
+
+### Headlights through a window
+- Rule: one hard source through blinds (film noir), headlights as the reveal (Blood Simple). Roblox Beams light nothing: SpotLight for the light, Beam for the visible shaft.
+- Ours: per lamp: a shadowed SpotLight, a round Neon disc in the real lens, 4 soft beams, lit drops, and a glare of 48 very faint rings (26 stronger ones showed as bands).
+- Ours: the payoff is what the light hits. Cut to the faces before the van. Lower ExposureCompensation in that shot (-0.9), or yellow heads burn out.
+- Ours: at low graphics the lot's lamps hardly draw; raise Ambient for outdoor shots only.
+
+### Sound sync
+- Ours: a new Sound instance is heard 0.1 to 0.25 s late, even after PreloadAsync. Keep one loaded spare of each in SoundService, play that one, restock.
+
+Sources: backlothelp.netflix.com/hc/en-us/articles/360051554394 and 215758617; 80.lv/articles/10-golden-rules-on-subtitles-for-games;
+gamedeveloper.com/audio/how-to-do-subtitles-well-basics-and-good-practices; devdocs.xbox.com/gaming/accessibility/xbox-accessibility-guidelines/104;
+studiobinder.com/blog/the-guilty-movie-cinematography-maz-makhani; johnaugust.com/2005/formatting-the-one-sided-phone-conversation;
+gamedeveloper.com/production/the-12-principles-of-animation-in-video-games; premiumbeat.com/blog/lighting-for-film-noir;
+premiumbeat.com/blog/low-budget-solutions-for-filming-nighttime-car-scenes; devforum.roblox.com/t/light-influence-doesnt-work-on-beams-in-future/2593734.
