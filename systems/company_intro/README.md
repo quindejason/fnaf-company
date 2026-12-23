@@ -56,7 +56,7 @@ Total spoken text: about 45 words. Every line is under 12 words.
 
 ## s6 Lobby changes needed (with Story's launch, quindejason's OK)
 1. **First join:** company intro (this file), then the Lobby. The existing first-visit guide arrows (`LobbyGuide` / `LobbyGuideFlag`) start **after** the intro and point to the Night 1 elevator first; ~~the free first role and its STAFFING arrows come after the first night~~ (superseded 21 Dec: STAFFING is retired on launch day and roles become a start-of-night pick; the guide points to the Night 1 elevator, then to Sam's van after a completed night; see `systems/REWORK_MASTER_PLAN.md` C17).
-2. **First objective chip:** "Hit your first quota: play Night 1" until the player completes a night.
+2. **(Removed 22 Dec 2026, Brady: "take it out completely")** **First objective chip:** "Hit your first quota: play Night 1" until the player completes a night.
 3. **Story entrance (Sam's van):** locked until the player has completed one Classic night. Locked look: van dark, sign "MISSING: finish 1 night shift to unlock", progress "0/1 nights". On unlock: a FAZ-OS notice "Story unlocked: MISSING", the van's lights come on, a one-time arrow to it.
 4. **Backstage door:** locked with "Coming soon" until Harry's mode exists; its unlock rule is **to be decided** (placeholder field in the unlock table).
 5. **PLAY menu / mode cards:** each card shows locked or unlocked and the reason; the plan's "Continue the story" card after the old opening hook is removed (the hook no longer runs on first join).

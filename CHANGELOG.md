@@ -3521,3 +3521,15 @@ Recorded Brady's video review direction, four motion checks and phone terminal p
 - Not tested: guitar notes in a real swing, a real knockout (tried on a test dummy), two or more players. Console errors were not recorded before the change, so there is no true before and after; none seen afterwards came from the changed scripts.
 - Seen in the console, not from this change: archived mesh 7194767686, Springtrap's thumb mesh in Night 3 (no permission), and `FrontSignFlicker` in Night 4 waiting for a missing "Facade".
 - Left: `GuitarClient` keeps emoji on two touch buttons that are switched off.
+### 2026-12-22 20:16 ET | Claude (chapter quality thread) | Story v229, saved, NOT published: less stamina in Story
+- **Brady:** "Decrease stamina." A full bar now lasts 3.5 s of running (was 5). Refilling still takes about 7 s. All chapters; Classic is not touched.
+- **Winded:** run it empty and you can't run until a quarter is back (about 1.8 s). Before, holding Shift on an empty bar kept giving short bursts, about 40% of full sprinting.
+- **File:** `StarterPlayerScripts.Movement` (`DRAIN`, `WINDED_UNTIL`). Older copy: `ServerStorage.Backup_s28_Speed.Movement_before_stamina`.
+- **Tested:** one player on PC, Chapter 2, Shift and W held for 7 s: ran 3.4 s, walked 1.7 s, ran 0.8 s. Not tested: a chase, the phone button, 2+ players.
+- **Open:** Story shows no stamina bar, only the noise meter, so nothing on screen says why you slow down.
+
+### 2026-12-22 20:31 ET | Claude (chapter quality thread) | Lobby v600, saved, NOT published: new-player hint removed
+- **Brady:** "just take it out completely": the bar with a moon, 1, green arrow and coin at the top of the screen after the boss intro. It looked like a button and nobody could tell what it meant.
+- Removed `Cinema.objective` and its one call in `CompanyIntro.Client`. Backup `ServerStorage.Backup_u221_IntroHint`. The PLAY button and the replay button are unchanged. Don't bring the hint back; the older plan in `systems/company_intro/README.md` still describes it.
+- **Tested:** intro played to the end in Studio, one player: no hint, no errors, camera and movement normal.
+- The Lobby still has the test switches `DevLobby` and `DevIntro` on (they were on before). Turn both off before publishing.
