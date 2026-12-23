@@ -3533,3 +3533,15 @@ Recorded Brady's video review direction, four motion checks and phone terminal p
 - Removed `Cinema.objective` and its one call in `CompanyIntro.Client`. Backup `ServerStorage.Backup_u221_IntroHint`. The PLAY button and the replay button are unchanged. Don't bring the hint back; the older plan in `systems/company_intro/README.md` still describes it.
 - **Tested:** intro played to the end in Studio, one player: no hint, no errors, camera and movement normal.
 - The Lobby still has the test switches `DevLobby` and `DevIntro` on (they were on before). Turn both off before publishing.
+
+### 2026-12-22 20:37 ET | Stark's Claude | u155: Night 1 HUD and Supply Depot in FazOS, as a pilot (N1 v433, Lobby v598; saved, NOT published)
+- Asked for (Stark, standing rule): every UI follows FazOS. Night 1 only, so Stark can look before Nights 2-4 change.
+- **HUD:** meters are pixel blocks; the held item has a gold slot; key hints are brighter; square battery ring and a pixel flashlight that goes dark when off. **Warnings:** on low health, loud noise or low battery the whole panel turns red (before, only a thin bar or a small number did); numbers stay cream.
+- **Phone buttons:** Sprint, Crouch, Whistle, Use, Switch, Drop and Buddy are pixel buttons in the same places and sizes; Sprint and Crouch are amber while on.
+- **Infinite Taser card:** restyled to match, reads "INF. TASER".
+- **Supply Depot (`HubUI`):** FazOS window, same items and prices; frees the mouse while open and the phone buttons no longer cover it. Players normally never see it: the van opens SUPPLY.EXE, and the Depot only opens if that is missing.
+- **Lobby:** ELEVATOR.EXE's X has a touch area of about 48 px on phones.
+- Backups: Night 1 `ServerStorage.Backup_u155_NightHud`, Lobby `ServerStorage.Backup_u155_ElevatorX`.
+- Tested, one player in Studio, desktop and a simulated iPhone 13: pick up, hold, crouch, deposit; on desktop also 6 full slots, drop one, drop all, switch, flashlight off, sprint; one Depot upgrade bought with test credits on each. No new console errors. Low health, loud noise and low battery were set by hand. The tests changed the reesesbowls test balance; it was set back to 2639 CR and loaded as 2639.
+- Not tested: the RECHARGING text, carrying a body, a controller, closing the Depot with Escape, a real phone, two or more players.
+- For Nights 2-4: Nights 2-4 also have VendingUI and RiftChargeUI, Night 2 CrawlHint, Nights 3-4 Minimap, Night 4 its own ProximityPrompts. Their scripts differ a little, so each needs its own edit and test. HideHint and DevPanel still have the old look, in Night 1 too.

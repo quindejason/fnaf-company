@@ -1,4 +1,6 @@
 # Current state (as of 10 Dec 2026, 20:10 ET)
+**Night 1 HUD in the FazOS look, a pilot (22 Dec 2026, 20:37 ET, Stark's Claude, u155, saved: N1 v433, Lobby v598, NOT published):** pixel meters, slots, key hints and phone buttons; the whole panel turns red on low health, loud noise or low battery. Nights 2-4 keep the old HUD until Stark has looked at Night 1. Details: CHANGELOG u155.
+
 **No emoji in Nights 1-4 (22 Dec 2026, 20:08 ET, Stark's Claude, u154, saved: N1 v429, N2 v359, N3 v237, N4 v234, Lobby v596, NOT published):** every emoji or symbol character found in the night UI and signs is now pixel art or a plain word. Solo Studio tests only. The nights' `FazOS` now has `Icons` and `sprite` but not the Lobby's full window parts. Details: CHANGELOG u154.
 
 **Lobby windows all in the FazOS look, except the `LobbyComputer` ones (22 Dec 2026, 19:50 ET, Stark's Claude, u153, saved in Lobby v595, NOT published):** SAUBAI, RECRUIT, DONATE, PAYROLL, OUTFITTERS, BACKDOOR, EMOTES, the E prompts, the PLAY button and the prank tile are rebuilt, and the bug that could open a FazOS window too small is fixed. Still old: REWARDS, CODES, STYLE, LOCKER, SCAREDEX, the CR ITEMS shop and the dock (`LobbyComputer`, waiting on u148). One player in Studio; nothing bought, no real phone. Details: CHANGELOG u153.
