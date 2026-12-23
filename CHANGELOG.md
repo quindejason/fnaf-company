@@ -3552,3 +3552,9 @@ Recorded Brady's video review direction, four motion checks and phone terminal p
 - **Checked:** every picture and the sign seen in a blank test place; in someone else's Chapter 1 playtest the papers and sign were in place with no script error (read only). **Not checked yet:** the look inside the chapters, the notebook, the Chapter 6 cutscene page.
 - **Not saved by me yet:** the Story window was in use. The edits are live in Team Create, so any save takes them along. Not published.
 - **Still plain writing on a card:** Uncle Ray's note (van), Mom's note (Chapter 4). Brady has a prompt for both.
+### 2026-12-22 22:03 ET | Brady's Claude (player tracking thread) | Tracking: cutscene, new players, modes, Story (u232)
+- **Asked for (Brady):** *"create something that tracks when players are leaving, and what mode they are playing most so we can see if the cutscene is working and if they like story mode"*
+- **Changed:** analytics only. New `Telemetry.Tracking` in the Lobby, Nights 1 to 4 and Story; new `StoryTelemetry` (Story) and `NightTelemetry` (Nights 3 and 4, which never tracked quitting or play time). Lines marked u232 in `Telemetry` (Lobby, Nights 1 and 2), `CompanyIntro.Server`, `LobbyReworkServer.depart`, `IntroService`.
+- **Fixed on the way:** a truck leaving for Story was logged in the Lobby as the player quitting.
+- **Where to read each number, what is tested and what is not:** `systems/analytics/README.md`. **Backups:** `ServerStorage.Backup_u232_Tracking`.
+- **Saved** Lobby, Nights 1 to 4. Story's edits are in its open Team Create window; no save version made by me (a playtest was running). **Not published**; no data until it is, and the opening cutscene is still switched off (`CompanyIntro.Enabled` = false).

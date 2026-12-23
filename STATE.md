@@ -54,6 +54,7 @@
 Multiplayer FNAF-style game with four places: Lobby, Night 1, Night 2, Night 3. Players earn scrap toward a nightly quota, deposit it for credits (CR), and spend credits on items, perks and cosmetics.
 
 ## Built and saved in Studio (Lobby, Night 1, Night 2)
+- **Player tracking (u232, 22 Dec 2026):** cutscene, new-player steps, play time per mode and Story progress, in every place except Endless. Saved, not published. `systems/analytics/README.md`.
 - **Phase 1 (getting players started):** funnel analytics, Night 1 objective tracker UI, every released night open to everyone from the first join (u137, 20 Dec 2026: no locked nights, Master Keycard retired), friends can join.
 - **Phase 2 (things to spend on):** consumables (Spare Battery, Noise Maker, Flare), crew perks, cosmetics bought only with credits, and a title/name-tag system. Purchases go through a safe ledger.
 - **Phase 3 (reasons to come back):** 7-day daily streak with a cosmetic reward on day 7, employee rank XP (Trainee, Night Guard, Security Chief), Roblox badge code (IDs still missing), opt-in notification prompts.
