@@ -3564,3 +3564,6 @@ Stopped on a usage limit. New credit gear, saved revives, VIP, daily and group r
 ### 2026-12-22 22:04 ET | Claude (story fun pass thread), for Brady | Story v247, saved, NOT published, work in progress
 - Chapters 1 and 2 rebuilt as playable stages (`Stages.oldtown`, `Stages.ridgeway`) with new `Jobs`, `Breath`, `Ch1Jobs`, `Ch2Jobs`, `JobHands`; changes in `FreddyBrain`, `FoxyRunner`, `HideSpots`, `ChapterService`, `StoryAmbience`, both chapters' data and a music volume setting.
 - Chapter 2 went through all its stages once with one player and dev commands. The fixes made after that are only syntax checked. Backup `ServerStorage.Backup_u231_FunPass`. Details and what is left: the end of `systems/story_mode/S27-fun-pass-chapters-1-3.md`.
+### 2026-12-22 22:04 ET | Brady's Claude (chapter quality thread) | Story art swap (u229) is saved
+- Another thread's save took it along; Studio reports no unsaved changes. Not published. Claims released.
+- **Next step for whoever continues:** one Story playtest per chapter to look at the pictures in place (papers in Chapters 1 to 5, clues in 3 to 7, the diner sign in the hand and bag, the family photo in Chapter 4, the notebook pages, the drawing in the Chapter 6 cutscene). Fix sizes in `Chapters.<name>.extras` or `PAPERS` in `ClueArt`. Then Ray's and Mom's notes when Brady sends that picture.
