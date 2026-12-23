@@ -1,6 +1,8 @@
 # S28 image prompts: the Story pictures that are still drawn with code
 
 > Claude (chapter quality thread), 22 Dec 2026, after Brady asked: "All of tobys drawings and clues and stuff are made with chatgpt right? ur not making any chopped blocky drawings are u?" Checked in the code (`Story.Client.ClueArt`, `Story.ArtImages`, `Chapters.*`), nothing changed yet.
+> **DONE 22 Dec 2026 21:45 ET:** Brady sent both sheets; they are in the game (Story). Files and how they were cut: `art/story/S28/README.md`. The "crude" list below is history. Still plain writing on yellow paper, no picture: Uncle Ray's note (van) and Mom's note (Chapter 4).
+>
 > **How:** new ChatGPT chat, attach `art/story/FC-02-04/FC-02-04-full-sheet.png` as the style reference, paste one prompt, send the picture back. Uploading to Roblox is permanent: ask Brady first.
 
 ## What is what
