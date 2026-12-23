@@ -3495,3 +3495,15 @@ Recorded Brady's video review direction, four motion checks and phone terminal p
 - **Hearing kept:** walking and running are heard as far as before (`Ears.heard`, used by `Ears` and `FreddyBrain`). Chapter 6 counts running from 12.5 studs/s (was 15.5).
 - **Files:** `StarterPlayerScripts.Movement`, `Ears`, `FreddyBrain`, `Stages.wrecked`. Backup `ServerStorage.Backup_s28_Speed`.
 - **Tested:** one player on PC: 11 / 17 measured in the van (walk only) and Chapter 2, 14 / 21 in Chapter 4, no errors on the server log. Not tested: the other chapters, phone, 2+ players.
+
+### 2026-12-22 19:50 ET | Stark's Claude | u153, part 2: the remaining old Lobby windows rebuilt in FazOS (Lobby v595, saved, NOT published)
+- Asked for (Stark): keep going on work that needs doing; every UI follows FazOS.
+- **Rebuilt from `FazOS` parts, with wide and upright layouts:** SAUBAI.EXE and RECRUIT.EXE (`GroupRecruiterClient`), DONATE.EXE (`DonateClient`), PAYROLL.EXE (`DailyBonus`), OUTFITTERS.EXE, BACKDOOR.EXE and EMOTES.EXE (`StoreClient`; BUY is the only amber button, and the square brackets around button text are gone).
+- **Pixel frames and buttons:** E prompts (`FazPrompts`), PLAY and INVITE FRIENDS (`QuickPlay`), the prank tile (`PrankJumpscareClient`).
+- **EMOTE button:** on an upright phone it sits above PLAY instead of running off the screen.
+- **Kit:** new helpers `FazOS.aside` (hides the player list while a window is open) and `FazOS.shield` (clicks on empty window space no longer close it).
+- Look only: prices, messages, remote calls and purchase code were left as they were.
+- Backup: `ServerStorage.Backup_u153_Verify`. Saves: v586 SAUBAI, v588 DONATE and PAYROLL, v590 prompts, PLAY and prank, v593 to v595 OUTFITTERS and EMOTES.
+- Tested, one player in Studio: with the new lobby, the windows on desktop and on a simulated iPhone 13 both ways up; with the old lobby, on desktop only, PLAY by the P key, SAUBAI, DONATE, OUTFITTERS, BACKDOOR and EMOTES. No console errors from our scripts.
+- Not tested: PAYROLL sideways, BACKDOOR on a phone, E prompts and the prank tile at every phone size; anything that spends money or writes to the account (BUY, EQUIP, tips, I LIKED IT, JOIN, a real SAUBAI claim); INVITE FRIENDS; dragging the avatar; PAYROLL closing by itself; hold prompts; a real phone; two or more players.
+- Found, not fixed: the side dock is too small to tap on phones (about 17x12 px upright, 33x22 px sideways; `fitDock` in `LobbyComputer`, u148). OUTFITTERS opened without talking to the shopkeeper may not close when you walk away (seen once on the phone; that code was not changed; closes normally when opened with E).
