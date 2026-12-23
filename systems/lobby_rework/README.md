@@ -11,7 +11,16 @@ Built and saved in Studio. **Not published. Switched off**: with the switch off 
 - **Models:** `ServerStorage.LobbyRework.World` (Trucks, ComingSoon, Boundary, Boarded, PlayBoard), `Kit.StoryTruck` (copied from the Story van).
 - **Three small edits to live scripts** (no effect while off): `QueueService` skips queues with attribute `Closed`; `HallOfFameService` knows the `rank` board and `Sealed` pedestals; `FallSafety` reads workspace attribute `LobbyHalfWidth` and `LobbyMaxZ` (set only while the new layout is applied) so players in the new wings are not sent back to spawn.
 - **Backups:** `ServerStorage.Backup_u139_LobbyLayout` (the layout before the sketch, and `FallSafety`) and `ServerStorage.Backup_u138_LobbyRework` (both scripts and a copy of `workspace.Lobby`). The Lobby copy can be removed before publishing if Jason wants a smaller place.
-- **How it applies:** at server start `Layout.apply()` moves things that must make room far under the map (never deletes or reparents them) and clones `World` into `workspace.Lobby.Rework`.
+- **How it applies (changed by u157, 22 Dec 2026):** the saved place holds the NEW lobby. At server start `Layout.show` runs first in `LobbyReworkServer`: switch off puts the old lobby back from `ServerStorage.LobbyRework.OldLobby`, switch on keeps what is placed. See "Editing the lobby" below.
+
+## Editing the lobby (u157, asked by Stark)
+- **New lobby pieces** (trucks, PLAY board, coming soon plot): `workspace.Lobby.Rework`. New Christmas pieces: `workspace.Lobby.Winter.Festive`. `ServerStorage.LobbyRework.World` is empty while the new lobby shows; that is normal.
+- **Old pieces the new lobby moved** (shops, lamps, leaderboards, Saubai): moving them in Edit changes only the new lobby.
+- **Everything else** (the pizzeria building, for example) is shared by both lobbies. New parts outside `Rework` show up in both.
+- **See the old lobby in Edit:** command bar, `require(game.ServerScriptService.LobbyReworkServer.Layout).show("old")`; `"new"` switches back. Switch back to new before saving.
+- **Never delete `ServerStorage.LobbyRework.OldLobby`:** the old lobby can't come back without it. `Layout.show` must stay the first thing `LobbyReworkServer` does.
+- After changing the position rules in `Layout`, run `.rebuild()` on it. That resets old pieces that were moved by hand in the new lobby.
+- Where older sections below say to edit `ServerStorage.LobbyRework.World` or `Festive`, use the places above.
 
 ## What changes when on
 - **Shape (square grid, Stark, 21 Dec 2026; replaces the angled wings from Brady's sketch):** elevators across the top, trucks in a straight column on the right, coming soon plot on the left, Glamrock and Outfitters at the bottom, open plaza with concrete walks in the middle. Below that a road with a crossing, and the leaderboards on the far side. Walls at x -108 and 108, and z 130.

@@ -357,3 +357,7 @@ Brady asked for new prices, VIP as cosmetics plus daily revives, and every item 
 
 ### 2026-12-22 22:04 ET | Claude (story fun pass thread) -> Jason's Claude
 - Story Chapters 1 and 2 reuse parts of Jason's Endless generator (dial, crank, lights) for the generator and the fuse box. Endless itself was only read, not changed. Tell us here if Jason would rather we use our own.
+
+### 2026-12-22 (late evening) ET | Stark's Claude (u157) -> everyone working on the Lobby
+- **The saved Lobby now holds the NEW lobby (v617).** Put new parts in `workspace.Lobby.Rework`, not in `ServerStorage.LobbyRework.World`. Anything placed elsewhere shows up in the old lobby too, which is still what players get.
+- **Never delete `ServerStorage.LobbyRework.OldLobby`,** and keep `Layout.show` as the first thing `LobbyReworkServer` does. Details: `systems/lobby_rework/README.md`, "Editing the lobby".

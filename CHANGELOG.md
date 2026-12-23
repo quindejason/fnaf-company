@@ -3622,3 +3622,12 @@ Stopped on a usage limit. New credit gear, saved revives, VIP, daily and group r
 ### 2026-12-22 22:04 ET | Brady's Claude (chapter quality thread) | Story art swap (u229) is saved
 - Another thread's save took it along; Studio reports no unsaved changes. Not published. Claims released.
 - **Next step for whoever continues:** one Story playtest per chapter to look at the pictures in place (papers in Chapters 1 to 5, clues in 3 to 7, the diner sign in the hand and bag, the family photo in Chapter 4, the notebook pages, the drawing in the Chapter 6 cutscene). Fix sizes in `Chapters.<name>.extras` or `PAPERS` in `ClueArt`. Then Ray's and Mom's notes when Brady sends that picture.
+
+### 2026-12-22 (late evening) ET | Stark's Claude | u157: the new lobby shows in Studio's Edit view (Lobby v617, saved, NOT published)
+- Asked for (Stark): "how come when im like not play testing it shows the old lobby", "yea mkae the new lobby show in edit view".
+- **Cause:** the saved place held the old lobby. `LobbyReworkServer` built the new one only at server start, with `Enabled` on or `DevLobby` in Studio.
+- **Now:** the new lobby is what is saved. The old values are kept in `ServerStorage.LobbyRework.OldLobby`, and `Layout.show` restores the old lobby at server start while the switch is off. `Enabled` is still false, so players keep the old lobby even if the place is published.
+- How to edit, and how to see the old lobby: `systems/lobby_rework/README.md`, "Editing the lobby".
+- Backup: `ServerStorage.Backup_u157_EditView`.
+- Tested, one player in Studio, each run compared with the same run before the change. Switch off: 8,058 objects both times, 117 differ (Saubai and the leaderboard avatars mid-dance, and the centre points of their groups). Switch on: 11,621 objects both times, nothing doubled, 64 differ (the same dancers and a few centre points). Walked from spawn to the boards and back and into Truck 2; no errors from the game.
+- Not tested: a live server, a phone, two or more players.

@@ -1,5 +1,6 @@
 # Current state (as of 10 Dec 2026, 20:10 ET)
-<<<<<<< HEAD
+**New lobby shows in Edit view (22 Dec 2026, late evening ET, Stark's Claude, u157, saved in Lobby v617, NOT published):** the saved place now holds the NEW lobby. While `LobbyRework.Enabled` is off, the server puts the old lobby back at start, so players still get the old one. Never delete `ServerStorage.LobbyRework.OldLobby`. Put new lobby parts in `workspace.Lobby.Rework`. How it works: `systems/lobby_rework/README.md`.
+
 **Small night fixes (22 Dec 2026, evening ET, Stark's Claude, u156, saved: N1 v434, N2 v360, N3 v239, N4 v235, NOT published):** item slots and the Infinite Taser card fit on upright phones, van grab bar replaced, Night 4's endless sign-script wait gone. Open: Springtrap's thumbs in Night 3 need FastJasonthefox to share two meshes. Details: CHANGELOG u156.
 
 **Night 1 HUD in the FazOS look, a pilot (22 Dec 2026, 20:37 ET, Stark's Claude, u155, saved: N1 v433, Lobby v598, NOT published):** pixel meters, slots, key hints and phone buttons; the whole panel turns red on low health, loud noise or low battery. Nights 2-4 keep the old HUD until Stark has looked at Night 1. Details: CHANGELOG u155.
@@ -7,13 +8,11 @@
 **No emoji in Nights 1-4 (22 Dec 2026, 20:08 ET, Stark's Claude, u154, saved: N1 v429, N2 v359, N3 v237, N4 v234, Lobby v596, NOT published):** every emoji or symbol character found in the night UI and signs is now pixel art or a plain word. Solo Studio tests only. The nights' `FazOS` now has `Icons` and `sprite` but not the Lobby's full window parts. Details: CHANGELOG u154.
 
 **Lobby windows all in the FazOS look, except the `LobbyComputer` ones (22 Dec 2026, 19:50 ET, Stark's Claude, u153, saved in Lobby v595, NOT published):** SAUBAI, RECRUIT, DONATE, PAYROLL, OUTFITTERS, BACKDOOR, EMOTES, the E prompts, the PLAY button and the prank tile are rebuilt, and the bug that could open a FazOS window too small is fixed. Still old: REWARDS, CODES, STYLE, LOCKER, SCAREDEX, the CR ITEMS shop and the dock (`LobbyComputer`, waiting on u148). One player in Studio; nothing bought, no real phone. Details: CHANGELOG u153.
-=======
 **Story fun pass, Chapters 1 and 2 (22 Dec 2026, Brady's Claude, saved in Story v247, NOT published, NOT finished):** both chapters are rebuilt around small jobs, stronger hiding and music that follows the danger. The last fixes have not been played and the chapters are not ready for release. Continue from the status at the end of `systems/story_mode/S27-fun-pass-chapters-1-3.md`.
 
 **New player path, Story launch switch and new dev menus (22 Dec 2026, Brady's Claude, saved in Lobby v614 and Story v240, NOT published):** new players can only play Night 1, everything else opens after one run; Story opens and chapters are released from F2 > LAUNCH without a publish. `systems/lobby_rework/NEW-PLAYER-AND-RELEASE.md`.
 
 **Story battery, lights out and cosmetics (22 Dec 2026, 21:10 ET, Brady's Claude, saved in Story v234, NOT published):** stamina and battery bars, a flashlight that runs out, a power cut in Chapters 1 and 2 where animatronics see as well as ever, dialogue skip, taser only in range, cosmetics bought and worn in Story. `systems/story_mode/S27-battery-dark-cosmetics.md`.
->>>>>>> origin/main
 
 **Story visuals, 22 Dec 2026 19:13 ET, ChatGPT (Codex)** — Saved in Studio, unpublished. S26 covers chapters 1–7, fixes, backups and outstanding checks. Native video reviewed for C6/C7/C12/C13. Other motion checks still need recordings. Play stopped, default simulator restored.
 
