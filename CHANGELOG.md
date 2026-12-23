@@ -3486,3 +3486,12 @@ Recorded Brady's video review direction, four motion checks and phone terminal p
 - Tested, one player in Studio: PLAY, MISSING, NEW_CASE and SHOP open and fit on desktop and on a simulated iPhone 13 both ways up; every SHOP tab, X and reopening on desktop; LEAVE in MISSING on the phone; the name tag as VIP and as non-VIP.
 - Not tested: MISSING's crew size, FRIENDS and case buttons; playing the guitar (the notes were placed in the world to look at them); real phones; two or more players.
 - Found, not fixed: SHOP's CR ITEMS tab opens the old-style shop (in `LobbyComputer`, u148). On an upright phone the side dock is too small to tap and the EMOTE button runs off the right edge.
+22 Dec 2026 ChatGPT (Codex) | Saved Lobby intro u217, no publish. New hiring exchange, van light replaces cameo. See systems/company_intro/ROLLOUT.md.
+
+### 2026-12-22 19:46 ET | Claude (chapter quality thread) | Story v226, saved, NOT published: slower player in Story
+- **Brady:** "why do i run so fast in story mode". Cause: Story used Night 4's walk 14 / sprint 21 everywhere. No boost, pass or test switch was involved.
+- **Now:** the van and Chapters 1, 2, 3, 5, 6 and 7 use Classic's Nights 1 to 3 speeds, walk 11 / sprint 17. Chapter 4 keeps 14 / 21 (Night 4's bigger house). Crouch 5 and the scripted runs (intro, Chapter 6's chase at 24) are unchanged.
+- **Effect on danger:** most animatronics chase at 11 to 16.5, so you can no longer get away by walking; a sprint still beats them. Balance of a full chase at the new speed is not playtested yet.
+- **Hearing kept:** walking and running are heard as far as before (`Ears.heard`, used by `Ears` and `FreddyBrain`). Chapter 6 counts running from 12.5 studs/s (was 15.5).
+- **Files:** `StarterPlayerScripts.Movement`, `Ears`, `FreddyBrain`, `Stages.wrecked`. Backup `ServerStorage.Backup_s28_Speed`.
+- **Tested:** one player on PC: 11 / 17 measured in the van (walk only) and Chapter 2, 14 / 21 in Chapter 4, no errors on the server log. Not tested: the other chapters, phone, 2+ players.
