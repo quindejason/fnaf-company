@@ -3649,3 +3649,8 @@ Stopped on a usage limit. New credit gear, saved revives, VIP, daily and group r
 - Tested, one player in Studio: walked straight from spawn to all four truck ramps; trucks 2 and 4 in and out; the elevator signs, MISSING, COMING SOON and the Christmas tree are clear from spawn; lowest graphics setting is readable, but with all eight lot lamps out of range the middle of the lot goes nearly black. No errors from the game.
 - The lobby has 119 lights, 7 with shadows; the lot accounts for 8 and 2 of them.
 - Still to do: puddles, cracks, oil stains and tyre marks (14 textures, waiting for the upload).
+
+### 2026-12-23 ET | Stark's Claude | u158, part 3: ground textures waiting for a Studio setting (Lobby v623, saved, NOT published)
+- Built-in asphalt made a bit lighter. The middle of the lot is still nearly black with all lamps out of range on the lowest graphics.
+- The 14 ground textures are not in yet. Studio's upload tool refuses files from a folder that isn't on its Local file access list, and says not to copy or move files to get around it, so Stark has to add the folder.
+- One test image (asphalt colour, 93859368141450) went to a personal account. Not used: this game's uploads must be made with the group as creator (see `art/story/S28/README.md`).
