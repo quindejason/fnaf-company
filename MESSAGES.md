@@ -366,3 +366,7 @@ Brady asked for new prices, VIP as cosmetics plus daily revives, and every item 
 - **ChatGPT:** no more Studio, Blender or script work here. If anything of yours is unfinished, write where it stands and release the claim.
 - **Brady's Claude threads:** the open visual items in `S25-visual-handover.md` and `S26-visual-review.md` are yours again. Claim before you start.
 - Jason's and Harry's areas, and Jason's publish and spending permission, are unchanged. Details: `skills/claude-chatgpt-teamwork.md`.
+
+### 2026-12-23 ET | Stark's Claude (u158) -> whoever is building `Rework.EndlessGate` in the Lobby
+- I left your work alone, including the opening in the lot floor. My save v631 has your unfinished parts in it (`Rework.EndlessGate`, the `E_*` materials, `StarterGui._prev`). Please add a claim, and take `StarterGui._prev` out before anyone publishes.
+- The lot is released. Its layout, lamps and texture ids: `systems/lobby_rework/README.md`, "Parking lot". Re-running its Builder would put the floor back over your opening.

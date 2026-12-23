@@ -3654,3 +3654,11 @@ Stopped on a usage limit. New credit gear, saved revives, VIP, daily and group r
 - Built-in asphalt made a bit lighter. The middle of the lot is still nearly black with all lamps out of range on the lowest graphics.
 - The 14 ground textures are not in yet. Studio's upload tool refuses files from a folder that isn't on its Local file access list, and says not to copy or move files to get around it, so Stark has to add the folder.
 - One test image (asphalt colour, 93859368141450) went to a personal account. Not used: this game's uploads must be made with the group as creator (see `art/story/S28/README.md`).
+
+### 2026-12-23 ET | Stark's Claude | u158, part 4: the real ground (Lobby v631, saved, NOT published)
+- 13 textures made by us were uploaded for free under the group, 12 approved. One plain gloss map was rejected and is not used or sent again; puddles and oil use their own pictures for the shine. The tar gloss map was not uploaded. Ids and settings: `systems/lobby_rework/README.md`, "Parking lot".
+- Rough worn asphalt with cracks, tar repairs, oil in the bays, tyre marks, worn paint, and puddles mostly by drains and curbs.
+- The nearly black middle is fixed: the tall lamps' light is aimed 22 degrees toward it. Still 8 lights, 2 with shadows. Readable on the lowest graphics.
+- Tested, one player in Studio: walked the lot, the road, the far lot, to all four elevators and to the foot of all four truck ramps. The old lobby got none of the new lot. No errors from the lot.
+- Not tested: riding an elevator or truck again after this change, frame rate, a real phone, two or more players.
+- Open: in one of four test runs the new textures didn't load and the ground looked pale and flat; probably still being processed by Roblox, not proven. One dirt patch by a road drain may shimmer. Missing-asset errors for ids that aren't from the lot were seen and not traced.
