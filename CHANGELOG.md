@@ -3533,3 +3533,8 @@ Recorded Brady's video review direction, four motion checks and phone terminal p
 - **Backup:** `ServerStorage.Backup_u226_CaseFaces`. **Tested:** one Studio turn on PC with made-up save data (a Chapter 2 save and an unreadable one). **Not tested:** phone layout.
 - **Saved** Lobby v609, not published. That save also holds whatever other threads had open in that Studio window.
 - Also new in the repo: `systems/story_mode/art/S28-drawings-and-papers-prompts.md`, which Story pictures are still code shapes, with two ChatGPT prompts to replace them.
+
+### 2026-12-22 21:38 ET | Brady's Claude (chapter quality thread) | Rule: 2D art is always ChatGPT art (docs only)
+- **Brady, on learning some Story drawings and clues are flat UI shapes:** *"i didnt realize u were using blocky ones never do that, always just ask me for chatgpt art, the same way we make things in blender, we make art with gpt"*
+- **Where it is written:** `AGENTS.md`, `CLAUDE.md`, `skills/claude-chatgpt-teamwork.md` section 1 (the steps). Same in `bradyf81/the-awakening`.
+- **Still code shapes in Story, waiting for his art:** the list and two prompts are in `systems/story_mode/art/S28-drawings-and-papers-prompts.md`.

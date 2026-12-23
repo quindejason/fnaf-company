@@ -12,12 +12,19 @@ This file is the same in every game repo. The master copy is `skills/claude-chat
 | Architecture, code, game systems, gameplay, data, monetization logic | Claude |
 | Models, animations, maps, cutscenes | **ChatGPT only in a game Brady has handed over.** Otherwise Claude |
 | UI and effects appearance | Only if the game's handover line names them, or Brady asks |
-| 2D art sheets from image generation | ChatGPT, when Brady pastes a prompt |
+| 2D art (drawings, clues, papers, posters, portraits, icons) | **Always ChatGPT image generation, never shapes drawn with code.** Claude writes the sheet prompt, Brady pastes it, Claude cuts and wires in the result |
 
 - **Each game has its own handover line** in its root `AGENTS.md` ("Handover status"). No line, or unsure: **not handed over**. ChatGPT changes nothing visual there until Brady says so.
 - A handover is **Brady saying so**, never a note from an AI. When he does, record the date and exactly what in that `AGENTS.md`.
 - A direct ask from Brady to either AI covers that one task.
 - **Code that draws vs code that decides:** how something looks (camera, lighting, poses, timing inside a film, effects) belongs to whoever does the visuals. Whether and when it happens (triggers, saves, damage, purchases, hit times) is Claude's. Don't rename or remove anything code finds by name. Server hit times are fixed: the animation is retimed to them.
+
+**2D art rule (Brady, 22 Dec 2026, every game):** *"never do that, always just ask me for chatgpt art, the same way we make things in blender, we make art with gpt"* He said it on finding that some FNAF Story drawings and clues were built from flat UI shapes. How to follow it:
+1. Look for an approved ChatGPT picture that already fits, and use it.
+2. None: write one ready-to-paste **sheet** prompt (many pictures in one image, approved sheet attached for style), save it in the repo, and **ask Brady for the art in that same message**.
+3. Never put a picture made of code shapes (UI frames, coloured blocks) in the game, not even as a stand-in without telling him. Until the art comes, leave the picture out; if the game can't work without it, tell Brady what is standing in and list it as waiting for art.
+4. When he sends the sheet: cut it, get his OK to upload (uploads are permanent), wire it in, look at each picture in the game.
+Plain interface parts (panels, bars, buttons, text) are not pictures and stay in code. *(Steps 1 to 4 and this line are Claude's reading of his rule.)*
 
 ## 2. Start of every session
 1. Pull the default branch. Read `AGENTS.md` (ChatGPT) or `CLAUDE.md` (Claude).
