@@ -1,4 +1,4 @@
--- Install (u250). require(kit.Install).run("night", dry) in Edit. Backs up what it changes to ServerStorage.Backup_u250_Shop, then puts the
+-- Install (u250). require(kit.Install).run("night" | "lobby" | "endless", dry) in Edit. Backs up what it changes to ServerStorage.Backup_u250_Shop, then puts the
 -- new scripts and models in and applies the P_ files (every text must be found exactly once, or that script is left alone).
 local RS, SS, SSS = game:GetService("ReplicatedStorage"), game:GetService("ServerStorage"), game:GetService("ServerScriptService")
 local SPS = game:GetService("StarterPlayer").StarterPlayerScripts
@@ -87,6 +87,10 @@ function P.run(kind, dry, opts)
 		put("Script", "FreddyStand", SSS, src("FreddyStand"), { At = opts and opts.stand or CFrame.lookAt(Vector3.new(40.2, 9.6, 299.25), Vector3.new(40.2, 9.6, 290)) }, dry)
 		if not dry then shadowRig() end
 	end
+	if kind == "endless" then
+		put("Script", "EndlessShutdown", SSS, src("EndlessShutdown"), nil, dry)
+		put("LocalScript", "EndlessShutdownSlot", SPS, src("EndlessShutdownSlot"), nil, dry)
+	end
 	if not dry then
 		for _, m in ipairs(kit.KnockoutModels:GetChildren()) do
 			if kind == "night" or m.Name == "ShutdownRemoteModel" then   -- the Lobby and ENDLESS only sell the remote
@@ -96,7 +100,7 @@ function P.run(kind, dry, opts)
 		end
 	end
 	for _, l in ipairs(kit:GetChildren()) do
-		if l.Name == "P_bank" or l.Name == "P_packs" or l.Name:find("^P_" .. kind) then
+		if l.Name == "P_bank" or (l.Name == "P_packs" and kind ~= "endless") or l.Name:find("^P_" .. kind) then
 			local ok, list = pcall(require, l)
 			if not ok then table.insert(log, l.Name .. " BAD: " .. tostring(list))
 			else for _, e in ipairs(list) do edit(find(ROOT[e.at], e.name), e, dry) end end

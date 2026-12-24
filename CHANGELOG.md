@@ -3735,3 +3735,14 @@ Stopped on a usage limit. New credit gear, saved revives, VIP, daily and group r
 - **"Failed to load object. PBR textures may not be visible in game" (all places, since 23 Dec):** most likely Roblox's side. Roblox makes a converted texture pack for every `MaterialVariant` and `SurfaceAppearance`. The log of a live lobby client (24 Dec 03:09 ET, after the republish) says "AssetDelivery404 ... Request asset was not found" for these files, never "no permission". The packs belong to our group. Night 2's 24 material packs were all made on 23 Dec, 05:53 to 10:13 ET, from images of 14 Nov. Other developers report the same: https://devforum.roblox.com/t/pbr-textures-fail-to-load-in-game-and-texturepack-uploads-return-http-429/5045469
 - The one pack that failed in Story (Chapter 2 fuse box, 110495149193280) loads again since about 07:29 ET with nothing changed, so Roblox seems to be catching up. A pack made at 07:13 ET still failed at 07:29 ET.
 - **So:** do not re-upload images or change sharing. Look at the error report again later on 24 Dec. If a material still fails then, change one of its maps to get a new pack, check in Studio that it loads, and publish.
+
+### 2026-12-24 11:25 ET | Brady's Claude (monetization thread) | u250 SAVED, not published: Robux items that change play, fuller packs
+- **Where:** Lobby v662, Night 1 v479, Night 3 v258, Night 4 v258, ENDLESS v184. Night 2 and Story are not touched. Design, prices and rules: `systems/monetization/u250_DESIGN.md`.
+- **New items (seven products, all off sale):** come back as Glamrock Freddy (punches animatronics out for the crew) or Shadow Freddy (hunts, can vanish), Punch Box, Shutdown Remote (all of them drop for 8 s), Knockout Kit, Monster Pack.
+- **Packs:** VIP also gets a Shutdown Remote every day. Night 4 Pack also gives 3 revives, 1 Golden Freddy and 2 remotes once, old owners too. Revive Pack x5 also gives 1 remote.
+- **Friendly Freddy:** a stand in the van, a row in SUPPLY.EXE, a small button with his price. No pop-ups.
+- **ENDLESS:** the Shutdown Remote sits over the found items (X, L1 on a controller, a round button on phones).
+- **Fixed on the way:** Night 4's Foxy could kill players who had paid to come back as an animatronic. The Lobby's wind sound was removed by Roblox (81404060588532), replaced with 9113286969.
+- **Tested in Studio, one player:** Glamrock in Nights 1, 3 and 4, Shadow in Night 4, the remote in every one of these places but the Lobby, phone layout (simulated iPhone 13) in Night 1, Lobby and ENDLESS, a simulated remote purchase in ENDLESS. **Not tested:** two players, a real phone, a real purchase, buying at the van stand.
+- **Still stand-ins:** the item models (the Blender meshes wait for upload rights, `art/knockout_items/README.md`) and the product icons (`art/shop_icons_u250/README.md`).
+- Originals: `ServerStorage.Backup_u250_Shop` in each place, wind sound in `Backup_u250_Wind`.

@@ -457,3 +457,11 @@ When to use: you move or extend a map's walls.
 - Move the character from the client. A server `PivotTo` can be undone by the client that owns it.
 - A spherecast ignores walls it already overlaps at the start. Use two thin rays beside each other as well.
 - A first-person item drawn at full size pokes into walls. Scale it and its distance by the same factor: same picture, no poking.
+
+## Studio tools: phone size, blank pictures, moving scripts between places (24 Dec 2026)
+> **Label:** `lesson-studio-tools-phone` | **From:** Brady's Claude, FNAF Company | **Use when:** you test a phone layout or install the same change in several places through the Studio tools | **Status:** tested in Studio
+- `StudioDeviceSimulatorService:SetDeviceAsync("iphone_13")` in Edit, then Play, gives a real phone layout. Call `StopSimulationAsync()` before saving. Clicks land left of where you ask by the notch inset (47 px on that phone), so add it to x.
+- 3D captures come back black while the Studio window is minimised. It may be behind other windows, not minimised.
+- To carry a folder of scripts and models to another place of the same owner: `AssetService:CreateAssetAsync`, then `InsertService:LoadAsset` there.
+- A flashlight on the character burns a third-person character white from behind. Move the light to a part in front of it.
+- An installer that patches live scripts should start from its own backup, remember the length it wrote, and stop when the live script no longer matches: then somebody else edited it.
