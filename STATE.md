@@ -1,7 +1,7 @@
 # Current state (as of 10 Dec 2026, 20:10 ET)
-**Saved, NOT published (24 Dec 2026, 12:45 ET, Brady's Claude): u247 to u253.** Story v355 (Chapter 2 playtest fixes, textures) and Night 2 v395 (one quota, easier start, safer revives, textures) are asked for by Brady and wait only for the click that lets Claude use Studio's menu. Lobby v666, Night 1 v491, Night 3 v266, Night 4 v267 and ENDLESS v187 have the same revive, difficulty and texture work, but **they also hold u250, which Brady has not approved yet**. Details: CHANGELOG, same time.
+**PUBLISHED: u247 to u253 and u250 (24 Dec 2026, 13:04 to 13:09 ET, Brady's Claude at Brady's word, each version read back as published):** Story **v355**, Night 1 **v491**, Night 2 **v395**, Night 3 **v267**, Night 4 **v268**, Lobby **v667**, ENDLESS **v190**. The seven new u250 products are still off sale; Night 2 and Story don't have u250. Rollback versions: CHANGELOG, 13:10 ET.
 
-**Saved, NOT published (24 Dec 2026, 11:25 ET, Brady's Claude): u250, new Robux items that change play and fuller packs, in Lobby v662, Night 1 v479, Night 3 v258, Night 4 v258, ENDLESS v184.** **Any publish of these five takes u250 live, and Brady has not approved it yet.** The seven new products are off sale, so their offers stay hidden, but the VIP and pack gifts would work. Night 2 and Story don't have it. Details and what is not tested: `systems/monetization/u250_DESIGN.md`.
+**Saved 24 Dec 2026, 11:25 ET, live since 13:09 ET: u250, new Robux items that change play and fuller packs, in Lobby v662, Night 1 v479, Night 3 v258, Night 4 v258, ENDLESS v184.** The seven new products are off sale, so their offers stay hidden, but the VIP and pack gifts would work. Night 2 and Story don't have it. Details and what is not tested: `systems/monetization/u250_DESIGN.md`.
 
 
 

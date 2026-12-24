@@ -3773,3 +3773,9 @@ Stopped on a usage limit. New credit gear, saved revives, VIP, daily and group r
 ### 2026-12-24 12:50 ET | Brady's Claude (story and endless fixes thread) | u253 checked again: all fresh textures load
 - Night 3 (now v266) and ENDLESS's gold skin show no texture errors any more in Studio. Roblox needed up to 10 minutes to prepare them. Only Night 4's unused spare variations are still broken.
 - Night 2 v395 started once with one player: quota 220, one quota, no errors in the output. The clock runs during the tape, so about 7:28 is left when the player gets control.
+
+### 2026-12-24 13:10 ET | Brady's Claude (story and endless fixes thread) | PUBLISHED: u247 to u253 and u250, all seven places
+- **Live now (13:04 to 13:09 ET, each version read back as published), before in brackets:** Story v355 (v342), Night 2 v395 (v383), Night 1 v491 (v469), Night 3 v267 (v256), Night 4 v268 (v255), Lobby v667 (v659), ENDLESS v190 (v179).
+- At Brady's word: Story and Night 2 on 24 Dec 03:21 and 09:18 ET, the other five with u250 at 13:03 ET.
+- **u250:** the seven new products are still off sale, so their offers stay hidden. The fuller VIP and pack gifts work now. Night 2 and Story don't have u250.
+- Running servers keep the old version until they empty. Not checked in the live game yet: textures, error counts.

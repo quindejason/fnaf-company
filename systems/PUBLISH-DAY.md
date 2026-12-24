@@ -1,5 +1,16 @@
 # Publish day: Story Chapters 1 and 2, ENDLESS and the new lobby
 
+**DONE 24 Dec 2026, 13:04 to 13:09 ET (u247 to u253 and u250, Brady's Claude, Brady's word).** To go back, use the last column.
+| Place | Published | Live before (to roll back) |
+|---|---|---|
+| Story | v355 | v342 |
+| Night 2 | v395 | v383 |
+| Night 1 | v491 | v469 |
+| Night 3 | v267 | v256 |
+| Night 4 | v268 | v255 |
+| Lobby | v667 | v659 |
+| ENDLESS | v190 | v179 |
+
 **DONE 24 Dec 2026, 03:02 to 03:07 ET (u240 to u246, Brady's Claude, Brady asked on 23 Dec 18:58 and 22:16 ET and approved screen control).** Each version read back as published. To go back, use the last column.
 | Place | Published | Live before (to roll back) |
 |---|---|---|
