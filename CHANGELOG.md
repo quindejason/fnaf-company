@@ -3769,3 +3769,7 @@ Stopped on a usage limit. New credit gear, saved revives, VIP, daily and group r
   - **Players see it only after a publish.**
 - **Sound errors:** the howling wind (81404060588532) was removed by Roblox, replaced in Story and the Lobby. 1837172508, 9112795463, 9126157118 and 6738682628 load fine, those errors are failed downloads.
 - **`SpringtrapThumbs` (Night 3) is switched off:** it edits two hand meshes that are not shared with the group, so it failed for everybody. See MESSAGES.
+
+### 2026-12-24 12:50 ET | Brady's Claude (story and endless fixes thread) | u253 checked again: all fresh textures load
+- Night 3 (now v266) and ENDLESS's gold skin show no texture errors any more in Studio. Roblox needed up to 10 minutes to prepare them. Only Night 4's unused spare variations are still broken.
+- Night 2 v395 started once with one player: quota 220, one quota, no errors in the output. The clock runs during the tape, so about 7:28 is left when the player gets control.
