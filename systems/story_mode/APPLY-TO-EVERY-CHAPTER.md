@@ -2,7 +2,7 @@
 
 23 Dec 2026, Brady's Claude (u239). Asked by Brady: *"since u didnt apply the same fixes u made ot chapters one and two across all chapters, make note of it in the github somehwere so any claude working knows that those need to be applied to all nights."*
 
-**Status:** done and tested in the Story intro, Chapters 1 and 2. **Chapters 3 to 7 do NOT have these unless the "Shared" column says yes.** A chapter is not ready to release until every row below is true in it and it has been played from start to end, alone and with two players.
+**Status (u245, 23 Dec 2026, 21:55 ET):** done and tested in the Story intro, Chapters 1 and 2. **Chapters 3 to 7 do NOT have these unless the "Shared" column says yes.** A chapter is not ready to release until every row below is true in it and it has been played from start to end, alone and with two players.
 
 Next chapter = Chapter 3 (`fairground`, Fazbear's Fright, `S6-chapter3.md`). Brady promises players a new chapter **every other day**, so it is the next job.
 
@@ -10,8 +10,8 @@ Next chapter = Chapter 3 (`fairground`, Fazbear's Fright, `S6-chapter3.md`). Bra
 | # | Rule | How Chapters 1 and 2 do it | Shared already? |
 |---|---|---|---|
 | 1 | A sign on a shutter rolls up with the shutter, never floats | `Stages.oldtown` line ~75 and `Stages.ridgeway` ~78: sign and screws are moved with the slats | No, each stage script |
-| 2 | Working on a machine (generator, fuse box, winding, cranks) is silent. Only the **finished** job makes noise, then the animatronic comes after a moment to get away | `Stages.oldtown` ~175 and ~244, `Stages.ridgeway` ~218 and ~253 | No |
-| 3 | Hearing 15 to 20% lower than before 23 Dec | `Chapters.oldtown` `hearMult` 3.2 to 2.65. Do the same to each hunter's `hearMult` and test that walking near him still matters | No, per chapter |
+| 2 | Working on a machine (generator, fuse box, winding, cranks) is silent. Only the **finished** job makes noise, then the animatronic comes after a moment to get away | `Stages.oldtown` ~175 and ~244, `Stages.ridgeway` ~218 and ~253 | Partly: Chapters 3 and 4 (cage, breaker) call him 4 s after the job now, not played. Check every other job |
+| 3 | Hearing 15 to 20% lower than before 23 Dec | `Chapters.oldtown` `hearMult` 3.2 to 2.65. Do the same to each hunter's `hearMult` and test that walking near him still matters | Yes: every hunter in all seven chapters is 17 to 18% lower (u245). Only Chapters 1 and 2 are played with it |
 | 4 | Animatronics treat shut doors as real: they go around or shove them open, never walk through | `HideSpots` (doors in the path planner), `Doors`, `FoxyRunner` pushes doors | Yes, but check every door in the new map |
 | 5 | A noise from a place he can't stand on sends him to the nearest free floor in the same room, and he tries another way before giving up | `FreddyBrain` ~156 and ~692 | Yes for hunters that use `FreddyBrain` |
 | 6 | (Since u242 the whole chapter is rebuilt, see row 23.) After everybody died and started over, the animatronic is active again within about 12 s of someone going inside (it used to be 80 s) | `Stages.oldtown` ~507 | No |
@@ -33,6 +33,10 @@ Next chapter = Chapter 3 (`fairground`, Fazbear's Fright, `S6-chapter3.md`). Bra
 | 22 | No "hold the office doors" part. Brady scrapped it: press Play, hear the tape, Toby cuts in | `Stages.oldtown` `play` | No |
 | 23 | Whole crew dead = the whole chapter restarts: map, clues, loot (same pieces, same spots), jobs, power, taser. Somebody still standing = nothing restarts, the dead player watches (row 24). Keep nothing outside the map or `run`, and do not count on progress surviving a wipe | `ChapterService` `wiped` / `startAgain`, `TravelService.again`, `LootService.layout` | Yes, but play a wipe in every new chapter |
 | 24 | Down while somebody still stands = you stay down and watch them, like Classic: REVIVE? in the middle for 5 seconds, then REVIVE.EXE at the side. Back by a revive, when the van leaves, or when the whole crew is down (row 23). Hide new HUD pieces while the player attribute `Spectating` is set, and never count on a dead player coming back by themselves | `ChapterService` `settle`, `StoryServer.Spectate`, `Story.Client.SpectateUI` | Yes, but check new HUD pieces |
+| 25 | There is always one clear task on screen. The window at the top says WHAT, WHERE and how far (2/7); L (or a tap) opens the list; an event (power cut, the run, robbed) turns it red. After 22 s at the same task an arrow points there. Talking may help, it is never the only hint | `Chapters.<name>` `tasks` (id, text, where), `at` / `done` / `goal` / `event` / `where` in the stage script, `ChapterService` `tasks` / `guide`, `ChapterHud` | Shared code. Chapters 3 to 7 only show the one line from `objective()` until they get their own `tasks` |
+| 26 | The last task says how to leave: "Get back to the van", and inside it "Drive away" with who is missing and an arrow to Leave | `ChapterService` `boarding` | Yes, unless the chapter has its own ending (`backObjective`) |
+| 27 | Foxy hunts all chapter long, not once: awake a while after you walk in, then again and again. The flashlight stops him. He also listens at your locker, also when you hide right after his first hit | `Chapters.ridgeway` `foxy`, `FoxyRunner` (`sniff`) | Shared code, needs a `foxy` row |
+| 28 | Balloon Boy takes your batteries: no light for 7 s. A taser on him or a spare battery brings it back at once | `BBAlarm`, `Chapters.ridgeway`, player attribute `FlashStolenUntil`, `Flashlight` | Shared code |
 
 ## Golden Freddy (149 R$, the best seller): test in every new night and chapter
 Two players. All five problems below were real bugs until 23 Dec.
@@ -44,8 +48,15 @@ Two players. All five problems below were real bugs until 23 Dec.
 6. A saved revive says "USE (1)" and is not charged again. With nobody left to hunt he is refused and the revive is kept.
 7. In Story his turn ends when the van leaves. In ENDLESS he becomes a waiting ghost when the crew takes the stairs.
 
-## The Nights
-Nights 1 to 4 have rows 4 and the Golden Freddy list. Not looked at there: row 2 and row 3 (Brady asked for them in Story), row 9 (only Story uses `JobHands`).
+## The Nights and Endless (u244, 23 Dec 2026)
+| Rule | Nights 1, 2, 4 | Night 3 | ENDLESS |
+|---|---|---|---|
+| Breath check when one comes close to your hiding spot (row 19) | Yes: `BreathCheck`, `BreathClient`. Night 2 Balloon Boy and Night 4 Foxy still give up when you hide | No hiding places | Yes: `Endless.Breath`, `EndlessBreath`, also for a friend playing Golden Freddy. The old hold-Space breath is gone |
+| Tap anywhere on phones (row 18) | Yes | Nothing to time | Yes (`EndlessTap`), the safe keeps its own button |
+| No flashlight or meters while you spectate (row 24) | Yes | Yes | Yes |
+| Doors are real (row 4) and the Golden Freddy list | Yes | Yes | Golden Freddy list only |
+| Two hits to die (rows 20, 21) | **No, on purpose:** Brady wanted instant kills in classic mode (u234). Asked again 23 Dec, no answer yet | same | same |
+| Silent work and lower hearing (rows 2, 3), task list (row 25) | Not done: Brady asked for them in Story | same | same |
 
 ## Releasing a chapter
 1. Play it alone and with two players against this list. Save and publish the Story place.

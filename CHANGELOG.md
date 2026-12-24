@@ -3691,3 +3691,15 @@ Stopped on a usage limit. New credit gear, saved revives, VIP, daily and group r
 - **Fixed on the way:** a watcher in Story kept a black screen after the crew's restart and had their own torch hanging in the picture.
 - **Not tested:** real teleports (JOIN and WATCH from the lobby), the live dashboard, a real purchase, a phone.
 - Backups: `ServerStorage.Backup_u241_Tracking` in every place.
+
+### 2026-12-23 21:55 ET | Brady's Claude (story and endless fixes thread) | Chapter 2 rework (u245) and today's rules in every mode (u244), saved, NOT published yet
+- **Asked for (Brady):** Chapter 2: scrap the music box that runs down and make it something you wind open to find something inside; Foxy hunts all night from about a minute in; Balloon Boy steals your batteries like in classic, no flashlight for about 7 seconds; a clear task or list of tasks at the top that changes with events, in Chapters 1 and 2; more dangerous than Chapter 1. And: today's mechanic changes in every night, mode and chapter they fit.
+- **Versions:** Story v338, Night 1 v466, Night 2 v381, Night 3 v254, Night 4 v254, ENDLESS v178, Lobby v658 (only u241). All include the tracking thread's u241.
+- **Chapter 2 now:** note, wind the music box open (the fuse is inside), fuse box, Parts and Service, tape in the office, run, van. Foxy wakes about 60 s after you walk in and comes back again and again; the flashlight in his face stops him. Balloon Boy robs you for 7 s; a taser on him or a spare battery gives the light back. Bonnie keeps you looking.
+- **Tasks:** TASK.EXE at the top says what, where and 2/7, L or a tap opens the list, red for POWER OUT, RUN! and being robbed, an arrow after 22 s at the same task. In the van the last task becomes "Drive away" with who is missing.
+- **Hiding:** Foxy runs to your locker and listens (breath ring), also when you hide right after his first hit.
+- **Chapters 3 to 7 (still locked):** new task window, lower hearing, and in Chapters 3 and 4 he comes 4 s after a finished job. Not played through.
+- **Nights 1, 2, 4 and ENDLESS:** breath check at the hiding spot, tap anywhere on phones, no flashlight while spectating (Night 3 too). Table in `systems/story_mode/APPLY-TO-EVERY-CHAPTER.md`. One-touch kills stay in the Nights and ENDLESS.
+- **Tested in Studio:** Chapter 2 alone, stage by stage and out in the van (dev commands gave some clues); Foxy at the locker (quiet, caught, hiding after a hit); robbed and taser; Chapter 1's tasks with the power cut; Chapters 3 to 7 only opened. Three simulated players in Chapter 2: same tasks for all, only the caught one is robbed, one spectating, leaving together. Nights: breath ring. ENDLESS: Bonnie, Freddy, Springtrap, a friend as Golden Freddy. Phone layout by screenshot.
+- **Not tested:** a real phone or gamepad, a real purchase, sound by ear, Chapter 2 played by hand from start to end without dev commands.
+- Backups: `ServerStorage.Backup_u245_Chapter2`, `Backup_u244_Nights`, `Backup_u244_Endless`.
