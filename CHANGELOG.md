@@ -3717,7 +3717,7 @@ Stopped on a usage limit. New credit gear, saved revives, VIP, daily and group r
 - All seven places, 03:02 to 03:07 ET, Lobby last: Night 1 v469, Night 2 v383, Night 3 v256, Night 4 v255, Story v342, ENDLESS v179, Lobby v659. Read back as published. Old lobby servers told to close (10 minutes).
 - Live check: only that the lobby loads with its update card. The rest of the list is in `systems/PUBLISH-DAY.md` (top).
 
-### 2026-12-24 07:25 ET | Brady's Claude (story and endless fixes thread) | u247 and u248 SAVED, not published
+### 2026-12-24 07:10 ET | Brady's Claude (story and endless fixes thread) | u247 and u248 SAVED, not published
 - **u248, Night 2 v384:** one quota beats the night (`GameLoop` `QUOTAS_BY_NIGHT = { 3, 1 }`; the amount is unchanged, $400 solo). Start banner, quota banner and the dawn warning say so. Monsters unchanged. Backup `ServerStorage.Backup_u248_OneQuota`. Note: `FastestClear_N2` now gets easier times than the old three-quota ones.
 - **u247, Story v350, found by playing Chapter 2:**
   - Foxy at the fuse box could not be answered (0.85 s). Now he warns 1.5 s longer when you are close, light goes through the cage and counts during the warning, and he starts slower right in front of it.
