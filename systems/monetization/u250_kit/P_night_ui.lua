@@ -260,7 +260,7 @@ local function nSaved(kind: string): number return (player:GetAttribute("Saved_"
 	end
 	local noRevives = workspace:GetAttribute("Difficulty") == "nightmare"   -- NIGHTMARE sells no revives
 	if not noRevives and K.onSale("monster_pack") then
-		table.insert(out, koEntry("monster_pack", "MONSTER PACK", "Come back as Golden Freddy, Shadow Freddy and Glamrock Freddy, once each. Saved until you go down.",
+		table.insert(out, koEntry("monster_pack", "MONSTER PACK", "Come back as Golden, Shadow and Glamrock Freddy, once each. Saved until you go down, in any mode.",
 			"ONE BY ONE R$" .. (K.price("shadow") + K.price("glamrock") + 149), "RevivePreviews"))
 	end
 	if not noRevives]] },

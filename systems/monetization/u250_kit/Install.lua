@@ -90,6 +90,11 @@ function P.run(kind, dry, opts)
 	if kind == "endless" then
 		put("Script", "EndlessShutdown", SSS, src("EndlessShutdown"), nil, dry)
 		put("LocalScript", "EndlessShutdownSlot", SPS, src("EndlessShutdownSlot"), nil, dry)
+		put("LocalScript", "EndlessGlamrock", SPS, src("EndlessGlamrock"), nil, dry)
+		-- needs FriendlyFreddy and FriendlyFreddyAnimator in ReplicatedStorage (copies from a Night). ENDLESS only: he idles at 0.85 of his size too
+		local fa = RS:FindFirstChild("FriendlyFreddyAnimator")
+		if not fa or not RS:FindFirstChild("FriendlyFreddy") then table.insert(log, "MISSING FriendlyFreddy or FriendlyFreddyAnimator, copy them from a Night")
+		elseif not dry then write(fa, (fa.Source:gsub("moveSpeed < 0.6 and s > 0.95", "moveSpeed < 0.6 and s > 0.7"))) end
 	end
 	if not dry then
 		for _, m in ipairs(kit.KnockoutModels:GetChildren()) do
