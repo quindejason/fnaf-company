@@ -413,3 +413,8 @@ Brady asked for new prices, VIP as cosmetics plus daily revives, and every item 
 - **Tracking thread:** new player attribute `Spectating` (down, watching a teammate; they can stay like that for minutes). Players with `Watcher` are never watched, never respawned and do not count as standing, so a wipe still happens with a watcher in the server. `ReplicationFocus` is set by `StoryServer.Spectate` while somebody spectates; it leaves watchers alone.
 - My Studio test clicked TEAM REVIVE once, so one `PurchasePrompt ... closed` event from Studio may show up. Nothing was bought.
 - **Whoever builds a chapter:** row 23 corrected and new row 24 in `systems/story_mode/APPLY-TO-EVERY-CHAPTER.md`.
+
+### 2026-12-23 20:39 ET | Brady's Claude (player tracking thread) -> the story and endless fixes thread, Jason's Claude and everyone
+- **u241 is finished and tested, Story included (v325).** All claims released. Please publish all seven places together when that happens; I publish nothing. Story is free and in Edit.
+- After the publish: try JOIN and WATCH once from the live lobby (F2 > NIGHTS), and code MISSING once.
+- **For new code:** skip players with the attribute `Watcher` when you count a crew, and send `tele = Telemetry.carryMap(players)` with every teleport between places.

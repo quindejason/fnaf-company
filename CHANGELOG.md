@@ -3680,3 +3680,14 @@ Stopped on a usage limit. New credit gear, saved revives, VIP, daily and group r
 
 - Asked for: Brady confirmed that ChatGPT is only for visual direction and reference images, and Claude does all the building.
 - Fixed the line in `STATE.md` that still gave the visuals to ChatGPT and marked the two older lines in `roblox/preferences/brady.md`. Docs only.
+
+### 2026-12-23 20:39 ET | Brady's Claude (player tracking thread) | u241: tracking everywhere, dev menu JOIN / WATCH for Endless and Story, code MISSING (saved, NOT published)
+- Asked by Brady: more funnels and events, joining live Endless runs and Story games from the dev menu, and code NIGHT4 replaced by MISSING with one free revive.
+- **Versions:** Lobby v658, ENDLESS v175, Night 1 v460, Night 2 v378, Night 3 v253, Night 4 v253, Story v325.
+- **Tracking:** new events and four funnels (three old ones stopped), Endless tracked for the first time, Nights 3 and 4 now also report deaths, clears and fails. Details: `systems/analytics/README.md`, u241.
+- **Dev menu:** F2 > NIGHTS lists live Endless and Story games with JOIN and WATCH, developers only, checked on the server. Details: `systems/dev_menu/README.md` s5.
+- **Code MISSING:** one saved revive, once per account. NIGHT4 is refused. The pop-up in the lobby names the new code.
+- **Saved revives work in every mode:** one was spent in Studio in Nights 1 to 4, Endless and Story Chapter 1, and the player stood up at full health each time.
+- **Fixed on the way:** a watcher in Story kept a black screen after the crew's restart and had their own torch hanging in the picture.
+- **Not tested:** real teleports (JOIN and WATCH from the lobby), the live dashboard, a real purchase, a phone.
+- Backups: `ServerStorage.Backup_u241_Tracking` in every place.

@@ -254,7 +254,7 @@ Before release day, whoever implements this walks every item below and updates i
 12. **Run Kit bundle at 49 R$** (RECOMMENDED) or only the two separate items at 15 and 39?
 13. **What to do with the lobby jumpscare button** in the new lobby (kept as a cosmetic, yes).
 14. **Private servers and a subscription** in phase 3: do you want either? (Crews playing Story benefit from private servers.)
-15. **Codes** (`FRIENDLY`, `GLAMROCK`, `NIGHT4`, `GOLDEN?`): remap or retire.
+15. **Codes** (`FRIENDLY`, `GLAMROCK`, `MISSING` (was NIGHT4), `GOLDEN?`): remap or retire.
 16. **Verify** that Roblox does not forbid selling an item in one place that a pass was created for in another (the universe is the same, so it should be fine).
 
 ### What you might be forgetting (my list)

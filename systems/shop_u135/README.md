@@ -6,7 +6,7 @@
 1. Remove every flashlight colour pass. Replace them with one **Flashlight Color Switcher** pass (49 R$): pick any colour, switch any time. Anyone who owns any old colour pass gets it.
 2. **Glamrock Freddy:** keep the Friendly Animatronic developer product but at **59 R$**. Add a permanent **Glamrock Freddy** pass at **199 R$**. He is **not** in VIP.
 3. **VIP = 199 R$ bundle:** everything VIP already gave, plus Color Switcher, Freddle Buddy (permanent), Christmas tree flashlight skin, and **one Chica's Cupcake use per night run** (as if bought with credits). The cupcake is not a pass grant.
-4. Codes: **FRIENDLY** = one Glamrock Freddy figure; **NIGHT4** = 400 credits. One use per player.
+4. Codes: **FRIENDLY** = one Glamrock Freddy figure; **MISSING** = one saved revive (u241; it replaced NIGHT4 = 400 credits). One use per player.
 5. Verify that a credit-bought cupcake disappears after one use.
 
 ## Roblox site (Open Cloud, 20 Dec)
@@ -42,12 +42,12 @@ Icons could not be uploaded through the Studio MCP (`open_cloud_invoke` file upl
 - `spend` uses the free one first; `refund` gives it back. Reset on `RoundState` -> `playing`.
 - `FriendlyFreddyService` uses `Store.total` for `Tool_friendly` and the deploy check.
 ### Lobby only
-- `ServerStorage.CodeList`: `FRIENDLY = { friendly = true }`, `NIGHT4 = { credits = 400 }`.
+- `ServerStorage.CodeList`: `FRIENDLY = { friendly = true }`, `MISSING = { revive = true }` (u241, was NIGHT4).
 - `ShopService.redeem`: new `entry.friendly` branch -> `grantFriendly` invokes `ServerStorage.FriendlyReceipt` with a fake receipt (`PurchaseId "code-FRIENDLY-<userId>"`, `ProductId = M.Products.friendly`), so the figure goes through the normal idempotent save. If it fails live, the code is un-marked so they can retry.
 - `ReplicatedStorage.GlamrockCatalog`: Friendly item 59 R$ + second option `{ kind = "pass", key = "glamrock_perm", price = 199, title = "PERMANENT GLAMROCK FREDDY" }`.
 - `StarterPlayerScripts.LobbyComputer` (`beams_page.lua`, `lc_patch.lua`): SHOP.EXE [4] BEAMS is now one Color Switcher row plus a picker (206 px saturation/value square, hue bar, 12 swatches, preview cone, hex label, "Wearing:", `[ APPLY COLOR ]` which prompts the purchase if not owned, `[ STANDARD ]`). Mouse and touch drag. PERKS row renamed VIP BUNDLE with the new text. STYLE.EXE beam tab shows one "PICK ANY COLOR" entry that opens the picker.
 - `DevPanel` give list: Color Switcher and Perm. Glamrock instead of the beam passes.
-- `N4LaunchPopup` What's New: 4 lines (Color Switcher; VIP bundle; Glamrock 59 R$ / forever pass; codes NIGHT4, FRIENDLY).
+- `N4LaunchPopup` What's New: 4 lines (Color Switcher; VIP bundle; Glamrock 59 R$ / forever pass; codes MISSING, FRIENDLY).
 
 ## Gotcha found
 `InputObject.Position` is already in the same space as `GuiObject.AbsolutePosition` (even with `IgnoreGuiInset = true`), so the picker uses `pos - AbsolutePosition` with no inset maths. `UserInputService:GetMouseLocation()` is the one that includes the 58 px inset.

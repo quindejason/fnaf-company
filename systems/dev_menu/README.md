@@ -83,3 +83,11 @@ Nights 2 and 3 run the same Night 1 copy (Freddy + Bonnie only, pizzeria spots).
 
 ## 5. Lobby and Story menus rebuilt (u227, 22 Dec 2026)
 Tabs instead of one list, both on `ReplicatedStorage.DevUI`. Lobby tabs, Story jump, launch switch and new-player reset: `../lobby_rework/NEW-PLAYER-AND-RELEASE.md`. Nights 1-4 and Endless keep the old panel.
+
+## 5. Join or watch live Endless and Story games (u241, 23 Dec 2026)
+Asked by Brady: *"add to the dev menu the ability to join not just nights but peoples endless runs and story mode games"*.
+- Lobby F2 > NIGHTS lists live Nights, Endless runs and Story games with who is in them and where they are. **JOIN** = you play along. **WATCH** = nobody sees you: Endless as a hidden ghost, Story as a camera behind a player (Q / E change who, LOBBY goes back).
+- `ServerStorage.DevVisit` (same source in ENDLESS and Story, copy here) lists the server in MemoryStore `LiveRuns_v1` and decides who is a watcher. The server checks the group rank (254+) itself, so "watch" from anybody else makes them an ordinary player. The lobby sends the server id as `rsid` in the teleport data; a server that never got one is not listed.
+- A watcher has the player attribute `Watcher`: no character in Story, never host, no vote, not counted as crew, not tracked. **New crew code should skip players with `Watcher`.**
+- Story: `StoryServer.Watch` and `StarterPlayerScripts.StoryWatch` (copies here). To test in Studio set the workspace attribute `DevWatch` to a player's name, and remove it afterwards.
+- Not testable in Studio: the teleport itself. The hidden visitor may still show in Roblox's own player list.

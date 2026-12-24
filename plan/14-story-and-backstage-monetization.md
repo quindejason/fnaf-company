@@ -80,7 +80,7 @@ Art needed for all of the above: new sheet prompts for the shop icons (FC-06 ext
 2. **Complete Uniform Set** bundle (`13` s3).
 3. **Rotating Wardrobe** for CR, weekly (`13` s5).
 4. **Group perk:** join the "Animatronic Co." group for 200 CR once and a badge (Pressure uses a 10% group discount; ours is a one-time reward). Cheap community base.
-5. **Codes:** keep the code system (GUITAR, BETA, FRIENDLY, NIGHT4) and issue **a code per creator video or milestone**, 100 to 300 CR each, one use per player, so every promoted video can be measured (`16-growth-plan.md` s6).
+5. **Codes:** keep the code system (GUITAR, BETA, FRIENDLY, MISSING) and issue **a code per creator video or milestone**, 100 to 300 CR each, one use per player, so every promoted video can be measured (`16-growth-plan.md` s6).
 6. **Friend bonus:** keep the +10% credits when playing with friends; extend it to Story (+10% CR on chapter clears with a friend present).
 
 ## s8 Purchase safety and analytics (build with the first paid feature)

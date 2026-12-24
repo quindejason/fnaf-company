@@ -69,6 +69,7 @@ Multiplayer FNAF-style game with four places: Lobby, Night 1, Night 2, Night 3. 
 
 ## Built and saved in Studio (Lobby, Night 1, Night 2)
 - **Player tracking (u232, 22 Dec 2026):** cutscene, new-player steps, play time per mode and Story progress, in every place except Endless. Saved, not published. `systems/analytics/README.md`.
+- **More tracking, dev menu JOIN / WATCH and code MISSING (u241, 23 Dec 2026):** tracking in every place including Endless, four new funnels, F2 > NIGHTS lists live Endless and Story games. Saved in all seven places, not published. `systems/analytics/README.md`, `systems/dev_menu/README.md` s5.
 - **Phase 1 (getting players started):** funnel analytics, Night 1 objective tracker UI, every released night open to everyone from the first join (u137, 20 Dec 2026: no locked nights, Master Keycard retired), friends can join.
 - **Phase 2 (things to spend on):** consumables (Spare Battery, Noise Maker, Flare), crew perks, cosmetics bought only with credits, and a title/name-tag system. Purchases go through a safe ledger.
 - **Phase 3 (reasons to come back):** 7-day daily streak with a cosmetic reward on day 7, employee rank XP (Trainee, Night Guard, Security Chief), Roblox badge code (IDs still missing), opt-in notification prompts.
@@ -136,7 +137,7 @@ Every Robux purchase in the game (checked 8 Dec 2026 13:48 ET, all created by 20
 |---|---|---|---|---|
 | Chica's Cupcake, one use | 1,000 CR | (credits) | Lobby GLAMROCK.EXE (`CupcakeShop`) | One cupcake trip; the charge is kept in DataStore `CupcakeCharges_v1` and used up after one trip (u135 code check) |
 
-**Codes added u135 (Lobby `ServerStorage.CodeList`, one use per player):** `FRIENDLY` = one Glamrock Freddy action figure (via `ServerStorage.FriendlyReceipt`, fake receipt id `code-FRIENDLY-<userId>`); `NIGHT4` = 400 CR.
+**Codes added u135 (Lobby `ServerStorage.CodeList`, one use per player):** `FRIENDLY` = one Glamrock Freddy action figure (via `ServerStorage.FriendlyReceipt`, fake receipt id `code-FRIENDLY-<userId>`); `NIGHT4` = 400 CR (replaced on 23 Dec 2026, u241, by `MISSING` = one saved revive).
 
 **u152 (22 Dec 2026, saved, NOT published):** the Friendly Freddy figure is one shared use for Night Shift or Story. Night SUPPLY.EXE has no cosmetics and lists Friendly Freddy first in the Robux panel; the Story terminal sells pay-to-win items under SHOP. See `systems/friendly_freddy/README.md`.
 

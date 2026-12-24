@@ -54,3 +54,22 @@ Links open with everything set except filters: `.../explore?metric=CustomEventsV
 - **Nights 1 to 4:** night start, play time, quitting mid night. Night 3: leaving after the results is not a quit. Round states were set by script. NewPlayer steps 05 to 07, the control group and a skipped cutscene were checked by calling the module directly.
 - **Story:** opened, intro started, finished (sent by script) and skipped, chapter 1 started, a death, quitting; and on 23 Dec: chapter 1 driven off early, cleared, replayed (clues and the drive home by dev command).
 - **Not tested:** the host leaving a crew mid chapter, NewPlayer steps 08 and 09 in Story, real teleports between places (Studio cannot), two or more players, the live dashboard.
+
+## u241 (23 Dec 2026): Endless, four new funnels, what follows a night, shop
+Asked by Brady: who leaves in the cutscene, who leaves in the lobby before a first night, what follows the first night, share and time per mode, *"anything else u think is important"*. Saved in all seven places, not published. This section wins over older lines above (Endless is tracked now, the journeys exist now).
+- **Funnels (limit 10):** stopped `LobbyOnboarding`, `Night1to2`, `Night2to3`. New `FirstVisit`, `Shop`, `StoryRun`, `EndlessRun`. Kept `Onboarding`, `Lobby`, `Night1Run`, `Night2Run`, `Night3`, `Night4`. A stopped one must not be sent again, or the limit blocks a new one.
+- **New events (value; fields):**
+  - `LeftBeforeFirstNight` (seconds; where, time band, cutscene)
+  - `AfterFirstNight` (1; what came next, how the night went)
+  - `NextAfterRun` (1; the run, what came next, result)
+  - `VisitModes` (runs; modes mix, new / returning)
+  - `KilledBy` (1; place, animatronic)
+  - `ShopOpened`, `PurchasePrompt` (1; item, bought / closed, where)
+  - `ChapterRestarted` (seconds; chapter, deaths)
+  - `EndlessEnded`, `ReviveUsed`
+  - Nights 3 and 4 also send `PlayerDied`, `NightCompleted`, `NightFailed`.
+- **In Chrome:** journeys `NewPlayer`, `StoryPath`, `Runs`; custom dashboard "Where players go". Add the new events to it about a day after the publish: they can't be picked before Roblox has seen them.
+- **Links that open a finished chart:** `explore?metric=CustomEventsV2&filter_CustomEventName=X&filter_AggregationType=CountUser&breakdown=CustomField1&chartType=pie&granularity=Cumulative`, plus `&filter_CustomField1=value` for a filter. Funnels: `funnels?tab=Name`. An event Roblox has not seen yet gives an endless loading page.
+- **Teleports:** every teleport between places must send `tele = Telemetry.carryMap(players)`, or the player counts as having quit.
+- `Tracking.luau` is the same in every place. `StoryTelemetry.server.luau` is the live copy. `NightTelemetry.server.luau` here is still the u232 copy; the live one is in Nights 3 and 4.
+- **Tested in Studio:** each place in Play (event names read in the log), Endless with two players, Story Chapter 1 with two players and a third joining late, a wipe, and five made-up visits for the first-night events. **Not tested:** real teleports, the live dashboard, a real purchase, Chapter 2.
