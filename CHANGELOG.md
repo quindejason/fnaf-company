@@ -3675,3 +3675,8 @@ Stopped on a usage limit. New credit gear, saved revives, VIP, daily and group r
 - Tested in Studio with three simulated players: Chapter 1 (one down, two down, a test revive, the watched player dying, all down, a revive during the countdown, one down when the van leaves), Chapter 2 (one, two and all down, restart). Screenshots at PC size and small screen with the phone layout. In a solo run the side window's buttons and fold were clicked: TEAM REVIVE opened Roblox's price window, nothing was bought.
 - Not tested: a real phone, gamepad, the Q / E keys (the switching itself was run by script), coming back as Golden Freddy from this window, a real purchase. After the last screenshots only the bigger phone arrows, hiding the bar during REVIVE? on small screens, and an Alt hint when folded were changed; those were not looked at in a phone run.
 - Backup: `ServerStorage.Backup_u243_Spectate`.
+
+### 2026-12-23 19:30 ET | Brady's Claude | Docs: old visual handover lines marked as replaced
+
+- Asked for: Brady confirmed that ChatGPT is only for visual direction and reference images, and Claude does all the building.
+- Fixed the line in `STATE.md` that still gave the visuals to ChatGPT and marked the two older lines in `roblox/preferences/brady.md`. Docs only.
