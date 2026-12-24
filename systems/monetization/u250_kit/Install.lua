@@ -21,6 +21,8 @@ local function edit(s, l, dry)
 	if not s then table.insert(log, "MISSING " .. l.name); return end
 	-- always from the backup when there is one, so the installer can be run again after a fix
 	local b = SS:FindFirstChild("Backup_u250_Shop") and SS.Backup_u250_Shop:FindFirstChild(s.Name)
+	local wrote = b and b:GetAttribute("Wrote")
+	if wrote and wrote ~= #(s.Source:gsub("\r\n", "\n")) then table.insert(log, l.name .. " WAS EDITED BY SOMEONE SINCE, left alone (merge by hand, or clear Wrote on its backup)"); return end
 	local src, bad = ((b or s).Source:gsub("\r\n", "\n")), false
 	for i, e in ipairs(l) do
 		local x, y = src:find(e[1], 1, true)
@@ -32,7 +34,7 @@ local function edit(s, l, dry)
 	if bad then return end
 	local f, err = loadstring(src)
 	if not f then table.insert(log, l.name .. " DOES NOT COMPILE " .. tostring(err)); return end
-	if not dry then backup(s); write(s, src) end
+	if not dry then backup(s); write(s, src); SS.Backup_u250_Shop[s.Name]:SetAttribute("Wrote", #src) end
 	table.insert(log, "ok " .. l.name)
 end
 local function put(class, name, parent, src, attrs, dry)
@@ -82,12 +84,14 @@ function P.run(kind, dry, opts)
 		put("LocalScript", "GlamrockAllyClient", SPS, src("GlamrockAllyClient"), nil, dry)
 		put("LocalScript", "FreddyOffer", SPS, src("FreddyOffer"), nil, dry)
 		put("Script", "FreddyStand", SSS, src("FreddyStand"), { At = opts and opts.stand or CFrame.lookAt(Vector3.new(40.2, 9.6, 299.25), Vector3.new(40.2, 9.6, 290)) }, dry)
-		if not dry then
-			for _, m in ipairs(kit.KnockoutModels:GetChildren()) do
+		if not dry then shadowRig() end
+	end
+	if not dry then
+		for _, m in ipairs(kit.KnockoutModels:GetChildren()) do
+			if kind == "night" or m.Name == "ShutdownRemoteModel" then   -- the Lobby and ENDLESS only sell the remote
 				local old = RS:FindFirstChild(m.Name); if old then old:Destroy() end
 				m:Clone().Parent = RS
 			end
-			shadowRig()
 		end
 	end
 	for _, l in ipairs(kit:GetChildren()) do

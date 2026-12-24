@@ -29,6 +29,8 @@ do
 end
 
 local handled: { [string]: boolean } = {}]] },
+	{ [[assert(Bank.grant(plr.UserId, "revive", M.RevivePackSize or 5, rid), "revive pack not saved")]], [[assert(Bank.grantAll(plr.UserId, { revive = M.RevivePackSize or 5, shutdown = 1 }, rid), "revive pack not saved")   -- u250: and a Shutdown Remote]] },
+	{ [[" revives saved on your account."]], [[" revives and a Shutdown Remote saved on your account."]] },
 	{ [[if (kind ~= "revive" and kind ~= "golden") or using[plr] then]], [[if (kind ~= "revive" and kind ~= "golden" and kind ~= "shadow" and kind ~= "glamrock") or using[plr] then]] },
 	{ "pcall(function() return fn:Invoke(plr) end)", "pcall(function() return fn:Invoke(plr, { kind = kind }) end)" },
 },
