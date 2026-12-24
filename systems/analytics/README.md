@@ -56,7 +56,7 @@ Links open with everything set except filters: `.../explore?metric=CustomEventsV
 - **Not tested:** the host leaving a crew mid chapter, NewPlayer steps 08 and 09 in Story, real teleports between places (Studio cannot), two or more players, the live dashboard.
 
 ## u241 (23 Dec 2026): Endless, four new funnels, what follows a night, shop
-Asked by Brady: who leaves in the cutscene, who leaves in the lobby before a first night, what follows the first night, share and time per mode, *"anything else u think is important"*. Saved in all seven places, not published. This section wins over older lines above (Endless is tracked now, the journeys exist now).
+Asked by Brady: who leaves in the cutscene, who leaves in the lobby before a first night, what follows the first night, share and time per mode, *"anything else u think is important"*. Published 24 Dec 2026, 03:07 ET. This section wins over older lines above (Endless is tracked now, the journeys exist now).
 - **Funnels (limit 10):** stopped `LobbyOnboarding`, `Night1to2`, `Night2to3`. New `FirstVisit`, `Shop`, `StoryRun`, `EndlessRun`. Kept `Onboarding`, `Lobby`, `Night1Run`, `Night2Run`, `Night3`, `Night4`. A stopped one must not be sent again, or the limit blocks a new one.
 - **New events (value; fields):**
   - `LeftBeforeFirstNight` (seconds; where, time band, cutscene)
@@ -73,3 +73,4 @@ Asked by Brady: who leaves in the cutscene, who leaves in the lobby before a fir
 - **Teleports:** every teleport between places must send `tele = Telemetry.carryMap(players)`, or the player counts as having quit.
 - `Tracking.luau` is the same in every place. `StoryTelemetry.server.luau` is the live copy. `NightTelemetry.server.luau` here is still the u232 copy; the live one is in Nights 3 and 4.
 - **Tested in Studio:** each place in Play (event names read in the log), Endless with two players, Story Chapter 1 with two players and a third joining late, a wipe, and five made-up visits for the first-night events. **Not tested:** real teleports, the live dashboard, a real purchase, Chapter 2.
+- **Don't read wins from the night funnels.** `Telemetry.nightEnded` sends step 8 "Results shown" after a loss too, and the funnel then shows the skipped steps (first scrap, first deposit, quota, completed) as done. Night 2 shows 64 % "Night completed", but the event `NightCompleted` says 280 of about 5,150 players (28 days to 24 Dec 2026). Use the events `NightCompleted`, `NightFailed` (field 3 = why) and `QuotaReached`. The onboarding steps 7 to 10 have the same problem.
