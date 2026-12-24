@@ -23,7 +23,7 @@ local body = stand:FindFirstChild("Body") :: BasePart
 local l = Instance.new("PointLight"); l.Color = Color3.fromRGB(255, 214, 150); l.Range = 7; l.Brightness = 1.2; l.Shadows = false; l.Parent = stand:FindFirstChild("Bulbs")
 local spot = Instance.new("Attachment"); spot.Parent = body; spot.WorldCFrame = at * CFrame.new(0, 0.7, -1.1)
 local p = Instance.new("ProximityPrompt")
-p.ObjectText = "FRIENDLY FREDDY"; p.ActionText = "Buy"; p.HoldDuration = 0.35; p.MaxActivationDistance = 6; p.RequiresLineOfSight = false; p.Parent = spot
+p.ObjectText = "FRIENDLY FREDDY"; p.ActionText = "Buy"; p.HoldDuration = 0.35; p.MaxActivationDistance = script:GetAttribute("Reach") or 6; p.RequiresLineOfSight = false; p.Parent = spot
 task.spawn(function()
 	local ok, info = pcall(function() return MPS:GetProductInfo(id, Enum.InfoType.Product) end)
 	if ok and info and info.PriceInRobux then p.ActionText = "Buy R$" .. info.PriceInRobux end

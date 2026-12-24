@@ -1,4 +1,4 @@
--- Install (u250). require(kit.Install).run("night" | "lobby" | "endless", dry) in Edit. Backs up what it changes to ServerStorage.Backup_u250_Shop, then puts the
+-- Install (u250). require(kit.Install).run("night" | "lobby" | "endless" | "story", dry) in Edit. Backs up what it changes to ServerStorage.Backup_u250_Shop, then puts the
 -- new scripts and models in and applies the P_ files (every text must be found exactly once, or that script is left alone).
 local RS, SS, SSS = game:GetService("ReplicatedStorage"), game:GetService("ServerStorage"), game:GetService("ServerScriptService")
 local SPS = game:GetService("StarterPlayer").StarterPlayerScripts
@@ -84,7 +84,14 @@ function P.run(kind, dry, opts)
 		put("LocalScript", "KnockoutGearClient", SPS, src("KnockoutGearClient"), nil, dry)
 		put("LocalScript", "GlamrockAllyClient", SPS, src("GlamrockAllyClient"), nil, dry)
 		put("LocalScript", "FreddyOffer", SPS, src("FreddyOffer"), nil, dry)
-		put("Script", "FreddyStand", SSS, src("FreddyStand"), { At = opts and opts.stand or CFrame.lookAt(Vector3.new(40.2, 9.6, 299.25), Vector3.new(40.2, 9.6, 290)) }, dry)
+		put("Script", "FreddyStand", SSS, src("FreddyStand"), { At = opts and opts.stand or CFrame.lookAt(Vector3.new(40.2, 9.6, 299.25), Vector3.new(40.2, 9.6, 290)), Reach = opts and opts.reach }, dry)
+		if not dry then shadowRig() end
+	end
+	if kind == "story" then
+		put("ModuleScript", "KnockoutKit", SS, src("StoryKnockoutKit"), nil, dry)
+		put("Script", "KnockoutGear", SSS, src("KnockoutGear"), nil, dry)
+		put("LocalScript", "KnockoutGearClient", SPS, src("KnockoutGearClient"), nil, dry)
+		put("LocalScript", "GlamrockAllyClient", SPS, src("GlamrockAllyClient"), nil, dry)
 		if not dry then shadowRig() end
 	end
 	if kind == "endless" then
@@ -98,14 +105,14 @@ function P.run(kind, dry, opts)
 	end
 	if not dry then
 		for _, m in ipairs(kit.KnockoutModels:GetChildren()) do
-			if kind == "night" or m.Name == "ShutdownRemoteModel" then   -- the Lobby and ENDLESS only sell the remote
+			if kind == "night" or kind == "story" or m.Name == "ShutdownRemoteModel" then   -- the Lobby and ENDLESS only sell the remote
 				local old = RS:FindFirstChild(m.Name); if old then old:Destroy() end
 				m:Clone().Parent = RS
 			end
 		end
 	end
 	for _, l in ipairs(kit:GetChildren()) do
-		if l.Name == "P_bank" or (l.Name == "P_packs" and kind ~= "endless") or l.Name:find("^P_" .. kind) then
+		if (l.Name == "P_bank" and kind ~= "story") or (l.Name == "P_packs" and kind ~= "endless" and kind ~= "story") or l.Name:find("^P_" .. kind) then
 			local ok, list = pcall(require, l)
 			if not ok then table.insert(log, l.Name .. " BAD: " .. tostring(list))
 			else for _, e in ipairs(list) do edit(find(ROOT[e.at], e.name), e, dry) end end

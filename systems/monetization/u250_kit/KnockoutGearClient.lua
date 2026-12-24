@@ -165,7 +165,7 @@ RunService.Heartbeat:Connect(function(dt)
 	local hrp = ch and ch:FindFirstChild("HumanoidRootPart")
 	local hum = ch and ch:FindFirstChildOfClass("Humanoid")
 	local want = player:GetAttribute("HeldItem") == "punchbox" and hrp and hum and hum.Health > 0 and not player:GetAttribute("Spectating")
-		and not player:GetAttribute("Hiding") and not player:GetAttribute("CineCam") and workspace:GetAttribute("RoundState") == "playing"
+		and not player:GetAttribute("Hiding") and not player:GetAttribute("CineCam") and (workspace:GetAttribute("RoundState") == "playing" or workspace:GetAttribute("GearOn") == true)
 	if not want then if ghost then ghost.Parent = nil end return end
 	if not ghost then
 		ghost = template:Clone(); ghostly(ghost)
