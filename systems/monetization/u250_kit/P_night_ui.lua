@@ -6,7 +6,7 @@ K.fetch()
 local previews = RS:WaitForChild("RevivePreviews", 10)
 type Way = { kind: string, sub: string, card: any, row: any }
 local WAYS: { Way } = {
-	{ kind = "glamrock", sub = "On your crew's side. Punches them out.", card = nil, row = nil },
+	{ kind = "glamrock", sub = "Punch out the animatronics.", card = nil, row = nil },
 	{ kind = "golden", sub = "Hunt the survivors.", card = nil, row = nil },
 	{ kind = "shadow", sub = "Vanish. Then hunt.", card = nil, row = nil },
 }
@@ -49,8 +49,8 @@ local CW, CH = 234, 262]] },
 			Ambient = Color3.fromRGB(110, 104, 120), LightColor = Color3.fromRGB(255, 244, 225), LightDirection = Vector3.new(-0.5, -0.6, 1) }, well)
 		local m = preview:Clone() :: Model
 		m:PivotTo(CFrame.new()); m.Parent = vf
-		local h = m:FindFirstChild("Head", true)
-		local at = if h and h:IsA("BasePart") then h.Position else m:GetBoundingBox().Position
+		local h, eye = m:FindFirstChild("Head", true), m:FindFirstChild("RIG_Glamrock_Freddy_EmissiveEye", true)   -- Glamrock is one mesh: no Head part
+		local at = if h and h:IsA("BasePart") then h.Position elseif eye and eye:IsA("BasePart") then eye.Position else m:GetBoundingBox().Position
 		local k = if h and h:IsA("BasePart") then math.max(h.Size.X, h.Size.Y) else 3
 		vf.CurrentCamera = new("Camera", { FieldOfView = 34, CFrame = CFrame.lookAt(at + Vector3.new(-k * 0.55, k * 0.02, -k * 2.75), at - Vector3.new(0, k * 0.18, 0)) }, vf)
 	else
@@ -70,10 +70,28 @@ end]] },
 	{ [[Faz.text({ Position = UDim2.fromOffset(0, 292),]], [[Faz.text({ Position = UDim2.fromOffset(0, 402),]] },
 	{ [[gfCard.btn.Activated:Connect(function() if splashOn and gfCard.ready and GFC then useOr("golden", function() buy(GFC.PRODUCT_ID) end); endSplash(true) end end)]],
 	  [[for _, w in ipairs(WAYS) do w.card.btn.Activated:Connect(function() if splashOn and w.card.ready then buyWay(w.kind); endSplash(true) end end) end]] },
+	{ [[local function endSplash(instant: boolean)
+	if not splashOn then return end
+	splashOn = false]], [[local under: { GuiObject } = {}   -- u250: the taller splash reaches SPECTATE.EXE, so that waits behind it
+local function hideUnder(on: boolean)
+	for _, o in ipairs(under) do o.Visible = true end
+	table.clear(under)
+	local sp = on and player:FindFirstChild("PlayerGui") and player.PlayerGui:FindFirstChild("SpectateUI")
+	if not sp then return end
+	for _, o in ipairs(sp:GetChildren()) do if o:IsA("GuiObject") and o.Visible then o.Visible = false; table.insert(under, o) end end
+end
+local function endSplash(instant: boolean)
+	if not splashOn then return end
+	splashOn = false
+	hideUnder(false)]] },
+	{ [[local function startSplash()
+	splashOn = true]], [[local function startSplash()
+	splashOn = true
+	task.delay(0.2, function() if splashOn then hideUnder(true) end end)]] },
 	{ [[	local canGF = base and GFC ~= nil and (GFC.PRODUCT_ID or 0) ~= 0]], [[	local nWays, hunt = 0, false
 	if base then
 		hunt = survivorsLeft() or (RunService:IsStudio() and workspace:GetAttribute("GF_StudioTest") == true)
-		for _, w in ipairs(WAYS) do if wayOpen(w.kind) then nWays += 1 end end
+		for _, w in ipairs(WAYS) do if wayOpen(w.kind) and (hunt or w.kind == "golden") then nWays += 1 end end
 	end
 	local canGF = nWays > 0]] },
 	{ [[			gfCard.btn.Visible = canGF
@@ -83,12 +101,12 @@ end]] },
 				gfCard.sub.Text = hunt and "Come back as Golden Freddy and hunt the survivors." or "Nobody left alive to hunt."
 				paintCard(gfCard, hunt, hunt and chipText("golden", priceText(GFC.PRODUCT_ID, GFC.PRICE_FALLBACK)) or "--")
 			end]], [[			for _, w in ipairs(WAYS) do
-				w.card.btn.Visible = canGF and wayOpen(w.kind)
+				w.card.btn.Visible = canGF and wayOpen(w.kind) and (hunt or w.kind == "golden")   -- nobody left: one greyed out, not three
 				w.card.sub.Text = hunt and w.sub or "Nobody left alive."
 				paintCard(w.card, hunt, hunt and wayPrice(w.kind) or "--")
 			end]] },
 	{ [[	gfRow.btn.Visible = canGF
-	local nRows = (canSelf and 1 or 0) + (canTeam and 1 or 0) + (canGF and 1 or 0)]], [[	for _, w in ipairs(WAYS) do w.row.btn.Visible = canGF and wayOpen(w.kind) end
+	local nRows = (canSelf and 1 or 0) + (canTeam and 1 or 0) + (canGF and 1 or 0)]], [[	for _, w in ipairs(WAYS) do w.row.btn.Visible = canGF and wayOpen(w.kind) and (hunt or w.kind == "golden") end
 	local nRows = (canSelf and 1 or 0) + (canTeam and 1 or 0) + nWays]] },
 	{ [[			local hunt = survivorsLeft() or (RunService:IsStudio() and workspace:GetAttribute("GF_StudioTest") == true)
 			gfRow.sub.Text = hunt and "Come back as him. Hunt them." or "Nobody left alive to hunt"
@@ -111,6 +129,26 @@ local MODEL_OF: { [string]: string } = { cupcake = "CupcakeCompanion", friendly 
 	radar = "MotionRadarModel", punchbox = "PunchBoxModel", shutdown = "ShutdownRemoteModel" }   -- items whose icon is their 3D model
 local gearUseT = -10
 local function shutdownLeft(): number return math.max(0, ((workspace:GetAttribute("ShutdownReadyAt") :: number?) or 0) - workspace:GetServerTimeNow()) end]] },
+	-- u250: on a phone the list now wraps into columns, so a long one stays above the thumbstick (the USE button shows what you hold)
+	{ [[		col.Position = UDim2.fromOffset(math.floor(18 * S), top)]], [[		col.Position = UDim2.fromOffset(math.floor(18 * S), top)
+		col.Size = UDim2.fromOffset(280, math.max((v.Y - 88 - top) / invScale.Scale, 96))]] },
+	{ [[Padding = UDim.new(0, 3), SortOrder = Enum.SortOrder.LayoutOrder }, col)
+type SlotUi]], [[Padding = UDim.new(0, 3), SortOrder = Enum.SortOrder.LayoutOrder, Wraps = invTouch }, col)
+type SlotUi]] },
+	{ [[local row = new("Frame", { Size = UDim2.fromOffset(280, 46), BackgroundTransparency = 1, LayoutOrder = i, Visible = false }, col)]],
+	  [[local row = new("Frame", { Size = UDim2.fromOffset(invTouch and 46 or 280, 46), BackgroundTransparency = 1, LayoutOrder = i, Visible = false }, col)]] },
+	{ [[	local any = false
+	local show = alive() and not player:GetAttribute("WatchingTape")]], [[	local any = false
+	local nShown = 0
+	for _, u in pairs(slotUi) do if u.row.Visible then nShown += 1 end end
+	local oneColumn = not invTouch or nShown * 49 <= col.Size.Y.Offset
+	local show = alive() and not player:GetAttribute("WatchingTape")]] },
+	{ [[			u.tag.Visible = on
+]], [[			u.tag.Visible = on and oneColumn
+]] },
+	{ [[	helpRow.Visible = any
+	handsRow.Visible = any and equipped == "none"]], [[	helpRow.Visible = any and not invTouch
+	handsRow.Visible = any and equipped == "none" and not invTouch]] },
 	{ [[	elseif id == "plush" and not busy() then plushRelease()   -- u116]], [[	elseif (id == "punchbox" or id == "shutdown") and not busy() and os.clock() - gearUseT > 0.7 then   -- u250
 		local r = RS:FindFirstChild("KnockoutRemotes")
 		local ev = r and r:FindFirstChild("Use")
@@ -254,9 +292,14 @@ local function nSaved(kind: string): number return (player:GetAttribute("Saved_"
 	{ [[		b.MouseEnter:Connect(function() Faz.skin(b, "box_amber_hover") end)
 		b.MouseLeave:Connect(function() Faz.skin(b, "box_gold") end)]], [[		b.MouseEnter:Connect(function() Faz.skin(b, "box_amber_hover") end)
 		b.MouseLeave:Connect(function() Faz.skin(b, "box_gold") end)
+		local BH = 36
+		if require(RS:WaitForChild("TouchLayout")).touch then   -- u250: this window is scaled to half on a phone, so its buttons were 20 px tall
+			BH = 64; b.Size = UDim2.new(b.Size.X.Scale, b.Size.X.Offset, 0, BH)
+			local big = b:FindFirstChildWhichIsA("TextLabel"); if big then big.TextSize = 16 end
+		end
 		local altKey = (e :: any).alt   -- u250: a second button, three at once
 		if altKey then
-			b.AnchorPoint = Vector2.new(0, 1); b.Position = UDim2.new(0, 8, 1, -8); b.Size = UDim2.new(0.5, -11, 0, 36)
+			b.AnchorPoint = Vector2.new(0, 1); b.Position = UDim2.new(0, 8, 1, -8); b.Size = UDim2.new(0.5, -11, 0, BH)
 			local lbl = b:FindFirstChildWhichIsA("TextLabel")
 			if lbl then lbl.Text = "1  R$" .. e.robux end
 			local b2 = b:Clone()

@@ -110,7 +110,7 @@ tVanish.Activated:Connect(doVanish)]] },
 	{ [[	bigTitle.Text = "GOLDEN FREDDY"; bigSub.Text = "You came back wrong. Hunt the survivors."]], [[	local info = K.KINDS[kindOf(char)]
 	setKindUI(kindOf(char))
 	bigTitle.Text = info.title; bigSub.Text = info.sub; bigTitle.TextColor3 = info.color
-	seeLight.Color = kindOf(char) == "shadow" and Color3.fromRGB(190, 160, 255) or Color3.fromRGB(255, 214, 150)]] },
+	seeLight.Color = kindOf(char) == "shadow" and Color3.fromRGB(190, 160, 255) or kindOf(char) == "glamrock" and Color3.fromRGB(255, 236, 226) or Color3.fromRGB(255, 214, 150)]] },
 	{ [[	for _, d in ipairs(char:GetDescendants()) do
 		if d:IsA("BasePart") then d.LocalTransparencyModifier = HIDE_OWN[d.Name] and 1 or 0 end
 	end]], [[	local kind = kindOf(char)
@@ -153,7 +153,7 @@ local function allyIgnore(char: Model)
 	return ignoreList
 end
 RunService:BindToRenderStep("GoldenFreddyCamera",]] },
-	{ [[	seeAnchor.CFrame = CFrame.new(pos + view.LookVector * 2.5 + Vector3.new(0, 0.5, 0))]], [[	seeAnchor.CFrame = CFrame.new(ally and hrp.Position + Vector3.new(0, 5, 0) + view.LookVector * 3 or pos + view.LookVector * 2.5 + Vector3.new(0, 0.5, 0))]] },
+	{ [[	seeAnchor.CFrame = CFrame.new(pos + view.LookVector * 2.5 + Vector3.new(0, 0.5, 0))]], [[	seeAnchor.CFrame = CFrame.new(ally and hrp.Position + Vector3.new(0, 3, 0) + view.LookVector * 9 or pos + view.LookVector * 2.5 + Vector3.new(0, 0.5, 0))]] },
 	{ [[	-- HUD
 	local carrying = char:GetAttribute("GF_Carrying")]], [[	-- HUD
 	if ally then   -- u250
@@ -216,6 +216,10 @@ RunService:BindToRenderStep("GoldenFreddyCamera",]] },
 			hasYou.Text = K.KINDS[kindOf(gc)].title .. " HAS YOU"
 			Faz.powerOn(caught, FC.GOLD)
 		end]] },
+},
+{ at = "SP", name = "OldCamera",
+	{ [[	k += (want - k) * (1 - math.exp(-6 * dt))]], [[	if player:GetAttribute("GF_Kind") == "glamrock" then want = 0 end   -- u250: he works next to them all night: no static on his picture (like u239)
+	k += (want - k) * (1 - math.exp(-6 * dt))]] },
 },
 { at = "SP", name = "FriendlyFreddyClient",
 	-- u250: Glamrock Freddy the player punches too: the sparks come from him, his own screen shakes the most

@@ -165,15 +165,4 @@ workspace:GetAttributeChangedSignal("RoundState"):Connect(function()
 end)
 Players.PlayerRemoving:Connect(function(p) busy[p] = nil end)
 
--- what a pass gives once (K.PASS_ONCE): the first time its owner is in a Night (or the lobby: PassGifts there)
-local function gift(plr: Player)
-	for pass, items in pairs(K.PASS_ONCE) do
-		if plr:GetAttribute("Pass_" .. pass) then Bank.once(plr.UserId, pass, items) end
-	end
-end
-local function watch(plr: Player)
-	for pass in pairs(K.PASS_ONCE) do plr:GetAttributeChangedSignal("Pass_" .. pass):Connect(function() gift(plr) end) end
-	gift(plr)
-end
-Players.PlayerAdded:Connect(watch)
-for _, p in ipairs(Players:GetPlayers()) do task.spawn(watch, p) end
+

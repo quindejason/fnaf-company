@@ -26,7 +26,7 @@ local p = Instance.new("ProximityPrompt")
 p.ObjectText = "FRIENDLY FREDDY"; p.ActionText = "Buy"; p.HoldDuration = 0.35; p.MaxActivationDistance = 6; p.RequiresLineOfSight = false; p.Parent = spot
 task.spawn(function()
 	local ok, info = pcall(function() return MPS:GetProductInfo(id, Enum.InfoType.Product) end)
-	if ok and info and info.PriceInRobux then p.ActionText = "Buy  R$" .. info.PriceInRobux end
+	if ok and info and info.PriceInRobux then p.ActionText = "Buy R$" .. info.PriceInRobux end
 end)
 p.Triggered:Connect(function(plr) MPS:PromptProductPurchase(plr, id) end)
 stand.Parent = workspace

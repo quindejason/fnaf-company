@@ -140,7 +140,7 @@ RunService:BindToRenderStep("GlamrockAlly", Enum.RenderPriority.Camera.Value + 4
 		local scale = 1
 		if state ~= v.last then
 			v.last = state
-			if state == "strike" then v.swing:Play() end
+			if state == "strike" then v.swing:Play() elseif state == "windup" then v.aimed = nil end
 		end
 		if state == "activate" then
 			scale = 0.12 + 0.88 * backOut((t - 0.25) / 0.9)
@@ -163,7 +163,9 @@ RunService:BindToRenderStep("GlamrockAlly", Enum.RenderPriority.Camera.Value + 4
 		local tv = char:FindFirstChild("GF_Target")
 		local enemy = tv and tv.Value
 		if enemy and enemy.Parent and (state == "windup" or state == "strike") then
-			local at = face(enemy, feet)
+			-- once it is hit its head flies off with the fall, so he keeps aiming at where it was
+			if not (state == "strike" and t > K.PUNCH.HIT_DELAY and v.aimed) then v.aimed = face(enemy, feet) end
+			local at = v.aimed
 			if at then
 				params.target = at
 				local d = flat(at - feet)

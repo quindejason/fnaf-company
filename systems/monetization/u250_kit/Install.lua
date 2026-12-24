@@ -24,6 +24,7 @@ local function edit(s, l, dry)
 	local src, bad = ((b or s).Source:gsub("\r\n", "\n")), false
 	for i, e in ipairs(l) do
 		local x, y = src:find(e[1], 1, true)
+		if not x and e[3] then x, y = src:find(e[3], 1, true) end   -- the same line as an older place has it
 		if not x then bad = true; table.insert(log, ("%s #%d NOT FOUND: %s"):format(l.name, i, e[1]:sub(1, 80)))
 		elseif src:find(e[1], y + 1, true) then bad = true; table.insert(log, ("%s #%d TWICE: %s"):format(l.name, i, e[1]:sub(1, 80)))
 		else src = src:sub(1, x - 1) .. e[2] .. src:sub(y + 1) end
@@ -43,15 +44,15 @@ local function put(class, name, parent, src, attrs, dry)
 	else for k, v in pairs(attrs or {}) do s:SetAttribute(k, v) end; write(s, src) end
 	table.insert(log, "put " .. name)
 end
--- Shadow Freddy: Golden Freddy's rig with its own textures tinted (SurfaceAppearance multiplies them), and violet eyes
+-- Shadow Freddy: Golden Freddy's rig without its textures (tinting them came out brown), one dark violet, with white eyes
 local function shadowRig()
 	local g = SS:FindFirstChild("GoldenFreddyRig")
 	if not g then return end
 	local r = g:Clone(); r.Name = "ShadowFreddyRig"
 	for _, d in ipairs(r:GetDescendants()) do
 		if d:IsA("MeshPart") and d.TextureID ~= "" then
-			local sa = Instance.new("SurfaceAppearance"); sa.ColorMap = d.TextureID; sa.Color = Color3.fromRGB(84, 52, 128); sa.Parent = d
-		elseif d:IsA("BasePart") and d.Name:find("EyeGlow") then d.Color = Color3.fromRGB(214, 150, 255)
+			d.TextureID = ""; d.Color = Color3.fromRGB(56, 34, 90); d.Material = Enum.Material.SmoothPlastic
+		elseif d:IsA("BasePart") and d.Name:find("EyeGlow") then d.Color = Color3.fromRGB(236, 226, 255)
 		elseif d:IsA("Light") then d.Color = Color3.fromRGB(190, 120, 255) end
 	end
 	local old = SS:FindFirstChild("ShadowFreddyRig"); if old then old:Destroy() end
@@ -90,7 +91,7 @@ function P.run(kind, dry, opts)
 		end
 	end
 	for _, l in ipairs(kit:GetChildren()) do
-		if l.Name == "P_bank" or l.Name:find("^P_" .. kind) then
+		if l.Name == "P_bank" or l.Name == "P_packs" or l.Name:find("^P_" .. kind) then
 			local ok, list = pcall(require, l)
 			if not ok then table.insert(log, l.Name .. " BAD: " .. tostring(list))
 			else for _, e in ipairs(list) do edit(find(ROOT[e.at], e.name), e, dry) end end

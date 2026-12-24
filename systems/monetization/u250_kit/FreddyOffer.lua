@@ -25,9 +25,19 @@ end)
 
 local col = player:WaitForChild("PlayerGui"):WaitForChild("Inventory"):WaitForChild("Frame")
 local touch = TL.touch
-local SZ = touch and 62 or 46
+local SZ = touch and 48 or 46
 local row = Faz.new("ImageButton", { Name = "FreddyOffer", Size = UDim2.fromOffset(280, SZ), BackgroundTransparency = 1, ImageTransparency = 1, AutoButtonColor = false,
 	LayoutOrder = 500, Visible = false }, col)
+if touch then   -- not in the list: that is where the left thumb starts to walk. Above the flashlight button instead, its tag to the left
+	local own = Faz.new("ScreenGui", { Name = "FreddyOfferUI", ResetOnSpawn = false, IgnoreGuiInset = true, DisplayOrder = 9 }, player.PlayerGui)
+	row.Parent = own; row.AnchorPoint = Vector2.new(0.5, 1); row.Size = UDim2.fromOffset(SZ, SZ)
+	local function put()
+		local c, d = TL.rect("flashlight", own.AbsoluteSize)
+		row.Position = UDim2.fromOffset(c.X, c.Y - d / 2 - 27)
+	end
+	own:GetPropertyChangedSignal("AbsoluteSize"):Connect(put)
+	TL.onLayout(put)
+end
 local box = Faz.art(row, UDim2.new(), UDim2.fromOffset(SZ, SZ), 2, "box_well", 2)
 local vf = Faz.new("ViewportFrame", { BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5),
 	Size = UDim2.fromOffset(SZ - 6, SZ - 6), ZIndex = 3, Ambient = Color3.fromRGB(200, 190, 200), LightColor = Color3.new(1, 1, 1), ImageTransparency = 0.5 }, box)
@@ -37,13 +47,14 @@ do
 	vf.CurrentCamera = Faz.new("Camera", { FieldOfView = 30, CFrame = CFrame.lookAt(Vector3.new(0, size.Y * 0.55, -size.Y * 3.4), Vector3.new(0, size.Y * 0.45, 0)) }, vf)
 end
 local fill = Faz.new("Frame", { AnchorPoint = Vector2.new(0, 1), Position = UDim2.new(0, 3, 1, -3), Size = UDim2.fromOffset(0, 4), BackgroundColor3 = FC.AMBER, BorderSizePixel = 0, ZIndex = 5 }, box)
-local tag = Faz.art(row, UDim2.new(0, SZ + 8, 0.5, 0), UDim2.fromOffset(0, 32), 2, "box_card", 2)
-tag.AnchorPoint = Vector2.new(0, 0.5); tag.AutomaticSize = Enum.AutomaticSize.X
+local tag = Faz.art(row, if touch then UDim2.new(0, -8, 0.5, 0) else UDim2.new(0, SZ + 8, 0.5, 0), UDim2.fromOffset(0, 32), 2, "box_card", 2)
+tag.AnchorPoint = Vector2.new(touch and 1 or 0, 0.5); tag.AutomaticSize = Enum.AutomaticSize.X
 Faz.new("UIPadding", { PaddingLeft = UDim.new(0, 10), PaddingRight = UDim.new(0, 10) }, tag)
 local txt = Faz.text({ Size = UDim2.fromOffset(0, 32), AutomaticSize = Enum.AutomaticSize.X, Position = UDim2.fromOffset(0, 1), FontFace = FF.PIX, TextSize = 10,
 	TextColor3 = FC.GOLD_HI, ZIndex = 3 }, tag)
 local small = Faz.text({ Position = UDim2.new(0, SZ + 8, 0.5, -8), Size = UDim2.fromOffset(180, 16), FontFace = FF.MONO, TextSize = 12, TextColor3 = FC.PHOS_MID,
 	TextStrokeTransparency = 0.4, ZIndex = 2 }, row)
+if touch then small.AnchorPoint = Vector2.new(0.5, 0); small.Position = UDim2.new(0.5, 0, 1, 1); small.TextXAlignment = Enum.TextXAlignment.Center end
 
 local litUntil, usedFor = 0, nil
 local function light()   -- once a night
@@ -91,5 +102,5 @@ RunService.RenderStepped:Connect(function()
 	Faz.skin(box, lit and (os.clock() % 0.8 < 0.4) and "box_gold" or "box_well")
 	tag.Visible, small.Visible = lit, not lit
 	txt.Text = (touch and "TAP" or "HOLD R") .. "  FREDDY  R$" .. price
-	small.Text = (touch and "" or "[R]  ") .. "R$" .. price
+	small.Text = (touch and "" or "[R]  FREDDY  ") .. "R$" .. price
 end)
