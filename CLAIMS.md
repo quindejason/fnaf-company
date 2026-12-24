@@ -1,5 +1,4 @@
 # Who is working on what
-
 | Claimed (ET) | Who | Area / scripts | Status |
 |---|---|---|---|
 | 2026-12-06 00:17 | quindejason's Claude (main session) | Night 2: TutorialTape (client + server), shovel/taser models, BlinkMeter, HUD key list, outside checks for Foxy/Mangle/BB | done 00:53 (tape + shovel); outside checks NOT done, unclaimed |
@@ -66,7 +65,6 @@
 | 2026-12-08 13:12 | quindejason's Claude (Night 2 session) | Night 2: side door leads into the party room (new `Facility.SideHall_u58`; `DoorCut` and `DoorMeshData.N2__walls#1` re-read after reesesbowls' u55 edit; `VanZone`; two `Facility.Walls` colliders split). Claimed late, after the work | done 13:40 |
 | 2026-12-08 13:44 | reesesbowls' Claude | Nights 1-3: depositing a body at the van must never revive (only the Robux revive does). Body deposit code in `GameLoop` / revive code | done 13:45 |
 | 2026-12-08 13:43 | quindejason's Claude (Night 2 session) | Night 2: side door frame clipping (`Facility.SideDoor_u15` JambS/JambN/Head) | done 13:47 |
-
 | 2026-12-08 13:50 | quindejason's Claude (Night 2 session) | Night 2: Foxy (and Balloon Boy) running through walls (`FoxyBrain`, `BBBrain` collision lists) | done 13:57 |
 | 2026-12-08 14:10 | quindejason's Claude (Night 2 session) | Night 2: back and side door frame clipping, second pass (`BackDoor_u11`, `SideDoor_u15`, `SideHall_u58` face offsets) | done 14:20 |
 | 2026-12-08 14:28 | quindejason's Claude (Night 2 session) | Night 2: 3 quotas (`GameLoop` QUOTAS_BY_NIGHT), Balloon Boy out of `TutorialTape`, shovel bonks Balloon Boy away (`CombatService`, `BBBrain`), Toy Bonnie (`BonnieBrain`: solid, faster, Night 1 blink flank, silent; new client sting), animatronics wake at van spawn (`FoxyBrain`, `BBBrain`, `MangleBrain`, `BonnieBrain`) | done 14:50 |
@@ -220,3 +218,4 @@
 | 2026-12-24 06:50 ET | Brady's Claude (story and endless fixes thread) | Asked by Brady ("make sure revive and revive as golden Freddy and team revives r all working properly"): **u252. Nights 1 to 4, ENDLESS, Lobby:** `ReviveBank`, `NightProducts`, `GoldenFreddyService`, `ReviveWindow`, the wipe wait in `GameLoop`; Lobby: receipts in `ShopService`. Backup `ServerStorage.Backup_u252_Revives` | done, published 2026-12-24 13:09 ET |
 | 2026-12-24 09:40 ET | Brady's Claude (story and endless fixes thread) | Asked by Brady ("make the night difficulty progression more smooth from easy on night 1 to decently hard on night 4"): **u251. Nights 1 to 4:** quotas in `GameLoop`, `Difficulty`, start times of Night 2's animatronics, quota words on the tape. Backup `ServerStorage.Backup_u251_Difficulty` | done, published 2026-12-24 13:09 ET |
 | 2026-12-24 12:20 ET | Brady's Claude (story and endless fixes thread) | Asked by Brady ("fix the texture and sound errors"): **u253. Nights 1 to 3, Story, ENDLESS, Lobby:** fresh texture packs for materials broken by Roblox's outage of 23 Dec. Backups `Backup_u252_Materials`, `Backup_u252_LotPaint` | done, published 2026-12-24 13:09 ET |
+| 2026-12-24 16:25 ET | Brady's Claude (monetization thread) | Asked by Brady ("put them in the night shops and the story mode shop", new revives in ENDLESS too): **u250, part 2. ENDLESS:** `Endless.Golden`, `Endless.Revives`, revive part of `Endless.Main`, `EndlessGolden`, `EndlessRevive`, `EndlessIcons`, `EndlessGhost` (one text), new `GlamrockAllyClient`. **Night 2 and Story:** the u250 shop, revive and gear scripts. **Nights 1, 3, 4:** texts in `SupplyTerminal`. Backups `ServerStorage.Backup_u250_Shop` | working, saved only |

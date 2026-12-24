@@ -248,15 +248,15 @@ local function nSaved(kind: string): number return (player:GetAttribute("Saved_"
 -- u152: things that help you play only, Friendly Freddy first]] },
 	{ [[	local noRevives = workspace:GetAttribute("Difficulty") == "nightmare"   -- NIGHTMARE sells no revives
 	if not noRevives]], [[	if K.onSale("ko_kit") then
-		table.insert(out, koEntry("ko_kit", "KNOCKOUT KIT", "1 Friendly Freddy, 3 Punch Boxes and 1 Shutdown Remote.",
+		table.insert(out, koEntry("ko_kit", "KNOCKOUT KIT", "1 Friendly Freddy, 3 Punch Boxes, 1 Shutdown Remote. ENDLESS: remote only.",
 			"ONE BY ONE R$" .. (friendlyPrice + K.price("punchbox3") + K.price("shutdown")), "FreddyStandModel"))
 	end
 	if K.onSale("punchbox") then
-		table.insert(out, koEntry("punchbox", "PUNCH BOX", "Set it down. The first animatronic to come near gets knocked out.", "HELD: " .. nSaved("punchbox"),
+		table.insert(out, koEntry("punchbox", "PUNCH BOX", "Set it down. The first animatronic to come near gets knocked out. Not in ENDLESS.", "HELD: " .. nSaved("punchbox"),
 			"PunchBoxModel", if K.onSale("punchbox3") then "punchbox3" else nil))
 	end
 	if K.onSale("shutdown") then
-		table.insert(out, koEntry("shutdown", "SHUTDOWN REMOTE", string.format("Every animatronic drops for %d seconds.", K.SHUTDOWN.KO), "HELD: " .. nSaved("shutdown"), "ShutdownRemoteModel"))
+		table.insert(out, koEntry("shutdown", "SHUTDOWN REMOTE", string.format("Every animatronic drops for %d seconds. Works in ENDLESS too.", K.SHUTDOWN.KO), "HELD: " .. nSaved("shutdown"), "ShutdownRemoteModel"))
 	end
 	local noRevives = workspace:GetAttribute("Difficulty") == "nightmare"   -- NIGHTMARE sells no revives
 	if not noRevives and K.onSale("monster_pack") then
