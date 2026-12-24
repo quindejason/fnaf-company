@@ -3779,3 +3779,8 @@ Stopped on a usage limit. New credit gear, saved revives, VIP, daily and group r
 - At Brady's word: Story and Night 2 on 24 Dec 03:21 and 09:18 ET, the other five with u250 at 13:03 ET.
 - **u250:** the seven new products are still off sale, so their offers stay hidden. The fuller VIP and pack gifts work now. Night 2 and Story don't have u250.
 - Running servers keep the old version until they empty. Not checked in the live game yet: textures, error counts.
+
+### 2026-12-24 16:35 ET | Brady's Claude (story and endless fixes thread) | Checked after the publish: Shadow Freddy's grab, live errors
+- **Shadow Freddy (u250), Night 4, three test players:** works. Only his eyes show to the others while vanished, no grab while vanished, grab works after he is back, a stun makes him drop the victim unhurt, the finish kills. No client errors. Not tested: phone, real people, ENDLESS.
+- **For tests:** wait until the intro tape is over (about 30 s) and stay away from the van. Its taser turret stuns him.
+- **Live errors (about 16:24 ET, from the tracking thread):** the wind sound is gone. Texture pack errors: 175 in the last hour in all places, before the publish about 440. Not zero yet, although every pack loaded in Studio. Look again on 25 Dec.
