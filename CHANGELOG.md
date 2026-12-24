@@ -3746,3 +3746,26 @@ Stopped on a usage limit. New credit gear, saved revives, VIP, daily and group r
 - **Tested in Studio, one player:** Glamrock in Nights 1, 3 and 4, Shadow in Night 4, the remote in every one of these places but the Lobby, phone layout (simulated iPhone 13) in Night 1, Lobby and ENDLESS, a simulated remote purchase in ENDLESS. **Not tested:** two players, a real phone, a real purchase, buying at the van stand.
 - **Still stand-ins:** the item models (the Blender meshes wait for upload rights, `art/knockout_items/README.md`) and the product icons (`art/shop_icons_u250/README.md`).
 - Originals: `ServerStorage.Backup_u250_Shop` in each place, wind sound in `Backup_u250_Wind`.
+
+### 2026-12-24 12:45 ET | Brady's Claude (story and endless fixes thread) | u251 to u253 SAVED, not published: difficulty ramp, revives that can't be lost, broken textures
+- **Saved:** Lobby v666, Night 1 v491, Night 2 v395, Night 3 v265, Night 4 v267, Story v355, ENDLESS v187. Night 2 and Story are free of u250; the other five hold it.
+- **u251, a smoother ramp** (installer `systems/difficulty/InstallNights.lua`):
+  - Quotas: Night 1 from 2 to 1, Night 2 1 (u248), Night 3 from 3 to 2, Night 4 stays 3.
+  - First quota for 2 players: 160, 340 (was 500), 220, 200 (was 220). Later quotas: Night 3 +25%, Night 4 +20% (was +30%). A solo player owes 65% (was 80%).
+  - Night 2 lasts 480 s (was 420). Its animatronics join one by one on NORMAL: Bonnie 12 s, Balloon Boy 45 s, Mangle 75 s, Foxy 120 s (was 3 to 10 s, all together).
+  - NORMAL speed, hearing and chase memory step up by Night (.76/.85/.8, .79/.9/.85, .82/.95/.92, .85/1/1). HARD and NIGHTMARE monsters are as before.
+  - Why: live numbers of two weeks: 39% clear Night 1 and 2% Night 2. Kills are still one hit.
+  - Tested: a script-driven solo player, shielded, did Nights 1 and 2 to the van and Nights 3 and 4 in part; two careless unshielded ones lost Night 2 after 68 s and 91 s. **Not tested:** real people, HARD.
+- **u252, revives** (installer `systems/monetization/u252_kit/InstallNights.lua`):
+  - A paid revive waits for a body, and is saved on the account if it can't be used (nobody left, under 15 s to go, night over). Team Revive saves the ones it had no use for.
+  - The night waits up to 25 s while somebody has the purchase window open. The same receipt never pays twice.
+  - Golden, Shadow and Glamrock Freddy come back as a saved one if you fall out within 10 s.
+  - Lobby: Team Revive receipts that arrive there are saved (4, 2 or 3 revives). Before, they were not granted there.
+  - Tested with 3 test players and free made-up receipts in all four Nights, and with one in the Lobby. ENDLESS: only the shared saving code changed, started once without errors.
+- **u253, textures:** Roblox confirmed a bug: places published in an outage on 23 Dec lost texture files (https://devforum.roblox.com/t/pbr-textures-fail-to-load-in-game-and-texturepack-uploads-return-http-429/5045469). **Packs and images made that day stay broken in Studio, even today.** What works: change one map, so Studio makes a new pack; it loads after 2 to 10 minutes.
+  - Done: 20 materials in Night 1, 20 in Night 2, 37 in Night 3, 3 looks (269 props) in Story's Night 3 map, 4 in ENDLESS's gold skin, the lobby's parking lot paint (89660651771263 is now 122062472969081).
+  - How: the metalness map was swapped with that of a sister material, or a black map (138862203660164) where there was none.
+  - Checked by showing every pack of a place side by side: no errors left in Nights 1 and 2, Story and the lobby. Night 3: the four materials on its map load, spares were still being prepared by Roblox at 12:43 ET. Night 4: only spare variations are broken, not used on the map, left alone. ENDLESS's gold skin was not looked at again.
+  - **Players see it only after a publish.**
+- **Sound errors:** the howling wind (81404060588532) was removed by Roblox, replaced in Story and the Lobby. 1837172508, 9112795463, 9126157118 and 6738682628 load fine, those errors are failed downloads.
+- **`SpringtrapThumbs` (Night 3) is switched off:** it edits two hand meshes that are not shared with the group, so it failed for everybody. See MESSAGES.

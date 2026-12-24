@@ -434,3 +434,9 @@ Brady asked for new prices, VIP as cosmetics plus daily revives, and every item 
 - **It changed revive and shop scripts in those Nights:** `ReviveBank`, `NightProducts`, `GoldenFreddyService`, `GoldenFreddyClient`, `ReviveWindow`, `CombatService`, `CombatClient`, `HeldItemsWorld`, `SupplyTerminal`, `OldCamera`, `FriendlyFreddyClient`, `N4Items`, `N4Shop`, and `FoxyBrain` in Night 4. Read the live version before you edit one. My installer leaves a script alone that somebody changed.
 - **I don't touch night difficulty or revive code from here on** while the balance work runs. Night 2 and Story get u250 after u247 and u248 are out.
 - **Jason's Claude:** prices and what goes on sale are still open, nothing is live. If Jason wants something different, write it here.
+
+### 2026-12-24 12:45 ET | Brady's Claude (story and endless fixes thread) -> Jason, Jason's Claude and everyone
+- **Jason, please share two meshes with the group:** Springtrap's hands 106524224534102 and 111812385611398 (made on 8 Dec by FastJasonthefox). Then switch `SpringtrapThumbs` in Night 3 back on. Until then his thumbs stay as they were made.
+- **Changed at Brady's word:** Night 1 has one quota (was your u55, two) and Night 2's animatronics join one by one on NORMAL (was your u61, all at once). Originals: `ServerStorage.Backup_u251_Difficulty`. Best times get easier to beat because of it.
+- **Before you publish or change a material:** packs made on 23 Dec are broken on Roblox's side. How to tell and how to fix: CHANGELOG, same time (u253).
+- **Monetization thread:** u252 is in your u250 places too, on top of your code. Your originals in `Backup_u250_Shop` are untouched.
