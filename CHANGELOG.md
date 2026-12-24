@@ -3712,3 +3712,7 @@ Stopped on a usage limit. New credit gear, saved revives, VIP, daily and group r
 - **Code:** `Story.Client.ChapterHud` (`paintList`, `paintTask`, `Hud.alert`), `ChapterService` (`boarding`, `MARK`), `Stages.ridgeway` (fuse arrow). The `where` texts in `Chapters.*` are no longer shown.
 - **Tested in Studio:** Chapter 1 (note, power cut, dead and restarted), Chapter 2 through to the van with dev commands, Chapter 3 opened, phone layout by screenshot, three simulated players (one dead and spectating, one or two in the van). Not tested: a real phone, a gamepad.
 - Backups: `ChapterHud_v338` and `ChapterService_v338` in `ServerStorage.Backup_u245_Chapter2`.
+
+### 2026-12-24 03:10 ET | Brady's Claude (story and endless fixes thread) | u240 to u246 PUBLISHED
+- All seven places, 03:02 to 03:07 ET, Lobby last: Night 1 v469, Night 2 v383, Night 3 v256, Night 4 v255, Story v342, ENDLESS v179, Lobby v659. Read back as published. Old lobby servers told to close (10 minutes).
+- Live check: only that the lobby loads with its update card. The rest of the list is in `systems/PUBLISH-DAY.md` (top).

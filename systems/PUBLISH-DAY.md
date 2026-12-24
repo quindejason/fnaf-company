@@ -1,17 +1,20 @@
 # Publish day: Story Chapters 1 and 2, ENDLESS and the new lobby
 
-**NEXT PUBLISH (u240 to u246, Brady asked on 23 Dec 2026, 18:58 and 22:16 ET), not done yet.** File > Publish to Roblox in each place, in this order. Go back to the version in the last column if something breaks.
-| Order | Place | Saved version | Live now |
-|---|---|---|---|
-| 1 | Night 1 | v466 | v458 |
-| 2 | Night 2 | v381 | v377 |
-| 3 | Night 3 | v254 | v252 |
-| 4 | Night 4 | v254 | v252 |
-| 5 | Story | v341 | v298 |
-| 6 | ENDLESS | v178 | v171 |
-| 7 | **Lobby, last** | v658 | v655 |
+**DONE 24 Dec 2026, 03:02 to 03:07 ET (u240 to u246, Brady's Claude, Brady asked on 23 Dec 18:58 and 22:16 ET and approved screen control).** Each version read back as published. To go back, use the last column.
+| Place | Published | Live before (to roll back) |
+|---|---|---|
+| Night 1 | v469 | v458 |
+| Night 2 | v383 | v377 |
+| Night 3 | v256 | v252 |
+| Night 4 | v255 | v252 |
+| Story | v342 | v298 |
+| ENDLESS | v179 | v171 |
+| **Lobby, last** | v659 | v655 |
 
-A higher number is fine if only an autosave came after it. After the Lobby: restart old lobby servers as on 23 Dec (below). Then check live: F2 > NIGHTS JOIN and WATCH once, code MISSING once, Chapter 2 on a phone.
+- 03:07 ET: old lobby servers told to close, 10 minutes for players to leave (`restartServers`, lobby only, `bleedOffServers`, Brady said yes).
+- Seen live: the lobby loads with its update card. **Not checked live yet:** Story, ENDLESS and the Nights from the new versions, F2 > NIGHTS JOIN and WATCH, code MISSING, Chapter 2 on a phone.
+- The title reads "[ENDLESS] FNAF Company [HORROR]" now; it was changed on 23 Dec, 16:04 ET at the latest, not by this publish.
+- How: Studio's File > Publish needs real mouse clicks, so Brady has to allow Roblox Studio and full screen control (two prompts). Open the places one after another in one Studio window.
 
 **DONE 23 Dec 2026, 12:45 to 12:56 ET (Brady's Claude, at Brady's word):** all seven places published in this order, each read back as published: Lobby **v655**, Night 1 **v458**, Night 2 **v377**, Night 3 **v252**, Night 4 **v252**, Story **v298**, ENDLESS **v171**. Story opened from F2 > LAUNCH, chapters 1 to 2. All prices, texts and sale states below are set and read back. Title stays "[ENDLESS??] FNAF Company [HORROR]" (Brady).
 - 12:59 ET: old lobby servers (v635) told to close, with 10 minutes for players to leave (Open Cloud `universes/{id}:restartServers`, lobby only, `bleedOffServers`, Brady said yes). New joins go to the new version. A publish alone does not replace running servers: do this after every lobby publish.
