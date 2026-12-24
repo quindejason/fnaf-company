@@ -18,6 +18,7 @@ local function backup(s)
 end
 local function write(s, src) local ok = pcall(function() SES:UpdateSourceAsync(s, function() return src end) end); if not ok or s.Source ~= src then s.Source = src end end
 local function edit(s, l, dry)
+	if not s and l.opt then return end   -- only some Nights have it
 	if not s then table.insert(log, "MISSING " .. l.name); return end
 	-- always from the backup when there is one, so the installer can be run again after a fix
 	local b = SS:FindFirstChild("Backup_u250_Shop") and SS.Backup_u250_Shop:FindFirstChild(s.Name)

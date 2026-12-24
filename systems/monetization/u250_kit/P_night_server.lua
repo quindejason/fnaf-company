@@ -34,8 +34,15 @@ local handled: { [string]: boolean } = {}]] },
 	{ [[if (kind ~= "revive" and kind ~= "golden") or using[plr] then]], [[if (kind ~= "revive" and kind ~= "golden" and kind ~= "shadow" and kind ~= "glamrock") or using[plr] then]] },
 	{ "pcall(function() return fn:Invoke(plr) end)", "pcall(function() return fn:Invoke(plr, { kind = kind }) end)" },
 },
+{ at = "SSS", name = "FoxyBrain", opt = true,   -- Night 4: he could kill a player who came back as Golden Freddy; Fredbear and Chica never could
+	{ [[	return h ~= nil and h.Health > 0
+end
+-- u114: no stacking.]], [[	return h ~= nil and h.Health > 0 and not pl:GetAttribute("GoldenFreddy") and not pl:GetAttribute("GF_Captive")   -- u250
+end
+-- u114: no stacking.]] },
+},
 { at = "SSS", name = "CombatService",
-	{ [[{ name = "Golden Freddy", control = "GFControl_" .. uid, model = m }]], [[{ name = m:GetAttribute("DisplayName") or "Golden Freddy", control = "GFControl_" .. uid, model = m }]] },
+	{ [[{ name = "Golden Freddy", control]], [[{ name = m:GetAttribute("DisplayName") or "Golden Freddy", control]] },
 },
 { at = "SSS", name = "GoldenFreddyService",
 	{ [[local VanZone: any = require(RS:WaitForChild("VanZone"))]], [[local VanZone: any = require(RS:WaitForChild("VanZone"))

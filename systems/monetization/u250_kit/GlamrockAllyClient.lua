@@ -66,6 +66,23 @@ local function tag(text, color)
 end
 
 local vis = {}
+-- your own torch follows the camera, which is behind him, and burned his back white: while you are him its lights sit in front of his chest
+local torch, lent = Instance.new("Part"), {}
+torch.Name = "GlamrockTorch"; torch.Size = Vector3.one * 0.2; torch.Transparency = 1; torch.Anchored = true; torch.CanCollide = false; torch.CanQuery = false; torch.CanTouch = false
+local fill = torch:Clone(); fill.Name = "GlamrockFill"   -- and a soft one behind him, so his colours show
+do local l = Instance.new("PointLight"); l.Range = 13; l.Brightness = 1.1; l.Color = Color3.fromRGB(255, 240, 228); l.Shadows = false; l.Parent = fill end
+local function borrow(on)
+	fill.Parent = on and holder or nil
+	local own = workspace:FindFirstChild("LocalFlashlight")
+	if on then
+		if #lent > 0 or not own then return end
+		torch.Parent = holder
+		for _, l in ipairs(own:GetChildren()) do if l:IsA("Light") then table.insert(lent, l); l.Parent = torch end end
+	else
+		for _, l in ipairs(lent) do if own then l.Parent = own end end
+		table.clear(lent)
+	end
+end
 local function add(char)
 	if vis[char] then return end
 	local hrp = char:WaitForChild("HumanoidRootPart", 10)
@@ -98,6 +115,7 @@ local function remove(char)
 	local v = vis[char]
 	if not v then return end
 	vis[char] = nil
+	if v.mine then borrow(false) end
 	v.tag:Destroy(); v.rig:Destroy()
 end
 CollectionService:GetInstanceAddedSignal("GlamrockAllyChar"):Connect(function(c) task.spawn(add, c) end)
@@ -181,6 +199,7 @@ RunService:BindToRenderStep("GlamrockAlly", Enum.RenderPriority.Camera.Value + 4
 		v.step += (want - v.step) * math.min(1, dt * (state == "strike" and 26 or 12))
 		if math.abs(scale - v.scale) > 1e-3 then v.scale = scale; v.rig:ScaleTo(v.anim.fullScale * math.max(scale, 0.05)) end
 		v.rig:PivotTo(CFrame.new(feet + v.step) * CFrame.Angles(0, yaw, 0))
+		if v.mine then borrow(true); torch.CFrame = CFrame.new(feet + v.step + Vector3.new(0, 7, 0) + cam.CFrame.LookVector * 3.2) * cam.CFrame.Rotation; fill.CFrame = CFrame.new(feet + v.step + Vector3.new(0, 9, 0) - cam.CFrame.LookVector * 6) end
 		v.anim:update(dt, params)
 		if v.anim.stepped then
 			local s = v.steps[v.i]; v.i = v.i % 2 + 1

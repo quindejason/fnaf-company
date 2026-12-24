@@ -12,7 +12,15 @@ function Kit.list(): { Enemy }
 	local fn = SS:FindFirstChild("AnimatronicList") :: BindableFunction?
 	if not fn then return {} end
 	local ok, list = pcall(function() return (fn :: BindableFunction):Invoke() end)
-	return if ok and type(list) == "table" then list else {}
+	local out: { Enemy } = if ok and type(list) == "table" then list else {}
+	-- Night 4: Nightmare Foxy is not in the taser list, but he does listen to "stun", so he stops like the rest while he is about
+	local foxy = workspace:FindFirstChild("Foxy")
+	if foxy and foxy:IsA("Model") and foxy:GetAttribute("Active") and SS:FindFirstChild("FoxyControl") then
+		local has = false
+		for _, a in ipairs(out) do if a.model == foxy then has = true end end
+		if not has then table.insert(out, { name = "Foxy", control = "FoxyControl", model = foxy }) end
+	end
+	return out
 end
 
 local upCache: { [Instance]: number } = {}
