@@ -3793,3 +3793,11 @@ Stopped on a usage limit. New credit gear, saved revives, VIP, daily and group r
 - Tested in Studio, with two or three test players in Story and ENDLESS and on emulated phone screens. What is not tested: `systems/monetization/u250_DESIGN.md`.
 - Published: no. The seven products are off sale.
 - Next: Blender models for the box and the remote, icons, then Brady's OK for the prices and the publish.
+
+### 2026-12-24 18:35 ET | Brady's Claude (monetization thread) | u250: the Blender models are in
+- Asked for (Brady): put the Blender models in.
+- Changed: Punch Box, Shutdown Remote and Friendly Freddy's stand are the Blender meshes now, in all seven places (Lobby and ENDLESS: only the remote). The stand's light is softer, it washed Freddy out.
+- Saved: Lobby v670, Night 1 v494, Night 2 v401, Night 3 v271, Night 4 v275, Story v361, ENDLESS v198.
+- Backups: `ServerStorage.Backup_u250_Shop.KnockoutModels_StandIn`.
+- Tested in Studio on computer: stand in the van, both items in the hand, the punch, shop pictures in Night 2, Story, Lobby and ENDLESS. Night 4: the stand. Nights 1 and 3 have the same models, not looked at.
+- Published: no.

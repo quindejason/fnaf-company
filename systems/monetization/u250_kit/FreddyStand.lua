@@ -20,7 +20,7 @@ for _, d in ipairs(stand:GetDescendants()) do
 	if d:IsA("BasePart") then d.Anchored = true; d.CanCollide = false; d.CanTouch = false; d.CanQuery = false end
 end
 local body = stand:FindFirstChild("Body") :: BasePart
-local l = Instance.new("PointLight"); l.Color = Color3.fromRGB(255, 214, 150); l.Range = 7; l.Brightness = 1.2; l.Shadows = false; l.Parent = stand:FindFirstChild("Bulbs")
+local l = Instance.new("PointLight"); l.Color = Color3.fromRGB(255, 214, 150); l.Range = 7; l.Brightness = 0.45; l.Shadows = false; l.Parent = stand:FindFirstChild("Bulbs")
 local spot = Instance.new("Attachment"); spot.Parent = body; spot.WorldCFrame = at * CFrame.new(0, 0.7, -1.1)
 local p = Instance.new("ProximityPrompt")
 p.ObjectText = "FRIENDLY FREDDY"; p.ActionText = "Buy"; p.HoldDuration = 0.35; p.MaxActivationDistance = script:GetAttribute("Reach") or 6; p.RequiresLineOfSight = false; p.Parent = spot

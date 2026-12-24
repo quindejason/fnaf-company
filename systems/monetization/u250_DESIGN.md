@@ -1,6 +1,6 @@
 # u250: Robux items that change play, fuller packs (Brady, asked 23 Dec 2026)
 
-Status (24 Dec 2026, 18:05 ET): in all seven places. The first part (Lobby, Nights 1, 3 and 4, ENDLESS) is live since 13:09 ET. **Saved, not published:** Night 2, Story, Shadow and Glamrock Freddy in ENDLESS, and texts that say where each item works. All seven products are off sale. The models of the box and the remote are still placeholders. Prices marked (new) are proposals; Brady decides them and what goes on sale.
+Status (24 Dec 2026, 18:05 ET): in all seven places. The first part (Lobby, Nights 1, 3 and 4, ENDLESS) is live since 13:09 ET. **Saved, not published:** Night 2, Story, Shadow and Glamrock Freddy in ENDLESS, and texts that say where each item works. All seven products are off sale. The Blender models of the box, the remote and the stand are in. Prices marked (new) are proposals; Brady decides them and what goes on sale.
 
 ## Why these
 - Players love reviving as an animatronic, and Friendly Freddy was catching on (Brady).
@@ -36,17 +36,17 @@ Status (24 Dec 2026, 18:05 ET): in all seven places. The first part (Lobby, Nigh
 for one-time pack grants. Friendly Freddy stays in `FriendlyFigureStore`.
 
 ## Installing
-`u250_kit/Install.lua`: `run("night" | "lobby" | "endless" | "story", dry, { stand = CFrame, reach = number })`. It patches from the originals in `ServerStorage.Backup_u250_Shop`, so it can run again, and leaves a script alone when somebody edited it since (attribute `Wrote`). The kit for the Nights is group model 101843138264329 (`InsertService:LoadAsset`); it does not have the Story parts, take those from this folder. 75245162944380 is out of date.
+`u250_kit/Install.lua`: `run("night" | "lobby" | "endless" | "story", dry, { stand = CFrame, reach = number })`. It patches from the originals in `ServerStorage.Backup_u250_Shop`, so it can run again, and leaves a script alone when somebody edited it since (attribute `Wrote`). The kit for the Nights is group model 101843138264329 (`InsertService:LoadAsset`); it does not have the Story parts, take those from this folder. 75245162944380 is out of date. The Blender models are group model 73422579896303 (`KnockoutModels`): swap them into the kit after loading it, it still holds the stand-ins.
 
 | Place | Version saved | Notes |
 |---|---|---|
-| Lobby | v669 | VIP, Night 4 Pack, Revive Pack and Shutdown Remote cards; tab SURVIVE |
-| Night 1 | v493 | |
-| Night 2 | v399 | Friendly Freddy stand in the van |
-| Night 3 | v270 | |
-| Night 4 | v273 | Foxy leaves players alone who came back as an animatronic (`FoxyBrain`) |
-| ENDLESS | v197 | Shadow and Glamrock Freddy on the revive screen. Shutdown Remote: a row over the found items (X, L1), a round button on phones. After your last one it shows the price |
-| Story | v360 | Van shop, revive cards, item list (second column on phones) |
+| Lobby | v670 | VIP, Night 4 Pack, Revive Pack and Shutdown Remote cards; tab SURVIVE |
+| Night 1 | v494 | |
+| Night 2 | v401 | Friendly Freddy stand in the van |
+| Night 3 | v271 | |
+| Night 4 | v275 | Foxy leaves players alone who came back as an animatronic (`FoxyBrain`) |
+| ENDLESS | v198 | Shadow and Glamrock Freddy on the revive screen. Shutdown Remote: a row over the found items (X, L1), a round button on phones. After your last one it shows the price |
+| Story | v361 | Van shop, revive cards, item list (second column on phones) |
 
 ## Where Friendly Freddy is shown now (Nights)
 A stand in the van you walk past, a row in SUPPLY.EXE, and one small button with his price that lights up once after you were hurt. Nothing pops up over the game.
