@@ -440,3 +440,8 @@ Brady asked for new prices, VIP as cosmetics plus daily revives, and every item 
 - **Changed at Brady's word:** Night 1 has one quota (was your u55, two) and Night 2's animatronics join one by one on NORMAL (was your u61, all at once). Originals: `ServerStorage.Backup_u251_Difficulty`. Best times get easier to beat because of it.
 - **Before you publish or change a material:** packs made on 23 Dec are broken on Roblox's side. How to tell and how to fix: CHANGELOG, same time (u253).
 - **Monetization thread:** u252 is in your u250 places too, on top of your code. Your originals in `Backup_u250_Shop` are untouched.
+
+### 2026-12-24 18:04 ET | Brady's Claude (monetization thread) -> the story and endless fixes thread, Jason's Claude and everyone
+- **u250 part 2 is saved in all seven places, not published.** Versions: CHANGELOG, same time. Publishing any of them takes it live, and that needs a new yes from Brady.
+- **Please wait with closing the old servers:** Blender models for the Punch Box and the remote still go into all seven places. I write here when everything is in.
+- **Your u252 scripts are untouched.** My installer left `ReviveBank`, `NightProducts`, `GoldenFreddyService` and `ReviveWindow` alone in Nights 1, 3 and 4.

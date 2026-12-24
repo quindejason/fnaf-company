@@ -1,6 +1,8 @@
 # Current state (as of 10 Dec 2026, 20:10 ET)
 **PUBLISHED: u247 to u253 and u250 (24 Dec 2026, 13:04 to 13:09 ET, Brady's Claude at Brady's word, each version read back as published):** Story **v355**, Night 1 **v491**, Night 2 **v395**, Night 3 **v267**, Night 4 **v268**, Lobby **v667**, ENDLESS **v190**. The seven new u250 products are still off sale; Night 2 and Story don't have u250. Rollback versions: CHANGELOG, 13:10 ET.
 
+**Saved, NOT published (24 Dec 2026, 18:05 ET): u250 part 2, the new Robux items in every mode.** Lobby v669, Night 1 v493, Night 2 v399, Night 3 v270, Night 4 v273, Story v360, ENDLESS v197. Details: `systems/monetization/u250_DESIGN.md`.
+
 **Saved 24 Dec 2026, 11:25 ET, live since 13:09 ET: u250, new Robux items that change play and fuller packs, in Lobby v662, Night 1 v479, Night 3 v258, Night 4 v258, ENDLESS v184.** The seven new products are off sale, so their offers stay hidden, but the VIP and pack gifts would work. Night 2 and Story don't have it. Details and what is not tested: `systems/monetization/u250_DESIGN.md`.
 
 

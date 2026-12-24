@@ -3784,3 +3784,12 @@ Stopped on a usage limit. New credit gear, saved revives, VIP, daily and group r
 - **Shadow Freddy (u250), Night 4, three test players:** works. Only his eyes show to the others while vanished, no grab while vanished, grab works after he is back, a stun makes him drop the victim unhurt, the finish kills. No client errors. Not tested: phone, real people, ENDLESS.
 - **For tests:** wait until the intro tape is over (about 30 s) and stay away from the van. Its taser turret stuns him.
 - **Live errors (about 16:24 ET, from the tracking thread):** the wind sound is gone. Texture pack errors: 175 in the last hour in all places, before the publish about 440. Not zero yet, although every pack loaded in Studio. Look again on 25 Dec.
+
+### 2026-12-24 18:04 ET | Brady's Claude (monetization thread) | u250, part 2: the new Robux items in every mode
+- Asked for (Brady): say where each item works, sell them in the night shops and the Story shop, in ENDLESS stay an animatronic for the rest of the run, test everything in every mode.
+- Changed: **Night 2 and Story** have u250. **ENDLESS** has Shadow and Glamrock Freddy as revives, until the run ends. **Nights 1, 3, 4 and Lobby:** texts say where an item works. Lobby: `LobbyMenus.Shop` and one toast in `ShopService`.
+- Saved: Lobby v669, Night 1 v493, Night 2 v399, Night 3 v270, Night 4 v273, Story v360, ENDLESS v197.
+- Backups: `ServerStorage.Backup_u250_Shop` in each place.
+- Tested in Studio, with two or three test players in Story and ENDLESS and on emulated phone screens. What is not tested: `systems/monetization/u250_DESIGN.md`.
+- Published: no. The seven products are off sale.
+- Next: Blender models for the box and the remote, icons, then Brady's OK for the prices and the publish.

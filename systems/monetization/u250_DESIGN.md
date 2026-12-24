@@ -1,6 +1,6 @@
 # u250: Robux items that change play, fuller packs (Brady, asked 23 Dec 2026)
 
-Status (24 Dec 2026, 11:25 ET): built and tested in Studio with one player, **saved, not published** in the Lobby, Nights 1, 3 and 4 and ENDLESS. Night 2 and Story still to do. All seven products are off sale. Prices marked (new) are proposals; Brady decides them and what goes on sale.
+Status (24 Dec 2026, 18:05 ET): in all seven places. The first part (Lobby, Nights 1, 3 and 4, ENDLESS) is live since 13:09 ET. **Saved, not published:** Night 2, Story, Shadow and Glamrock Freddy in ENDLESS, and texts that say where each item works. All seven products are off sale. The models of the box and the remote are still placeholders. Prices marked (new) are proposals; Brady decides them and what goes on sale.
 
 ## Why these
 - Players love reviving as an animatronic, and Friendly Freddy was catching on (Brady).
@@ -10,12 +10,12 @@ Status (24 Dec 2026, 11:25 ET): built and tested in Studio with one player, **sa
 ## New products (created OFF SALE)
 | Key | Name in game | Robux (new) | What it does | Where |
 |---|---|---|---|---|
-| `glamrock` | GLAMROCK FREDDY | 99 | Come back as Glamrock Freddy and punch animatronics out for the crew. Third person | Nights, Story |
-| `shadow` | SHADOW FREDDY | 179 | Come back as a hunter who can vanish for a few seconds | Nights, Story |
+| `glamrock` | GLAMROCK FREDDY | 99 | Come back as Glamrock Freddy and punch animatronics out for the crew. Third person | Nights, Story (not where only Springtrap is about), ENDLESS |
+| `shadow` | SHADOW FREDDY | 179 | Come back as a hunter who can vanish for a few seconds | Nights, Story, ENDLESS |
 | `punchbox`, `punchbox3` | PUNCH BOX | 25 / 59 | Set it down. The first animatronic to come near gets knocked out | Nights, Story |
 | `shutdown` | SHUTDOWN REMOTE | 49 | Every animatronic drops at once for 8 s | Nights, Story, ENDLESS |
 | `ko_kit` | KNOCKOUT KIT | 99 | 1 Friendly Freddy, 3 Punch Boxes, 1 Shutdown Remote (one by one 167) | Nights, Story |
-| `monster_pack` | MONSTER PACK | 299 | One revive each as Golden, Shadow and Glamrock Freddy (one by one 427) | Nights, Story |
+| `monster_pack` | MONSTER PACK | 299 | One revive each as Golden, Shadow and Glamrock Freddy (one by one 427) | Nights, Story, ENDLESS (sold in the Nights and Story) |
 
 ## Rules kept
 - Revive only: a living player can't become an animatronic (quindejason, u100). Needs a living survivor, counts as down, no revives on NIGHTMARE.
@@ -23,6 +23,8 @@ Status (24 Dec 2026, 11:25 ET): built and tested in Studio with one player, **sa
 - Shutdown Remote: 90 s between two uses per server. Punch Box: 2 standing per player, 6 per server.
 - The lobby sells only what works in all three modes, so none of the Night items are sold there.
 - Text short, FazOS, one amber button per window. No timers, no "last chance".
+- **ENDLESS:** who comes back as an animatronic stays one until the run ends, on every floor, and the revive screen says so. Every other revive is refused then. He waits until a door is open (Glamrock Freddy does not have to).
+- **Story:** a player is a person again when the van leaves and when a chapter restarts. Glamrock Freddy is hidden and refused while only animatronics that nothing stops are about (workspace attribute `NoKnockout`, set by `KnockoutGear`).
 
 ## Packs
 - VIP adds, every day: 1 Shutdown Remote (works in all three modes). Cards say what one day is worth, bought one by one.
@@ -34,16 +36,17 @@ Status (24 Dec 2026, 11:25 ET): built and tested in Studio with one player, **sa
 for one-time pack grants. Friendly Freddy stays in `FriendlyFigureStore`.
 
 ## Installing
-`u250_kit/Install.lua`: `run("night" | "lobby" | "endless", dry)`. It patches from the originals in `ServerStorage.Backup_u250_Shop`, so it can run again, and leaves a script alone when somebody edited it since (attribute `Wrote`). The whole kit is group model 75245162944380 (`InsertService:LoadAsset`).
+`u250_kit/Install.lua`: `run("night" | "lobby" | "endless" | "story", dry, { stand = CFrame, reach = number })`. It patches from the originals in `ServerStorage.Backup_u250_Shop`, so it can run again, and leaves a script alone when somebody edited it since (attribute `Wrote`). The kit for the Nights is group model 101843138264329 (`InsertService:LoadAsset`); it does not have the Story parts, take those from this folder. 75245162944380 is out of date.
 
 | Place | Version saved | Notes |
 |---|---|---|
-| Lobby | v662 | VIP, Night 4 Pack, Revive Pack and Shutdown Remote cards; tab SURVIVE |
-| Night 1 | v479 | |
-| Night 3 | v258 | |
-| Night 4 | v258 | Foxy leaves players alone who came back as an animatronic (`FoxyBrain`) |
-| ENDLESS | v184 | Shutdown Remote only: a row over the found items (X, L1), a round button on phones. After your last one it shows the price |
-| Night 2, Story | not started | wait until u247 and u248 are published |
+| Lobby | v669 | VIP, Night 4 Pack, Revive Pack and Shutdown Remote cards; tab SURVIVE |
+| Night 1 | v493 | |
+| Night 2 | v399 | Friendly Freddy stand in the van |
+| Night 3 | v270 | |
+| Night 4 | v273 | Foxy leaves players alone who came back as an animatronic (`FoxyBrain`) |
+| ENDLESS | v197 | Shadow and Glamrock Freddy on the revive screen. Shutdown Remote: a row over the found items (X, L1), a round button on phones. After your last one it shows the price |
+| Story | v360 | Van shop, revive cards, item list (second column on phones) |
 
 ## Where Friendly Freddy is shown now (Nights)
 A stand in the van you walk past, a row in SUPPLY.EXE, and one small button with his price that lights up once after you were hurt. Nothing pops up over the game.
@@ -52,4 +55,4 @@ A stand in the van you walk past, a row in SUPPLY.EXE, and one small button with
 Turn the seven products on, put their icons on (`art/shop_icons_u250/README.md`), add the remote to the Revive Pack's Roblox description (3750355755).
 
 ## Not tested
-Two real players (how Shadow Freddy looks to the others, punching for a crew), a real phone, a real purchase, buying at the van stand, Punch Boxes given back when a night ends.
+A real phone, a gamepad, a real purchase, buying at the van stand. ENDLESS: the camera flash on Shadow Freddy, Glamrock Freddy at a shut door. Story: Glamrock Freddy punching Shadow Freddy, the Punch Box on others than Freddy. Night 4: Punch Boxes given back at the end (tested in Night 3, same code).
