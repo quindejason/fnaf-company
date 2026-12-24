@@ -1,13 +1,13 @@
 # Publish day: Story Chapters 1 and 2, ENDLESS and the new lobby
 
-**NEXT PUBLISH (u240 to u245, Brady asked on 23 Dec 2026, 18:58 ET), not done yet.** File > Publish to Roblox in each place, in this order. Go back to the version in the last column if something breaks.
+**NEXT PUBLISH (u240 to u246, Brady asked on 23 Dec 2026, 18:58 and 22:16 ET), not done yet.** File > Publish to Roblox in each place, in this order. Go back to the version in the last column if something breaks.
 | Order | Place | Saved version | Live now |
 |---|---|---|---|
 | 1 | Night 1 | v466 | v458 |
 | 2 | Night 2 | v381 | v377 |
 | 3 | Night 3 | v254 | v252 |
 | 4 | Night 4 | v254 | v252 |
-| 5 | Story | v338 | v298 |
+| 5 | Story | v341 | v298 |
 | 6 | ENDLESS | v178 | v171 |
 | 7 | **Lobby, last** | v658 | v655 |
 
