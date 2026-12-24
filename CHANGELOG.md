@@ -3716,3 +3716,16 @@ Stopped on a usage limit. New credit gear, saved revives, VIP, daily and group r
 ### 2026-12-24 03:10 ET | Brady's Claude (story and endless fixes thread) | u240 to u246 PUBLISHED
 - All seven places, 03:02 to 03:07 ET, Lobby last: Night 1 v469, Night 2 v383, Night 3 v256, Night 4 v255, Story v342, ENDLESS v179, Lobby v659. Read back as published. Old lobby servers told to close (10 minutes).
 - Live check: only that the lobby loads with its update card. The rest of the list is in `systems/PUBLISH-DAY.md` (top).
+
+### 2026-12-24 07:25 ET | Brady's Claude (story and endless fixes thread) | u247 and u248 SAVED, not published
+- **u248, Night 2 v384:** one quota beats the night (`GameLoop` `QUOTAS_BY_NIGHT = { 3, 1 }`; the amount is unchanged, $400 solo). Start banner, quota banner and the dawn warning say so. Monsters unchanged. Backup `ServerStorage.Backup_u248_OneQuota`. Note: `FastestClear_N2` now gets easier times than the old three-quota ones.
+- **u247, Story v350, found by playing Chapter 2:**
+  - Foxy at the fuse box could not be answered (0.85 s). Now he warns 1.5 s longer when you are close, light goes through the cage and counts during the warning, and he starts slower right in front of it.
+  - Foxy and Toy Bonnie stood inside the camera after a hit. Now they stand over you.
+  - The flashlight no longer drains while your hands are on a machine.
+  - The old "do not let the music stop" sign no longer stays behind.
+  - Party tablecloths burned out to white in the light: toned down (`SurfaceAppearance.Color`, old value in attribute `u247_OldColor`).
+  - The howling wind was removed by Roblox (81404060588532): replaced with 9113286969 in `Story.Config` and `CutscenePlayer`. It is still in the Lobby (`LobbyClient`, `CompanyIntro.Client`).
+  - Backup `ServerStorage.Backup_u247_Ch2Playtest`.
+- **Tested in Studio by a script-driven player, PC and phone layout:** note, music box, fuse, fuse box, Parts and Service, tape, run back, van, ending, locker and breath ring, taser, Balloon Boy's theft (batteries back by themselves), death and restart. The player was healed or made invisible for parts of the later stages, because the tools react slower than a person. Night 2: the deposits were set by script, then the drive-off and results were played.
+- **Not tested:** a person playing it, a real phone, two players, the fuse box with phone controls, the whole breath check won by hand.

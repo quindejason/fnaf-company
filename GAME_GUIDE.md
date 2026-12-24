@@ -26,7 +26,7 @@ _To be written by quindejason: what the game is, who it's for, what makes it fun
 - **Limit:** at most 1 or 2 animatronics outside at the same time, so the restaurant never empties.
 
 **More answers (quindejason, 4 Dec 2026 11:03 ET):**
-- **Rounds:** Night 1 has 2 quotas (since 8 Dec 2026; was 3). The crew deposits scrap to meet each quota in turn; after the second, they can leave in the van.
+- **Rounds:** Night 1 has 2 quotas (since 8 Dec 2026; was 3). Night 2 has 1 quota (Brady, 24 Dec 2026; was 3; saved in Studio, live once Night 2 v384 or later is published). The crew deposits scrap to meet each quota in turn; after the second, they can leave in the van.
 - **Van not safe:** animatronics can reach and attack players inside the van.
 - **Leaving:** the whole crew must be in the van before it can leave.
 - **Drive-off cutscene:** when the van leaves, a cutscene shows it driving off into the distance, then the results screen appears.

@@ -58,6 +58,13 @@ Two players. All five problems below were real bugs until 23 Dec.
 | Two hits to die (rows 20, 21) | **No, on purpose:** Brady wanted instant kills in classic mode (u234). Asked again 23 Dec, no answer yet | same | same |
 | Silent work and lower hearing (rows 2, 3), task list (row 25) | Not done: Brady asked for them in Story | same | same |
 
+## From the Chapter 2 playtest (u247, 24 Dec 2026)
+1. A sudden runner (Foxy) gives you a fair moment: within 34 studs of his cage he rattles 1.5 s longer, and your light already counts then, also through the cage. Test it standing right in front of him.
+2. After a hit he stands over you, never inside your camera (`FreddyBrain` and `FoxyRunner`: he stops within reach until you can be hit again).
+3. The flashlight battery does not drain while your hands are on a machine.
+4. No pure white cloth or paper: it burns out in the flashlight. Tone the colour down until the pattern shows.
+5. Use Roblox's own sounds. An uploaded one can be taken down later, as the old wind was (81404060588532; now 9113286969).
+
 ## Releasing a chapter
 1. Play it alone and with two players against this list. Save and publish the Story place.
 2. In the live lobby: F2 > LAUNCH, chapters +1, press twice. No Lobby publish needed; every server follows within a minute.
