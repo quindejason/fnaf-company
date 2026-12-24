@@ -27,6 +27,7 @@ local K = require(RS:WaitForChild("KnockoutItems"))   -- u250
 	{ [[items = { "n4_pack", "revive_pack", "freddle_buddy", "fredbear_plush", "beam_switcher", "golden" } },]], [[items = { "n4_pack", "golden", "shutdown", "revive_pack", "freddle_buddy", "fredbear_plush" } },   -- u250: what changes a night first]] },
 	{ [[id = "revives", text = "REVIVES", sprite = "heart", hero = "revive_pack", items = { "second_shift", "golden" }, free = true },]],
 	  [[id = "revives", text = "SURVIVE", sprite = "heart", hero = "revive_pack", items = { "second_shift", "golden", "shutdown" }, free = true },]] },
+	{ [[Look.model(cell, Look.template(name), { yaw = 30, spin = big })]], [[Look.model(cell, Look.template(name), { yaw = name == "ShutdownRemoteModel" and 200 or 30, zoom = name == "ShutdownRemoteModel" and 0.9 or nil, spin = big })]] },
 	{ [[	for _, p in it.parts do sum += price(p) end
 	local pc]], [[	for _, p in it.parts do if onSale(p) or STUDIO then sum += price(p) end end   -- u250: only what can really be bought alone
 	local pc]] },
@@ -37,6 +38,8 @@ local K = require(RS:WaitForChild("KnockoutItems"))   -- u250
 { at = "RS", name = "LobbyRework.Config",
 	{ [[line = "Crown, beams, Buddy, daily revives" },]], [[line = "Daily revives, Shutdown Remote, crown" },]] },
 	{ [[glyph = "star", line = "Buddy, Plush, a title, 500 CR" },]], [[glyph = "star", line = "Golden Freddy, 3 revives, Buddy, Plush" },]] },
+	{ [[line = "5 saved revives, any mode" },]], [[line = "5 revives, Shutdown Remote" },]] },
+	{ [[line = "5 revives, kept",]], [[line = "5 revives + a remote",]] },
 	{ [[name = "Night 4 Pack", line = "Buddy, Plush, 500 CR",]], [[name = "Night 4 Pack", line = "Golden Freddy + more",]] },
 },
 }
