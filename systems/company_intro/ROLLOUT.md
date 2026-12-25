@@ -1,5 +1,9 @@
 # Company intro ("The Boss's Office"): rollout
 
+> **25 Dec 2026, 04:29 ET (Brady's Claude, u257) | newest: this scene is LIVE in the 22 Dec lobby, Lobby v683, `Enabled`=true, `ABPercent`=100.** Taken unchanged from Lobby v675 (u218/u234). Backup of what it replaced: `ServerStorage.Backup_u257_OpeningCutscene`. Differences from v675: no replay button for returning players (nothing new on the old lobby's screen); the lobby's keys and controller buttons do nothing while the scene plays (before, P put the player in an elevator behind the scene, controller Y skipped AND pressed PLAY, controller B skipped and opened the emote list). **Take that key block (`CompanyIntroKeys` in `Client`) along when Story comes back; v675 still has the fault.** One line outside the folder: `LobbyComputer` holds its notices until the scene is over. To switch the scene off: folder attribute `Enabled`=false, publish the Lobby.
+>
+> **Tested in Studio:** new player on PC (whole scene; skip by Enter and controller Y), iPhone 14 size both ways up (Skip by tap), returning player (no scene, no button), van and hat missing (still ends in the lobby). Afterwards camera, controls, menus, music, lighting, guide arrows and PLAY work. Not tested: a real phone, two or more players, a real first join in the live game.
+
 > **22 Dec 2026, 21:21 ET (Brady's Claude, u218) | newest, replaces the versions below. Lobby v608, saved, NOT published, `Enabled`=false.** Backup `ServerStorage.Backup_u218_OpeningCutscene`. Pictures: `shots/u218_a.png`, `shots/u218_b.png`.
 >
 > **Scripts (the live ones are in Studio; `src/` is older except `AnimData.lua`):** `Client` (lines, shots, beats, sound), `Actor` (solves Kessler's arms and fingers from hand targets), `Lot` (van, headlights, rain, lot, night light), `Cinema` (captions, bars, grades), `AnimData` (made by `blender/run.py` from `blender/performance.py`), `Van` (trimmed copy of the lobby's real truck).

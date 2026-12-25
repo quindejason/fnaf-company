@@ -115,3 +115,12 @@ The signals rose first (19 to 22 Dec), then the push (22 and 23 Dec). On 23 Dec 
 - All 18 old passes and 22 old products (tips and Freddle Treat too) are on sale at the old price, none of their texts mention Story or ENDLESS. The 8 newer products are off sale, as are Uniform Set, Haunted Lantern, Master Keycard and the beams. The public store page shows the same 18 passes.
 - Title is the Night 4 one. Description last changed 19 Dec 23:55 ET; icon 19 Dec and Home thumbnail 8 Dec (chart markers), so all three are the ones players saw on 22 Dec. No notifications, no subscriptions.
 - "STORY MODE???" is private and ends 29 Dec. The two old "[NIGHT 4] FNAF COMPANY" events (13 and 19 Dec) only show as markers in the charts; they are no longer in the events list and can't be switched back on. A new one would have to be made, which needs Brady's OK.
+
+## Changes to the live game after the revert (read their effect separately)
+| When (ET) | When (UTC, dashboard days) | What | Version | Who it touches |
+|---|---|---|---|---|
+| 25 Dec 2026, 03:43 to 03:46 | 25 Dec, 08:43 to 08:46 | Revert to 22 Dec | Lobby v679, Nights v504, v411, v281, v281 | everyone |
+| 25 Dec 2026, 04:29:35 | 25 Dec, 09:29:35 | Opening cutscene on the first join (u257) | Lobby v683 | first-time players only, in servers opened after this |
+
+- The two are only 43 minutes apart, so the daily charts can't separate them. Use the cutscene's own events, which only first-time players send: `intro_cohort`, `cutscene_started`, `cutscene_completed`, `cutscene_skipped` (value = seconds in), `cutscene_joined_run` (went to a night; `in_window` = within 10 minutes), `cutscene_left_no_run` (`during_scene` or `after`).
+- Good sign: most finish or skip late, few `during_scene` leaves, and the first-visit funnel (LobbyOnboarding, step 1 to 6) is no worse than on 22 Dec. Step 2, "Title reward shown", still counts 7 seconds after joining, although the notice itself now waits for the scene.

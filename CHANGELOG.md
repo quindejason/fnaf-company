@@ -3826,3 +3826,10 @@ Stopped on a usage limit. New credit gear, saved revives, VIP, daily and group r
 - Tested: Studio (lobby menus, Nights 1 to 4), live with one player (lobby, shop, elevator, Night 1 start). Not tested live: a full night, a purchase, a phone, two or more players.
 - u255 (animatronic fixes in Story, ENDLESS and the Nights) is saved in the Story/ENDLESS versions and was not published.
 - Details, the way back and the numbers to compare: `systems/revert_dec22/README.md`.
+
+### 2026-12-25 04:35 ET | Brady's Claude (animatronic fixes and Chapter 3 thread) | u257: opening cutscene in the live 22 Dec lobby
+- Asked by Brady: only the opening cutscene of the Story/ENDLESS lobby, nothing else of that lobby, so new players are hooked. Published 04:29:35 ET as Lobby **v683** (read back). Only the Lobby.
+- `ReplicatedStorage.CompanyIntro` from Lobby v675. Nothing in it mentions Story or ENDLESS, so no line or picture was cut. Left out: the replay button for returning players.
+- Fixed on the way: lobby keys (P, F, G, controller Y and B ...) worked behind the scene and could put a new player in an elevator. The Story/ENDLESS lobby still has this.
+- `LobbyComputer`: one line, notices wait for the scene to end (the first-join title notice was used up behind it).
+- Tests, limits, off switch: `systems/company_intro/ROLLOUT.md` (top). Backup `ServerStorage.Backup_u257_OpeningCutscene`. Rollback Lobby v679.
