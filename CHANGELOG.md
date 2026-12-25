@@ -3801,3 +3801,6 @@ Stopped on a usage limit. New credit gear, saved revives, VIP, daily and group r
 - Backups: `ServerStorage.Backup_u250_Shop.KnockoutModels_StandIn`.
 - Tested in Studio on computer: stand in the van, both items in the hand, the punch, shop pictures in Night 2, Story, Lobby and ENDLESS. Night 4: the stand. Nights 1 and 3 have the same models, not looked at.
 - Published: no.
+
+### 2026-12-24 22:14 ET | Brady's Claude (story and endless fixes thread) | Old lobby servers told to close
+- At Brady's word (24 Dec, 16:40 ET), after Lobby v672 went live. Lobby only, 10 minutes for players to leave, servers on the newest version stay open.
