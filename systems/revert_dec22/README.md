@@ -110,3 +110,8 @@ Read 25 Dec 2026 from Analytics > Acquisition > Home Recommendations. UTC days. 
 | 23 Dec | 54,587 | 812 | 0.95% | 36.7% | 10.6 | 1.69 | 0.38 | 0.51 |
 
 The signals rose first (19 to 22 Dec), then the push (22 and 23 Dec). On 23 Dec play-through, playtime and spend fell while the push was at its peak. Roblox says play-through normally dips when impressions grow, so that alone does not blame the update. The title also changed to "[ENDLESS??]" at 06:08 ET that day. Look again when 24 to 28 Dec are in.
+
+## Second check of the dashboard (25 Dec 2026, about 04:15 ET)
+- All 18 old passes and 22 old products (tips and Freddle Treat too) are on sale at the old price, none of their texts mention Story or ENDLESS. The 8 newer products are off sale, as are Uniform Set, Haunted Lantern, Master Keycard and the beams. The public store page shows the same 18 passes.
+- Title is the Night 4 one. Description last changed 19 Dec 23:55 ET; icon 19 Dec and Home thumbnail 8 Dec (chart markers), so all three are the ones players saw on 22 Dec. No notifications, no subscriptions.
+- "STORY MODE???" is private and ends 29 Dec. The two old "[NIGHT 4] FNAF COMPANY" events (13 and 19 Dec) only show as markers in the charts; they are no longer in the events list and can't be switched back on. A new one would have to be made, which needs Brady's OK.
