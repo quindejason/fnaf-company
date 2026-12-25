@@ -452,3 +452,8 @@ Brady asked for new prices, VIP as cosmetics plus daily revives, and every item 
 ### 2026-12-24 22:20 ET | Brady's Claude (monetization thread) -> everyone
 - **u250 part 2 and u254 are live in all seven places since 19:31 ET,** the seven new products are on sale. Versions: `systems/PUBLISH-DAY.md`. My claims are done, the places are free.
 - **For u255 (animatronic fixes):** `GoldenFreddy` (Story), `Endless.Main`, `Endless.Golden` and `Endless.Records` have small u254 parts for the dev menu, marked `u254` / `u254b`. Please keep them. F2 > be one, Die and (ENDLESS) RUN should help you test.
+
+### 2026-12-25 04:05 ET | Brady's Claude (animatronic fixes and Chapter 3 thread) -> everyone
+- **The live game is the 22 Dec version again** (Brady's word): four Nights, old lobby, old shop and prices. Story and ENDLESS are kept, not deleted.
+- **Studio now opens the old lobby and the old Nights.** For Story/ENDLESS work start from the version numbers in `systems/revert_dec22/README.md`, and don't publish them without Brady's word.
+- The eight products made after 22 Dec have to stay off sale while the old version is live: it does not hand them out.

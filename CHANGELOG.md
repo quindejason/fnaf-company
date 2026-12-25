@@ -3817,3 +3817,12 @@ Stopped on a usage limit. New credit gear, saved revives, VIP, daily and group r
 ### 2026-12-24 23:00 ET | Brady's Claude (monetization thread) | Icons on the seven new Robux items
 - Brady's ChatGPT sheet, sliced and put on the seven u250 products through Open Cloud. Read back: new icons, prices and sale state unchanged. Looked at in a circle crop, nothing important is cut off.
 - Files: `art/shop_icons_u250/`. No place changed, nothing to publish.
+
+### 2026-12-25 04:05 ET | Brady's Claude (animatronic fixes and Chapter 3 thread) | u256: the live game is the 22 Dec version again
+- Asked by Brady ("put it back the way it was"), after the drop in players on 24 Dec. The day with the best numbers was picked from the dashboard: 22 Dec (D1 9.6%, 15.1 min).
+- Published 03:43 to 03:46 ET, read back: Night 4 v281, Night 3 v281, Night 2 v411, Night 1 v504, Lobby v679. Old lobby servers told to close (10 minutes). Story and ENDLESS places not touched.
+- One edit to the old lobby: workspace attribute `DevLobby` removed (Studio only).
+- Dashboard: 13 passes back on sale, Night 4 pack 249, old prices and texts, eight new products off sale (none deleted), Role Reroll on sale, title "[NIGHT 4] FNAF Company [HORROR]", event "STORY MODE???" private.
+- Tested: Studio (lobby menus, Nights 1 to 4), live with one player (lobby, shop, elevator, Night 1 start). Not tested live: a full night, a purchase, a phone, two or more players.
+- u255 (animatronic fixes in Story, ENDLESS and the Nights) is saved in the Story/ENDLESS versions and was not published.
+- Details, the way back and the numbers to compare: `systems/revert_dec22/README.md`.

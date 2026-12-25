@@ -1,5 +1,14 @@
 # Publish day: Story Chapters 1 and 2, ENDLESS and the new lobby
 
+**DONE 25 Dec 2026, 03:43 to 03:46 ET (u256, back to the version of 22 Dec, Brady's Claude, Brady's word).** Each version read back as published. Prices, texts, title and event are the old ones too. Everything, with the way back: `systems/revert_dec22/README.md`.
+| Place | Published | Live before (to roll back) |
+|---|---|---|
+| Night 4 | v281 | v277 |
+| Night 3 | v281 | v275 |
+| Night 2 | v411 | v404 |
+| Night 1 | v504 | v495 |
+| **Lobby, last** | v679 | v672 |
+
 **DONE 24 Dec 2026, 19:21 to 19:31 ET (u250 part 2 and u254, Brady's Claude, Brady's word at 18:56 ET).** Each version read back as published. To go back, use the last column.
 | Place | Published | Live before (to roll back) |
 |---|---|---|
