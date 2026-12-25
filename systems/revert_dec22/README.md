@@ -80,7 +80,7 @@ Studio: lobby menus and elevators; Nights 1 to 4 (animatronics roam, hunt and hi
 Known and left alone, it was in the old version too: owners of the Night 4 pack see 500 CR too many in the lobby (`ShopService` line 186 adds a grant to the display even if it was paid before). The saved balance is right.
 
 ## Numbers to compare with
-From the dashboard, 25 Dec 2026, about 03:00 to 03:55 ET. Days are dashboard days.
+From the dashboard, 25 Dec 2026, about 03:00 to 03:55 ET. Dashboard days are UTC: "23 Dec" runs from 22 Dec 19:00 to 23 Dec 19:00 ET.
 
 | Day | Live version | Daily players | D1 | Playtime (min) | Peak at once | Revenue (R$) |
 |---|---|---|---|---|---|---|
@@ -95,4 +95,18 @@ From the dashboard, 25 Dec 2026, about 03:00 to 03:55 ET. Days are dashboard day
 
 Players at once, average 13:00 to 19:00 ET: 39 on 22 Dec, 34 on 23 Dec, 13 on 24 Dec (Christmas Eve).
 Right before the revert (03:46 ET): 3 players, 34,791 visits. Seven-day averages on the overview: playtime 13.3 min, D1 6.06%, D7 0.41%, payer conversion 1.63%, play-through rate 1.05%.
-**When to read it:** the first full day of the old version is 26 Dec. D1 for players of 25 Dec shows up around 27 Dec, for 26 Dec around 28 Dec. Christmas moves every number, so compare several days. The fall on 24 Dec started about 13:00 ET, together with a publish and Christmas Eve, so the numbers do not prove that Story and ENDLESS caused it.
+**When to read it:** the first full day of the old version is 26 Dec. D1 for players of 25 Dec shows up around 27 Dec, for 26 Dec around 28 Dec. Christmas moves every number, so compare several days. The fall on 24 Dec was there by about 07:00 ET (hourly players at once, less than half of the day before in most hours), so before the 13:04 publish and on Christmas Eve; the numbers do not prove that Story and ENDLESS caused it.
+
+## Home recommendations around Night 4 and the Story/ENDLESS update
+Read 25 Dec 2026 from Analytics > Acquisition > Home Recommendations. UTC days. 24 Dec was not in yet. Night 4 went out 20 Dec 03:06 UTC, Story/ENDLESS 23 Dec 17:56 UTC, so only the last 6 hours of "23 Dec" have the update.
+
+| Day | Saw it on Home | Played from Home | Play-through | Left within 3 min | Day-1 playtime (min) | Day-1 sessions | Day-1 co-play days | Day-1 Robux per player |
+|---|---|---|---|---|---|---|---|---|
+| 18 Dec | 17,159 | 196 | 0.75% | 39.9% | 9.3 | 1.58 | 0.15 | 3.59 |
+| 19 Dec | 19,664 | 303 | 0.97% | 32.0% | 12.1 | 1.98 | 0.32 | 1.41 |
+| 20 Dec | 19,371 | 279 | 1.03% | 35.9% | 12.3 | 1.87 | 0.41 | 1.60 |
+| 21 Dec | 15,417 | 258 | 1.19% | 37.8% | 11.7 | 1.83 | 0.40 | 2.06 |
+| 22 Dec | 33,771 | 730 | 1.32% | 37.7% | 11.8 | 1.81 | 0.41 | 1.21 |
+| 23 Dec | 54,587 | 812 | 0.95% | 36.7% | 10.6 | 1.69 | 0.38 | 0.51 |
+
+The signals rose first (19 to 22 Dec), then the push (22 and 23 Dec). On 23 Dec play-through, playtime and spend fell while the push was at its peak. Roblox says play-through normally dips when impressions grow, so that alone does not blame the update. The title also changed to "[ENDLESS??]" at 06:08 ET that day. Look again when 24 to 28 Dec are in.
