@@ -1,4 +1,4 @@
--- Install (u254). run("night" | "night4" | "story" | "endless" | "lobby", dry). Exact-text patches; all of them have to fit or nothing is written.
+-- Install (u254). run("night" | "night4" | "story" | "endless" | "lobby", then "story2" | "endless2", dry). Exact-text patches; all of them have to fit or nothing is written.
 -- Backups: ServerStorage.Backup_u254_DevItems.
 local SS, RS = game:GetService("ServerStorage"), game:GetService("ReplicatedStorage")
 local SSS, SPS = game:GetService("ServerScriptService"), game:GetService("StarterPlayer").StarterPlayerScripts
@@ -230,7 +230,68 @@ I.PATCH.night4 = {
 	{ SPS, "DevPanel", { { "-- teleports. u134", (NIGHT_CLIENT[1][2]:gsub("%-%- teleports\n$", "")) .. "-- teleports. u134" } } },
 }
 
+-- Second step, on top of "endless" / "story" (Brady, same evening: "when the dev menu has a way to test everything"): the older Robux items in
+-- both, and ENDLESS's RUN tab. Marker u254b. A developer who used RUN or became an animatronic leaves no record in that server (Records.skip).
+I.PATCH.story2 = {}
+I.PATCH.endless2 = {
+	{ function() return SSS.Endless end, "Records", {
+		{ ([[function R.floor(p, n)       -- reached a floor
+	local m = mem[p.UserId] ]]):sub(1, -2), ([[local off = {}       -- u254b: [userId] = true: a developer who tested with the dev menu here, no records from this server
+function R.skip(p) off[p.UserId] = true end
+function R.floor(p, n)       -- reached a floor
+	local m = not off[p.UserId] and mem[p.UserId] ]]):sub(1, -2) },
+		{ [[, credits }
+	local m = mem[p.UserId]
+]], [[, credits }
+	local m = not off[p.UserId] and mem[p.UserId]
+]] },
+	} },
+	{ function() return SSS.Endless end, "Main", {
+		{ [[(state[p].shield or 0) > os.clock() end]], [[(state[p].unseen or (state[p].shield or 0) > os.clock()) end]] },
+		{ [[	s.dev = true
+	if not run.dead]], [[	s.dev = true
+	Records.skip(p)
+	if not run.dead]] },
+		{ [[local function newRun()]], [[local function newRun(floor)]] },
+		{ [[local first = RunService:IsStudio()]], [[local first = floor or RunService:IsStudio()]] },
+		{ [[_G.EndlessRestart = function()
+	Fx:FireAllClients("restart")
+	newRun()]], [[-- u254b: the dev menu's RUN tab
+function Revives.api.dev(p, what, arg)
+	local s = state[p]
+	if not s or s.watcher or not run or run.over or run.moving then return false, "not right now" end
+	if what == "floor" then
+		local n = math.clamp(math.floor(tonumber(arg) or 1), 1, 30)
+		for _, q in Players:GetPlayers() do Records.skip(q) end
+		task.spawn(_G.EndlessRestart, n)
+		return true, "starting over on B" .. n
+	elseif what == "item" then
+		if not Config.ITEMS[arg] then return false, "no such item" end
+		if not living(p) then return false, "not while you are dead" end
+		if not Things.onItem(p, arg) then return false, "your hands are full" end
+		return true, Config.ITEMS[arg].name .. " added"
+	elseif what == "cash" then
+		s.credits += 100
+		Records.skip(p)
+		sync(p)
+		return true, s.credits .. " credits"
+	elseif what == "unseen" then
+		s.unseen = not s.unseen or nil
+		Records.skip(p)
+		return true, s.unseen and "they can't see you" or "they can see you again"
+	end
+	return false, "unknown command"
+end
+_G.EndlessRestart = function(floor)
+	Fx:FireAllClients("restart")
+	newRun(floor)]] },
+	} },
+}
+I.MARK = { story2 = "u254b", endless2 = "u254b" }
+
 I.NEW = {
+	story2 = { { "DevItems", SS, "ModuleScript" }, { "DevItemsUI", RS, "ModuleScript" } },
+	endless2 = { { "DevItems", SS, "ModuleScript" }, { "DevItemsUI", RS, "ModuleScript" }, { "EndlessDev", SSS, "Script" }, { "EndlessDevPanel", SPS, "LocalScript" } },
 	night4 = { { "DevItems", SS, "ModuleScript" }, { "DevItemsUI", RS, "ModuleScript" } },
 	night = { { "DevItems", SS, "ModuleScript" }, { "DevItemsUI", RS, "ModuleScript" } },
 	story = { { "DevItems", SS, "ModuleScript" }, { "DevItemsUI", RS, "ModuleScript" } },
@@ -250,7 +311,7 @@ function I.run(place, dry)
 		local s = root:FindFirstChild(p[2])
 		if not s then bad = true table.insert(log, "MISSING " .. p[2]) continue end
 		local src = s.Source:gsub("\r\n", "\n")
-		if src:find("u254", 1, true) then table.insert(log, "has it already: " .. p[2]) continue end
+		if src:find(I.MARK[place] or "u254", 1, true) then table.insert(log, "has it already: " .. p[2]) continue end
 		for i, e in p[3] do
 			local out, why = swap(src, e[1], e[2])
 			if out then src = out else bad = true table.insert(log, ("%s #%d %s"):format(p[2], i, why)) end

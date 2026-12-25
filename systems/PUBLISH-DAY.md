@@ -1,5 +1,18 @@
 # Publish day: Story Chapters 1 and 2, ENDLESS and the new lobby
 
+**DONE 24 Dec 2026, 19:21 to 19:31 ET (u250 part 2 and u254, Brady's Claude, Brady's word at 18:56 ET).** Each version read back as published. To go back, use the last column.
+| Place | Published | Live before (to roll back) |
+|---|---|---|
+| Night 1 | v495 | v491 |
+| Night 4 | v277 | v268 |
+| Night 2 | v404 | v395 |
+| Night 3 | v275 | v267 |
+| Story | v367 | v355 |
+| ENDLESS | v203 | v190 |
+| **Lobby, last** | v672 | v667 |
+
+The seven u250 products went on sale at 19:32 ET. To take one off again: `isForSale=false`, see `systems/monetization/u250_DESIGN.md`. Old lobby servers were told to close at 22:14 ET.
+
 **DONE 24 Dec 2026, 13:04 to 13:09 ET (u247 to u253 and u250, Brady's Claude, Brady's word).** To go back, use the last column.
 | Place | Published | Live before (to roll back) |
 |---|---|---|

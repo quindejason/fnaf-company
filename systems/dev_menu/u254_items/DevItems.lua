@@ -13,6 +13,10 @@ local GIVE = {
 	punchbox3 = { K.IDS.punchbox3, "3 Punch Boxes" }, shutdown = { K.IDS.shutdown, "Shutdown Remote" }, ko_kit = { K.IDS.ko_kit, "Knockout Kit" },
 	monster_pack = { K.IDS.monster_pack, "Monster Pack" }, friendly = { M.Products.friendly, "Friendly Freddy" },
 	glamrock = { K.IDS.glamrock, "Glamrock Freddy revive" }, shadow = { K.IDS.shadow, "Shadow Freddy revive" },
+	-- the older ones, for Story and ENDLESS (the Nights and the lobby have a list of every product)
+	revive = { M.Products.revive, "Second Shift" }, revive_pack = { M.Products.revive_pack, "Revive Pack" }, golden = { 3742256451, "Golden Freddy revive" },
+	team2 = { M.Products.team_revive2, "Team Revive (2)" }, team3 = { M.Products.team_revive3, "Team Revive (3)" }, team = { M.Products.team_revive, "Team Revive (all)" },
+	prank = { 3742291707, "Fake Jumpscare" },
 }
 local function try(name, ...)
 	local fn = D.hooks[name]

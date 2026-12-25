@@ -32,6 +32,13 @@ rf.OnServerInvoke = function(p, what)
 		p:SetAttribute("DevPassesOff", off or nil)
 		return true, off and "passes: only what you own" or "all passes on"
 	end
+	local verb, arg = string.match(tostring(what), "^run_(%l+):?(%w*)$")       -- the run itself
+	if verb then
+		if verb == "floor" then for _, q in Players:GetPlayers() do if not devs[q] then return false, "not while others are playing here" end end end
+		local ok, good, msg = pcall(Revives.api.dev, p, verb, arg)
+		if not ok then warn("[EndlessDev] " .. tostring(good)); return false, "error, see the output" end
+		return good, msg
+	end
 	return Items.run(p, what)
 end
 rf.Parent = RS

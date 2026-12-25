@@ -91,3 +91,15 @@ Asked by Brady: *"add to the dev menu the ability to join not just nights but pe
 - A watcher has the player attribute `Watcher`: no character in Story, never host, no vote, not counted as crew, not tracked. **New crew code should skip players with `Watcher`.**
 - Story: `StoryServer.Watch` and `StarterPlayerScripts.StoryWatch` (copies here). To test in Studio set the workspace attribute `DevWatch` to a player's name, and remove it afterwards.
 - Not testable in Studio: the teleport itself. The hidden visitor may still show in Roblox's own player list.
+
+## 6. Test every Robux item, and a menu for ENDLESS (u254, 24 Dec 2026)
+Asked by Brady: *"add to the dev menu a way to test them all"*, then *"when the dev menu has a way to test everything"*. Live since 24 Dec, 19:31 ET. Files: `u254_items/`.
+- **Nights, F2:** "Robux items (free for devs)": give each new item, empty (press twice), recharge the remote, be Glamrock / Shadow / Golden Freddy or yourself again, also alive or alone. The list of all products under it was there before.
+- **Story, F2 > ITEMS:** the same, plus the older revives, the Revive Pack and Fake Jumpscare, and Die (shows the revive screen).
+- **ENDLESS, F2 (new, `EndlessDevPanel`):** ITEMS as above; RUN: start over on B1 to B20, any found item (three at a time), +100 credits, unseen; ME: be one, back to normal, die, send a hunter.
+- **Lobby, F2 > ROBUX:** gives the new items for free.
+- "Free" goes the same way as a purchase (`ReviveBank`, `FriendlyFigureStore`), so it is saved on the developer's account. No Robux, no receipt.
+- Only developers (`DevVisit.isDev`, group rank 254+), checked on the server on every command.
+- ENDLESS records: a developer who used RUN (credits, unseen, floor) or became an animatronic leaves no record in that server (`Records.skip`). A floor jump skips everyone's records and is refused while other players are in.
+- `Install.lua`: `run("night" | "night4" | "story" | "endless" | "lobby")`, then `run("story2" | "endless2")`. Package: group model 74388055487095. Originals in `ServerStorage.Backup_u254_DevItems`.
+- **Not tested:** the menu on a live server, Night 2's Die button and the two presses on Empty.

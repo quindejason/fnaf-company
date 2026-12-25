@@ -13,6 +13,11 @@ return function(o)
 	elseif o.mode == "lobby" then
 		row("New items, free (saved for every mode)", { { "3 Punch Boxes", "give:punchbox3" }, remote, monster, glam, shade })
 	else row("New items, free (same as buying)", { remote, monster, glam, shade }) end
+	if o.mode == "story" or o.mode == "endless" then
+		local old = { { "Second Shift", "give:revive" }, { "Golden revive", "give:golden" }, { "Team Revive (2)", "give:team2" }, { "Team Revive (3)", "give:team3" }, { "Team Revive (all)", "give:team" } }
+		if o.mode == "story" then table.insert(old, { "Revive Pack", "give:revive_pack" }) table.insert(old, { "Fake Jumpscare", "give:prank" }) end
+		row("Older Robux items, free", old)
+	end
 	local help = {}
 	if o.mode ~= "lobby" then
 		row("Be one right now (alive or alone is fine)", { { "Glamrock Freddy", "be:glamrock" }, { "Shadow Freddy", "be:shadow" }, { "Golden Freddy", "be:golden" }, { "Me again", "normal" } })

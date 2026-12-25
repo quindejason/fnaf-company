@@ -3804,3 +3804,12 @@ Stopped on a usage limit. New credit gear, saved revives, VIP, daily and group r
 
 ### 2026-12-24 22:14 ET | Brady's Claude (story and endless fixes thread) | Old lobby servers told to close
 - At Brady's word (24 Dec, 16:40 ET), after Lobby v672 went live. Lobby only, 10 minutes for players to leave, servers on the newest version stay open.
+
+### 2026-12-24 19:32 ET (written 22:20 ET) | Brady's Claude (monetization thread) | u254 dev menu, u250 part 2 live, seven Robux items on sale
+- Asked for (Brady): "Yes go ahead and put the items in as long as they worj", "add to the dev menu a way to test them all", "Lmk when the dev menu has a way to test eve ur thing and its published".
+- Changed: F2 tests every Robux item in every place, for free. ENDLESS got its own menu with a RUN tab (floors, found items, credits, unseen), no records while testing. Details: `systems/dev_menu/README.md`, section 6.
+- Backups: `ServerStorage.Backup_u254_DevItems` (originals from before u254). ENDLESS `Records`: the untouched one is in there too.
+- Tested in Studio, solo, on computer: all give buttons, be each animatronic and back, recharge; ENDLESS floor jump to B5, items, credits, unseen with a hunter near, shutdown on a hunter; the revive screen after Die in Story, ENDLESS and Night 4. Not tested: a live server, a phone, a gamepad, a real purchase, buying at the van stand.
+- Published: all seven, 19:21 to 19:31 ET: Night 1 v495, Night 4 v277, Night 2 v404, Night 3 v275, Story v367, ENDLESS v203, Lobby v672.
+- On sale since 19:32 ET, read back: Glamrock Freddy 99, Shadow Freddy 179, Punch Box 25, three for 59, Shutdown Remote 49, Knockout Kit 99, Monster Pack 299. The Revive Pack's Roblox description names the remote now.
+- Next: icons from Brady's ChatGPT sheet.

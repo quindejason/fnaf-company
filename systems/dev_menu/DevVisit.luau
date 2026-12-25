@@ -61,4 +61,5 @@ function M.list(kind: string, where: () -> string?, host: (() -> number?)?)
 	end)
 	game:BindToClose(drop)
 end
+M.isDev = isDev       -- u254: EndlessDev and the Story dev menu ask here
 return M

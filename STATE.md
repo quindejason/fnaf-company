@@ -1,9 +1,9 @@
 # Current state (as of 10 Dec 2026, 20:10 ET)
-**PUBLISHED: u247 to u253 and u250 (24 Dec 2026, 13:04 to 13:09 ET, Brady's Claude at Brady's word, each version read back as published):** Story **v355**, Night 1 **v491**, Night 2 **v395**, Night 3 **v267**, Night 4 **v268**, Lobby **v667**, ENDLESS **v190**. The seven new u250 products are still off sale; Night 2 and Story don't have u250. Rollback versions: CHANGELOG, 13:10 ET.
+**PUBLISHED: u250 part 2 and u254 (24 Dec 2026, 19:21 to 19:31 ET, Brady's Claude at Brady's word, each version read back as published):** Night 1 **v495**, Night 2 **v404**, Night 3 **v275**, Night 4 **v277**, Story **v367**, ENDLESS **v203**, Lobby **v672**. The new Robux items are in every mode and **on sale** (icons still missing), F2 can test everything in every place. Rollback: `systems/PUBLISH-DAY.md`.
 
-**Saved, NOT published (24 Dec 2026, 18:05 ET): u250 part 2, the new Robux items in every mode.** Lobby v670, Night 1 v494, Night 2 v401, Night 3 v271, Night 4 v275, Story v361, ENDLESS v198. Details: `systems/monetization/u250_DESIGN.md`.
+**PUBLISHED: u247 to u253 and u250 (24 Dec 2026, 13:04 to 13:09 ET, Brady's Claude at Brady's word, each version read back as published):** Story **v355**, Night 1 **v491**, Night 2 **v395**, Night 3 **v267**, Night 4 **v268**, Lobby **v667**, ENDLESS **v190**. Rollback versions: CHANGELOG, 13:10 ET.
 
-**Saved 24 Dec 2026, 11:25 ET, live since 13:09 ET: u250, new Robux items that change play and fuller packs, in Lobby v662, Night 1 v479, Night 3 v258, Night 4 v258, ENDLESS v184.** The seven new products are off sale, so their offers stay hidden, but the VIP and pack gifts would work. Night 2 and Story don't have it. Details and what is not tested: `systems/monetization/u250_DESIGN.md`.
+**Saved 24 Dec 2026, 11:25 ET, live since 13:09 ET: u250, new Robux items that change play and fuller packs, in Lobby v662, Night 1 v479, Night 3 v258, Night 4 v258, ENDLESS v184.** Part 2 followed at 19:31 ET. Details and what is not tested: `systems/monetization/u250_DESIGN.md`.
 
 
 

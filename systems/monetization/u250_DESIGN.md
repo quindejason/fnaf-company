@@ -1,14 +1,14 @@
 # u250: Robux items that change play, fuller packs (Brady, asked 23 Dec 2026)
 
-Status (24 Dec 2026, 18:05 ET): in all seven places. The first part (Lobby, Nights 1, 3 and 4, ENDLESS) is live since 13:09 ET. **Saved, not published:** Night 2, Story, Shadow and Glamrock Freddy in ENDLESS, and texts that say where each item works. All seven products are off sale. The Blender models of the box, the remote and the stand are in. Prices marked (new) are proposals; Brady decides them and what goes on sale.
+Status (24 Dec 2026, 19:32 ET): **live in all seven places, all seven products on sale** at the prices below (Brady, 18:56 ET). They still have Roblox's default icon until Brady sends the sheet (`art/shop_icons_u250/README.md`). Versions and rollback: `systems/PUBLISH-DAY.md`.
 
 ## Why these
 - Players love reviving as an animatronic, and Friendly Freddy was catching on (Brady).
 - `plan/12`, `plan/14`: Golden Freddy earns the most, the plain revive sells the most often.
 - Roblox's own guidance: products that can be bought again earn more than passes; show them where they are needed; no pressure.
 
-## New products (created OFF SALE)
-| Key | Name in game | Robux (new) | What it does | Where |
+## New products (on sale since 24 Dec 2026, 19:32 ET)
+| Key | Name in game | Robux | What it does | Where |
 |---|---|---|---|---|
 | `glamrock` | GLAMROCK FREDDY | 99 | Come back as Glamrock Freddy and punch animatronics out for the crew. Third person | Nights, Story (not where only Springtrap is about), ENDLESS |
 | `shadow` | SHADOW FREDDY | 179 | Come back as a hunter who can vanish for a few seconds | Nights, Story, ENDLESS |
@@ -38,7 +38,7 @@ for one-time pack grants. Friendly Freddy stays in `FriendlyFigureStore`.
 ## Installing
 `u250_kit/Install.lua`: `run("night" | "lobby" | "endless" | "story", dry, { stand = CFrame, reach = number })`. It patches from the originals in `ServerStorage.Backup_u250_Shop`, so it can run again, and leaves a script alone when somebody edited it since (attribute `Wrote`). The kit for the Nights is group model 101843138264329 (`InsertService:LoadAsset`); it does not have the Story parts, take those from this folder. 75245162944380 is out of date. The Blender models are group model 73422579896303 (`KnockoutModels`): swap them into the kit after loading it, it still holds the stand-ins.
 
-| Place | Version saved | Notes |
+| Place | First version with it | Notes |
 |---|---|---|
 | Lobby | v670 | VIP, Night 4 Pack, Revive Pack and Shutdown Remote cards; tab SURVIVE |
 | Night 1 | v494 | |
@@ -52,7 +52,7 @@ for one-time pack grants. Friendly Freddy stays in `FriendlyFigureStore`.
 A stand in the van you walk past, a row in SUPPLY.EXE, and one small button with his price that lights up once after you were hurt. Nothing pops up over the game.
 
 ## At the release
-Turn the seven products on, put their icons on (`art/shop_icons_u250/README.md`), add the remote to the Revive Pack's Roblox description (3750355755).
+Done 24 Dec, 19:32 ET: the seven products are on, the Revive Pack's Roblox description (3750355755) names the remote. Open: the icons (`art/shop_icons_u250/README.md`). Sale state and price: `PATCH /developer-products/v2/universes/10775635031/developer-products/{id}`, multipart `isForSale`, `price`.
 
 ## Not tested
 A real phone, a gamepad, a real purchase, buying at the van stand. ENDLESS: the camera flash on Shadow Freddy, Glamrock Freddy at a shut door. Story: Glamrock Freddy punching Shadow Freddy, the Punch Box on others than Freddy. Night 4: Punch Boxes given back at the end (tested in Night 3, same code).
