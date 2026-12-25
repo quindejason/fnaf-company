@@ -1,5 +1,5 @@
 # Current state (as of 10 Dec 2026, 20:10 ET)
-**PUBLISHED: u250 part 2 and u254 (24 Dec 2026, 19:21 to 19:31 ET, Brady's Claude at Brady's word, each version read back as published):** Night 1 **v495**, Night 2 **v404**, Night 3 **v275**, Night 4 **v277**, Story **v367**, ENDLESS **v203**, Lobby **v672**. The new Robux items are in every mode and **on sale** (icons still missing), F2 can test everything in every place. Rollback: `systems/PUBLISH-DAY.md`.
+**PUBLISHED: u250 part 2 and u254 (24 Dec 2026, 19:21 to 19:31 ET, Brady's Claude at Brady's word, each version read back as published):** Night 1 **v495**, Night 2 **v404**, Night 3 **v275**, Night 4 **v277**, Story **v367**, ENDLESS **v203**, Lobby **v672**. The new Robux items are in every mode and **on sale** with their icons, F2 can test everything in every place. Rollback: `systems/PUBLISH-DAY.md`.
 
 **PUBLISHED: u247 to u253 and u250 (24 Dec 2026, 13:04 to 13:09 ET, Brady's Claude at Brady's word, each version read back as published):** Story **v355**, Night 1 **v491**, Night 2 **v395**, Night 3 **v267**, Night 4 **v268**, Lobby **v667**, ENDLESS **v190**. Rollback versions: CHANGELOG, 13:10 ET.
 

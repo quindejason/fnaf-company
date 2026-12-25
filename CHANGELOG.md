@@ -3813,3 +3813,7 @@ Stopped on a usage limit. New credit gear, saved revives, VIP, daily and group r
 - Published: all seven, 19:21 to 19:31 ET: Night 1 v495, Night 4 v277, Night 2 v404, Night 3 v275, Story v367, ENDLESS v203, Lobby v672.
 - On sale since 19:32 ET, read back: Glamrock Freddy 99, Shadow Freddy 179, Punch Box 25, three for 59, Shutdown Remote 49, Knockout Kit 99, Monster Pack 299. The Revive Pack's Roblox description names the remote now.
 - Next: icons from Brady's ChatGPT sheet.
+
+### 2026-12-24 23:00 ET | Brady's Claude (monetization thread) | Icons on the seven new Robux items
+- Brady's ChatGPT sheet, sliced and put on the seven u250 products through Open Cloud. Read back: new icons, prices and sale state unchanged. Looked at in a circle crop, nothing important is cut off.
+- Files: `art/shop_icons_u250/`. No place changed, nothing to publish.

@@ -1,5 +1,5 @@
-# u250: icons for the seven new Robux items (ChatGPT art, waiting for Brady)
-The seven products are on sale with Roblox's default icon. Same look as every other shop icon (Brady, 23 Dec 2026: *"the shop icons shoudl fit with the other icons we have like for the fazos style"*).
+# u250: icons for the seven new Robux items (ChatGPT art, on the products since 24 Dec 2026, 23:00 ET)
+Sheet: `sheet_u250_2026-12-24.png`, sliced to `glamrock.png` ... `monster_pack.png` (one sheet pixel = 14 px, drawn as 18 px on a 512 square, so a circle crop loses nothing important), all seven: `preview.png`. Same look as every other shop icon (Brady, 23 Dec 2026: *"the shop icons shoudl fit with the other icons we have like for the fazos style"*).
 
 **Brady:** attach `art/shop_icons_FC-20/fazos_icons_reference.png` and paste this.
 

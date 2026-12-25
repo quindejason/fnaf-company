@@ -1,6 +1,6 @@
 # u250: Robux items that change play, fuller packs (Brady, asked 23 Dec 2026)
 
-Status (24 Dec 2026, 19:32 ET): **live in all seven places, all seven products on sale** at the prices below (Brady, 18:56 ET). They still have Roblox's default icon until Brady sends the sheet (`art/shop_icons_u250/README.md`). Versions and rollback: `systems/PUBLISH-DAY.md`.
+Status (24 Dec 2026, 19:32 ET): **live in all seven places, all seven products on sale** at the prices below (Brady, 18:56 ET). Icons are on (`art/shop_icons_u250/README.md`). Versions and rollback: `systems/PUBLISH-DAY.md`.
 
 ## Why these
 - Players love reviving as an animatronic, and Friendly Freddy was catching on (Brady).
@@ -52,7 +52,7 @@ for one-time pack grants. Friendly Freddy stays in `FriendlyFigureStore`.
 A stand in the van you walk past, a row in SUPPLY.EXE, and one small button with his price that lights up once after you were hurt. Nothing pops up over the game.
 
 ## At the release
-Done 24 Dec, 19:32 ET: the seven products are on, the Revive Pack's Roblox description (3750355755) names the remote. Open: the icons (`art/shop_icons_u250/README.md`). Sale state and price: `PATCH /developer-products/v2/universes/10775635031/developer-products/{id}`, multipart `isForSale`, `price`.
+Done 24 Dec, 19:32 ET: the seven products are on, the Revive Pack's Roblox description (3750355755) names the remote. Icons on since 24 Dec, 23:00 ET (`art/shop_icons_u250/README.md`). Sale state and price: `PATCH /developer-products/v2/universes/10775635031/developer-products/{id}`, multipart `isForSale`, `price`.
 
 ## Not tested
 A real phone, a gamepad, a real purchase, buying at the van stand. ENDLESS: the camera flash on Shadow Freddy, Glamrock Freddy at a shut door. Story: Glamrock Freddy punching Shadow Freddy, the Punch Box on others than Freddy. Night 4: Punch Boxes given back at the end (tested in Night 3, same code).
