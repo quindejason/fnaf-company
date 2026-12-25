@@ -3857,3 +3857,21 @@ Stopped on a usage limit. New credit gear, saved revives, VIP, daily and group r
 - Before the change the newest save was the live version in all five places. Saved: Lobby v689, Night 1 v511, Night 2 v414, Night 3 v284, Night 4 v292. Backup in each: `ServerStorage.Backup_u260_DevAccess`.
 - Tested: the patch outside Studio, and read back in each place. Not tested: a live server, no playtest was started.
 - Open: publishing. Details and undo: `systems/dev_menu/README.md` section 7.
+### u258 | 2026-12-25 23:20 ET | Lobby v684 (saved, NOT published) | Brady's Claude (Night 5 thread)
+- Asked by Brady: test Night 5 on a real server from the dev menu. `DevTools`: command `night5`. `DevPanel`: PLAY NIGHT 5 at the top, and a DEV button on touch screens (devs only; phones have no F2). Only added lines, nothing removed.
+- The place is found by its name ("NIGHT 5"). `PlaceConfig` is not touched, so players still see COMING SOON.
+- Tested in Studio on PC and iPhone 13 size: button, refusal while the place does not exist, name search against the live places. Not tested: the teleport (Studio can't).
+- Backup `ServerStorage.Backup_u258_Night5DevMenu`. Rollback Lobby v683.
+
+### 2026-12-30 00:09 ET | Brady's Claude (Night 5 thread) | NIGHT 5 published as a new place, developers only
+- Asked by Brady ("can you make it published and so i can test in dev menu pls"); quindejason said yes, passed on by Brady: only for dev menu access, not for players.
+- New place **NIGHT 5, 95821207388768**, version 2, 6 players a server. Everyone who isn't a developer is kicked before spawning. `PlaceConfig` is not touched, so players still see COMING SOON.
+- Studio asked to share two pictures with the game (103142628370725, 129554375612576). The other nights' scripts already use both.
+- Tested in Studio, one player: dev menu, floors, quota, a scare, refused commands. Not tested: a live server, the teleport from the lobby, two or more players, a real phone.
+- Undo: close the place on the Creator Dashboard. Nothing else in the game points to it.
+
+### u261 | 2026-12-30 00:15 ET | Lobby v691 PUBLISHED | Brady's Claude (Night 5 thread)
+- Asked by Brady, quindejason's yes passed on by Brady. The Night 5 dev menu test (first made as u258) put back on the newest lobby: v690, published as v691 = u260's v689 plus 34 lines in `DevTools` and 31 in `DevPanel`, no line removed. u259 and u260 are untouched.
+- Backup `ServerStorage.Backup_u261_Night5DevMenu`. Undo: copy those two scripts back, or go back to v688 (that also takes u260 out of the Lobby).
+- **u260 is live in the Lobby through this publish.** Nights 1 to 4 still have it saved only.
+- Old lobby servers were not restarted, so servers from before 00:15 ET don't have the button.
