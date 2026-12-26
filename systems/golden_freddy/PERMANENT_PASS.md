@@ -1,13 +1,13 @@
 # Permanent Golden Freddy pass (u259, 26 Dec 2026)
 
-> From: Brady's Claude, asked by Brady 26 Dec 2026, 05:50 ET | Places: Lobby, Nights 1 to 4 of the LIVE (22 Dec) version | Status: see the table | Tested: Studio, one player
+> From: Brady's Claude, asked by Brady 26 Dec 2026, 05:50 ET | Places: Lobby, Nights 1 to 4 of the LIVE (22 Dec) version | Status: LIVE and on sale since 26 Dec 2026, 12:56 ET | Tested: Studio, one player
 
 Brady: *"make a gamepass in fnaf company, add it to the shop [...] its permanent golden Freddy, so basically players can revive as golden Freddy whenever they want, instead of buying it every time. Make it cost 599 Robux and in the death screen where it says revive as animatronic, have another button underneath it that advertises the permanent gamepass."*
 
 | | |
 |---|---|
 | Pass | "Permanent Golden Freddy", id **2133930363**, 599 R$ |
-| On sale | **not yet**: goes on sale once the update is live |
+| On sale | yes, since 26 Dec 2026, 12:56 ET |
 | One-time revive | product 3742256451, 149 R$, unchanged |
 
 ## What it does
@@ -24,13 +24,13 @@ Lobby: `Monetization` (`Passes.golden_perm`), `LobbyComputer` (one section). Nig
 If the pass is taken off sale on the dashboard, the death screen advert disappears by itself in new servers; owners keep their revive. The shop row stays.
 
 ## Versions
-| Place | Live before (go back to this) | Saved with the pass |
+| Place | Live before (go back to this) | Live with the pass |
 |---|---|---|
-| Night 1 | v504 | v509 |
-| Night 2 | v411 | v412 |
-| Night 3 | v281 | v282 |
-| Night 4 | v281 | v290 |
-| Lobby | v683 | v687 |
+| Night 1 | v504 | v510 |
+| Night 2 | v411 | v413 |
+| Night 3 | v281 | v283 |
+| Night 4 | v281 | v291 |
+| Lobby | v683 | v688 |
 
 Undo: Version history, restore the "live before" version of each place and publish, nights first, Lobby last; take the pass off sale.
 
@@ -38,7 +38,7 @@ Undo: Version history, restore the "live before" version of each place and publi
 - All four nights: the button comes up on a real death, a free revive makes you Golden Freddy, a request without the pass is refused (Nights 1, 2, 4), getting the pass while dead works in the same death (Nights 1, 2, 4).
 - Night 4 also: click on FREE, the 15 s wait with 50 requests during it, NIGHTMARE, nobody left to hunt, the one-time revive and Second Shift with made-up receipts, phone size (iPhone 7).
 - Lobby: price, click, OWNED, phone size.
-- **Not tested:** the real purchase window (the test account counts as owner of every pass), two or more players, a real phone.
+- **Not tested:** the real purchase window (the test account counts as owner of every pass), two or more players, a real phone, the live game itself (not joined after publishing).
 
 ## Icon
 The pass and the buttons use the existing Golden Freddy picture (`art/robux_icons/out/golden_freddy.png`, image 104189881452075). To make one that looks permanent, Brady attaches `art/shop_icons_FC-20/fazos_icons_reference.png` in ChatGPT and pastes:

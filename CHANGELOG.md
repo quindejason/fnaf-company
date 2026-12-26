@@ -3844,3 +3844,9 @@ Stopped on a usage limit. New credit gear, saved revives, VIP, daily and group r
 - Saved: Night 1 v509, Night 2 v412, Night 3 v282, Night 4 v290, Lobby v687. Night 1 was compared with live afterwards: three scripts and the backup folder, nothing else.
 - What it does, limits, tests, what isn't tested, undo, icon prompt: `systems/golden_freddy/PERMANENT_PASS.md`.
 - Seen, not touched: a sound of the opening cutscene (81404060588532) doesn't load in Studio ("not approved for the requester").
+
+### 2026-12-26 13:00 ET | Brady's Claude (Golden Freddy pass thread) | u259 published, pass on sale
+- At Brady's word ("Go publish and make it on ale", 12:50 ET). Published 12:52 to 12:55 ET: Night 4 v291, Night 3 v283, Night 2 v413, Night 1 v510, Lobby v688. All five read back as published in the version history; nobody had saved anything on top.
+- Pass 2133930363 on sale at 599 R$ since 12:56 ET, managed pricing off. Its picture hadn't stuck when it was made (grey ticket) and was uploaded again.
+- Old servers were not restarted, so servers that were already running keep the old version until they empty.
+- Undo: `systems/golden_freddy/PERMANENT_PASS.md`.

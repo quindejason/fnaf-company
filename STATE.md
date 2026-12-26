@@ -1,5 +1,5 @@
 # Current state (as of 10 Dec 2026, 20:10 ET)
-**SAVED, NOT PUBLISHED (26 Dec 2026, 06:50 ET, u259, Brady's Claude at Brady's word): Permanent Golden Freddy pass, 599 R$.** Night 1 v509, Night 2 v412, Night 3 v282, Night 4 v290, Lobby v687: the live version plus only this. Brady asked for it to be published; it waits for them to allow the Publish clicks. Details and undo: `systems/golden_freddy/PERMANENT_PASS.md`. **The Lobby save with the Night 5 dev menu test (u258) is version v684, not in the newest save** (MESSAGES, same time).
+**LIVE SINCE 26 Dec 2026, 12:52 to 12:55 ET (u259, Brady's Claude at Brady's word): Permanent Golden Freddy pass, 599 R$, on sale.** Lobby **v688**, Night 1 **v510**, Night 2 **v413**, Night 3 **v283**, Night 4 **v291**: the version that was live before plus only this. Details, limits, undo: `systems/golden_freddy/PERMANENT_PASS.md`. The Lobby save with the Night 5 dev menu test (u258) is version v684, not in the live or newest version.
 
 **LIVE SINCE 25 Dec 2026, 04:29 ET (u257, Brady's Claude at Brady's word): the newest opening cutscene is in the old lobby, Lobby v683.** Only that and one line in `LobbyComputer`. First join only, skippable. Details: `systems/company_intro/ROLLOUT.md` (top). Rollback: Lobby v679.
 
