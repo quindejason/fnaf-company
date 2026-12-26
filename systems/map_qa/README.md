@@ -1,5 +1,7 @@
 # Map QA: finding and fixing clipping, z-fighting and misplaced props
 
+> **Brady's Claudes (26 Dec 2026):** a newer version of this tool and its method are in Brady's private vault, `playbooks/no-clipping.md`. Follow that before you call any map, prop, door or moving body done. Everybody else: this page and the copy here still work.
+
 Started u125 (19 Dec 2026) for Hannah's fix 3: "develop a consistent method to eliminate all clipping of
 models and map elements, as well as misplaced map models, and save it to GitHub."
 
