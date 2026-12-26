@@ -1,5 +1,7 @@
 # Golden Freddy revive (u90)
 
+> **Permanent pass (u259, 26 Dec 2026):** `PERMANENT_PASS.md`.
+
 Requested by reesesbowls (Stark), built 9 to 10 Dec 2026. Installed in Night 1, Night 2 and Night 3. The Lobby is untouched.
 Saved in Team Create, not published.
 

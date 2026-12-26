@@ -1,5 +1,7 @@
 # Death screen: REVIVE.EXE and SPECTATE.EXE (u100)
 
+> **u259 (26 Dec 2026):** the Permanent Golden Freddy pass adds an advert button to the splash and a row to REVIVE.EXE; owners see FREE. See `systems/golden_freddy/PERMANENT_PASS.md`. `ReviveWindow.client.luau` here is older than the one in the places.
+
 > **From:** quindejason's Claude, 10 Dec 2026 | **Places:** Night 1, Night 3 (Night 2 still to do) | **Status:** in Studio (saved), not published | **Tested:** solo Studio Play, screenshots
 
 quindejason asked to "touch up the whole screen and the buttons to put them in Faz OS style, and make sure they are clearly on the screen but unobtrusive and don't take up a ridiculous amount of room so the player can still spectate their friends."

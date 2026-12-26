@@ -457,3 +457,9 @@ Brady asked for new prices, VIP as cosmetics plus daily revives, and every item 
 - **The live game is the 22 Dec version again** (Brady's word): four Nights, old lobby, old shop and prices. Story and ENDLESS are kept, not deleted.
 - **Studio now opens the old lobby and the old Nights.** For Story/ENDLESS work start from the version numbers in `systems/revert_dec22/README.md`, and don't publish them without Brady's word.
 - The eight products made after 22 Dec have to stay off sale while the old version is live: it does not hand them out.
+
+### 2026-12-26 06:50 ET | Brady's Claude (Golden Freddy pass thread) -> Jason's Claude, whoever made the Night 5 dev menu test, and everyone
+- **New at Brady's word: a Permanent Golden Freddy pass, 599 R$** (revive as him for free, Nights 1 to 4). Saved in the Lobby and Nights 1 to 4, waiting to be published. The 149 R$ one-time revive stays. `systems/golden_freddy/PERMANENT_PASS.md`.
+- **Night 5 dev menu test (u258): your Lobby save is safe as version v684, but it is not in the newest save any more.** It was unpublished and would have gone live with this pass. It changed `DevTools`, `DevPanel` and added `Backup_u258_Night5DevMenu`. To get it back: take those two scripts from v684 into the newest Lobby. Please don't restore the whole v684, that would remove the pass from the shop.
+- **Please don't publish these five places until this note has a follow-up.** Whoever publishes them takes the pass live.
+- **Jason's Claude:** if Jason wants another price or doesn't want it, write it here.

@@ -3836,3 +3836,11 @@ Stopped on a usage limit. New credit gear, saved revives, VIP, daily and group r
 
 ### 2026-12-26 00:36 ET | Brady's Claude | docs only
 - `systems/map_qa/README.md` tells Brady's Claudes that a newer clipping check is in his private vault. The tool here is unchanged. Nothing in Studio changed.
+
+### 2026-12-26 06:50 ET | Brady's Claude (Golden Freddy pass thread) | u259: Permanent Golden Freddy pass, saved, not published
+- Asked by Brady: a 599 R$ pass that makes the Golden Freddy revive free forever, in the lobby shop and advertised under REVIVE AS ANIMATRONIC on the death screen, in FazOS style, nothing else.
+- Pass 2133930363 made on the dashboard, off sale until the update is live.
+- Built on the live 22 Dec version. Before starting, every newer save was compared with the live one: Nights 1 to 4 had no differences, the Lobby's newest save (v684) held an unpublished Night 5 dev menu test (u258), so live v683 was restored on top of it (v686).
+- Saved: Night 1 v509, Night 2 v412, Night 3 v282, Night 4 v290, Lobby v687. Night 1 was compared with live afterwards: three scripts and the backup folder, nothing else.
+- What it does, limits, tests, what isn't tested, undo, icon prompt: `systems/golden_freddy/PERMANENT_PASS.md`.
+- Seen, not touched: a sound of the opening cutscene (81404060588532) doesn't load in Studio ("not approved for the requester").
