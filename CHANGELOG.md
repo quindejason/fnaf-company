@@ -3833,3 +3833,6 @@ Stopped on a usage limit. New credit gear, saved revives, VIP, daily and group r
 - Fixed on the way: lobby keys (P, F, G, controller Y and B ...) worked behind the scene and could put a new player in an elevator. The Story/ENDLESS lobby still has this.
 - `LobbyComputer`: one line, notices wait for the scene to end (the first-join title notice was used up behind it).
 - Tests, limits, off switch: `systems/company_intro/ROLLOUT.md` (top). Backup `ServerStorage.Backup_u257_OpeningCutscene`. Rollback Lobby v679.
+
+### 2026-12-26 00:36 ET | Brady's Claude | docs only
+- `systems/map_qa/README.md` tells Brady's Claudes that a newer clipping check is in his private vault. The tool here is unchanged. Nothing in Studio changed.
