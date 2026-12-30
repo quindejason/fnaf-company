@@ -9,8 +9,8 @@ M.OLD = [[	if RunService:IsStudio() then return true end
 	if game.CreatorType == Enum.CreatorType.User then return plr.UserId == game.CreatorId end]]
 
 M.NEW = [[	if RunService:IsStudio() then return true end
-	-- u260: the two owners' own Roblox accounts. Not by group rank: the game asks for a rank in
-	-- its own group, and that group has no public role of rank 254 or more, so nobody passed, not even its owner.
+	-- u260: the two owners' own Roblox accounts, so a change to the group's roles can't lock them out.
+	-- A private role is invisible to the rank check below: that shut everybody out in December 2026.
 	if plr.UserId == 288766284 or plr.UserId == 89944401 then return true end
 	if game.CreatorType == Enum.CreatorType.User then return plr.UserId == game.CreatorId end]]
 
