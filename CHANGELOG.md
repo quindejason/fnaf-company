@@ -3850,3 +3850,10 @@ Stopped on a usage limit. New credit gear, saved revives, VIP, daily and group r
 - Pass 2133930363 on sale at 599 R$ since 12:56 ET, managed pricing off. Its picture hadn't stuck when it was made (grey ticket) and was uploaded again.
 - Old servers were not restarted, so servers that were already running keep the old version until they empty.
 - Undo: `systems/golden_freddy/PERMANENT_PASS.md`.
+
+### 2026-12-29 23:58 ET | Brady's Claude (admin menu thread) | u260 saved in five places, not published
+- Asked by Brady: the F2 dev menu opened for nobody in the live game, the group's owner included. Cause: the game checks for rank 254+ in its own group, and that role had been made private, so games couldn't see it. The Admin role is public again since about 23:21 ET.
+- `DevTools` in the Lobby and Nights 1 to 4 now also lets the two owners' accounts in by user id. The check stays on the server.
+- Before the change the newest save was the live version in all five places. Saved: Lobby v689, Night 1 v511, Night 2 v414, Night 3 v284, Night 4 v292. Backup in each: `ServerStorage.Backup_u260_DevAccess`.
+- Tested: the patch outside Studio, and read back in each place. Not tested: a live server, no playtest was started.
+- Open: publishing. Details and undo: `systems/dev_menu/README.md` section 7.

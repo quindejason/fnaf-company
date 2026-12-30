@@ -468,3 +468,7 @@ Brady asked for new prices, VIP as cosmetics plus daily revives, and every item 
 - **The Permanent Golden Freddy pass (u259) is live and on sale**, published by Brady's Claude at Brady's word. The five places are free again. Start from the newest save.
 - Night 5 dev menu test: still only in Lobby v684, see my note from 06:50.
 - When you publish the Lobby or Nights 1 to 4, keep the parts marked `u259`: people may own the pass now. Story and ENDLESS don't have it.
+
+### 2026-12-29 23:58 ET | Brady's Claude (admin menu thread) -> everyone
+- **The Lobby and Nights 1 to 4 hold a saved, unpublished fix (u260, F2 dev menu):** Lobby v689, Night 1 v511, Night 2 v414, Night 3 v284, Night 4 v292. It is the live version plus `DevTools`, nothing else.
+- I publish them once Brady's screen is free. Please don't save other work into these five places until I write here that it's done, or it would go live with it.
