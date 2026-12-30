@@ -106,6 +106,7 @@ Asked by Brady: *"add to the dev menu a way to test them all"*, then *"when the 
 
 ## 7. The menu opened for nobody in the live game (u260, 29 Dec 2026)
 Brady: *"it doesnt work for owner of the group either so fix the menu pls"*. **Status: patch ready, NOT in Studio, not published.**
+- **29 Dec, 23:21 ET: the group's Admin role is public again** (rank 254, 4 members; both owners' accounts show it on Roblox). That proves the hidden role was at least part of it. The live check should pass again after a rejoin, without a publish; not seen in a live server yet. The patch stays planned, so that a role change can't lock the owners out again.
 - **Cause:** `isDev` in `DevTools` asks for rank 254+ in the group that owns the game (Animatronic Co., 965559933). Roblox's public role list of that group shows only Guest (0) and Member (1) on 29 Dec, and the owner is listed as Member there too. So the check says no to everybody, the server never sets `IsDev`, and `DevPanel` quits after 10 seconds without building its window. F2 then has nothing to open. In Studio everybody passes, so it doesn't show up there. The rank inside a live server wasn't read directly.
 - It worked on 23 Dec, so the role was changed, removed or set to private after that. Roblox doesn't show private roles to games.
 - **Not the cause:** the key (only the dev menu uses F2), or the menu's scripts (same check in the lobby and all four nights). By its notes, u259 didn't touch `DevTools` or `DevPanel`.
