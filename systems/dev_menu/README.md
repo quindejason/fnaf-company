@@ -103,3 +103,13 @@ Asked by Brady: *"add to the dev menu a way to test them all"*, then *"when the 
 - ENDLESS records: a developer who used RUN (credits, unseen, floor) or became an animatronic leaves no record in that server (`Records.skip`). A floor jump skips everyone's records and is refused while other players are in.
 - `Install.lua`: `run("night" | "night4" | "story" | "endless" | "lobby")`, then `run("story2" | "endless2")`. Package: group model 74388055487095. Originals in `ServerStorage.Backup_u254_DevItems`.
 - **Not tested:** the menu on a live server, Night 2's Die button and the two presses on Empty.
+
+## 7. The menu opened for nobody in the live game (u260, 29 Dec 2026)
+Brady: *"it doesnt work for owner of the group either so fix the menu pls"*. **Status: patch ready, NOT in Studio, not published.**
+- **Cause:** `isDev` in `DevTools` asks for rank 254+ in the group that owns the game (Animatronic Co., 965559933). Roblox's public role list of that group shows only Guest (0) and Member (1) on 29 Dec, and the owner is listed as Member there too. So the check says no to everybody, the server never sets `IsDev`, and `DevPanel` quits after 10 seconds without building its window. F2 then has nothing to open. In Studio everybody passes, so it doesn't show up there. The rank inside a live server wasn't read directly.
+- It worked on 23 Dec, so the role was changed, removed or set to private after that. Roblox doesn't show private roles to games.
+- **Not the cause:** the key (only the dev menu uses F2), or the menu's scripts (same check in the lobby and all four nights). By its notes, u259 didn't touch `DevTools` or `DevPanel`.
+- **Fix:** `u260_access/Patch.luau`: two Roblox user ids are let in first, the rank check stays behind it. One place in `DevTools`, same text in the Lobby and Nights 1 to 4. `DevPanel` doesn't change. Every command is still checked on the server.
+- **Tested outside Studio** on the saved copies of 25 Dec (Lobby v675 and its two older backups, all four nights): applies once, compiles, lets the two accounts in even when Roblox's rank lookup fails, refuses rank 1, rank 253 and a failed lookup. **Not tested:** the newest saves of 26 Dec, a live server.
+- **To put it in:** open each place, compare its newest save with the live version (nothing else may go live), copy `DevTools` to `ServerStorage.Backup_u260_DevAccess`, apply, save. Night 5 dev menu test (u258) is only in Lobby v684: leave it out.
+- **Publish:** Lobby and Nights 1 to 4. Story and ENDLESS have the same rank check (`DevVisit`, `StoryGate`): give them the same ids before they come back.
