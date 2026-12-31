@@ -1,5 +1,5 @@
 # Current state (as of 10 Dec 2026, 20:10 ET)
-**Saved 29 Dec 2026, 23:57 ET, NOT published yet: u260, the F2 dev menu opens for the two owners' accounts whatever the group's roles are.** Lobby **v689**, Night 1 **v511**, Night 2 **v414**, Night 3 **v284**, Night 4 **v292** = the live versions below plus only this. `systems/dev_menu/README.md` section 7.
+**LIVE SINCE 30 Dec 2026, 19:21 to 19:25 ET (u263 and u260, Brady's Claude at Brady's word):** Lobby **v698**, Night 1 **v516**, Night 2 **v418**, Night 3 **v288**, Night 4 **v297**: the versions that were live before plus the Glamrock Freddy revive (149), Permanent Glamrock Revive (599), the Freddy Pack (1199), and the dev menu access fix (u260). All three items are on sale. Rollback: Lobby v691, Night 1 v510, Night 2 v413, Night 3 v283, Night 4 v291. Details: `systems/glamrock_revive/README.md`.
 
 **LIVE SINCE 26 Dec 2026, 12:52 to 12:55 ET (u259, Brady's Claude at Brady's word): Permanent Golden Freddy pass, 599 R$, on sale.** Lobby **v688**, Night 1 **v510**, Night 2 **v413**, Night 3 **v283**, Night 4 **v291**: the version that was live before plus only this. Details, limits, undo: `systems/golden_freddy/PERMANENT_PASS.md`. The Lobby save with the Night 5 dev menu test (u258) is version v684, not in the live or newest version.
 

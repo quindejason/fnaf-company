@@ -3857,3 +3857,11 @@ Stopped on a usage limit. New credit gear, saved revives, VIP, daily and group r
 - Before the change the newest save was the live version in all five places. Saved: Lobby v689, Night 1 v511, Night 2 v414, Night 3 v284, Night 4 v292. Backup in each: `ServerStorage.Backup_u260_DevAccess`.
 - Tested: the patch outside Studio, and read back in each place. Not tested: a live server, no playtest was started.
 - Open: publishing. Details and undo: `systems/dev_menu/README.md` section 7.
+
+### 2026-12-30 19:25 ET | Brady's Claude | u263: revive as Glamrock Freddy, his permanent pass, the Freddy Pack
+- Asked for: Brady asked for a first-person Glamrock Freddy revive at Golden Freddy's price, a permanent pass at Permanent Golden Freddy's price, a 1199 pack with all three Freddy passes, and a test of every paid item.
+- Changed: Nights 1 to 4 and the lobby, listed in `systems/glamrock_revive/README.md`. u260 (dev menu access) went out with it.
+- Backups: `ServerStorage.Backup_u263_GlamrockRevive` in each place.
+- Tested: in offline copies of all five places: becoming him, wave, punch, knockout, death screen, receipts, passes, phone layout, lobby shop. Not tested: real purchases, a real rejoin, a real crew.
+- Published: yes, Lobby v698, Night 1 v516, Night 2 v418, Night 3 v288, Night 4 v297, each read back as published. The product and both passes are on sale.
+- Next: one real purchase check by Brady.
