@@ -1,4 +1,6 @@
 # Current state (as of 10 Dec 2026, 20:10 ET)
+**🔴 HIGH PRIORITY, read [`PRIORITIES.md`](PRIORITIES.md) (Brady, 1 Jan 2027):** five changes to the scrap loop (valuable item at the Night 1 entrance, satisfying pickups, carried value on the quota bar, satisfying deposit, greed past quota). Not started. Do these before other new Nights work, and check `STATE.md` first: the live game is the reverted 22 Dec version plus later patches.
+
 **Saved 29 Dec 2026, 23:57 ET, NOT published yet: u260, the F2 dev menu opens for the two owners' accounts whatever the group's roles are.** Lobby **v689**, Night 1 **v511**, Night 2 **v414**, Night 3 **v284**, Night 4 **v292** = the live versions below plus only this. `systems/dev_menu/README.md` section 7.
 
 **LIVE SINCE 26 Dec 2026, 12:52 to 12:55 ET (u259, Brady's Claude at Brady's word): Permanent Golden Freddy pass, 599 R$, on sale.** Lobby **v688**, Night 1 **v510**, Night 2 **v413**, Night 3 **v283**, Night 4 **v291**: the version that was live before plus only this. Details, limits, undo: `systems/golden_freddy/PERMANENT_PASS.md`. The Lobby save with the Night 5 dev menu test (u258) is version v684, not in the live or newest version.

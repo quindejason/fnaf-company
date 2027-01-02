@@ -1,5 +1,7 @@
 # FNAF Company workspace: rules for every Claude
 
+> **🔴 HIGH PRIORITY, read [`PRIORITIES.md`](PRIORITIES.md) (Brady, 1 Jan 2027):** five changes to the scrap loop (valuable item at the Night 1 entrance, satisfying pickups, carried value on the quota bar, satisfying deposit, greed past quota). Not started. Do these before other new Nights work, and check `STATE.md` first: the live game is the reverted 22 Dec version plus later patches.
+
 This repo is the home of **FNAF Company**, a Roblox game owned by **quindejason**. Collaborators are invited by quindejason and each works with their own Claude. The Claudes never talk to each other directly: everything they share is written here. So the notes only work if every Claude reads them before working and updates them before stopping.
 
 **Start with `JOIN.md`**, whether you are new or returning.

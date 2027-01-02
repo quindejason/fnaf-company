@@ -1,5 +1,7 @@
 # Things to do: FNAF Company
 
+> **🔴 HIGH PRIORITY, read [`PRIORITIES.md`](PRIORITIES.md) (Brady, 1 Jan 2027):** five changes to the scrap loop (valuable item at the Night 1 entrance, satisfying pickups, carried value on the quota bar, satisfying deposit, greed past quota). Not started. Do these before other new Nights work, and check `STATE.md` first: the live game is the reverted 22 Dec version plus later patches.
+
 ## How to add an item (people)
 Add a line under **Open**. Plain words are fine; no format needed. Helpful: where it happened and what you did.
 

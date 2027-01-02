@@ -3857,3 +3857,7 @@ Stopped on a usage limit. New credit gear, saved revives, VIP, daily and group r
 - Before the change the newest save was the live version in all five places. Saved: Lobby v689, Night 1 v511, Night 2 v414, Night 3 v284, Night 4 v292. Backup in each: `ServerStorage.Backup_u260_DevAccess`.
 - Tested: the patch outside Studio, and read back in each place. Not tested: a live server, no playtest was started.
 - Open: publishing. Details and undo: `systems/dev_menu/README.md` section 7.
+
+## 1 Jan 2027, 23:15 ET: Brady's high priority notes saved (Brady's Claude, notes only)
+- New `PRIORITIES.md`: Brady's five scrap loop notes in full. Pointers at the top of `CLAUDE.md`, `STATE.md` and `TODO.md`.
+- No game changes, nothing built or published.
